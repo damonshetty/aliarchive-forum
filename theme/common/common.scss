@@ -99,3 +99,10 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 /* ---- Round 4: hide the core "Welcome to Ali Archive" search banner; the hero replaces it ---- */
 .welcome-banner, .custom-search-banner { display: none !important; }
+
+/* ---- Round 5: fight anniversary strip ---- */
+.aa-anniv { display: flex; align-items: center; gap: .8em; margin: 1em 0 .4em; padding: .7em 1em; border: 1px solid var(--tertiary); border-radius: 6px;
+  color: var(--primary) !important; background: color-mix(in srgb, var(--tertiary) 10%, transparent); }
+.aa-anniv:hover { background: color-mix(in srgb, var(--tertiary) 20%, transparent); }
+.aa-anniv-when { font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .06em; background: var(--quaternary); color: #fff; padding: .2em .6em; border-radius: 3px; white-space: nowrap; }
+.aa-anniv-go { margin-left: auto; color: var(--tertiary); font-size: 1.3em; }
