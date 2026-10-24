@@ -227,5 +227,25 @@
   "url": "https://<server-ip-dashed>.sslip.io/t/fight-record-explorer-filter-all-61-fights/68",
   "id": 68,
   "post": 75
+ },
+ "rivals": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/rivals-frazier-norton-and-every-man-ali-fought-twice/69",
+  "id": 69,
+  "post": 76
+ },
+ "poll_greatest": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/poll-what-was-alis-greatest-win/70",
+  "id": 70,
+  "post": 77
+ },
+ "glossary": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/boxing-glossary-for-ali-fans-ko-rtd-rope-a-dope-and-more/71",
+  "id": 71,
+  "post": 78
+ },
+ "starthere": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/start-here-welcome-to-ali-archive/72",
+  "id": 72,
+  "post": 79
  }
 }
