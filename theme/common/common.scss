@@ -106,3 +106,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .aa-anniv:hover { background: color-mix(in srgb, var(--tertiary) 20%, transparent); }
 .aa-anniv-when { font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .06em; background: var(--quaternary); color: #fff; padding: .2em .6em; border-radius: 3px; white-space: nowrap; }
 .aa-anniv-go { margin-left: auto; color: var(--tertiary); font-size: 1.3em; }
+
+/* ---- Round 6: tidy fact tables in posts ---- */
+.cooked table { width: 100%; }
+.cooked table th { white-space: nowrap; color: var(--tertiary); font-family: Oswald, sans-serif; letter-spacing: .03em; }
+.cooked table td:first-child { color: var(--primary-high); }
+@media (max-width: 600px) { .cooked table td, .cooked table th { padding: 5px 6px; } .aa-anniv { font-size: 14px; } }
