@@ -1,0 +1,19 @@
+{
+  "name": "Ali Archive",
+  "about_url": "https://github.com/damonshetty/aliarchive-forum",
+  "license_url": "https://github.com/damonshetty/aliarchive-forum",
+  "component": false,
+  "assets": { "oswald": "assets/oswald.woff2", "inter": "assets/inter.woff2" },
+  "color_schemes": {
+    "Ali Archive Dark": {
+      "primary": "EDE6D6", "secondary": "121212", "tertiary": "D4A537", "quaternary": "C8102E",
+      "header_background": "0A0A0A", "header_primary": "F2EBDC", "highlight": "D4A537",
+      "danger": "E0323F", "success": "4CAF50", "love": "E0323F"
+    },
+    "Ali Archive Light": {
+      "primary": "1A1A1A", "secondary": "FAF7F0", "tertiary": "9A7418", "quaternary": "B00D27",
+      "header_background": "0A0A0A", "header_primary": "F2EBDC", "highlight": "F3D98A",
+      "danger": "B00D27", "success": "2E7D32", "love": "C8102E"
+    }
+  }
+}
