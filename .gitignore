@@ -9,3 +9,4 @@ backups/
 *.env
 *.pem
 id_*
+for-damon/
