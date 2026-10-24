@@ -31,6 +31,9 @@ class AaHero extends Component {
           <a class="aa-btn" href="/t/complete-professional-record-61-fights/22">Full Record (61)</a>
           <a class="aa-btn" href="/t/famous-muhammad-ali-quotes/42">Quotes</a>
           <a class="aa-btn" href="/c/memorabilia/photo-archive/13">Photo Archive</a>
+          <a class="aa-btn" href="/t/fight-record-explorer-filter-all-61-fights/68">Record Explorer</a>
+          <a class="aa-btn" href="/t/rivals-frazier-norton-and-every-man-ali-fought-twice/69">Rivals</a>
+          <a class="aa-btn" href="/t/start-here-welcome-to-ali-archive/72">Start Here</a>
         </div>
       </section>
       <h2 class="aa-section-title">Greatest Fights</h2>
