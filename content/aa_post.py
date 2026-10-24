@@ -1,6 +1,6 @@
 import json,requests,subprocess
 B="https://<server-ip-dashed>.sslip.io"
-S=requests.Session();S.headers.update({"Api-Key":open("/workspace/aliarchive/.apikey").read().strip(),"Api-Username":"damon_admin"})
+S=requests.Session();S.headers.update({"Api-Key":open("/workspace/aliarchive/.apikey").read().strip(),"Api-Username":"AliArchive"})
 LOG="/workspace/aliarchive/content/post_log.json"
 FOOT="\n\n---\n*Ali Archive is an unofficial fan site. It isn't affiliated with Muhammad Ali Enterprises or ABG.*"
 def log(): return json.load(open(LOG))

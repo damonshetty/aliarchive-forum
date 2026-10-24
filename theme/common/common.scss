@@ -85,3 +85,14 @@ a.topic-title-link:hover, .topic-list .main-link a.title:hover { color: var(--aa
   .aa-ex-dot { height: 14px; }
 }
 .aa-ex-legend { font-size: 13px; color: var(--primary-medium); }
+
+/* ---- Round 3: mobile + accessibility polish ---- */
+@media (max-width: 600px) {
+  .aa-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .45em; }
+  .aa-btn { padding: .55em .5em; font-size: 13px; text-align: center; }
+  .aa-btn.primary { grid-column: 1 / -1; }
+}
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, .aa-card:focus-visible {
+  outline: 3px solid var(--tertiary) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+.aa-related { border-left: 3px solid var(--tertiary); padding: .4em .8em; background: color-mix(in srgb, var(--tertiary) 8%, transparent); }
