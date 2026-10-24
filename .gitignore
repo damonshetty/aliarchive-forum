@@ -1,0 +1,11 @@
+.hcloud_token
+*token*
+ssh/
+admin-credentials.txt
+secrets*
+*.tar.gz
+backups/
+.env
+*.env
+*.pem
+id_*

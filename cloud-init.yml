@@ -1,0 +1,23 @@
+#cloud-config
+users:
+  - name: damon
+    groups: [sudo, docker]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICXozJY0iAqS8uYtaZ4XQY07qAxI9qDvoPXPvwpOQ7Vw aliarchive-box"]
+package_update: true
+package_upgrade: true
+packages: [ufw, unattended-upgrades, fail2ban, git]
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+runcmd:
+  - fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  - ufw default deny incoming && ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw --force enable
+  - dpkg-reconfigure -f noninteractive unattended-upgrades
+  - systemctl restart ssh
+  - git clone https://github.com/discourse/discourse_docker.git /var/discourse
+  - curl -fsSL https://get.docker.com | sh && usermod -aG docker damon
