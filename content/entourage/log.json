@@ -1,0 +1,68 @@
+{
+ "cat": 14,
+ "dundee": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/angelo-dundee-alis-trainer-and-cornerman/51",
+  "id": 51,
+  "post": 57
+ },
+ "bundini": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/drew-bundini-brown-cornerman-and-hype-man/52",
+  "id": 52,
+  "post": 58
+ },
+ "pacheco": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/dr-ferdie-pacheco-the-fight-doctor/53",
+  "id": 53,
+  "post": 59
+ },
+ "kilroy": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/gene-kilroy-the-facilitator/54",
+  "id": 54,
+  "post": 60
+ },
+ "bingham": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/howard-bingham-alis-photographer-and-best-friend/55",
+  "id": 55,
+  "post": 61
+ },
+ "rahaman": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/rahaman-ali-the-brother-on-the-undercard/56",
+  "id": 56,
+  "post": 62
+ },
+ "herbert": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/herbert-muhammad-alis-manager/57",
+  "id": 57,
+  "post": 63
+ },
+ "blood": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/wali-blood-muhammad-the-quiet-man-in-the-corner/58",
+  "id": 58,
+  "post": 64
+ },
+ "sarria": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/luis-sarria-the-masseur-who-kept-ali-fit/59",
+  "id": 59,
+  "post": 65
+ },
+ "wells": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/lloyd-wells-scout-adviser-and-main-man/60",
+  "id": 60,
+  "post": 66
+ },
+ "patterson": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/pat-patterson-alis-chief-of-security/61",
+  "id": 61,
+  "post": 67
+ },
+ "martin": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/joe-martin-the-policeman-who-taught-clay-to-box/62",
+  "id": 62,
+  "post": 68
+ },
+ "hub": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/alis-entourage-the-inner-circle/63",
+  "id": 63,
+  "post": 69
+ }
+}
