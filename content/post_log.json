@@ -247,5 +247,40 @@
   "url": "https://<server-ip-dashed>.sslip.io/t/start-here-welcome-to-ali-archive/72",
   "id": 72,
   "post": 79
+ },
+ "f18": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/clay-vs-doug-jones-1963-the-close-call-at-the-garden/73",
+  "id": 73,
+  "post": 81
+ },
+ "f23": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-vs-george-chuvalo-i-1966-15-rounds-in-toronto/74",
+  "id": 74,
+  "post": 82
+ },
+ "f29": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-vs-zora-folley-1967-the-last-fight-before-exile/75",
+  "id": 75,
+  "post": 83
+ },
+ "f42,50": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-vs-joe-bugner-i-ii-1973-1975-las-vegas-and-kuala-lumpur/76",
+  "id": 76,
+  "post": 84
+ },
+ "f48": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-vs-chuck-wepner-1975-the-fight-that-inspired-rocky/77",
+  "id": 77,
+  "post": 85
+ },
+ "f49": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-vs-ron-lyle-1975-behind-on-the-cards-then-round-11/78",
+  "id": 78,
+  "post": 86
+ },
+ "f57": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-vs-earnie-shavers-1977-survival-and-a-last-round-rally/79",
+  "id": 79,
+  "post": 87
  }
 }
