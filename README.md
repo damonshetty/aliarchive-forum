@@ -32,3 +32,10 @@ To move it to a server, back up from the admin panel and restore on the new serv
 3. `cd /var/discourse && sudo ./launcher rebuild app`
 4. Enable restore, then restore the backup: `sudo ./launcher enter app` -> `discourse enable_restore && discourse restore <file>.tar.gz`. Afterwards run `rake posts:rebake` if the URL changed.
 5. Keep allow_index_in_robots_txt=false (it is in the backup) until the legal review is done.
+
+## Live preview (before DNS)
+- https://<server-ip-dashed>.sslip.io (Let's Encrypt HTTPS; sslip.io resolves to <server-ipv4>)
+- Local backup restored on 2026-10-24 (categories, legal topics, footer component, damon_admin)
+- noindex (allow_index_in_robots_txt=false, X-Robots-Tag noindex), login_required off, must_approve_users on
+- Switching to the real domain: add the 123 Reg A record, set DISCOURSE_HOSTNAME in app.yml, `sudo ./launcher rebuild app`,
+  then in the container: `rake posts:remap["<server-ip-dashed>.sslip.io","aliarchive.org"]` (or the forum. host) and `rake posts:rebake`
