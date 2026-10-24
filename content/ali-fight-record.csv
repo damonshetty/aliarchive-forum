@@ -1,0 +1,62 @@
+no,date,fighting_as,opponent,result,method,round,time,venue,city,country,titles_at_stake,record_after,famous,nickname,notes
+1,"Oct 29, 1960",Cassius Clay,Tunney Hunsaker,W,UD,6,,Freedom Hall,"Louisville, Kentucky",U.S.,,1-0,no,,Professional debut as Cassius Clay
+2,"Dec 27, 1960",Cassius Clay,Herb Siler,W,TKO,4/8,1:00,Municipal Auditorium,"Miami Beach, Florida",U.S.,,2-0,no,,
+3,"Jan 17, 1961",Cassius Clay,Tony Esperti,W,TKO,3/8,1:30,Municipal Auditorium,"Miami Beach, Florida",U.S.,,3-0,no,,
+4,"Feb 7, 1961",Cassius Clay,Jim Robinson,W,KO,1/8,1:34,Convention Center,"Miami Beach, Florida",U.S.,,4-0,no,,
+5,"Feb 21, 1961",Cassius Clay,Donnie Fleeman,W,RTD,6/8,,Municipal Auditorium,"Miami Beach, Florida",U.S.,,5-0,no,,
+6,"Apr 19, 1961",Cassius Clay,LaMar Clark,W,KO,2/8,1:27,Freedom Hall,"Louisville, Kentucky",U.S.,,6-0,no,,
+7,"Jun 26, 1961",Cassius Clay,Duke Sabedong,W,UD,10,,Las Vegas Convention Center,"Winchester, Nevada",U.S.,,7-0,no,,
+8,"Jul 22, 1961",Cassius Clay,Alonzo Johnson,W,UD,10,,Freedom Hall,"Louisville, Kentucky",U.S.,,8-0,no,,
+9,"Oct 7, 1961",Cassius Clay,Alex Miteff,W,TKO,6/10,1:45,Freedom Hall,"Louisville, Kentucky",U.S.,,9-0,no,,
+10,"Nov 29, 1961",Cassius Clay,Willi Besmanoff,W,TKO,7/10,1:55,Freedom Hall,"Louisville, Kentucky",U.S.,,10-0,no,,
+11,"Feb 10, 1962",Cassius Clay,Sonny Banks,W,TKO,4/10,0:26,Madison Square Garden,"New York City, New York",U.S.,,11-0,no,,
+12,"Feb 28, 1962",Cassius Clay,Don Warner,W,TKO,4/10,0:34,Convention Center,"Miami Beach, Florida",U.S.,,12-0,no,,
+13,"Apr 23, 1962",Cassius Clay,George Logan,W,TKO,4/10,1:34,Memorial Sports Arena,"Los Angeles, California",U.S.,,13-0,no,,
+14,"May 19, 1962",Cassius Clay,Billy Daniels,W,TKO,7/10,2:21,St. Nicholas Arena,"New York City, New York",U.S.,,14-0,no,,
+15,"Jul 20, 1962",Cassius Clay,Alejandro Lavorante,W,KO,5/10,1:48,Memorial Sports Arena,"Los Angeles, California",U.S.,,15-0,no,,
+16,"Nov 15, 1962",Cassius Clay,Archie Moore,W,TKO,4/10,1:35,Memorial Sports Arena,"Los Angeles, California",U.S.,,16-0,yes,Clay vs Moore,"Beat his former trainer, legend Archie Moore; predicted the round"
+17,"Jan 24, 1963",Cassius Clay,Charlie Powell,W,KO,3/10,2:04,Civic Arena,"Pittsburgh, Pennsylvania",U.S.,,17-0,no,,
+18,"Mar 13, 1963",Cassius Clay,Doug Jones,W,UD,10,,Madison Square Garden,"New York City, New York",U.S.,,18-0,no,,Controversial close decision at MSG
+19,"Jun 18, 1963",Cassius Clay,Henry Cooper,W,TKO,5/10,2:15,Wembley Stadium,London,England,,19-0,yes,,Floored by Cooper's left hook at end of round 4 before winning on cuts
+20,"Feb 25, 1964",Cassius Clay,Sonny Liston,W,RTD,6/15,3:00,Convention Center,"Miami Beach, Florida",U.S.,"Won WBA, WBC, NYSAC, and The Ring heavyweight titles",20-0,yes,Clay vs Liston I,"Won world title as Cassius Clay; announced name change (Cassius X, then Muhammad Ali) days later"
+21,"May 25, 1965",Muhammad Ali,Sonny Liston,W,KO,1/15,2:12,Civic Center,"Lewiston, Maine",U.S.,"Retained WBC, NYSAC, and The Ring heavyweight titles",21-0,yes,Phantom Punch,"First-round ""phantom punch"" KO of Liston"
+22,"Nov 22, 1965",Muhammad Ali,Floyd Patterson,W,TKO,12/15,2:18,Las Vegas Convention Center,"Winchester, Nevada",U.S.,"Retained WBC, NYSAC, and The Ring heavyweight titles",22-0,yes,,"Punished Patterson, who refused to call him Ali"
+23,"Mar 29, 1966",Muhammad Ali,George Chuvalo,W,UD,15,,Maple Leaf Gardens,Toronto,Canada,"Retained WBC, NYSAC, and The Ring heavyweight titles",23-0,no,,
+24,"May 21, 1966",Muhammad Ali,Henry Cooper,W,TKO,6/15,1:38,Arsenal Stadium,London,England,"Retained WBC, NYSAC, and The Ring heavyweight titles",24-0,yes,,"Rematch in London, stopped on cuts"
+25,"Aug 6, 1966",Muhammad Ali,Brian London,W,KO,3/15,1:40,Earls Court Exhibition Centre,London,England,"Retained WBC, NYSAC, and The Ring heavyweight titles",25-0,no,,
+26,"Sep 10, 1966",Muhammad Ali,Karl Mildenberger,W,TKO,12/15,1:30,Waldstadion,Frankfurt,West Germany,"Retained WBC, NYSAC, and The Ring heavyweight titles",26-0,no,,
+27,"Nov 14, 1966",Muhammad Ali,Cleveland Williams,W,TKO,3/15,1:08,Astrodome,"Houston, Texas",U.S.,"Retained WBC, NYSAC, and The Ring heavyweight titles",27-0,no,,
+28,"Feb 6, 1967",Muhammad Ali,Ernie Terrell,W,UD,15,,Astrodome,"Houston, Texas",U.S.,"Retained WBC, NYSAC, and The Ring heavyweight titles; Won WBA heavyweight title",28-0,yes,"""What's my name?""",Punished Terrell for calling him Clay
+29,"Mar 22, 1967",Muhammad Ali,Zora Folley,W,KO,7/15,1:48,Madison Square Garden,"New York City, New York",U.S.,"Retained WBA, WBC, NYSAC, and The Ring heavyweight titles",29-0,no,,Last fight before 3.5-year exile for refusing the draft
+30,"Oct 26, 1970",Muhammad Ali,Jerry Quarry,W,RTD,3/15,3:00,Municipal Auditorium,"Atlanta, Georgia",U.S.,,30-0,yes,,First fight after exile
+31,"Dec 7, 1970",Muhammad Ali,Oscar Bonavena,W,TKO,15/15,2:03,Madison Square Garden,"New York City, New York",U.S.,Won vacant NABF heavyweight title,31-0,no,,
+32,"Mar 8, 1971",Muhammad Ali,Joe Frazier,L,UD,15,,Madison Square Garden,"New York City, New York",U.S.,"For WBA, WBC, and The Ring heavyweight titles",31-1,yes,Fight of the Century,First pro loss; floored by Frazier left hook in round 15
+33,"Jul 26, 1971",Muhammad Ali,Jimmy Ellis,W,TKO,12/12,2:10,Astrodome,"Houston, Texas",U.S.,Won vacant NABF heavyweight title,32-1,no,,
+34,"Nov 17, 1971",Muhammad Ali,Buster Mathis,W,UD,12,,Astrodome,"Houston, Texas",U.S.,Retained NABF heavyweight title,33-1,no,,
+35,"Dec 26, 1971",Muhammad Ali,Jürgen Blin,W,KO,7/12,2:12,Hallenstadion,Zürich,Switzerland,,34-1,no,,
+36,"Apr 1, 1972",Muhammad Ali,Mac Foster,W,UD,15,,Nippon Budokan,Tokyo,Japan,,35-1,no,,
+37,"May 1, 1972",Muhammad Ali,George Chuvalo,W,UD,12,,Pacific Coliseum,"Vancouver, British Columbia",Canada,Retained NABF heavyweight title,36-1,no,,
+38,"Jun 27, 1972",Muhammad Ali,Jerry Quarry,W,TKO,7/12,0:19,Las Vegas Convention Center,"Winchester, Nevada",U.S.,Retained NABF heavyweight title,37-1,no,,
+39,"Jul 19, 1972",Muhammad Ali,Alvin Lewis,W,TKO,11/12,1:15,Croke Park,Dublin,Ireland,,38-1,no,,
+40,"Sep 20, 1972",Muhammad Ali,Floyd Patterson,W,RTD,7/12,3:00,Madison Square Garden,"New York City, New York",U.S.,Retained NABF heavyweight title,39-1,no,,
+41,"Nov 21, 1972",Muhammad Ali,Bob Foster,W,KO,8/12,0:40,Sahara Tahoe,"Stateline, Nevada",U.S.,Retained NABF heavyweight title,40-1,no,,
+42,"Feb 14, 1973",Muhammad Ali,Joe Bugner,W,UD,12,,Las Vegas Convention Center,"Winchester, Nevada",U.S.,,41-1,no,,
+43,"Mar 31, 1973",Muhammad Ali,Ken Norton,L,SD,12,,Sports Arena,"San Diego, California",U.S.,Lost NABF heavyweight title,41-2,yes,,Broken jaw; second career loss
+44,"Sep 10, 1973",Muhammad Ali,Ken Norton,W,SD,12,,The Forum,"Inglewood, California",U.S.,Won NABF heavyweight title,42-2,yes,,Avenged loss to Norton
+45,"Oct 20, 1973",Muhammad Ali,Rudie Lubbers,W,UD,12,,Gelora Bung Karno Stadium,Jakarta,Indonesia,,43-2,no,,
+46,"Jan 28, 1974",Muhammad Ali,Joe Frazier,W,UD,12,,Madison Square Garden,"New York City, New York",U.S.,Retained NABF heavyweight title,44-2,yes,Super Fight II / Ali-Frazier II,Non-title rematch win over Frazier
+47,"Oct 30, 1974",Muhammad Ali,George Foreman,W,KO,8/15,2:58,Stade du 20 Mai,Kinshasa,Zaire,"Won WBA, WBC, and The Ring heavyweight titles",45-2,yes,Rumble in the Jungle,Rope-a-dope; regained heavyweight title
+48,"Mar 24, 1975",Muhammad Ali,Chuck Wepner,W,TKO,15/15,2:41,Coliseum,"Richfield, Ohio",U.S.,"Retained WBA, WBC, and The Ring heavyweight titles",46-2,no,,Inspired Rocky; Wepner scored a knockdown
+49,"May 16, 1975",Muhammad Ali,Ron Lyle,W,TKO,11/15,1:08,Las Vegas Convention Center,"Winchester, Nevada",U.S.,"Retained WBA, WBC, and The Ring heavyweight titles",47-2,no,,
+50,"July 1, 1975",Muhammad Ali,Joe Bugner,W,UD,15,,Stadium Merdeka,Kuala Lumpur,Malaysia,"Retained WBA, WBC, and The Ring heavyweight titles",48-2,no,,"Often reported as Jun 30, 1975 (fight started Jul 1 local time in Malaysia)"
+51,"Oct 1, 1975",Muhammad Ali,Joe Frazier,W,RTD,14/15,3:00,Philippine Coliseum,Quezon City,Philippines,"Retained WBA, WBC, and The Ring heavyweight titles",49-2,yes,Thrilla in Manila,Brutal finale of Ali-Frazier trilogy
+52,"Feb 20, 1976",Muhammad Ali,Jean-Pierre Coopman,W,KO,5/15,2:46,Roberto Clemente Coliseum,San Juan,Puerto Rico,"Retained WBA, WBC, and The Ring heavyweight titles",50-2,no,,
+53,"Apr 30, 1976",Muhammad Ali,Jimmy Young,W,UD,15,,Capital Centre,"Landover, Maryland",U.S.,"Retained WBA, WBC, and The Ring heavyweight titles",51-2,no,,
+54,"May 24, 1976",Muhammad Ali,Richard Dunn,W,TKO,5/15,2:05,Olympiahalle,Munich,West Germany,"Retained WBA, WBC, and The Ring heavyweight titles",52-2,no,,
+55,"Sep 28, 1976",Muhammad Ali,Ken Norton,W,UD,15,,Yankee Stadium,"New York City, New York",U.S.,"Retained WBA, WBC, and The Ring heavyweight titles",53-2,yes,,Controversial decision at Yankee Stadium
+56,"May 16, 1977",Muhammad Ali,Alfredo Evangelista,W,UD,15,,Capital Centre,"Landover, Maryland",U.S.,"Retained WBA, WBC, and The Ring heavyweight titles",54-2,no,,
+57,"Sep 29, 1977",Muhammad Ali,Earnie Shavers,W,UD,15,,Madison Square Garden,"New York City, New York",U.S.,"Retained WBA, WBC, and The Ring heavyweight titles",55-2,no,,Shavers rocked Ali; last great performance
+58,"Feb 15, 1978",Muhammad Ali,Leon Spinks,L,SD,15,,Las Vegas Hilton,"Winchester, Nevada",U.S.,"Lost WBA, WBC, and The Ring heavyweight titles",55-3,yes,Ali vs Spinks I,Lost title to 7-fight novice Leon Spinks
+59,"Sep 15, 1978",Muhammad Ali,Leon Spinks,W,UD,15,,Superdome,"New Orleans, Louisiana",U.S.,Won WBA and The Ring heavyweight titles,56-3,yes,Ali vs Spinks II,First three-time lineal heavyweight champion
+60,"Oct 2, 1980",Muhammad Ali,Larry Holmes,L,RTD,10/15,3:00,Caesars Palace,"Paradise, Nevada",U.S.,"For WBC, and vacant The Ring heavyweight titles",56-4,yes,The Last Hurrah,Ill-advised comeback; corner stopped it
+61,"Dec 11, 1981",Muhammad Ali,Trevor Berbick,L,UD,10,,Queen Elizabeth Sports Centre,Nassau,Bahamas,,56-5,yes,Drama in Bahama,Final fight
