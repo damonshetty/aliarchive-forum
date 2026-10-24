@@ -10,3 +10,11 @@ backups/
 *.pem
 id_*
 for-damon/
+.apikey
+*credentials*.txt
+secrets-for-damon.txt
+ssh/
+for-damon/
+backups/
+.hcloud_token
+screens/
