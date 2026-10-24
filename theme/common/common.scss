@@ -96,3 +96,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   outline: 3px solid var(--tertiary) !important; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 .aa-related { border-left: 3px solid var(--tertiary); padding: .4em .8em; background: color-mix(in srgb, var(--tertiary) 8%, transparent); }
+
+/* ---- Round 4: hide the core "Welcome to Ali Archive" search banner; the hero replaces it ---- */
+.welcome-banner, .custom-search-banner { display: none !important; }

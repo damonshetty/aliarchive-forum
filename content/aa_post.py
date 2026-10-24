@@ -1,6 +1,6 @@
 import json,requests,subprocess
 B="https://2-28-226-249.sslip.io"
-S=requests.Session();S.headers.update({"Api-Key":open("/workspace/aliarchive/.apikey").read().strip(),"Api-Username":"AliArchive"})
+S=requests.Session();S.headers.update({"Api-Key":open("/workspace/aliarchive/.apikey").read().strip(),"Api-Username":"damon_admin"})
 LOG="/workspace/aliarchive/content/post_log.json"
 FOOT="\n\n---\n*Ali Archive is an unofficial fan site. It isn't affiliated with Muhammad Ali Enterprises or ABG.*"
 def log(): return json.load(open(LOG))
@@ -18,3 +18,12 @@ def chown(tids):
     rb=f"u=User.find(2);a=User.find_by(username: 'damon_admin');Post.where(topic_id: {list(tids)}, post_number: 1).each{{|p| PostOwnerChanger.new(post_ids: [p.id], topic_id: p.topic_id, new_owner: u, acting_user: a, skip_revision: true).change_owner!}};puts 'chown ok'"
     r=subprocess.run(["ssh","-i","/workspace/aliarchive/ssh/id_ed25519","damon@2.28.226.249","sudo docker exec -i app bash -c 'cat > /tmp/c.rb && cd /var/www/discourse && su discourse -c \"bundle exec rails r /tmp/c.rb\"'"],input=rb,text=True,capture_output=True)
     print(r.stdout.strip()[-200:], r.stderr.strip()[-300:])
+import time as _t
+def hide_revs(key):
+    p=log()[key]["post"]
+    while True:
+        j=S.get(f"{B}/posts/{p}.json")
+        if j.status_code==429: _t.sleep(5); continue
+        break
+    for rev in range(2,j.json()['version']+1):
+        while S.put(f"{B}/posts/{p}/revisions/{rev}/hide.json").status_code==429: _t.sleep(5)
