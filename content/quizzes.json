@@ -1,0 +1,1092 @@
+{
+ "beginner": [
+  {
+   "q": "How many professional fights did Ali have?",
+   "o": [
+    "51",
+    "56",
+    "61",
+    "66"
+   ],
+   "a": 2,
+   "e": "61 fights, 1960–1981.",
+   "s": "numbers"
+  },
+  {
+   "q": "In which city was Cassius Clay born?",
+   "o": [
+    "Philadelphia",
+    "Louisville",
+    "Chicago",
+    "Miami"
+   ],
+   "a": 1,
+   "e": "Louisville, Kentucky, 1942.",
+   "s": "onthisday"
+  },
+  {
+   "q": "How many professional fights did Ali lose?",
+   "o": [
+    "2",
+    "3",
+    "5",
+    "7"
+   ],
+   "a": 2,
+   "e": "Frazier, Norton, Spinks, Holmes and Berbick.",
+   "s": "numbers"
+  },
+  {
+   "q": "Who was Ali's last professional opponent, in 1981?",
+   "o": [
+    "Earnie Shavers",
+    "Leon Spinks",
+    "Trevor Berbick",
+    "Larry Holmes"
+   ],
+   "a": 2,
+   "e": "Nassau, Bahamas, 11 Dec 1981.",
+   "s": "f61"
+  },
+  {
+   "q": "Which Olympic Games did Clay win gold at?",
+   "o": [
+    "Rome 1960",
+    "Mexico City 1968",
+    "Tokyo 1964",
+    "Melbourne 1956"
+   ],
+   "a": 0,
+   "e": "Light heavyweight gold, Rome 1960.",
+   "s": "olympics1960"
+  },
+  {
+   "q": "Who did Ali beat in the 'Rumble in the Jungle'?",
+   "o": [
+    "George Foreman",
+    "Sonny Liston",
+    "Ken Norton",
+    "Joe Frazier"
+   ],
+   "a": 0,
+   "e": "Kinshasa, Zaire, 1974.",
+   "s": "f47"
+  },
+  {
+   "q": "Where was the 'Thrilla in Manila' held?",
+   "o": [
+    "Manila's Rizal Stadium",
+    "Araneta Arena, Cebu",
+    "Philippine Coliseum, Quezon City",
+    "Madison Square Garden"
+   ],
+   "a": 2,
+   "e": "The Philippine Coliseum, Quezon City, 1 October 1975.",
+   "s": "f51"
+  },
+  {
+   "q": "Who gave Ali his first professional defeat?",
+   "o": [
+    "Joe Frazier",
+    "Larry Holmes",
+    "Leon Spinks",
+    "Ken Norton"
+   ],
+   "a": 0,
+   "e": "Fight of the Century, 8 March 1971.",
+   "s": "f32"
+  },
+  {
+   "q": "How many times did Ali win the world heavyweight title?",
+   "o": [
+    "Once",
+    "Twice",
+    "Three times",
+    "Four times"
+   ],
+   "a": 2,
+   "e": "Liston 1964, Foreman 1974, Spinks 1978.",
+   "s": "numbers"
+  },
+  {
+   "q": "What was Ali's tactic of leaning on the ropes to tire Foreman called?",
+   "o": [
+    "The phantom punch",
+    "The Ali shuffle",
+    "Float and sting",
+    "Rope-a-dope"
+   ],
+   "a": 3,
+   "e": "See the glossary.",
+   "s": "glossary"
+  }
+ ],
+ "clay": [
+  {
+   "q": "In which year did 'Clay vs Tony Esperti' take place?",
+   "o": [
+    "1961",
+    "1962",
+    "1963",
+    "1964"
+   ],
+   "a": 0,
+   "e": "Jan 17, 1961, Miami Beach, Florida.",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's 1962 fight against Sonny Banks end?",
+   "o": [
+    "Unanimous decision",
+    "Split decision",
+    "Retired in the corner (RTD)",
+    "Technical knockout (TKO)"
+   ],
+   "a": 3,
+   "e": "Ali won, TKO in round 4.",
+   "s": "record"
+  },
+  {
+   "q": "Which 1963 Clay fight did The Ring name Fight of the Year?",
+   "o": [
+    "Doug Jones",
+    "Henry Cooper",
+    "Charlie Powell",
+    "Archie Moore"
+   ],
+   "a": 0,
+   "e": "Madison Square Garden, 13 Mar 1963.",
+   "s": "f18"
+  },
+  {
+   "q": "Which British heavyweight floored Clay at Wembley in 1963?",
+   "o": [
+    "Joe Bugner",
+    "Brian London",
+    "Richard Dunn",
+    "Henry Cooper"
+   ],
+   "a": 3,
+   "e": "Knocked down at the end of round 4.",
+   "s": "f19"
+  },
+  {
+   "q": "Where did Ali fight Alex Miteff on Oct 7, 1961?",
+   "o": [
+    "Dublin",
+    "Richfield, Ohio",
+    "Quezon City",
+    "Louisville, Kentucky"
+   ],
+   "a": 3,
+   "e": "Freedom Hall, Louisville, Kentucky, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Jul 22, 1961 at Freedom Hall, Louisville, Kentucky?",
+   "o": [
+    "Doug Jones",
+    "Charlie Powell",
+    "Alonzo Johnson",
+    "George Logan"
+   ],
+   "a": 2,
+   "e": "Alonzo Johnson: Ali won by UD (fight no. 8).",
+   "s": "record"
+  },
+  {
+   "q": "In which weight class did Clay win Olympic gold?",
+   "o": [
+    "Light heavyweight",
+    "Heavyweight",
+    "Super heavyweight",
+    "Middleweight"
+   ],
+   "a": 0,
+   "e": "Up to 81 kg.",
+   "s": "olympics1960"
+  },
+  {
+   "q": "Who was Clay's first professional opponent?",
+   "o": [
+    "Jim Robinson",
+    "Tunney Hunsaker",
+    "Herb Siler",
+    "Tony Esperti"
+   ],
+   "a": 1,
+   "e": "29 Oct 1960, Louisville.",
+   "s": "record"
+  },
+  {
+   "q": "How many professional fights did Ali have as Cassius Clay?",
+   "o": [
+    "15",
+    "20",
+    "25",
+    "29"
+   ],
+   "a": 1,
+   "e": "All 20 were wins.",
+   "s": "numbers"
+  },
+  {
+   "q": "Who did Clay beat in the 1960 Olympic final?",
+   "o": [
+    "Gennady Shatkov",
+    "Tony Madigan",
+    "Yvon Becaus",
+    "Zbigniew Pietrzykowski"
+   ],
+   "a": 3,
+   "e": "Won 5–0 on 5 Sep 1960.",
+   "s": "olympics1960"
+  }
+ ],
+ "seventies": [
+  {
+   "q": "Who did Ali fight on Sep 29, 1977 at Madison Square Garden, New York City, New York?",
+   "o": [
+    "Jimmy Young",
+    "Earnie Shavers",
+    "George Chuvalo",
+    "Ron Lyle"
+   ],
+   "a": 1,
+   "e": "Earnie Shavers: Ali won by UD (fight no. 57).",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Bob Foster on Nov 21, 1972?",
+   "o": [
+    "San Juan",
+    "Paradise, Nevada",
+    "Stateline, Nevada",
+    "Toronto"
+   ],
+   "a": 2,
+   "e": "Sahara Tahoe, Stateline, Nevada, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Apr 1, 1972 at Nippon Budokan, Tokyo?",
+   "o": [
+    "Jerry Quarry",
+    "Mac Foster",
+    "George Chuvalo",
+    "Floyd Patterson"
+   ],
+   "a": 1,
+   "e": "Mac Foster: Ali won by UD (fight no. 36).",
+   "s": "record"
+  },
+  {
+   "q": "In which year did 'Ali vs Alvin Lewis' take place?",
+   "o": [
+    "1969",
+    "1972",
+    "1973",
+    "1974"
+   ],
+   "a": 1,
+   "e": "Jul 19, 1972, Dublin.",
+   "s": "record"
+  },
+  {
+   "q": "Ali was behind on two scorecards before stopping which opponent in round 11?",
+   "o": [
+    "Jimmy Young",
+    "Ron Lyle",
+    "Earnie Shavers",
+    "Chuck Wepner"
+   ],
+   "a": 1,
+   "e": "Las Vegas, 16 May 1975.",
+   "s": "f49"
+  },
+  {
+   "q": "How did Ali's 1976 fight against Jean-Pierre Coopman end?",
+   "o": [
+    "Unanimous decision",
+    "Retired in the corner (RTD)",
+    "Knockout (KO)",
+    "Split decision"
+   ],
+   "a": 2,
+   "e": "Ali won, KO in round 5.",
+   "s": "record"
+  },
+  {
+   "q": "In which year did 'Ali vs Spinks II' take place?",
+   "o": [
+    "1975",
+    "1978",
+    "1979",
+    "1981"
+   ],
+   "a": 1,
+   "e": "Sep 15, 1978, New Orleans, Louisiana.",
+   "s": "record"
+  },
+  {
+   "q": "What was Ali's professional record straight after the May 1, 1972 fight against George Chuvalo?",
+   "o": [
+    "36-0",
+    "36-2",
+    "36-1",
+    "37-1"
+   ],
+   "a": 2,
+   "e": "36-1 after fight no. 37.",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Jimmy Ellis on Jul 26, 1971?",
+   "o": [
+    "Stateline, Nevada",
+    "San Diego, California",
+    "Houston, Texas",
+    "New Orleans, Louisiana"
+   ],
+   "a": 2,
+   "e": "Astrodome, Houston, Texas, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "In 1971 the US Supreme Court overturned Ali's conviction by what vote?",
+   "o": [
+    "5–4",
+    "6–3",
+    "7–1",
+    "8–0"
+   ],
+   "a": 3,
+   "e": "Clay v. United States, 28 June 1971.",
+   "s": "exile"
+  },
+  {
+   "q": "How did Ali's Sep 10, 1973 fight against Ken Norton end?",
+   "o": [
+    "Technical knockout (TKO)",
+    "Split decision",
+    "Retired in the corner (RTD)",
+    "Knockout (KO)"
+   ],
+   "a": 1,
+   "e": "Ali won, SD in round 12.",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's 1974 fight against George Foreman end?",
+   "o": [
+    "Split decision",
+    "Technical knockout (TKO)",
+    "Knockout (KO)",
+    "Retired in the corner (RTD)"
+   ],
+   "a": 2,
+   "e": "Ali won, KO in round 8.",
+   "s": "record"
+  },
+  {
+   "q": "In which round was Chuck Wepner credited with knocking Ali down?",
+   "o": [
+    "Round 3",
+    "Round 15",
+    "Round 9",
+    "Round 12"
+   ],
+   "a": 2,
+   "e": "Ali said Wepner stepped on his foot.",
+   "s": "f48"
+  },
+  {
+   "q": "Which film did the Ali vs Wepner fight inspire?",
+   "o": [
+    "Raging Bull",
+    "Fat City",
+    "Rocky",
+    "The Champ"
+   ],
+   "a": 2,
+   "e": "Sylvester Stallone's 1976 film.",
+   "s": "f48"
+  },
+  {
+   "q": "Who did Ali fight on Dec 7, 1970 at Madison Square Garden, New York City, New York?",
+   "o": [
+    "Jimmy Ellis",
+    "Joe Frazier",
+    "Jerry Quarry",
+    "Oscar Bonavena"
+   ],
+   "a": 3,
+   "e": "Oscar Bonavena: Ali won by TKO (fight no. 31).",
+   "s": "record"
+  },
+  {
+   "q": "Which country hosted Ali vs Bugner II, its only world heavyweight title fight?",
+   "o": [
+    "Japan",
+    "Philippines",
+    "Malaysia",
+    "Indonesia"
+   ],
+   "a": 2,
+   "e": "Kuala Lumpur, 1975.",
+   "s": "f42,50"
+  },
+  {
+   "q": "Where did Ali fight Ken Norton on Mar 31, 1973?",
+   "o": [
+    "Paradise, Nevada",
+    "Tokyo",
+    "Atlanta, Georgia",
+    "San Diego, California"
+   ],
+   "a": 3,
+   "e": "Sports Arena, San Diego, California, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "In which city did Ali make his 1970 comeback against Jerry Quarry?",
+   "o": [
+    "New York",
+    "Atlanta",
+    "Houston",
+    "Las Vegas"
+   ],
+   "a": 1,
+   "e": "26 Oct 1970.",
+   "s": "f30"
+  },
+  {
+   "q": "Which opponent broke Ali's jaw in 1973?",
+   "o": [
+    "Joe Bugner",
+    "Ken Norton",
+    "Jimmy Ellis",
+    "Joe Frazier"
+   ],
+   "a": 1,
+   "e": "San Diego, 31 Mar 1973.",
+   "s": "f43,44"
+  },
+  {
+   "q": "What was Ali's professional record straight after the Oct 26, 1970 fight against Jerry Quarry?",
+   "o": [
+    "30-0",
+    "31-0",
+    "28-0",
+    "32-0"
+   ],
+   "a": 0,
+   "e": "30-0 after fight no. 30.",
+   "s": "record"
+  }
+ ],
+ "rivals": [
+  {
+   "q": "Which loss did Ali NOT get a rematch to avenge?",
+   "o": [
+    "Larry Holmes",
+    "Joe Frazier",
+    "Ken Norton",
+    "Leon Spinks"
+   ],
+   "a": 0,
+   "e": "Ali avenged Frazier, Norton and Spinks.",
+   "s": "rivals"
+  },
+  {
+   "q": "How did Ali's Mar 31, 1973 fight against Ken Norton end?",
+   "o": [
+    "Split decision",
+    "Knockout (KO)",
+    "Unanimous decision",
+    "Technical knockout (TKO)"
+   ],
+   "a": 0,
+   "e": "Ali lost, SD in round 12.",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Joe Frazier on Mar 8, 1971?",
+   "o": [
+    "Frankfurt",
+    "Dublin",
+    "New York City, New York",
+    "Stateline, Nevada"
+   ],
+   "a": 2,
+   "e": "Madison Square Garden, New York City, New York, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "In which year did 'Ali vs Floyd Patterson' take place?",
+   "o": [
+    "1971",
+    "1972",
+    "1973",
+    "1974"
+   ],
+   "a": 1,
+   "e": "Sep 20, 1972, New York City, New York.",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Nov 22, 1965 at Las Vegas Convention Center, Winchester, Nevada?",
+   "o": [
+    "Joe Bugner",
+    "Sonny Liston",
+    "George Chuvalo",
+    "Floyd Patterson"
+   ],
+   "a": 3,
+   "e": "Floyd Patterson: Ali won by TKO (fight no. 22).",
+   "s": "record"
+  },
+  {
+   "q": "What was Ali's professional record straight after the Jan 28, 1974 fight against Joe Frazier?",
+   "o": [
+    "44-2",
+    "44-3",
+    "45-2",
+    "43-2"
+   ],
+   "a": 0,
+   "e": "44-2 after fight no. 46.",
+   "s": "record"
+  },
+  {
+   "q": "The Liston rematch ended with what nickname for the winning punch?",
+   "o": [
+    "The anchor punch",
+    "The Louisville lightning",
+    "The phantom punch",
+    "The ghost hook"
+   ],
+   "a": 2,
+   "e": "Lewiston, Maine, 1965.",
+   "s": "f21"
+  },
+  {
+   "q": "What was Ali's professional record straight after the Sep 10, 1973 fight against Ken Norton?",
+   "o": [
+    "42-1",
+    "43-2",
+    "42-2",
+    "44-2"
+   ],
+   "a": 2,
+   "e": "42-2 after fight no. 44.",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Leon Spinks on Feb 15, 1978?",
+   "o": [
+    "Zürich",
+    "San Juan",
+    "Tokyo",
+    "Winchester, Nevada"
+   ],
+   "a": 3,
+   "e": "Las Vegas Hilton, Winchester, Nevada, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's May 21, 1966 fight against Henry Cooper end?",
+   "o": [
+    "Unanimous decision",
+    "Split decision",
+    "Retired in the corner (RTD)",
+    "Technical knockout (TKO)"
+   ],
+   "a": 3,
+   "e": "Ali won, TKO in round 6.",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Jun 27, 1972 at Las Vegas Convention Center, Winchester, Nevada?",
+   "o": [
+    "Joe Frazier",
+    "Jerry Quarry",
+    "Sonny Liston",
+    "Henry Cooper"
+   ],
+   "a": 1,
+   "e": "Jerry Quarry: Ali won by TKO (fight no. 38).",
+   "s": "record"
+  },
+  {
+   "q": "How many different opponents did Ali fight more than once?",
+   "o": [
+    "5",
+    "7",
+    "9",
+    "11"
+   ],
+   "a": 2,
+   "e": "Frazier, Norton, Liston, Spinks, Cooper, Patterson, Chuvalo, Quarry, Bugner.",
+   "s": "rivals"
+  },
+  {
+   "q": "How many times did Ali fight Joe Frazier?",
+   "o": [
+    "Once",
+    "Four times",
+    "Three times",
+    "Twice"
+   ],
+   "a": 2,
+   "e": "1971, 1974, 1975: Ali won 2–1.",
+   "s": "rivals"
+  },
+  {
+   "q": "Where did Ali fight Joe Frazier on Oct 1, 1975?",
+   "o": [
+    "Toronto",
+    "Pittsburgh, Pennsylvania",
+    "Quezon City",
+    "Atlanta, Georgia"
+   ],
+   "a": 2,
+   "e": "Philippine Coliseum, Quezon City, Philippines.",
+   "s": "record"
+  },
+  {
+   "q": "What was Ali's professional record straight after the July 1, 1975 fight against Joe Bugner?",
+   "o": [
+    "48-2",
+    "46-2",
+    "49-2",
+    "47-2"
+   ],
+   "a": 0,
+   "e": "48-2 after fight no. 50.",
+   "s": "record"
+  },
+  {
+   "q": "Where was the third Ali–Norton fight held?",
+   "o": [
+    "Yankee Stadium",
+    "Madison Square Garden",
+    "Caesars Palace",
+    "The Forum"
+   ],
+   "a": 0,
+   "e": "28 Sep 1976.",
+   "s": "f55"
+  },
+  {
+   "q": "Who did Ali fight on May 1, 1972 at Pacific Coliseum, Vancouver, British Columbia?",
+   "o": [
+    "George Chuvalo",
+    "Jerry Quarry",
+    "Leon Spinks",
+    "Floyd Patterson"
+   ],
+   "a": 0,
+   "e": "George Chuvalo: Ali won by UD (fight no. 37).",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's Sep 28, 1976 fight against Ken Norton end?",
+   "o": [
+    "Unanimous decision",
+    "Split decision",
+    "Technical knockout (TKO)",
+    "Retired in the corner (RTD)"
+   ],
+   "a": 0,
+   "e": "Ali won, UD in round 15.",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Oct 26, 1970 at Municipal Auditorium, Atlanta, Georgia?",
+   "o": [
+    "Henry Cooper",
+    "Sonny Liston",
+    "Jerry Quarry",
+    "Floyd Patterson"
+   ],
+   "a": 2,
+   "e": "Jerry Quarry: Ali won by RTD (fight no. 30).",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's Mar 29, 1966 fight against George Chuvalo end?",
+   "o": [
+    "Technical knockout (TKO)",
+    "Unanimous decision",
+    "Retired in the corner (RTD)",
+    "Split decision"
+   ],
+   "a": 1,
+   "e": "Ali won, UD in round 15.",
+   "s": "record"
+  }
+ ],
+ "expert": [
+  {
+   "q": "In which year did 'Ali vs Ken Norton' take place?",
+   "o": [
+    "1973",
+    "1975",
+    "1976",
+    "1979"
+   ],
+   "a": 2,
+   "e": "Sep 28, 1976, New York City, New York.",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Henry Cooper on Jun 18, 1963?",
+   "o": [
+    "Lewiston, Maine",
+    "Frankfurt",
+    "London",
+    "Miami Beach, Florida"
+   ],
+   "a": 2,
+   "e": "Wembley Stadium, London, England.",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Nov 14, 1966 at Astrodome, Houston, Texas?",
+   "o": [
+    "Henry Cooper",
+    "Don Warner",
+    "Cleveland Williams",
+    "Alvin Lewis"
+   ],
+   "a": 2,
+   "e": "Cleveland Williams: Ali won by TKO (fight no. 27).",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's 1960 fight against Herb Siler end?",
+   "o": [
+    "Technical knockout (TKO)",
+    "Split decision",
+    "Unanimous decision",
+    "Knockout (KO)"
+   ],
+   "a": 0,
+   "e": "Ali won, TKO in round 4.",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's 1962 fight against Billy Daniels end?",
+   "o": [
+    "Knockout (KO)",
+    "Unanimous decision",
+    "Technical knockout (TKO)",
+    "Split decision"
+   ],
+   "a": 2,
+   "e": "Ali won, TKO in round 7.",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Alonzo Johnson on Jul 22, 1961?",
+   "o": [
+    "Richfield, Ohio",
+    "Louisville, Kentucky",
+    "Nassau",
+    "Frankfurt"
+   ],
+   "a": 1,
+   "e": "Freedom Hall, Louisville, Kentucky, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "In which year did 'Ali vs Alfredo Evangelista' take place?",
+   "o": [
+    "1974",
+    "1977",
+    "1979",
+    "1980"
+   ],
+   "a": 1,
+   "e": "May 16, 1977, Landover, Maryland.",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Ron Lyle on May 16, 1975?",
+   "o": [
+    "Richfield, Ohio",
+    "San Diego, California",
+    "Dublin",
+    "Winchester, Nevada"
+   ],
+   "a": 3,
+   "e": "Las Vegas Convention Center, Winchester, Nevada, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Mar 13, 1963 at Madison Square Garden, New York City, New York?",
+   "o": [
+    "Oscar Bonavena",
+    "Tony Esperti",
+    "Doug Jones",
+    "Earnie Shavers"
+   ],
+   "a": 2,
+   "e": "Doug Jones: Ali won by UD (fight no. 18).",
+   "s": "record"
+  },
+  {
+   "q": "What does RTD stand for on a fight record?",
+   "o": [
+    "Round-ten decision",
+    "Retired",
+    "Referee terminated decision",
+    "Ruled technical draw"
+   ],
+   "a": 1,
+   "e": "The fighter or corner ended it between rounds.",
+   "s": "glossary"
+  },
+  {
+   "q": "Where did Ali fight Zora Folley on Mar 22, 1967?",
+   "o": [
+    "Munich",
+    "Lewiston, Maine",
+    "Los Angeles, California",
+    "New York City, New York"
+   ],
+   "a": 3,
+   "e": "Madison Square Garden, New York City, New York, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "What was Ali's professional record straight after the Sep 15, 1978 fight against Leon Spinks?",
+   "o": [
+    "57-3",
+    "58-3",
+    "56-3",
+    "55-3"
+   ],
+   "a": 2,
+   "e": "56-3 after fight no. 59.",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's 1976 fight against Richard Dunn end?",
+   "o": [
+    "Retired in the corner (RTD)",
+    "Knockout (KO)",
+    "Technical knockout (TKO)",
+    "Split decision"
+   ],
+   "a": 2,
+   "e": "Ali won, TKO in round 5.",
+   "s": "record"
+  },
+  {
+   "q": "How did Ali's May 25, 1965 fight against Sonny Liston end?",
+   "o": [
+    "Knockout (KO)",
+    "Split decision",
+    "Unanimous decision",
+    "Technical knockout (TKO)"
+   ],
+   "a": 0,
+   "e": "Ali won, KO in round 1.",
+   "s": "record"
+  },
+  {
+   "q": "What was Ali's professional record straight after the Mar 31, 1973 fight against Ken Norton?",
+   "o": [
+    "41-1",
+    "41-3",
+    "42-2",
+    "41-2"
+   ],
+   "a": 3,
+   "e": "41-2 after fight no. 43.",
+   "s": "record"
+  },
+  {
+   "q": "Whose gift was Ali's 'People's Choice' robe against Bugner in 1973?",
+   "o": [
+    "Sam Cooke",
+    "James Brown",
+    "Elvis Presley",
+    "Frank Sinatra"
+   ],
+   "a": 2,
+   "e": "Las Vegas, 14 Feb 1973.",
+   "s": "f42,50"
+  },
+  {
+   "q": "On what date did Ali refuse induction in Houston?",
+   "o": [
+    "28 April 1967",
+    "22 March 1967",
+    "4 June 1967",
+    "20 June 1967"
+   ],
+   "a": 0,
+   "e": "Stripped of his title the same day.",
+   "s": "exile"
+  },
+  {
+   "q": "What was Ali's professional record straight after the Oct 1, 1975 fight against Joe Frazier?",
+   "o": [
+    "49-2",
+    "47-2",
+    "48-2",
+    "49-1"
+   ],
+   "a": 0,
+   "e": "49-2 after fight no. 51.",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Oct 30, 1974 at Stade du 20 Mai, Kinshasa?",
+   "o": [
+    "Sonny Banks",
+    "Alejandro Lavorante",
+    "Buster Mathis",
+    "George Foreman"
+   ],
+   "a": 3,
+   "e": "George Foreman: Ali won by KO (fight no. 47).",
+   "s": "record"
+  },
+  {
+   "q": "In which year did 'The Last Hurrah' take place?",
+   "o": [
+    "1977",
+    "1978",
+    "1979",
+    "1980"
+   ],
+   "a": 3,
+   "e": "Oct 2, 1980, Paradise, Nevada.",
+   "s": "record"
+  },
+  {
+   "q": "How much more did Ali weigh than Shavers in 1977, roughly?",
+   "o": [
+    "15 lb",
+    "35 lb",
+    "5 lb",
+    "25 lb"
+   ],
+   "a": 0,
+   "e": "Ali 225 lb.",
+   "s": "f57"
+  },
+  {
+   "q": "How did Ali's 1981 fight against Trevor Berbick end?",
+   "o": [
+    "Unanimous decision",
+    "Technical knockout (TKO)",
+    "Retired in the corner (RTD)",
+    "Knockout (KO)"
+   ],
+   "a": 0,
+   "e": "Ali lost, UD in round 10.",
+   "s": "record"
+  },
+  {
+   "q": "What was Ali's professional record straight after the Sep 10, 1966 fight against Karl Mildenberger?",
+   "o": [
+    "26-0",
+    "24-0",
+    "25-0",
+    "27-0"
+   ],
+   "a": 0,
+   "e": "26-0 after fight no. 26.",
+   "s": "record"
+  },
+  {
+   "q": "Which athletic commission first granted Ali a licence in 1970?",
+   "o": [
+    "Nevada",
+    "New York State",
+    "Texas",
+    "City of Atlanta"
+   ],
+   "a": 3,
+   "e": "11 Aug 1970.",
+   "s": "exile"
+  },
+  {
+   "q": "Who did Ali fight on Feb 15, 1978 at Las Vegas Hilton, Winchester, Nevada?",
+   "o": [
+    "Leon Spinks",
+    "Richard Dunn",
+    "Don Warner",
+    "Alejandro Lavorante"
+   ],
+   "a": 0,
+   "e": "Leon Spinks: Ali lost by SD (fight no. 58).",
+   "s": "record"
+  },
+  {
+   "q": "Where did Ali fight Floyd Patterson on Sep 20, 1972?",
+   "o": [
+    "New York City, New York",
+    "Tokyo",
+    "Kinshasa",
+    "New Orleans, Louisiana"
+   ],
+   "a": 0,
+   "e": "Madison Square Garden, New York City, New York, U.S..",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Mar 8, 1971 at Madison Square Garden, New York City, New York?",
+   "o": [
+    "Tony Esperti",
+    "Ron Lyle",
+    "Oscar Bonavena",
+    "Joe Frazier"
+   ],
+   "a": 3,
+   "e": "Joe Frazier: Ali lost by UD (fight no. 32).",
+   "s": "record"
+  },
+  {
+   "q": "At how many days' notice did Chuvalo take the 1966 Toronto fight?",
+   "o": [
+    "7",
+    "10",
+    "17",
+    "30"
+   ],
+   "a": 2,
+   "e": "After the Terrell fight was declared illegal in Illinois.",
+   "s": "f23"
+  },
+  {
+   "q": "What was Ali's professional record straight after the May 21, 1966 fight against Henry Cooper?",
+   "o": [
+    "22-0",
+    "23-0",
+    "24-0",
+    "26-0"
+   ],
+   "a": 2,
+   "e": "24-0 after fight no. 24.",
+   "s": "record"
+  },
+  {
+   "q": "Who did Ali fight on Jun 26, 1961 at Las Vegas Convention Center, Winchester, Nevada?",
+   "o": [
+    "Zora Folley",
+    "Duke Sabedong",
+    "Donnie Fleeman",
+    "Joe Bugner"
+   ],
+   "a": 1,
+   "e": "Duke Sabedong: Ali won by UD (fight no. 7).",
+   "s": "record"
+  }
+ ]
+}
