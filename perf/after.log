@@ -1,0 +1,6 @@
+home mobile perf=71 acce=97 best=100 seo=69 LCP 1.1 s TBT 1,600 ms bytes Total size was 2,117 KiB
+home desktop perf=86 acce=97 best=100 seo=69 LCP 0.5 s TBT 230 ms bytes Total size was 2,392 KiB
+fight mobile perf=74 acce=94 best=100 seo=69 LCP 1.0 s TBT 1,090 ms bytes Total size was 1,939 KiB
+fight desktop perf=94 acce=94 best=100 seo=69 LCP 0.4 s TBT 160 ms bytes Total size was 2,282 KiB
+quiz mobile perf=73 acce=94 best=100 seo=69 LCP 1.2 s TBT 1,100 ms bytes Total size was 2,286 KiB
+quiz desktop perf=97 acce=94 best=100 seo=69 LCP 0.3 s TBT 120 ms bytes Total size was 1,941 KiB

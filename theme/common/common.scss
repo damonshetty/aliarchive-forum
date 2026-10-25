@@ -140,3 +140,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .aa-qz-join strong { display: block; font-family: var(--heading-font-family); color: var(--aa-gold-2); font-size: 1.15em; letter-spacing: .03em; }
 .aa-qz-join p { margin: .3rem 0 .7rem; }
 .aa-qz-join .btn { margin-right: .5rem; }
+
+/* Round 8: accessibility, links inside text are underlined so they don't rely on colour alone */
+.global-notice a, .cooked p a, .cooked li a, .cooked td a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.cooked a.mention, .cooked a.hashtag-cooked, .cooked .aa-quiz a.btn, .cooked .lightbox { text-decoration: none; }
