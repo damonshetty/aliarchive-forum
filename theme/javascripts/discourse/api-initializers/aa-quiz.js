@@ -1,6 +1,7 @@
 import { apiInitializer } from "discourse/lib/api";
 
 // Interactive quizzes: [wrap=aa-quiz id=beginner]...[/wrap]. Questions built by content/quizgen.py from the record CSV + sourced site topics.
+let LOGGED_IN = false;
 let Q = null; // loaded on demand from theme asset "quizdata" (only on pages that use it)
 const N = {"beginner": "Beginner", "clay": "The Clay Years", "seventies": "The 1970s", "rivals": "Rivals & Rematches", "expert": "Ultimate Expert"};
 function el(t, a = {}, txt) { const e = document.createElement(t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
@@ -48,11 +49,19 @@ function build(root) {
     const again = el("button", { type: "button", class: "btn" }, "Try again");
     again.addEventListener("click", () => { build(root); root.scrollIntoView({ behavior: "smooth" }); });
     result.append(sh, cp, again);
+    if (!LOGGED_IN) {
+      const j = el("div", { class: "aa-qz-join" });
+      j.append(el("strong", {}, "Join to post your score"), el("p", {}, "Create a free account to share your result in the replies and compare with other fans. New accounts are approved by a moderator."));
+      const su = el("a", { class: "btn btn-primary", href: "/signup" }, "Sign up");
+      const li = el("a", { class: "btn", href: "/login" }, "Log in");
+      j.append(su, li); result.append(j);
+    }
   };
   root.append(result); upd();
 }
 
 export default apiInitializer((api) => {
+  LOGGED_IN = !!api.getCurrentUser();
   let loading = null;
   const load = () => (loading ||= fetch(settings.theme_uploads.quizdata).then((r) => r.json()).then((d) => (Q = d)));
   api.decorateCookedElement((elem) => {
