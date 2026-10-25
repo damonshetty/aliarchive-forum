@@ -292,5 +292,35 @@
   "url": "https://2-28-226-249.sslip.io/t/quiz-how-well-do-you-know-alis-record-10-questions/81",
   "id": 81,
   "post": 89
+ },
+ "quiz_beginner": {
+  "url": "https://2-28-226-249.sslip.io/t/quiz-beginner-10-questions-on-muhammad-ali/82",
+  "id": 82,
+  "post": 90
+ },
+ "quiz_clay": {
+  "url": "https://2-28-226-249.sslip.io/t/quiz-the-clay-years-10-questions-on-1960-1964/83",
+  "id": 83,
+  "post": 91
+ },
+ "quiz_seventies": {
+  "url": "https://2-28-226-249.sslip.io/t/quiz-the-1970s-20-questions-on-alis-comeback-decade/84",
+  "id": 84,
+  "post": 92
+ },
+ "quiz_rivals": {
+  "url": "https://2-28-226-249.sslip.io/t/quiz-rivals-rematches-20-questions/85",
+  "id": 85,
+  "post": 93
+ },
+ "quiz_expert": {
+  "url": "https://2-28-226-249.sslip.io/t/quiz-ultimate-expert-30-questions-for-the-real-fans/86",
+  "id": 86,
+  "post": 94
+ },
+ "quizhub": {
+  "url": "https://2-28-226-249.sslip.io/t/quizzes-test-your-muhammad-ali-knowledge-10-20-and-30-questions/87",
+  "id": 87,
+  "post": 95
  }
 }

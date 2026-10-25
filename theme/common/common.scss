@@ -112,3 +112,25 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .cooked table th { white-space: nowrap; color: var(--tertiary); font-family: Oswald, sans-serif; letter-spacing: .03em; }
 .cooked table td:first-child { color: var(--primary-high); }
 @media (max-width: 600px) { .cooked table td, .cooked table th { padding: 5px 6px; } .aa-anniv { font-size: 14px; } }
+
+/* ---- Quizzes ---- */
+.aa-quiz { margin: 1em 0; }
+.aa-qz-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5em; font-family: Oswald, sans-serif; letter-spacing: .03em; }
+.aa-qz-name { color: var(--tertiary); text-transform: uppercase; }
+.aa-qz-bar { position: sticky; top: var(--header-offset, 60px); z-index: 2; height: 6px; background: var(--primary-low); border-radius: 3px; margin: .4em 0 1em; overflow: hidden;
+  span { display: block; height: 100%; width: 0; background: var(--tertiary); transition: width .3s; } }
+.aa-qz-q { border: 1px solid var(--primary-low); border-radius: 6px; padding: .8em 1em; margin: 0 0 .9em;
+  legend { font-weight: 600; padding: 0 .3em; float: left; width: 100%; margin-bottom: .6em; } }
+.aa-qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; clear: both; }
+@media (max-width: 600px) { .aa-qz-opts { grid-template-columns: 1fr; } }
+.aa-qz-opt { text-align: left; padding: .65em .8em; min-height: 44px; border: 1px solid var(--primary-low-mid); border-radius: 5px; background: var(--secondary); color: var(--primary); cursor: pointer; font-size: 15px;
+  &:hover:not(:disabled) { border-color: var(--tertiary); }
+  &:disabled { cursor: default; opacity: .75; }
+  &.right { border-color: var(--success); background: color-mix(in srgb, var(--success) 20%, transparent); opacity: 1; }
+  &.wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 18%, transparent); opacity: 1; } }
+.aa-qz-fb { margin-top: .6em; font-size: 14px; color: var(--primary-high); }
+.aa-qz-result { text-align: center; border: 2px solid var(--tertiary); border-radius: 8px; padding: 1.2em; margin-top: 1em;
+  button { margin: .4em; } }
+.aa-qz-score { font-family: Oswald, sans-serif; font-size: 3em; color: var(--tertiary); line-height: 1; }
+.aa-qz-rank { font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .08em; margin: .3em 0 .8em; }
+.aa-qz-share { font-style: italic; margin-bottom: .6em; }
