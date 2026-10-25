@@ -9,7 +9,7 @@ async def main(tag,paths):
       pg=await c.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
       for name,path in paths:
         await pg.goto(B+path,wait_until="load"); await pg.wait_for_timeout(4000)
-        await pg.screenshot(path=f"screens/{tag}-{name}-{dev}.png",full_page=False)
+        await pg.screenshot(path=f"screens/{tag}-{name}-{dev}.png",full_page=("full" in tag))
       print(dev,errs)
     await b.close()
 args=sys.argv[2:]; asyncio.run(main(sys.argv[1],[(a.split('=')[0],a.split('=',1)[1]) for a in args]))
