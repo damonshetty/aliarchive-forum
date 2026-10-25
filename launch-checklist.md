@@ -3,7 +3,7 @@ Preview: https://<server-ip-dashed>.sslip.io · Updated 25 Oct 2026 · Status: *
 
 ## Done
 - [x] Full Discourse backups with uploads (latest: ali-archive-2026-10-25-005151), stored in /workspace/aliarchive/backups/. The theme is exported before every deploy. All changes are committed to git.
-- [x] Content: 41 fight topics, the record explorer, Ali in Numbers, Rivals, the Glossary, Start Here (pinned), 5 quizzes and a hub (90 questions), a life timeline, the photo archive (PD/CC with credits), and the entourage section. Every new post is owned by AliArchive.
+- [x] Content: write-ups for every notable fight (10 added this round), the record explorer, Ali in Numbers, Rivals, the Glossary, Start Here (pinned), 5 quizzes and a hub (90 questions), a life timeline, the photo archive (PD/CC with credits), and the entourage section. Every new post is owned by AliArchive.
 - [x] The welcome topic is rewritten to point to Start Here, and it is no longer pinned (the original text is in backups/welcome-topic5-raw-pre.md).
 - [x] The topic list uses list mode, so the tiles are no longer clipped.
 - [x] SEO groundwork: short site description, an About page (extended description), keyword-rich category descriptions, descriptive topic titles, and internal links (hub, explore-more rows, anniversary strip). The sitemap is enabled and returns 200 (/sitemap.xml, /sitemap_1.xml, /sitemap_recent.xml).
