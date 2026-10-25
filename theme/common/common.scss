@@ -134,3 +134,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .aa-qz-score { font-family: Oswald, sans-serif; font-size: 3em; color: var(--tertiary); line-height: 1; }
 .aa-qz-rank { font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .08em; margin: .3em 0 .8em; }
 .aa-qz-share { font-style: italic; margin-bottom: .6em; }
+
+/* Round 8: quiz join prompt (logged-out only) */
+.aa-qz-join { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid var(--aa-gold); border-radius: 8px; background: rgba(212,165,55,.08); }
+.aa-qz-join strong { display: block; font-family: var(--heading-font-family); color: var(--aa-gold-2); font-size: 1.15em; letter-spacing: .03em; }
+.aa-qz-join p { margin: .3rem 0 .7rem; }
+.aa-qz-join .btn { margin-right: .5rem; }
