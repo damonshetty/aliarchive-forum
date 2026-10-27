@@ -53,6 +53,7 @@ class AaHero extends Component {
           <a class="aa-btn" href="/t/start-here-welcome-to-ali-archive/72">Start Here</a>
           <a class="aa-btn" href="/t/quizzes-test-your-muhammad-ali-knowledge-10-20-and-30-questions/87">Quizzes</a>
           <a class="aa-btn" href="/t/games-daily-ali-puzzle-higher-or-lower-and-who-said-it/102">Games</a>
+          <a class="aa-btn" href="/t/weigh-in-guess-alis-weight-on-fight-day/103">Weigh-In</a>
         </div>
       </section>
       <a class="aa-anniv" href={{this.anniv.url}}>
