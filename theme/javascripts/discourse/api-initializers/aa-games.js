@@ -135,7 +135,102 @@ function who(root) {
   });
 }
 
-const G = { fotd, hilo, who };
+// ---------- 4. Weigh-In: Guess the Weight ----------
+const LB = (x) => (x % 1 ? Math.floor(x) + ({ .25: "¼", .5: "½", .75: "¾" }[x % 1] || "") : x) + " lb";
+const fightOf = (w) => D.f[w[0] - 1];
+function dial() {
+  // scale from 180 to 240 lb across -120..120 degrees; needle eases via CSS (off for reduced motion)
+  const ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");
+  s.setAttribute("viewBox", "0 0 200 120"); s.setAttribute("class", "aa-w-dial"); s.setAttribute("role", "img");
+  let h = '<path d="M20 110 A80 80 0 0 1 180 110" class="aa-w-arc"/>';
+  for (let v = 180; v <= 240; v += 5) { const a = ((v - 210) / 30) * 1.0472 * 1.15 - Math.PI / 2, big = v % 10 === 0; h += `<line x1="${100 + Math.cos(a) * 80}" y1="${110 + Math.sin(a) * 80}" x2="${100 + Math.cos(a) * (big ? 68 : 74)}" y2="${110 + Math.sin(a) * (big ? 68 : 74)}" class="aa-w-tick"/>` + (big ? `<text x="${100 + Math.cos(a) * 58}" y="${114 + Math.sin(a) * 58}" class="aa-w-num">${v}</text>` : ""); }
+  h += '<g class="aa-w-needle"><line x1="100" y1="110" x2="100" y2="40"/><circle cx="100" cy="110" r="6"/></g>';
+  s.innerHTML = h;
+  const set = (v) => { const deg = Math.max(-130, Math.min(130, ((v - 210) / 30) * 69)); s.querySelector(".aa-w-needle").style.transform = `rotate(${deg}deg)`; s.setAttribute("aria-label", "Scale reads " + LB(v)); };
+  set(180); return { svg: s, set };
+}
+const mark = (d) => (d <= 1 ? "🟩" : d <= 3 ? "🟨" : d <= 7 ? "🟧" : "🟥");
+const pts = (d) => Math.max(0, Math.round(100 - d * 10));
+function weigh(root) {
+  shell(root, "Weigh-In: Guess the Weight", ["You'll see one of Ali's fights: opponent, date and venue.", "Slide to guess what Ali weighed at the official weigh-in, then press Weigh in. The scale settles on the real weight.", "Score up to 100 per fight: within 1 lb 🟩, 3 lb 🟨, 7 lb 🟧, more 🟥.", "Daily: the same 5 fights for everyone each UK day, with a streak. Free play: 5 random fights.", "Only weights we verified are used. Sources are listed on this page."], (body) => {
+    const W = D.w, day = ukDay();
+    const modes = el("div", { class: "aa-g-modes" },
+      el("button", { type: "button", class: "btn btn-primary", on: { click: () => go(true) } }, "Daily weigh-in"),
+      el("button", { type: "button", class: "btn btn-primary", on: { click: () => go(false) } }, "Free play"));
+    const stage = el("div"); body.append(modes, stage);
+    function go(daily) {
+      let seed = day * 7919 + 104729; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+      const set = (daily ? shuffle(W, rnd) : shuffle(W)).slice(0, 5); let i = 0, tot = 0, row = "";
+      const S = store("weigh");
+      if (daily && S.d === day) { modes.hidden = true; return done(S.t, S.r, true); }
+      modes.hidden = true; round();
+      function round() {
+        const w = set[i], f = fightOf(w), dl = dial();
+        const val = el("output", { class: "aa-w-val" }, "200 lb");
+        const sl = el("input", { type: "range", min: "180", max: "240", step: "0.5", value: "200", class: "aa-w-slider", "aria-label": "Your guess in pounds" });
+        sl.addEventListener("input", () => { val.textContent = LB(+sl.value); dl.set(+sl.value); });
+        const out = el("div", { class: "aa-g-out" });
+        const btn = el("button", { type: "button", class: "btn btn-primary aa-g-go" }, "Weigh in");
+        btn.addEventListener("click", () => {
+          const g = +sl.value, d = Math.abs(g - w[1]); sl.disabled = true; btn.remove(); dl.set(w[1]);
+          const p = pts(d); tot += p; row += mark(d); beep(d <= 3);
+          out.append(el("div", { class: "aa-g-score " + (d <= 3 ? "is-ok" : "is-no") }, "Ali weighed " + LB(w[1]) + " · you were " + (d ? d + " lb out" : "spot on") + " · +" + p),
+            el("p", { class: "aa-g-sub" }, f[2] + " weighed " + LB(w[2]) + "."),
+            el("button", { type: "button", class: "btn btn-primary aa-g-go", on: { click: () => { i++; i < 5 ? round() : finish(); } } }, i < 4 ? "Next fight" : "See score"));
+        });
+        dl.set(200);
+        stage.innerHTML = "";
+        stage.append(el("p", { class: "aa-g-sub" }, (daily ? "Daily #" + (day + 1) : "Free play") + " · Fight " + (i + 1) + " of 5 · Score " + tot),
+          el("div", { class: "aa-w-fight" }, el("strong", {}, "Ali vs " + f[2]), el("span", {}, f[1] + " · " + f[10] + ", " + f[6])),
+          dl.svg, val, sl, btn, out);
+      }
+      function finish() {
+        const st = store("weigh");
+        if (daily) { st.s = st.w === day - 1 ? (st.s || 0) + 1 : 1; st.w = day; st.d = day; st.t = tot; st.r = row; }
+        if (tot > (st.b || 0)) st.b = tot; save("weigh", st); done(tot, row, daily);
+      }
+      function done(t, r, dd) {
+        const st = store("weigh");
+        const text = "Ali Archive Weigh-In" + (dd ? " #" + (day + 1) : " (free play)") + " ⚖️ " + t + "/500\n" + r + "\n" + location.href.split("?")[0];
+        stage.innerHTML = "";
+        stage.append(el("div", { class: "aa-g-score" }, t + " / 500"), el("div", { class: "aa-g-grid", "aria-label": "Your results" }, r),
+          el("p", { class: "aa-g-sub" }, (dd ? "Streak " + (st.s || 0) + " · " : "") + "Best " + (st.b || 0) + (dd ? " · New fights tomorrow (UK time)" : "")), shareBtn(text),
+          el("button", { type: "button", class: "btn", on: { click: () => go(false) } }, "Free play"));
+      }
+    }
+  });
+}
+
+// ---------- 5. Who weighed more? ----------
+function heavier(root) {
+  shell(root, "Who weighed more?", ["You'll see one of Ali's fights.", "Pick who was heavier at the weigh-in: Ali or his opponent.", "Keep going to build a run. One wrong answer ends it.", "Your best run is saved on this device only."], (body) => {
+    const S = store("heavier"); let run = 0;
+    function next() {
+      const w = D.w[Math.floor(Math.random() * D.w.length)], f = fightOf(w);
+      body.innerHTML = "";
+      const pick = (ali) => {
+        const ok = ali === w[1] > w[2]; beep(ok);
+        body.innerHTML = "";
+        body.append(el("div", { class: "aa-g-score " + (ok ? "is-ok" : "is-no") }, ok ? "Correct" : "Wrong"),
+          el("p", {}, "Ali " + LB(w[1]) + " · " + f[2] + " " + LB(w[2]) + " (" + Math.abs(w[1] - w[2]) + " lb difference)."));
+        if (ok) { run++; body.append(el("button", { type: "button", class: "btn btn-primary aa-g-go", on: { click: next } }, "Next fight")); }
+        else {
+          if (run > (S.b || 0)) { S.b = run; save("heavier", S); }
+          body.append(el("p", { class: "aa-g-sub" }, "Run " + run + " · Best " + (S.b || 0)), shareBtn("Ali Archive 'Who weighed more?' run of " + run + " ⚖️ " + location.href.split("?")[0]),
+            el("button", { type: "button", class: "btn", on: { click: () => { run = 0; next(); } } }, "Play again"));
+        }
+      };
+      body.append(el("p", { class: "aa-g-sub" }, "Run " + run + " · Best " + (S.b || 0)),
+        el("div", { class: "aa-w-fight" }, el("strong", {}, "Ali vs " + f[2]), el("span", {}, f[1] + " · " + f[10] + ", " + f[6])),
+        el("div", { class: "aa-g-opts aa-g-two" },
+          el("button", { type: "button", class: "aa-g-opt", on: { click: () => pick(true) } }, "Ali"),
+          el("button", { type: "button", class: "aa-g-opt", on: { click: () => pick(false) } }, f[2])));
+    }
+    next();
+  });
+}
+
+const G = { fotd, hilo, who, weigh, heavier };
 export default apiInitializer((api) => {
   let loading = null;
   const load = () => (loading ||= fetch(settings.theme_uploads.gamesdata).then((r) => r.json()).then((d) => (D = d)));

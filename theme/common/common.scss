@@ -180,3 +180,16 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 @media (max-width: 480px) { .aa-g-opts { grid-template-columns: 1fr; } .aa-g-pair { grid-template-columns: 1fr; } .aa-g-vs { text-align: center; } }
 @keyframes aaPop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .aa-game *, .aa-game *::before { animation: none !important; transition: none !important; } }
+
+/* Round 10: weigh-in */
+.aa-w-fight{display:flex;flex-direction:column;gap:2px;margin:.5em 0;font-size:1.05em}
+.aa-w-dial{display:block;width:100%;max-width:320px;margin:.5em auto 0}
+.aa-w-arc{fill:none;stroke:var(--primary-low-mid);stroke-width:6}
+.aa-w-tick{stroke:var(--primary-medium);stroke-width:2}
+.aa-w-num{font-size:10px;fill:var(--primary);text-anchor:middle}
+.aa-w-needle{transform-origin:100px 110px;transition:transform 1.2s cubic-bezier(.3,1.6,.5,1)}
+.aa-w-needle line{stroke:#c0392b;stroke-width:3;stroke-linecap:round}.aa-w-needle circle{fill:#c0392b}
+.aa-w-val{display:block;text-align:center;font-size:1.6em;font-weight:700;margin:.2em 0}
+.aa-w-slider{width:100%;min-height:44px;accent-color:#c0392b}
+@media (prefers-reduced-motion:reduce){.aa-w-needle{transition:none}}
+.aa-game [hidden]{display:none!important}
