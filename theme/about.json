@@ -7,7 +7,8 @@
     "oswald": "assets/oswald.woff2",
     "inter": "assets/inter.woff2",
     "quizdata": "assets/quizdata.js",
-    "explorerdata": "assets/explorerdata.js"
+    "explorerdata": "assets/explorerdata.js",
+    "gamesdata": "assets/gamesdata.js"
   },
   "color_schemes": {
     "Ali Archive Dark": {

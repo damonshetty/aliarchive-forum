@@ -377,5 +377,25 @@
   "url": "https://<server-ip-dashed>.sslip.io/t/muhammad-ali-outside-the-ring-a-life-timeline-1942-2016/98",
   "id": 98,
   "post": 107
+ },
+ "game_fotd": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-fight-of-the-day-a-daily-guess-the-opponent-puzzle/99",
+  "id": 99,
+  "post": 108
+ },
+ "game_hilo": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/higher-or-lower-which-ali-fight-came-first/100",
+  "id": 100,
+  "post": 109
+ },
+ "game_who": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/who-said-it-real-ali-quotes-vs-misattributed-lines/101",
+  "id": 101,
+  "post": 110
+ },
+ "gameshub": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/games-daily-ali-puzzle-higher-or-lower-and-who-said-it/102",
+  "id": 102,
+  "post": 111
  }
 }

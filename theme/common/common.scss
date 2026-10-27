@@ -144,3 +144,39 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 /* Round 8: accessibility, links inside text are underlined so they don't rely on colour alone */
 .global-notice a, .cooked p a, .cooked li a, .cooked td a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .cooked a.mention, .cooked a.hashtag-cooked, .cooked .aa-quiz a.btn, .cooked .lightbox { text-decoration: none; }
+
+/* Round 9: games (lessons from Carp Directory's Daily Weigh-In: intro screen, 44px targets, AA contrast, reduced motion) */
+.aa-game { border: 1px solid var(--aa-gold); border-radius: 10px; padding: 14px; margin: 1em 0; background: #141414; color: #f2f2f2; max-width: 720px; }
+.aa-g-head { display: flex; align-items: center; gap: 8px; }
+.aa-g-head h3 { margin: 0 auto 0 0; color: var(--aa-gold-2); text-transform: uppercase; letter-spacing: .04em; }
+.aa-g-ib { width: 44px; height: 44px; border-radius: 8px; border: 1px solid #555; background: #1e1e1e; font-size: 20px; cursor: pointer; padding: 0; }
+.aa-g-intro { margin-top: 10px; }
+.aa-g-intro strong { color: var(--aa-gold-2); }
+.aa-g-intro ul { margin: .4em 0 1em 1.2em; }
+.aa-game .btn { min-height: 44px; margin: .3em .4em .3em 0; }
+.aa-g-sub { color: #c9c9c9; font-size: 14px; }
+.aa-g-clues { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.aa-g-clues div { border: 1px solid #444; border-radius: 8px; padding: 8px 10px; background: #1b1b1b; animation: aaPop .25s ease-out; }
+.aa-g-clues dt { font-size: 12px; color: #c9c9c9; text-transform: uppercase; letter-spacing: .05em; }
+.aa-g-clues dd { margin: 0; font-weight: 700; color: #fff; }
+.aa-g-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.aa-g-opt { min-height: 48px; padding: 8px 10px; border: 1px solid #666; border-radius: 6px; background: #222; color: #fff; font-size: 15px; text-align: left; cursor: pointer; }
+.aa-g-opt:hover:not(:disabled), .aa-g-opt:focus-visible { border-color: var(--aa-gold); }
+.aa-g-opt:disabled { cursor: default; }
+.aa-g-opt.is-no { background: #4a1018; border-color: #c8102e; text-decoration: line-through; }
+.aa-g-opt.is-ok { background: #17401f; border-color: #3fae5a; }
+.aa-g-two .aa-g-opt { text-align: center; font-weight: 700; }
+.aa-g-score { font-family: var(--heading-font-family); font-size: 26px; color: var(--aa-gold-2); margin: 8px 0; }
+.aa-g-score.is-ok { color: #6fdc86; } .aa-g-score.is-no { color: #ff8a95; }
+.aa-g-grid { font-size: 26px; letter-spacing: 4px; margin: 6px 0; }
+.aa-g-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
+.aa-g-card { min-height: 96px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px; border: 1px solid #666; border-radius: 8px; background: #1e1e1e; color: #fff; cursor: pointer; text-align: center; font-size: 16px; }
+.aa-g-card span { font-size: 13px; color: #c9c9c9; }
+.aa-g-card:hover, .aa-g-card:focus-visible { border-color: var(--aa-gold); }
+.aa-g-vs { align-self: center; color: var(--aa-gold-2); font-family: var(--heading-font-family); }
+.aa-g-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.aa-g-quote { font-size: 20px; border-left: 4px solid var(--aa-gold); margin: 10px 0; padding: 6px 12px; background: #1b1b1b; color: #fff; }
+.aa-game a:not(.btn) { color: var(--aa-gold-2); }
+@media (max-width: 480px) { .aa-g-opts { grid-template-columns: 1fr; } .aa-g-pair { grid-template-columns: 1fr; } .aa-g-vs { text-align: center; } }
+@keyframes aaPop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .aa-game *, .aa-game *::before { animation: none !important; transition: none !important; } }
