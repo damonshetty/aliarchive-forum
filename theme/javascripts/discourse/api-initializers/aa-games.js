@@ -158,9 +158,12 @@ function weigh(root) {
       el("button", { type: "button", class: "btn btn-primary", on: { click: () => go(true) } }, "Daily weigh-in"),
       el("button", { type: "button", class: "btn btn-primary", on: { click: () => go(false) } }, "Free play"));
     const stage = el("div"); body.append(modes, stage);
+    if (/[?&]fight=\d/.test(location.search)) return go(false);
     function go(daily) {
       let seed = day * 7919 + 104729; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-      const set = (daily ? shuffle(W, rnd) : shuffle(W)).slice(0, 5); let i = 0, tot = 0, row = "";
+      let set = (daily ? shuffle(W, rnd) : shuffle(W)).slice(0, 5);
+      const pin = !daily && W.find((x) => x[0] === +new URLSearchParams(location.search).get("fight"));
+      if (pin) set = [pin, ...set.filter((x) => x !== pin)].slice(0, 5); let i = 0, tot = 0, row = "";
       const S = store("weigh");
       if (daily && S.d === day) { modes.hidden = true; return done(S.t, S.r, true); }
       modes.hidden = true; round();
