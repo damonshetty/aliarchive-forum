@@ -1,9 +1,9 @@
 {
- "checked": 510,
+ "checked": 575,
  "bad": [
   [
    "http://ask.discourse.com",
-   "ERR HTTPConnectionPool(host='ask.discourse.com', port=80): Max r",
+   500,
    [
     6
    ]
@@ -36,6 +36,160 @@
     68,
     69,
     72
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/complete-professional-record-61-fights/22",
+   429,
+   [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    48,
+    49,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    71,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    99,
+    100
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/fight-record-explorer-filter-all-61-fights/68",
+   429,
+   [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    48,
+    49,
+    67,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/ali-in-numbers-the-career-by-the-stats/67",
+   429,
+   [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    48,
+    49,
+    68,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    81,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
    ]
   ],
   [
@@ -110,6 +264,13 @@
    ]
   ],
   [
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=16",
+   429,
+   [
+    23
+   ]
+  ],
+  [
    "https://2-28-226-249.sslip.io/uploads/default/cf99bd97445981c711649802f0917c2040a960c1",
    429,
    [
@@ -156,6 +317,13 @@
    ]
   ],
   [
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=19",
+   429,
+   [
+    24
+   ]
+  ],
+  [
    "https://2-28-226-249.sslip.io/uploads/default/498b93a13e87ea1765bc7baebb935ded10804e74",
    429,
    [
@@ -163,31 +331,17 @@
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/48341b2abb8b7d78ed1462d9c329f74138ed3742",
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=20",
    429,
    [
-    26
+    25
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/10cfc8c4be6c56d9a5269c52dcc58f149d488ca4",
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=22",
    429,
    [
     27
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/uploads/default/be4f3ac45f4c94f6e17d837ceb8ad6a86838f6e3",
-   429,
-   [
-    28
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/uploads/default/6456ad1fa3c739379e256b24676277c583545251",
-   429,
-   [
-    29
    ]
   ],
   [
@@ -198,6 +352,33 @@
    ]
   ],
   [
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=58",
+   429,
+   [
+    37
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/ali-vs-joe-frazier-ii-1974/33",
+   429,
+   [
+    40,
+    69,
+    70
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/thrilla-in-manila-ali-vs-frazier-iii-1975/35",
+   429,
+   [
+    40,
+    66,
+    69,
+    70,
+    76
+   ]
+  ],
+  [
    "https://2-28-226-249.sslip.io/t/ali-vs-ken-norton-i-ii-1973/32",
    429,
    [
@@ -205,6 +386,28 @@
     66,
     69,
     76
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/ali-vs-ken-norton-iii-1976/36",
+   429,
+   [
+    40,
+    66,
+    69,
+    70
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+   429,
+   [
+    40,
+    66,
+    70,
+    71,
+    76,
+    77
    ]
   ],
   [
@@ -227,6 +430,52 @@
    ]
   ],
   [
+   "https://2-28-226-249.sslip.io/t/clay-vs-henry-cooper-i-1963/24",
+   429,
+   [
+    40,
+    66,
+    69
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/ali-vs-floyd-patterson-i-1965/27",
+   429,
+   [
+    40,
+    66,
+    69,
+    92
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/ali-vs-henry-cooper-ii-1966/28",
+   429,
+   [
+    40,
+    66,
+    69
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/ali-vs-ernie-terrell-whats-my-name-1967/29",
+   429,
+   [
+    40,
+    65,
+    66,
+    75
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/ali-vs-larry-holmes-the-last-hurrah-1980/38",
+   429,
+   [
+    40,
+    66
+   ]
+  ],
+  [
    "https://2-28-226-249.sslip.io/t/ali-vs-ron-lyle-1975-behind-on-the-cards-then-round-11/78",
    429,
    [
@@ -234,92 +483,8 @@
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/t/ali-vs-earnie-shavers-1977-survival-and-a-last-round-rally/79",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-brian-london-1966-three-rounds-at-earls-court/88",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-karl-mildenberger-1966-the-first-southpaw-challenger/89",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-jimmy-ellis-1971-when-dundee-worked-the-other-corner/90",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-buster-mathis-1971-the-points-win-in-houston/91",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-floyd-patterson-ii-1972-pattersons-last-fight/92",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-bob-foster-1972-the-light-heavyweight-champion-steps-up/93",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-jean-pierre-coopman-1976-the-title-fight-in-puerto-rico/94",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-jimmy-young-1976-the-decision-the-crowd-booed/95",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-richard-dunn-1976-alis-last-stoppage-win/96",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/t/ali-vs-alfredo-evangelista-1977-15-hard-rounds/97",
-   429,
-   [
-    40
-   ]
-  ],
-  [
-   "http://www.snopes.com/rumors/ali.htm",
-   "ERR HTTPConnectionPool(host='www.snopes.com', port=80): Max retr",
-   [
-    41
-   ]
-  ],
-  [
    "http://news.bbc.co.uk/sport2/hi/boxing/6267397.stm",
-   "ERR HTTPConnectionPool(host='news.bbc.co.uk', port=80): Max retr",
+   500,
    [
     42
    ]
@@ -332,71 +497,99 @@
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/ccf21c18ddf0ca28e46a5288bd120116d07796cf",
+   "https://2-28-226-249.sslip.io/uploads/default/b217297cdcf5a1e585ade10e81d0df8e1d782662",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/e6e1ad33ad6256e8ce323e3dd8dc36fe729abfd2",
+   "https://2-28-226-249.sslip.io/uploads/default/3ee25607ef5f8e81935de106deea29ff28cd933b",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/6120faaf8bd6dd3d720ae79c00307235f4c3723a",
+   "https://2-28-226-249.sslip.io/uploads/default/a51ec8ee04aa19c5753c07835d2f7cf101479301",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/617ec7ee10172aea3a69ea22a54f7ce16b58b281",
+   "https://2-28-226-249.sslip.io/uploads/default/0f176b28a5d3846c8a950e774ed5b4b3bf403572",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/d59734b8f5ff9aef1c52670767689963780324c8",
+   "https://2-28-226-249.sslip.io/uploads/default/04b7bcd82a4a867809db9384ef8cddf5371d2917",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/563ee735a7771d433a771388fd115f3cd3c929d8",
+   "https://2-28-226-249.sslip.io/uploads/default/a233e251d8d710c43183301f39043cf964caec71",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/c8a139727cb4bcbdf59f38cebf5076274676f255",
+   "https://2-28-226-249.sslip.io/uploads/default/ef5cc80e1db5d05e1e953bd16327dd6ba85d3b84",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/d143ed956a99a7551c062a2815fa5df3f4fa2fbb",
+   "https://2-28-226-249.sslip.io/uploads/default/9bb7a86ab22c9c2c0772177fef947c258f6bdd57",
    429,
    [
-    47
+    46
    ]
   ],
   [
-   "https://commons.wikimedia.org/wiki/Template:No_restrictions",
-   404,
+   "https://2-28-226-249.sslip.io/uploads/default/e4c41898bd08bec28135da4ae4780613a28d222c",
+   429,
    [
-    47
+    46
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/62d0ab2a34b2d4895fa8cb149040edc97b99b76a",
+   429,
+   [
+    46
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/f9bfeb1d9962765f2e1d8d6b7e0a16d702f11dcc",
+   429,
+   [
+    46
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/878d2e89e326930b6cb4a27cd44d1f110ef8115f",
+   429,
+   [
+    46
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/8e7cdb440a1f9c1a1fb25c775536717b19426430",
+   429,
+   [
+    46
    ]
   ],
   [
    "http://celebrity-photos.com",
-   "ERR HTTPConnectionPool(host='celebrity-photos.com', port=80): Ma",
+   500,
    [
     51,
     55
@@ -410,24 +603,10 @@
    ]
   ],
   [
-   "https://www.boxingscene.com/articles/breakfast-with-gene-kilroy-i-star-muhammad-ali-star-i-on-his-coattails",
-   403,
-   [
-    54
-   ]
-  ],
-  [
    "https://www.nytimes.com/2008/08/28/sports/othersports/28muhammad.html",
    403,
    [
     57
-   ]
-  ],
-  [
-   "https://www.boxingscene.com/articles/dundee-pacheco-only-surviving-members-alis-corner",
-   403,
-   [
-    58
    ]
   ],
   [
@@ -452,10 +631,66 @@
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/4ef71a74f1d229036a4c44799a2953518b673f0c",
+   "https://2-28-226-249.sslip.io/uploads/default/ed75a37a259475c7491be8373865bc132098c45e",
    429,
    [
-    67
+    62
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/d1bfddeee0ac3f00872c01def6a2dbcc8c7eb89b",
+   429,
+   [
+    63
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/angelo-dundee-alis-trainer-and-cornerman/51",
+   429,
+   [
+    63
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/drew-bundini-brown-cornerman-and-hype-man/52",
+   429,
+   [
+    63
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/dr-ferdie-pacheco-the-fight-doctor/53",
+   429,
+   [
+    63
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/gene-kilroy-the-facilitator/54",
+   429,
+   [
+    63
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/howard-bingham-alis-photographer-and-best-friend/55",
+   429,
+   [
+    63
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/rahaman-ali-the-brother-on-the-undercard/56",
+   429,
+   [
+    63
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/0b519535257bec9002bb8cc3374d413d3a48f0e3",
+   429,
+   [
+    66
    ]
   ],
   [
@@ -484,28 +719,9 @@
     94,
     95,
     96,
-    97
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/uploads/default/071f162f7713b98443224f81622c63a03ca9d5f7",
-   429,
-   [
-    70
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/uploads/default/da5b61b5a25e66a9a2dc401adbf1f4a6de1aab17",
-   429,
-   [
-    71
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/uploads/default/d893b29147c3b3c235d23a606147cbf1b474f027",
-   429,
-   [
-    72
+    97,
+    99,
+    100
    ]
   ],
   [
@@ -529,28 +745,149 @@
     95,
     96,
     97,
-    98
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
    ]
   ],
   [
-   "https://2-28-226-249.sslip.io/uploads/default/05a3512d50f0ca09a4c3b9653676a10c9e599889",
-   429,
-   [
-    73
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/uploads/default/f0905d98e276159d02dfc420d1059e41757ae869",
-   429,
-   [
-    74
-   ]
-  ],
-  [
-   "https://2-28-226-249.sslip.io/uploads/default/f0d2d7431b99c68cab6a3383dc8ba9187a71ef30",
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=29",
    429,
    [
     75
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=42",
+   429,
+   [
+    76
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=50",
+   429,
+   [
+    76
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/8020e25a47b750dbbfb1fad722b8ef92c3f20aaa",
+   429,
+   [
+    77
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/badges/141",
+   429,
+   [
+    80
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/badges/143",
+   429,
+   [
+    80
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/af893a28991c9e91958d2ad6a5a5b7551ee52014",
+   429,
+   [
+    81
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/d29a17b556e73aa092dddf5cf7efaf2d66c4fb7a",
+   429,
+   [
+    82
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/b396eca189f2b80724ff271eb023f158642147db",
+   429,
+   [
+    83
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/c45fb7ae10030b951ea630123dc9437f3bcf58bf",
+   429,
+   [
+    84
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/8bea9d32805380b1e981b9a5d978010bcff6e312",
+   429,
+   [
+    85
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/24ee1a398bf7e91faef49c0a0421cbaa72bbb571",
+   429,
+   [
+    86
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=26",
+   429,
+   [
+    89
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=53",
+   429,
+   [
+    95
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/41",
+   429,
+   [
+    101
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/t/higher-or-lower-which-ali-fight-came-first/100",
+   429,
+   [
+    102
+   ]
+  ],
+  [
+   "https://www.nytimes.com/1974/10/27/archives/foreman-hits-220-ali-216-12-at-weighin-foreman-scales-220-ali-216.html",
+   403,
+   [
+    103,
+    104,
+    105
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/3e8d68187e83d142b6d8046e27f7da9b56fe8660",
+   429,
+   [
+    104
+   ]
+  ],
+  [
+   "https://2-28-226-249.sslip.io/uploads/default/98cfd274b7edd330867c296148b7e8d27ede0501",
+   429,
+   [
+    105
    ]
   ]
  ]

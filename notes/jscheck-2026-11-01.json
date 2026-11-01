@@ -1,0 +1,242 @@
+{
+ "mobile /t/81": {
+  "title": "Quiz: how well do you know Ali's record? (10 questions) - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/82": {
+  "title": "Quiz: Beginner \u2014 10 questions on Muhammad Ali - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/83": {
+  "title": "Quiz: The Clay Years \u2014 10 questions on 1960\u20131964 - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/84": {
+  "title": "Quiz: The 1970s \u2014 20 questions on Ali's comeback decade - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/85": {
+  "title": "Quiz: Rivals & Rematches \u2014 20 questions - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/86": {
+  "title": "Quiz: Ultimate Expert \u2014 30 questions for the real fans - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/87": {
+  "title": "Quizzes: test your Muhammad Ali knowledge (10, 20 and 30 questions) - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/99": {
+  "title": "Ali Fight of the Day: a daily guess-the-opponent puzzle - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/100": {
+  "title": "Higher or Lower: which Ali fight came first? - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/101": {
+  "title": "Who said it? Real Ali quotes vs misattributed lines - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/102": {
+  "title": "Games: daily Ali puzzle, Higher or Lower and Who said it? - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/103": {
+  "title": "Weigh-In: guess Ali's weight on fight day - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/104": {
+  "title": "Who weighed more? Ali vs his opponents at the weigh-in - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/68": {
+  "title": "Fight Record Explorer: filter all 61 fights - Fight Record & Stats - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "mobile /t/98": {
+  "title": "Muhammad Ali outside the ring: a life timeline, 1942\u20132016 - Stories & Memories - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/81": {
+  "title": "Quiz: how well do you know Ali's record? (10 questions) - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/82": {
+  "title": "Quiz: Beginner \u2014 10 questions on Muhammad Ali - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/83": {
+  "title": "Quiz: The Clay Years \u2014 10 questions on 1960\u20131964 - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/84": {
+  "title": "Quiz: The 1970s \u2014 20 questions on Ali's comeback decade - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/85": {
+  "title": "Quiz: Rivals & Rematches \u2014 20 questions - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/86": {
+  "title": "Quiz: Ultimate Expert \u2014 30 questions for the real fans - Debates & Polls - Ali Archive",
+  "errors": [
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting ",
+   "click: ElementHandle.click: Timeout 2000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting "
+  ],
+  "clicks": 1,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/87": {
+  "title": "Quizzes: test your Muhammad Ali knowledge (10, 20 and 30 questions) - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/99": {
+  "title": "Ali Fight of the Day: a daily guess-the-opponent puzzle - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/100": {
+  "title": "Higher or Lower: which Ali fight came first? - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/101": {
+  "title": "Who said it? Real Ali quotes vs misattributed lines - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/102": {
+  "title": "Games: daily Ali puzzle, Higher or Lower and Who said it? - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/103": {
+  "title": "Weigh-In: guess Ali's weight on fight day - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/104": {
+  "title": "Who weighed more? Ali vs his opponents at the weigh-in - Debates & Polls - Ali Archive",
+  "errors": [],
+  "clicks": 2,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/68": {
+  "title": "Fight Record Explorer: filter all 61 fights - Fight Record & Stats - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ },
+ "desktop /t/98": {
+  "title": "Muhammad Ali outside the ring: a life timeline, 1942\u20132016 - Stories & Memories - Ali Archive",
+  "errors": [],
+  "clicks": 0,
+  "small_targets": [],
+  "img_no_alt": 0
+ }
+}
