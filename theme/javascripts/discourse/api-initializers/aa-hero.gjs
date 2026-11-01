@@ -41,7 +41,7 @@ class AaHero extends Component {
     {{#if this.show}}
       <section class="aa-hero">
         <div class="aa-kicker">The unofficial fan archive</div>
-        <h1>The <span>Greatest</span><br />of All Time</h1>
+        <h1><span>61 fights.</span><br />One fan archive.</h1>
         <p>Every fight, every round, every word. Fight stats, stories, quotes and photos of Muhammad Ali — built by fans, for fans.</p>
         <div class="aa-buttons">
           <a class="aa-btn primary" href="/t/muhammad-alis-famous-fights/40">Famous Fights</a>
@@ -50,6 +50,7 @@ class AaHero extends Component {
           <a class="aa-btn" href="/c/memorabilia/photo-archive/13">Photo Archive</a>
           <a class="aa-btn" href="/t/fight-record-explorer-filter-all-61-fights/68">Record Explorer</a>
           <a class="aa-btn" href="/t/rivals-frazier-norton-and-every-man-ali-fought-twice/69">Rivals</a>
+          <a class="aa-btn" href="/t/107">Opponents A–Z</a>
           <a class="aa-btn" href="/t/start-here-welcome-to-ali-archive/72">Start Here</a>
           <a class="aa-btn" href="/t/quizzes-test-your-muhammad-ali-knowledge-10-20-and-30-questions/87">Quizzes</a>
           <a class="aa-btn" href="/t/games-daily-ali-puzzle-higher-or-lower-and-who-said-it/102">Games</a>

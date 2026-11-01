@@ -197,3 +197,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 /* DRAFT 2026-11-01 (not deployed; needs Damon's yes): Lighthouse a11y "links rely on colour" on the
    "browse all categories or view latest topics" line under suggested topics. Underline those links. */
 .more-topics__browse-more a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Round 13: site-wide disclaimer footer */
+.aa-footer { max-width: 900px; margin: 2em auto 1.5em; padding: 1em 1em 0; border-top: 1px solid rgba(255,255,255,.12); font-size: .85em; color: var(--primary-medium); text-align: center; }
+.aa-footer a { color: var(--aa-gold-2, var(--tertiary)); text-decoration: underline; text-underline-offset: 2px; margin-left: .3em; }

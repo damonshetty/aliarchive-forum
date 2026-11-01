@@ -412,5 +412,50 @@
   "url": "https://<server-ip-dashed>.sslip.io/t/weigh-in-stories-ali-at-the-scales-sourced-trivia/105",
   "id": 105,
   "post": 114
+ },
+ "clay-to-ali": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/cassius-clay-to-muhammad-ali-how-and-when-the-name-changed/106",
+  "id": 106,
+  "post": 115
+ },
+ "opp-az": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/alis-opponents-a-z-all-50-men-he-fought-as-a-pro/107",
+  "id": 107,
+  "post": 116
+ },
+ "world": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/ali-around-the-world-his-15-fights-outside-the-us/108",
+  "id": 108,
+  "post": 117
+ },
+ "anniv-0117": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/on-this-day-17-january-muhammad-ali-born-louisville-1942/109",
+  "id": 109,
+  "post": 118
+ },
+ "anniv-0225": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/on-this-day-25-february-clay-beats-liston-1964/110",
+  "id": 110,
+  "post": 120
+ },
+ "anniv-0308": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/on-this-day-8-march-the-fight-of-the-century-1971/111",
+  "id": 111,
+  "post": 122
+ },
+ "anniv-0603": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/on-this-day-3-june-remembering-muhammad-ali-1942-2016/112",
+  "id": 112,
+  "post": 124
+ },
+ "anniv-1001": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/on-this-day-1-october-the-thrilla-in-manila-1975/113",
+  "id": 113,
+  "post": 126
+ },
+ "anniv-1030": {
+  "url": "https://<server-ip-dashed>.sslip.io/t/on-this-day-30-october-the-rumble-in-the-jungle-1974/114",
+  "id": 114,
+  "post": 128
  }
 }
