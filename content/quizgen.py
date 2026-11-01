@@ -58,7 +58,7 @@ H("Which opponent broke Ali's jaw in 1973?",["Joe Bugner","Ken Norton","Joe Fraz
 H("In which round was Chuck Wepner credited with knocking Ali down?",["Round 3","Round 9","Round 12","Round 15"],"Round 9","Ali said Wepner stepped on his foot.","f48"),
 H("Which country hosted Ali vs Bugner II, its only world heavyweight title fight?",["Indonesia","Malaysia","Japan","Philippines"],"Malaysia","Kuala Lumpur, 1975.","f42,50"),
 H("Ali was behind on two scorecards before stopping which opponent in round 11?",["Ron Lyle","Earnie Shavers","Jimmy Young","Chuck Wepner"],"Ron Lyle","Las Vegas, 16 May 1975.","f49"),
-H("Which film did the Ali vs Wepner fight inspire?",["Raging Bull","Rocky","The Champ","Fat City"],"Rocky","Sylvester Stallone's 1976 film.","f48")],
+H("Which film is the Ali vs Wepner fight widely credited with inspiring?",["Raging Bull","Rocky","The Champ","Fat City"],"Rocky","Sylvester Stallone's 1976 film.","f48")],
 "rivals":[
 H("How many times did Ali fight Joe Frazier?",["Twice","Three times","Four times","Once"],"Three times","1971, 1974, 1975: Ali won 2–1.","rivals"),
 H("Where was the third Ali–Norton fight held?",["Madison Square Garden","Yankee Stadium","The Forum","Caesars Palace"],"Yankee Stadium","28 Sep 1976.","f55"),
