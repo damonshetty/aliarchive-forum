@@ -39,7 +39,7 @@ function build(root) {
   });
   const finish = () => {
     const pct = Math.round(100 * score / qs.length);
-    const rank = pct === 100 ? "The Greatest!" : pct >= 80 ? "Heavyweight champion" : pct >= 60 ? "Contender" : pct >= 40 ? "Sparring partner" : "Back to the gym";
+    const rank = pct === 100 ? "Undisputed champion!" : pct >= 80 ? "Heavyweight champion" : pct >= 60 ? "Contender" : pct >= 40 ? "Sparring partner" : "Back to the gym";
     const share = "I scored " + score + "/" + qs.length + " on the Ali Archive " + N[id] + " quiz: " + rank;
     result.hidden = false; result.textContent = "";
     result.append(el("div", { class: "aa-qz-score" }, score + " / " + qs.length), el("div", { class: "aa-qz-rank" }, rank));
