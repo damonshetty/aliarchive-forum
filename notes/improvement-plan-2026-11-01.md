@@ -105,3 +105,12 @@ Everything here was read-only against the preview site (https://<server-ip-dashe
 - Push to GitHub before deploying. (The token was renewed and checked today.)
 - Never bulk-edit outside /workspace/aliarchive.
 - Test browsers: as above, a "bot" UA gets the crawler view, so JS tests use a normal UA plus a QA flag that analytics ignores.
+
+## 6. Done live on 1 Nov 2026, ~02:01–02:10 UK (approved by Damon; chat and launch blockers left alone)
+- Full backup first: `ali-archive-2026-11-01-020125-…tar.gz` (server + box, SHA-256 796cffc5…e860 matches). Theme export before the upload: `backups/theme/theme2-pre-r12-2026-11-01.zip`.
+- 8 titles shortened (all ≤ 60). The before titles are in `notes/titles-before-2026-11-01.json`.
+- Links: BBC quotes page → web.archive.org copy; "What's my name?" now cites Wikipedia's Ali vs Terrell article (the BBC page doesn't contain that quote); ilga.gov resolutions → web.archive.org copies; ESPN/AP (no archive anywhere) removed, along with the two facts only it supported ("about eight years", "close to me as my brother"); photo credits now match Commons exactly, with celebrity-photos.com as plain text (not a link); ask.discourse.com line removed from the system welcome topic.
+- Mildenberger: Wikipedia confirms "first southpaw to fight for the world heavyweight title", so the claim stays.
+- Rocky question → "widely credited with inspiring" (quizzes.json, quizgen.py, quizdata.js; deployed).
+- A11y underline CSS deployed. All edits stay owned by AliArchive, with revisions hidden (public version shows 1). Script: `notes/r12_fixes.py`.
+- Not changed: /t/77's title "the fight that inspired Rocky" (it could also say "widely credited", which needs Damon's yes).
