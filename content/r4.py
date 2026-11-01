@@ -68,7 +68,7 @@ T['f42,50']=("Ali vs Joe Bugner I & II (1973, 1975): Las Vegas and Kuala Lumpur"
 - His next fight was the [Thrilla in Manila]({U('f51')}).
 
 **Discuss:** Was British fans' frustration with Bugner fair?"""+src("Muhammad_Ali_vs._Joe_Bugner"))
-T['f48']=("Ali vs Chuck Wepner (1975): the fight that inspired Rocky",f"""## Ali vs Chuck Wepner, 1975
+T['f48']=("Ali vs Wepner (1975): widely credited with inspiring Rocky",f"""## Ali vs Chuck Wepner, 1975
 
 {box('48')}
 
@@ -77,7 +77,7 @@ T['f48']=("Ali vs Chuck Wepner (1975): the fight that inspired Rocky",f"""## Ali
 - Ali controlled most of the fight, and complained about Wepner's rabbit punches.
 - **Round 9:** Wepner was credited with a knockdown, the fourth and last official knockdown of Ali's pro career. Ali said Wepner had stepped on his foot; film supports him.
 - Ali stopped Wepner with 19 seconds left in the 15th round.
-- Sylvester Stallone drew on the fight for the 1976 film *Rocky*.
+- The fight is widely credited with inspiring Sylvester Stallone's 1976 film *Rocky*.
 - Ali donated 50 cents from each closed-circuit ticket to drought relief in the Sahel region of West Africa."""+src("Muhammad_Ali_vs._Chuck_Wepner"))
 T['f49']=("Ali vs Ron Lyle (1975): behind on the cards, then round 11",f"""## Ali vs Ron Lyle, 1975
 

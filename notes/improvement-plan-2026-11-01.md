@@ -114,3 +114,4 @@ Everything here was read-only against the preview site (https://<server-ip-dashe
 - Rocky question → "widely credited with inspiring" (quizzes.json, quizgen.py, quizdata.js; deployed).
 - A11y underline CSS deployed. All edits stay owned by AliArchive, with revisions hidden (public version shows 1). Script: `notes/r12_fixes.py`.
 - Not changed: /t/77's title "the fight that inspired Rocky" (it could also say "widely credited", which needs Damon's yes).
+- 02:10 UK: /t/77 title 'Ali vs Chuck Wepner (1975): the fight that inspired Rocky' -> 'Ali vs Wepner (1975): widely credited with inspiring Rocky'; body line now 'widely credited with inspiring'. No lawsuit mention existed, none added. (Damon approved.)
