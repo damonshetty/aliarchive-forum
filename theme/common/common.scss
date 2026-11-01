@@ -193,3 +193,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .aa-w-slider{width:100%;min-height:44px;accent-color:#c0392b}
 @media (prefers-reduced-motion:reduce){.aa-w-needle{transition:none}}
 .aa-game [hidden]{display:none!important}
+
+/* DRAFT 2026-11-01 (not deployed; needs Damon's yes): Lighthouse a11y "links rely on colour" on the
+   "browse all categories or view latest topics" line under suggested topics. Underline those links. */
+.more-topics__browse-more a { text-decoration: underline; text-underline-offset: 2px; }

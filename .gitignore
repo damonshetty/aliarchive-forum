@@ -18,3 +18,4 @@ for-damon/
 backups/
 .hcloud_token
 screens/
+__pycache__/
