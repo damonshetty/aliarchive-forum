@@ -18,6 +18,7 @@ Preview: https://2-28-226-249.sslip.io · Updated 25 Oct 2026 · Status: **not l
 ## Blocked: needs Damon (not done by the bot)
 - [ ] **Domain and DNS**: point aliarchive.org to the server, run a Discourse rebuild with the new hostname, and set up HTTPS (Let's Encrypt).
 - [ ] **Email**: SMTP provider plus SPF, DKIM and DMARC records. disable_emails is currently "non-staff", and the yellow "Outgoing email has been disabled" banner shows until this is fixed. Signups and password resets depend on email.
+- [ ] **legal@aliarchive.org must work once the domain and email are live.** It is the takedown and counter-notice contact in the Copyright & Takedown Policy (/t/19), and people without an account can only reach us that way. Send a test email before launch.
 - [ ] **Legal names**: company_name, governing_law, city_for_disputes and contact_email are empty. Fill them in and review the ToS and Privacy pages.
 - [ ] **Google / Apple login**: needs OAuth client IDs (Google Cloud console; Apple Developer account). Optional for launch.
 - [ ] **Revoke or rotate the API key** used for building (damon_admin), and remove the bot SSH key from the server after launch.

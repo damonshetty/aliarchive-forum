@@ -1,0 +1,60 @@
+== BEFORE 2026-11-02 15:40 GMT ==
+-- robots.txt (Googlebot)
+User-agent: googlebot
+Allow: /
+Disallow: /uploads/*
+
+User-agent: *
+Disallow: /
+
+-- / (Googlebot) headers
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+x-content-type-options: nosniff
+x-robots-tag: noindex, nofollow
+meta robots:
+(none)
+-- /t/25 (Googlebot) headers
+HTTP/2 301 
+content-type: text/html; charset=utf-8
+x-content-type-options: nosniff
+x-robots-tag: noindex, nofollow
+meta robots:
+(none)
+
+== AFTER / verification 2026-11-02 15:41 GMT (redirects followed; no change was needed) ==
+-- / (Googlebot, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+-- /t/clay-vs-sonny-liston-i-1964/25 (Googlebot, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+-- /robots.txt (Googlebot, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+-- /sitemap.xml (Googlebot, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+-- / (Browser, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+-- /t/clay-vs-sonny-liston-i-1964/25 (Browser, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+-- /robots.txt (Browser, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+-- /sitemap.xml (Browser, redirects followed)
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+meta robots: none
+
+Settings (read-only): allow_index_in_robots_txt=false, login_required=false, allowed_crawler_user_agents empty.
+Conclusion: NOT open to indexing. Every response, crawler view included, sends X-Robots-Tag: noindex, nofollow. robots.txt 'User-agent: googlebot / Allow: /' is Discourse's default when indexing is off: Google may crawl so that it sees the noindex header, while every other bot is disallowed. No backup or fix was required.
