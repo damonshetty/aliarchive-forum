@@ -1,15 +1,14 @@
-# Idea 2: badges (DRAFT, not created)
+# Idea 2: badges (DRAFT v2, not created)
 
-**Status:** draft only. No badges exist on the server.
-All three are **manual-grant first**. Custom badge SQL needs the hidden `enable_badge_sql` setting, which runs SQL on the database, so it stays off unless Damon decides otherwise. The SQL below is for review only.
+**Status:** draft only. All three start as **manual grants**. The optional SQL needs the hidden `enable_badge_sql` setting, which stays off unless Damon decides otherwise.
 
-| Badge | Description (shown to members) | How it is earned | Icon (Font Awesome name) | Type |
+| Badge | Description (shown to members) | How it is earned | Icon (default set) | Type |
 |---|---|---|---|---|
-| **Sourced Contributor** | Added a reliable source that staff accepted for a fact on the site. | Manual: a staff member grants it when they accept an "add a source" reply (see idea 4). Optional SQL: 3+ posts in fight threads containing an http link, each with at least 1 staff like. | `book` | Bronze |
-| **Archive Donor** | Shared an item from their own collection, with permission, in Memorabilia & memories. | Manual only: granted when staff approve a topic with the rights tick and a credit line. SQL can't check rights. | `box-archive` | Silver |
-| **Fight Historian** | Made sourced contributions to 10 or more different fight threads. | Manual, or the optional SQL below. | `landmark` | Gold |
+| **Sourced Contributor** | Added a reliable source that staff accepted for a fact on the site. | Manual: granted when staff accept a source (see idea 4 and the monthly thread C). Optional SQL below. | `book` | Bronze |
+| **Archive Donor** | Shared an item from their own collection, with permission, in Memorabilia & memories, as photos or as a text description (idea B). | Manual only. SQL can't check rights. | `gift` | Silver |
+| **Fight Historian** | Accepted sources on 10 or more different fight threads. | Manual, or the optional SQL. | `trophy` | Gold |
 
-Icons are generic glyphs. There's no use of Ali's name, image, signature or slogans.
+The icons are generic glyphs from Discourse's default set, so no `svg_icons` change is needed. There's no use of Ali's name, image, signature or slogans.
 
 ## Optional SQL (review only; needs `enable_badge_sql`)
 Fight Historian: 10+ distinct fight-category topics with a reply that contains a link and has a staff like.
@@ -24,11 +23,10 @@ WHERE p.deleted_at IS NULL AND p.post_number > 1
 GROUP BY p.user_id
 HAVING COUNT(DISTINCT p.topic_id) >= 10
 ```
-Sourced Contributor: the same query, with the last line changed to `HAVING COUNT(*) >= 3`. That means 3 qualifying posts in any fight threads.
-Badge settings for both: Trigger "Update daily", Target posts off, Auto revoke on (a staff unlike removes the badge), Show on profile on.
+Sourced Contributor: the same query with `HAVING COUNT(*) >= 3`.
+Settings for both: Trigger "Update daily", Auto revoke on, Show on profile on.
 
-## Review notes (pass 1, fixed)
-- **Bug fixed:** the original `AND u.admin OR u.moderator` let any moderator's like on any post count. It's now in brackets.
-- An http link doesn't prove a *good* source, which is why staff likes are required and manual grants come first.
-- Icons: `box-archive` and `landmark` may need adding to the `svg_icons` site setting. That's a setting change, so it's not done.
-- Category 5 is hard-coded as Fight Record & Stats (I checked by reading `/site.json`).
+## Review notes
+- v1: fixed the `AND u.admin OR u.moderator` precedence bug.
+- v2: icons changed to `book`, `gift` and `trophy` (default set, no setting change). Archive Donor now also covers text-only donations (idea B).
+- v2 critical pass: a link alone doesn't prove a good source, so staff likes and manual grants stay the gate. Category 5 is hard-coded (I checked it in `/site.json`).
