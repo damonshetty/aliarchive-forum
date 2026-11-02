@@ -15,7 +15,7 @@ This is an unofficial, non-commercial fan archive. We aren't connected to Muhamm
 4. **Signed items:** describe them as "signed (not verified)". We can't value or authenticate items, so please don't claim an item is genuine, and don't use "COA" or "authenticated" in titles.
 5. **Credit your collection.** End memorabilia posts with "from the collection of @your-username".
 6. **New posts are checked by staff.** We aim to review within [REVIEW TIME TBC]. You'll get a notification when it's approved, or a message if we need anything.
-7. **Want something removed or your credit changed?** Flag the post or message @staff, and we'll take it down while we look into it. See Rights and removals.
+7. **Removals:** Want your own post removed or your credit changed? Flag the post or message @staff and we'll do it. Think something here uses your rights without permission? Flag it or follow our Copyright & Takedown Policy (/t/19). We remove content when a notice looks valid. See Rights and removals.
 8. **Be kind.** Debate fights, not people.
 
 Not sure where to start? Have a look at this month's "Source a fight" thread.
@@ -36,10 +36,11 @@ The Ali Archive team
 6. Tick the rights boxes: you own the item (or have permission) and took the photos (or have permission). Owning a print, poster or programme doesn't mean you own the copyright in the photo or artwork on it. For those, see [ALI PHOTO RULES TBC] before posting.
 7. Submit. Staff aim to review within [REVIEW TIME TBC]. You'll get a notification when it's approved, or a message if we need anything.
 
-Want something removed or your credit changed? Flag the post or message @staff, and we'll take it down while we look into it. Full details: Rights and removals.
+Want your own post removed or your credit changed? Flag the post or message @staff and we'll do it. Think something here uses your rights without permission? Flag it or follow our Copyright & Takedown Policy (/t/19). We remove content when a notice looks valid. Full details: Rights and removals.
 Images are stored on [ALI HOST TBC].
 
 ## Review notes
 - v1: disclaimer matches the footer, and there are no asking prices.
 - v2: copyright line added (rule 2 and step 6), quoting rule, signed (not verified) and the title bans, a disclaimer and "can't authenticate" at the top of the guide, the removals line, [REVIEW TIME TBC] and the notification line, and the Photo Archive choice. The starting pointer now goes to the monthly thread instead of a tag.
 - v2 critical pass: rule 1 no longer names Wikipedia, which avoids the mixed message with idea 4. Wikipedia is still fine as a starting point, but contemporary sources are preferred.
+- v3: removals wording now matches the /t/19 policy.

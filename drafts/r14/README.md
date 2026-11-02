@@ -11,7 +11,7 @@ Sources: /workspace/supply-growth/Ali-Archive/builder-ideas.md, and Venue Growth
 | 3 | [3-donor-credit.md](3-donor-credit.md) | v2. Photo Archive only with the donor's yes. Credit-change route added | Approve the format |
 | 4 | [4-add-a-source.md](4-add-a-source.md) | v2. Counts reconciled. Tag `extra-sources-wanted`. The prompt is an invitation | **Bulk-add the Wikipedia source to the 19 live threads?** |
 | 5 | [5-contributor-welcome.md](5-contributor-welcome.md) | v2. Copyright, quoting, signed items, removals, review time and Photo Archive rules. Text only | Where to use it |
-| A | [A-rights-and-removals.md](A-rights-and-removals.md) | New. Legal page that points to /t/19 | Approve "hide while we check" (stricter than /t/19). legal@ address needs the domain live |
+| A | [A-rights-and-removals.md](A-rights-and-removals.md) | New. Legal page that points to /t/19 | Approve. Wording matches /t/19. legal@ address must work at launch (in launch-checklist.md) |
 | B | [B-describe-dont-photograph.md](B-describe-dont-photograph.md) | New. Text, back, label or link route. Counts for Archive Donor | Approve |
 | C | [C-monthly-source-a-fight.md](C-monthly-source-a-fight.md) | New. 3 threads a month, by hand, no prizes | Approve (depends on idea 4 step 1) |
 
