@@ -1,0 +1,36 @@
+== r16 live check (anonymous) ==
+23 AliArchive sources revisions: 404
+24 AliArchive sources revisions: 404
+25 AliArchive sources revisions: 404
+26 AliArchive sources revisions: 404
+27 AliArchive sources revisions: 404
+28 AliArchive sources revisions: 404
+29 AliArchive sources revisions: 404
+30 AliArchive sources revisions: 404
+31 AliArchive sources revisions: 404
+32 AliArchive sources revisions: 404
+33 AliArchive sources revisions: 404
+34 AliArchive sources revisions: 404
+35 AliArchive sources revisions: 404
+36 AliArchive sources revisions: 404
+37 AliArchive sources revisions: 404
+38 AliArchive sources revisions: 404
+39 AliArchive sources revisions: 404
+48 AliArchive sources revisions: 404
+49 AliArchive sources revisions: 404
+fight threads OK: 19 / 19
+tag page /tag/extra-sources-wanted: dict
+cat9: Memorabilia & memories | template chars 1275
+badges public: ['Sourced Contributor', 'Archive Donor', 'Fight Historian']
+109 visible False
+110 visible False
+111 visible False
+112 visible False
+113 visible False
+114 visible False
+x-robots-tag: noindex, nofollow
+must_approve_users true
+approve_unless_allowed_groups 1|2|11
+skip_review_media_groups 1|2|11
+allow_index_in_robots_txt false
+Backup: ali-archive-2026-11-03-001322-v2026-10-0-latest-1-20261020161054.tar.gz sha256 aa2525ef66fe8b007bbf6d0a5bb7082418bc3cb7a66dd80b9d2f60fdfc4898e0
