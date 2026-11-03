@@ -44,7 +44,7 @@ class AaHero extends Component {
         <h1><span>61 fights.</span><br />One fan archive.</h1>
         <p>Every fight, every round, every word. Fight stats, stories, quotes and photos of Muhammad Ali — built by fans, for fans.</p>
         <div class="aa-buttons">
-          <a class="aa-btn primary" href="/t/muhammad-alis-famous-fights/40">Famous Fights</a>
+          <a class="aa-btn primary" href="/t/the-big-fights-alis-most-famous-bouts/40">The Big Fights</a>
           <a class="aa-btn" href="/t/complete-professional-record-61-fights/22">Full Record (61)</a>
           <a class="aa-btn" href="/t/famous-muhammad-ali-quotes/42">Quotes</a>
           <a class="aa-btn" href="/c/memorabilia/photo-archive/13">Photo Archive</a>
@@ -62,7 +62,7 @@ class AaHero extends Component {
         <span>{{this.anniv.years}} years since Ali {{this.anniv.text}} on {{this.anniv.date}}</span>
         <span class="aa-anniv-go" aria-hidden="true">→</span>
       </a>
-      <h2 class="aa-section-title">Greatest Fights</h2>
+      <h2 class="aa-section-title">The Big Fights</h2>
       <div class="aa-cards">
         {{#each FIGHTS as |f|}}
           <a class="aa-card" href={{f.url}} data-year={{f.year}}>

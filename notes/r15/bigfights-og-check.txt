@@ -1,0 +1,26 @@
+== r15 Big Fights / OG check 2026-11-03 00:04 GMT ==
+-- homepage
+<title>Ali Archive
+<meta name="description" content="An unofficial, non-commercial Muhammad Ali fan forum, not affiliated with the Ali family, Muhammad Ali Enterprises or Authentic Brands Group: fight stats, stories, quizzes and more.">
+<meta property="og:site_name" content="Ali Archive" />
+<meta property="og:description" content="An unofficial, non-commercial Muhammad Ali fan forum, not affiliated with the Ali family, Muhammad Ali Enterprises or Authentic Brands Group: fight stats, stories, quizzes and more." />
+-- /t/the-greatest-fights-muhammad-alis-famous-fights/40
+301 -> https://2-28-226-249.sslip.io/t/the-big-fights-alis-most-famous-bouts/40
+-- /t/muhammad-alis-famous-fights/40
+301 -> https://2-28-226-249.sslip.io/t/the-big-fights-alis-most-famous-bouts/40
+-- /t/40
+301 -> https://2-28-226-249.sslip.io/t/the-big-fights-alis-most-famous-bouts/40
+-- /t/the-big-fights-alis-most-famous-bouts/40
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+<title>The Big Fights: Ali&#39;s most famous bouts - Fight Record &amp; Stats - Ali Archive
+<meta property="og:title" content="The Big Fights: Ali&#39;s most famous bouts" />
+-- anon edit history /posts/42/revisions/7.json
+403
+-- Googlebot homepage
+HTTP/2 200 
+x-robots-tag: noindex, nofollow
+title Ali Archive
+must_approve_users true
+allow_index_in_robots_txt false
+Backup: ali-archive-2026-11-03-000337-v2026-10-0-latest-1-20261020161054.tar.gz sha256 9e30f9587a0b4026d9242210d0a8dc7268edcd960ce0c053dfe7ae35d5438f16 (server = box)
