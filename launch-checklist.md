@@ -28,6 +28,8 @@ Preview: https://<server-ip-dashed>.sslip.io · Updated 25 Oct 2026 · Status: *
 - [ ] **Wepner result**: our record says TKO; Wikipedia's fight article says KO. Pick one.
 - [ ] Take a final backup and download it off-server before switching DNS.
 
+- [ ] **Quiz league: APPROVED for after launch** (Damon, 3 Nov 2026). Run month 1 by hand as a staff topic with a poll, with no prizes and no paid entry, as in notes/r13/quiz-league-proposal.md. Only consider a plugin if more than about 30 people take part.
+
 ## CDN decision
 - **Now:** a single Hetzner server with brotli and immutable caching. For a UK/EU audience at preview scale, LCP is already 0.3–0.5 s on desktop and about 1.0–1.2 s on simulated mobile, so a CDN would not change the scores much.
 - **Option A (recommended at launch):** put Cloudflare (free plan) in front of the domain as a proxy. You get edge caching of /assets and /uploads, DDoS protection and HTTP/3. You must set Cloudflare's "Rocket Loader" off and bypass the cache for /message-bus.
