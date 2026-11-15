@@ -262,14 +262,17 @@ Most HTML pages send `X-Robots-Tag: noindex, nofollow`. These did **not**, when 
 - `/tags`
 - a 404 URL
 
-`robots.txt` allows Googlebot to fetch `/` (and only blocks `/uploads/*` for Googlebot). So Googlebot can retrieve the user directory and the tags page on the preview host **without** a noindex header. This should be fixed before any indexing switch, and it is worth tightening now so the preview cannot leak those URLs into Google. No change was made in this pass.
+`robots.txt` allows Googlebot to fetch `/` (and only blocks `/uploads/*` for Googlebot). So Googlebot could retrieve the user directory and the tags page on the preview host **without** a noindex header.
 
-## Checklist (no changes made)
+**Fixed 15 Nov 2026 (Europe/London).** Discourse’s own `allow_index_in_robots_txt = false` already tags ordinary topic pages, but HTML requests that raise `RenderEmpty` (`check_xhr`) or `Discourse::NotFound` are rescued without that `after_action`, so the header was missing on `/u/` and 404s. `hide_user_profiles_from_public` would have changed public profile behaviour and would not have covered `/tags` or 404s, so it was left off. The fix is a minimal nginx `add_header X-Robots-Tag $aa_x_robots_tag always;` in `location @discourse`, driven by a map on `$status:$uri` for `/u/`, `/users/`, `/tag/`, `/tags/` and any 404. The map default is empty, so topic pages keep only Discourse’s own header and will not stay noindex at launch. Snippets live in `server/nginx/outlets/` and are installed from `server/app.yml.template` so they survive a rebuild. `robots.txt` was not changed (Googlebot can still crawl to see the tag). Verified with full GET requests and a normal browser user agent: `/t/40` (200, page loaded), `/u/AliArchive`, `/u/`, `/tags`, `/tag/does-not-exist-aa-audit` (no public tags, so this is a 404 tag URL) and a generic 404 all send `X-Robots-Tag: noindex, nofollow`.
 
-- [ ] 301 the preview host to `aliarchive.org` and confirm every canonical uses the real host, before lifting noindex.
-- [ ] Add noindex (header or meta) and/or robots.txt rules for `/u/`, `/tags`, 404 pages, `/print`, `/raw`, `/search`, paginated lists, and list/facet URLs.
-- [ ] Confirm Discourse’s default `robots.txt` once `allow_index_in_robots_txt` is true, and tighten it if needed.
-- [ ] Shrink `/sitemap_1.xml` to the staged set; submit that sitemap in Google Search Console after cut-over.
+## Checklist
+
+- [ ] **Wait for DNS cut-over:** 301 the preview host (`sslip.io`) to `aliarchive.org` and confirm every canonical uses the real host, before lifting noindex.
+- [x] Close the `X-Robots-Tag` gap on `/u/`, `/tags`, `/tag/` and 404 responses (done 15 Nov 2026). Leave this nginx map in place at launch.
+- [ ] **Wait for launch:** add noindex (header, meta or robots.txt) for `/print`, `/raw`, `/search`, paginated lists (`/latest?page=2`) and list/facet URLs. Print views and `/latest?page=2` currently canonicalise to themselves.
+- [ ] Confirm Discourse’s default `robots.txt` once `allow_index_in_robots_txt` is true, and tighten it if needed. Do not block Googlebot in `robots.txt` before it can see noindex tags.
+- [ ] **Wait for launch:** shrink `/sitemap_1.xml` to the staged set; submit that sitemap in Google Search Console after cut-over.
 - [ ] Redirect or noindex [/t/5](https://2-28-226-249.sslip.io/t/5) in favour of [/t/72](https://2-28-226-249.sslip.io/t/72).
 - [ ] Add a unique story write-up to the 19 templated fight threads, starting with /t/34, /t/35, /t/31, /t/25 and /t/26, then re-rate them.
 - [ ] Add crawlable intro text (or static summaries) to the JavaScript explorer, quizzes and games before they are indexed.
@@ -283,4 +286,4 @@ Most HTML pages send `X-Robots-Tag: noindex, nofollow`. These did **not**, when 
 - Staff-only tags (if any) are invisible in this pass; `/tags.json` returned an empty public list.
 - Category “new topic” templates were not inspected (that would need the composer or an admin view).
 - Print, raw, search and profile checks are a sample of URL types, not every topic’s print URL.
-- This audit did not log in, write, or change any Discourse or server setting.
+- The 14 Nov audit itself did not log in, write, or change any Discourse or server setting. The 15 Nov follow-up took a Discourse backup and added the nginx `X-Robots-Tag` snippets described above; `robots.txt` and all other site settings were left as they were.
