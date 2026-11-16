@@ -115,19 +115,25 @@ run:
   ## If you want to set the 'From' email address for your first registration, uncomment and change:
   ## After getting the first signup email, re-comment the line. It only needs to run once.
   #- exec: rails r "SiteSetting.notification_email='info@unconfigured.discourse.org'"
-  # X-Robots-Tag gap: /u/, /tags, /tag/ and 404s. Installed into nginx
-  # outlets so a launcher rebuild keeps the header. Safe to leave after
-  # launch (empty default; does not noindex ordinary topic pages).
+  # X-Robots-Tag: /u/, /tags, /tag/, 404s, /t/.../print, ?page=, /raw/ and .json.
+  # Installed into nginx outlets so a launcher rebuild keeps the header.
+  # Safe to leave after launch (empty default; does not noindex clean topic URLs).
   - file:
       path: /etc/nginx/conf.d/outlets/before-server/10-x-robots-map.conf
       contents: |
-        map "$status:$uri" $aa_x_robots_tag {
+        map "$status:$uri:$arg_page" $aa_x_robots_tag {
             default "";
             ~^404: "noindex, nofollow";
-            ~*^[0-9]+:/u(/|$) "noindex, nofollow";
-            ~*^[0-9]+:/users(/|$) "noindex, nofollow";
-            ~*^[0-9]+:/tag(/|$) "noindex, nofollow";
-            ~*^[0-9]+:/tags(/|$) "noindex, nofollow";
+            ~*^[0-9]+:/u(/|:|$) "noindex, nofollow";
+            ~*^[0-9]+:/users(/|:|$) "noindex, nofollow";
+            ~*^[0-9]+:/tag(/|:|$) "noindex, nofollow";
+            ~*^[0-9]+:/tags(/|:|$) "noindex, nofollow";
+            ~*^[0-9]+:/t/.+/print(/[0-9]+)?(:|$) "noindex, nofollow";
+            ~*^[0-9]+:/raw(/|:|$) "noindex, nofollow";
+            ~*^[0-9]+:/t/.+/raw(/|:|$) "noindex, nofollow";
+            ~*^[0-9]+:/posts/[0-9]+/raw "noindex, nofollow";
+            ~*^[0-9]+:.+\.json "noindex, nofollow";
+            ~:[0-9]+$ "noindex, nofollow";
         }
   - file:
       path: /etc/nginx/conf.d/outlets/discourse/10-x-robots-header.conf

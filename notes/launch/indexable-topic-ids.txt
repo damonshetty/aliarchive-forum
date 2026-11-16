@@ -1,0 +1,77 @@
+# Topic IDs that may appear in the launch sitemap and be indexable.
+# Approved set (16 Nov): the 54 wave-1 editorial-core topics plus the 7
+# legal pages, lifted only after Damon's review. Do not run the indexing
+# step until then.
+#
+# Lines are: id<TAB>set
+# set = editorial | legal | trust-recommended
+# t/115 (How we check our facts) was added after the 14 Nov audit and is
+# linked from the footer; include it unless Damon removes it.
+
+# legal (7)
+15	legal
+16	legal
+17	legal
+18	legal
+19	legal
+20	legal
+21	legal
+
+# editorial-core / wave-1 (54)
+22	editorial
+40	editorial
+41	editorial
+42	editorial
+44	editorial
+45	editorial
+46	editorial
+47	editorial
+51	editorial
+52	editorial
+53	editorial
+54	editorial
+55	editorial
+56	editorial
+57	editorial
+58	editorial
+59	editorial
+60	editorial
+61	editorial
+62	editorial
+63	editorial
+64	editorial
+65	editorial
+66	editorial
+67	editorial
+69	editorial
+70	editorial
+71	editorial
+72	editorial
+73	editorial
+74	editorial
+75	editorial
+76	editorial
+77	editorial
+78	editorial
+79	editorial
+80	editorial
+81	editorial
+87	editorial
+88	editorial
+89	editorial
+90	editorial
+91	editorial
+92	editorial
+93	editorial
+94	editorial
+95	editorial
+96	editorial
+97	editorial
+98	editorial
+105	editorial
+106	editorial
+107	editorial
+108	editorial
+
+# trust page, recommended (not in the 14 Nov 54+7 count)
+115	trust-recommended

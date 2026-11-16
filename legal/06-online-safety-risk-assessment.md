@@ -2,7 +2,7 @@
 
 > **Draft, not legal advice, review before launch.** Last updated: [DATE]
 
-**Service:** Ali Archive (aliarchive.org), a user-to-user discussion forum built on Discourse
+**Service:** Ali Archive (https://aliarchive.org), a user-to-user discussion forum built on Discourse
 **Provider:** [OPERATOR NAME], [CONTACT ADDRESS]
 **Named person accountable for online safety:** [NAME]
 **Assessment date:** [DATE] · **Next review:** [DATE + 12 months], or sooner if there is a significant change (for example adding chat, DMs for all users, or large growth)
