@@ -24,14 +24,26 @@ UA = "AliArchiveLaunchSitemap/1.0 (prep; not a crawler indexer)"
 
 
 def load_ids(path: Path):
+    """Return (topic_rows, extra_paths).
+
+    topic_rows: list of (int id, group)
+    extra_paths: list of (path, group), e.g. ("/", "homepage")
+    """
     rows = []
+    extras = []
     for line in path.read_text().splitlines():
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
-        tid, group = line.split()
-        rows.append((int(tid), group))
-    return rows
+        parts = line.split()
+        if len(parts) != 2:
+            raise ValueError("bad indexable line: %r" % line)
+        key, group = parts
+        if key.startswith("/"):
+            extras.append((key, group))
+        else:
+            rows.append((int(key), group))
+    return rows, extras
 
 
 def get_json(base: str, path: str):
@@ -68,7 +80,7 @@ def write_urlset(path: Path, host: str, metas: list[dict]):
     ]
     host = host.rstrip("/")
     for m in metas:
-        loc = f"{host}/t/{m['slug']}/{m['id']}"
+        loc = m.get("loc") or f"{host}/t/{m['slug']}/{m['id']}"
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
         if m.get("lastmod"):
@@ -177,7 +189,7 @@ def main():
     ap.add_argument("--offline", action="store_true", help="do not fetch slugs; use /t/<id> placeholders")
     args = ap.parse_args()
 
-    rows = load_ids(IDS_PATH)
+    rows, extras = load_ids(IDS_PATH)
     ids = [i for i, _ in rows]
     metas = []
     if args.offline:
@@ -200,6 +212,20 @@ def main():
                 print(" ", e, file=sys.stderr)
             sys.exit(1)
 
+    host = args.host.rstrip("/")
+    for path, group in extras:
+        loc = host + "/" if path == "/" else host + path
+        metas.append({
+            "id": None,
+            "slug": "",
+            "title": "Homepage" if path == "/" else path,
+            "lastmod": "",
+            "group": group,
+            "visible_ok": True,
+            "loc": loc,
+            "path": path,
+        })
+
     SITEMAP_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lastmod = max((m.get("lastmod") or "" for m in metas), default=now) or now
@@ -214,16 +240,17 @@ def main():
             "total": len(metas),
             "editorial": sum(1 for _, g in rows if g == "editorial"),
             "legal": sum(1 for _, g in rows if g == "legal"),
-            "trust-recommended": sum(1 for _, g in rows if g == "trust-recommended"),
+            "trust": sum(1 for _, g in rows if g == "trust"),
+            "homepage": sum(1 for _, g in extras if g == "homepage"),
         },
         "topics": [
             {
                 "id": m["id"],
                 "group": m.get("group"),
-                "slug": m["slug"],
+                "slug": m.get("slug"),
                 "title": m.get("title"),
                 "lastmod": m.get("lastmod"),
-                "loc": f"{args.host.rstrip('/')}/t/{m['slug']}/{m['id']}",
+                "loc": m.get("loc") or f"{args.host.rstrip('/')}/t/{m['slug']}/{m['id']}",
             }
             for m in metas
         ],
@@ -233,11 +260,13 @@ def main():
     write_sitemap_nginx(SITEMAP_NGINX)
     write_launch_header(HEADER_LAUNCH)
     print(f"wrote {len(metas)} URLs to {SITEMAP_DIR}/sitemap_1.xml")
+    if extras:
+        print("includes extra paths:", ", ".join("%s (%s)" % (path, group) for path, group in extras))
     print(f"wrote {MAP_PATH.relative_to(ROOT)}")
     print(f"counts: {manifest['counts']}")
-    rec = [m for m in metas if m.get("group") == "trust-recommended"]
+    rec = [m for m in metas if m.get("group") == "trust"]
     if rec:
-        print("includes trust-recommended:", ", ".join("/t/%s %s" % (m["id"], m.get("title") or "") for m in rec))
+        print("includes trust:", ", ".join("/t/%s %s" % (m["id"], m.get("title") or "") for m in rec))
 
 
 if __name__ == "__main__":

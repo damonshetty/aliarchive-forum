@@ -1,6 +1,6 @@
 import json,time,requests
 B="https://2-28-226-249.sslip.io"
-S=requests.Session();S.headers.update({"Api-Key":open("../.apikey").read().strip(),"Api-Username":"damon_admin"})
+S=requests.Session();S.headers.update({"Api-Key":open("../.apikey").read().strip(),"Api-Username":"aa_admin"})
 log=json.load(open("post_log.json"))
 U=lambda k:log[k]["url"]
 FOOT="\n\n---\n*Ali Archive is an unofficial fan site. It isn't affiliated with Muhammad Ali Enterprises or ABG.*"

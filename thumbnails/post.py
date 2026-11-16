@@ -8,8 +8,8 @@ def _get(*a,**k):
     return r
 requests.get=_get
 K=open('../.apikey').read().strip();B='https://2-28-226-249.sslip.io'
-def h(u='damon_admin'):return {'Api-Key':K,'Api-Username':u}
-A=h('damon_admin')
+def h(u='aa_admin'):return {'Api-Key':K,'Api-Username':u}
+A=h('aa_admin')
 CR={28:"Photo: Muhammad Ali, 1966 (Dutch National Archives / Anefo) — via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammad_Ali_1966.jpg). Cropped, [CC BY-SA 3.0 NL](https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en). Not taken at this fight; shows Ali in the same year.",
 29:"Photo: Ira Rosenberg, World Journal Tribune, 1967 (Library of Congress, NYWT&S collection) — via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg). Cropped. Public domain ([no known restrictions](https://www.loc.gov/rr/print/res/076_nyw.html)). Not taken at this fight; shows Ali in the same year.",
 35:"Photo: Bernard Gotfryd, c. 1975 (Library of Congress) — via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammad_Ali_1975_(cropped).jpg). Cropped. Public domain ([no known restrictions](https://www.loc.gov/pictures/collection/gtfy/)). Not taken at this fight; shows Ali in the same period."}

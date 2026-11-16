@@ -18,8 +18,8 @@ The ID list lives in `notes/launch/indexable-topic-ids.txt`.
 |---|---|---|
 | editorial-core (wave-1) | 54 | Pre-launch audit, 14 Nov 2026 |
 | legal | 7 | `/t/15`–`/t/21` |
-| trust-recommended | 1 | `/t/115` How we check our facts (added 15 Nov, linked from the footer; not in the original 54+7). Included by default; remove the line from the ID file if Damon says no. |
-| homepage `/` | n/a | Left indexable by the launch nginx map so the site has an entry URL. Not listed in the sitemap. Say if this should also stay noindex. |
+| trust (`/t/115`) | 1 | How we check our facts. Approved for the first wave on 16 Nov. |
+| homepage `/` | 1 | Approved for the first wave on 16 Nov. In the launch nginx allow-list and in the trimmed sitemap. |
 | everything else | — | Stays `noindex, nofollow` (`/latest`, `/top`, `/c/…`, `/u/`, `/tags`, `/t/.../print`, `?page=`, `/raw/`, `.json`, 404s, and every topic not in the list). |
 
 Rebuild the artefacts after any edit to the ID file:
@@ -31,7 +31,7 @@ python3 tools/build_launch_sitemap.py
 That writes (and is safe to re-run now; it only writes to the repo):
 
 - `server/sitemap/sitemap.xml` and `sitemap_1.xml` — canonical host
-  `https://aliarchive.org`, 62 topic URLs
+  `https://aliarchive.org`, 62 topic URLs plus the homepage
 - `server/sitemap/manifest.json` — ids, slugs, titles, lastmod
 - `server/nginx/outlets/before-server/11-x-robots-launch-map.conf`
 - `server/nginx/outlets/server/10-launch-sitemap.conf`
@@ -50,7 +50,7 @@ At launch we therefore:
 1. Keep the always-on nginx map (print, `?page=`, `/raw/`, `.json`,
    `/u/`, `/tags`, `/tag/`, 404s).
 2. Install the launch map, which leaves only the listed topic URLs
-   (and the homepage) without a noindex tag, and noindexes the rest.
+   and the homepage without a noindex tag, and noindexes the rest.
 3. Serve our trimmed files at `/sitemap.xml`, `/sitemap_1.xml` and
    `/sitemap_recent.xml` so crawlers never see the full Discourse
    sitemap.
@@ -103,7 +103,7 @@ site is noindex.
 - An off-wave topic (for example a quiz that was Improve-first),
   `/latest`, `/t/40/print`, `/latest?page=2`, `/u/AliArchive`,
   `/tags`, and a 404: `X-Robots-Tag: noindex, nofollow`.
-- `/sitemap_1.xml` contains only the IDs in
-  `indexable-topic-ids.txt` (62 URLs with `/t/115` included; 61 if
-  it is removed).
+- `/sitemap_1.xml` contains only the IDs and paths in
+  `indexable-topic-ids.txt` (62 topic URLs including `/t/115`, plus
+  the homepage).
 - `/sitemap.xml` points at `/sitemap_1.xml` on `https://aliarchive.org`.

@@ -16,7 +16,7 @@ must stay out of the repository: `.apikey`, `ssh/id_ed25519`,
 
 - Admin UI description: `content-import`
 - Discourse id: `1`
-- User: `damon_admin` (user id 1)
+- User: `aa_admin` (user id 1; renamed from `damon_admin` on 16 Nov 2026, same account and API key)
 - Scopes: none attached. This is an unrestricted key (all admin API
   actions). This Discourse version (2026.10.0) has no granular scope
   for theme export/import, which is why the key was left global during
@@ -64,7 +64,7 @@ must stay out of the repository: `.apikey`, `ssh/id_ed25519`,
 
 ### 5. Discourse account passwords (not API keys, rotate at launch)
 
-- `damon_admin` — admin account (gitignored `admin-credentials.txt`)
+- `aa_admin` — admin account, formerly `damon_admin` (gitignored `admin-credentials.txt`)
 - `AliArchive` — staff account, user id 2, public author of first
   posts (gitignored `aliarchive-account-credentials.txt`)
 
@@ -93,12 +93,12 @@ has succeeded. Nothing below is done until launch day.
 | Secret | Keep? | Launch scope |
 |---|---|---|
 | Discourse `content-import` (id 1) | No — replace, then revoke | Split into the two keys below |
-| New Discourse key `aa-content` | Yes, this is the one tooling keeps | User `damon_admin`. Granular scopes only: `topics` (read, write, update), `posts` (edit, list), `revisions` (read, modify), `uploads` (create), `categories` (list, show), `search` (show, query). That covers posting, edits and hiding revisions. Optional IP allow-list only if the box gets a stable egress address. |
+| New Discourse key `aa-content` | Yes, this is the one tooling keeps | User `aa_admin`. Granular scopes only: `topics` (read, write, update), `posts` (edit, list), `revisions` (read, modify), `uploads` (create), `categories` (list, show), `search` (show, query). That covers posting, edits and hiding revisions. Optional IP allow-list only if the box gets a stable egress address. |
 | New Discourse key `aa-theme` | Yes, theme deploys only | Unrestricted (no `themes` scope exists in this Discourse version). Store separately from `aa-content` (for example gitignored `.apikey-theme`). Use only in `deploy_theme.sh`. Recreate immediately if it leaks. |
 | SSH `aliarchive-box` | Yes, for box tooling | Keep this comment and a current private key only on the box. Add a **new, separate** personal key for Damon. Because `for-damon/` currently holds a copy of the box key, rotate `aliarchive-box` once Damon's personal key is installed and a new box key is tested. |
 | `GITHUB_TOKEN` | Replace the classic PAT | Fine-grained token limited to `damonshetty/aliarchive-forum`, permissions: Contents (read/write) and Metadata (read). Do not store it in git. The repo stays private. |
 | Hetzner Cloud token | Replace | New token on the Ali Archive project only, Read & Write (snapshots need write). Do not grant it on other Hetzner projects. |
-| `damon_admin` / `AliArchive` passwords | Keep the accounts, change the passwords | After the site is stable on aliarchive.org. Update the gitignored credential files only. |
+| `aa_admin` / `AliArchive` passwords | Keep the accounts, change the passwords | After the site is stable on aliarchive.org. Update the gitignored credential files only. |
 | SMTP password | Set once, when Brevo is ready | Brevo SMTP credentials in `app.yml` only, then a rebuild. |
 
 ## Launch-day steps (in this order)
@@ -108,7 +108,7 @@ Do not start revocation at step 1. Create and test first.
 1. Take the launch snapshot and Discourse backup described in
    `runbook.md`, and confirm they are copied off the server.
 2. **Discourse `aa-content`:** in Admin → API, create the key with the
-   scopes in the table above, as `damon_admin`. Put the new value in
+   scopes in the table above, as `aa_admin`. Put the new value in
    `.apikey` (and only there). Run a harmless read (for example GET
    `/latest.json`) and one cheap write against a staff test post, then
    hide that revision, to prove edits and revision-hiding still work.
@@ -139,7 +139,7 @@ Do not start revocation at step 1. Create and test first.
    equivalent in the console), then revoke the old token in the
    Hetzner Cloud console.
 8. **Passwords:** after the site has been up on aliarchive.org and
-   mail works, change the `damon_admin` and `AliArchive` passwords
+   mail works, change the `aa_admin` and `AliArchive` passwords
    in the Discourse UI and update the gitignored credential files.
 9. When Brevo is configured, set `DISCOURSE_SMTP_PASSWORD` in
    `app.yml` (quoted if it contains `#`), rebuild, send a test mail,

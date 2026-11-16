@@ -1,12 +1,13 @@
 {
   "host": "https://aliarchive.org",
-  "generated_at": "2026-11-16T12:43:30Z",
+  "generated_at": "2026-11-16T13:03:15Z",
   "source_base": "https://2-28-226-249.sslip.io",
   "counts": {
-    "total": 62,
+    "total": 63,
     "editorial": 54,
     "legal": 7,
-    "trust-recommended": 1
+    "trust": 1,
+    "homepage": 1
   },
   "topics": [
     {
@@ -499,11 +500,19 @@
     },
     {
       "id": 115,
-      "group": "trust-recommended",
+      "group": "trust",
       "slug": "how-we-check-our-facts",
       "title": "How we check our facts",
       "lastmod": "2026-11-15T01:25:33.757Z",
       "loc": "https://aliarchive.org/t/how-we-check-our-facts/115"
+    },
+    {
+      "id": null,
+      "group": "homepage",
+      "slug": "",
+      "title": "Homepage",
+      "lastmod": "",
+      "loc": "https://aliarchive.org/"
     }
   ]
 }

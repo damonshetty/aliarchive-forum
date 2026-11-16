@@ -1,12 +1,17 @@
-# Topic IDs that may appear in the launch sitemap and be indexable.
-# Approved set (16 Nov): the 54 wave-1 editorial-core topics plus the 7
-# legal pages, lifted only after Damon's review. Do not run the indexing
-# step until then.
+# URLs that may appear in the launch sitemap and be indexable.
+# Approved set (16 Nov): the 54 wave-1 editorial-core topics, the 7
+# legal pages, /t/115 (How we check our facts), and the homepage.
+# Lifted only after Damon's review of the live result. Do not run the
+# indexing step until then.
 #
-# Lines are: id<TAB>set
-# set = editorial | legal | trust-recommended
-# t/115 (How we check our facts) was added after the 14 Nov audit and is
-# linked from the footer; include it unless Damon removes it.
+# Topic lines are: id<TAB>set
+# set = editorial | legal | trust
+# The homepage is a path line: /<TAB>homepage
+#
+# /t/115 and the homepage were confirmed for the first wave on 16 Nov.
+
+# homepage (approved 16 Nov)
+/	homepage
 
 # legal (7)
 15	legal
@@ -73,5 +78,5 @@
 107	editorial
 108	editorial
 
-# trust page, recommended (not in the 14 Nov 54+7 count)
-115	trust-recommended
+# trust page (approved 16 Nov)
+115	trust
