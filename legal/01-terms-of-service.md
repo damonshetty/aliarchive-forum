@@ -2,7 +2,7 @@
 
 > **Draft, not legal advice, review before launch.** Last updated: [DATE]
 
-These terms apply when you use Ali Archive (aliarchive.org, "the Forum"). The Forum is run by [OPERATOR NAME] ("we", "us"), of [CONTACT ADDRESS], contact legal@aliarchive.org. We are an individual or partnership, not a company. By creating an account or posting, you agree to these terms.
+These terms apply when you use Ali Archive (https://aliarchive.org, "the Forum"). The Forum is run by [OPERATOR NAME] ("we", "us"), of [CONTACT ADDRESS], contact legal@aliarchive.org. We are an individual or partnership, not a company. By creating an account or posting, you agree to these terms.
 
 ## 1. Eligibility
 You must be **13 or older** to use the Forum. If you are under 18, please make sure a parent or guardian is happy for you to take part. We will close any account we believe belongs to someone under 13.

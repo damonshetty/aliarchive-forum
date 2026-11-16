@@ -45,7 +45,7 @@ You have the right to access, correct, erase, restrict or object to the use of y
 The Forum is for people aged 13 and over. We aim to follow the ICO Children's Code where it applies.
 
 ## Complaints
-Please contact us first. You also have the right to complain to the Information Commissioner's Office: ico.org.uk/make-a-complaint, 0303 123 1113.
+Please contact us first. You also have the right to complain to the Information Commissioner's Office: https://ico.org.uk/make-a-complaint, 0303 123 1113.
 
 ## Changes
 We will post any updates here.
