@@ -1,7 +1,7 @@
 import json,os,time,requests,sys
 sys.path.insert(0,'.');from people import P,PHOTO
 K=open('../../.apikey').read().strip();B='https://<server-ip-dashed>.sslip.io'
-S=requests.Session();S.headers.update({'Api-Key':K,'Api-Username':'damon_admin'})
+S=requests.Session();S.headers.update({'Api-Key':K,'Api-Username':'aa_admin'})
 def req(m,p,**k):
     for i in range(8):
         r=S.request(m,B+p,**k)

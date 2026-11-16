@@ -22,10 +22,9 @@ Damon still needs to have, or decide:
   can forward to (name the destination address).
 - Operator name and contact address for the legal pages (they still
   use placeholders).
-- Whether `/t/115` (How we check our facts) joins the first indexable
-  wave (recommended: yes; it is in the ID list today).
-- Whether the homepage `/` may be indexable (recommended: yes; it is
-  in the launch nginx allow-list but not in the sitemap).
+- `/t/115` (How we check our facts) and the homepage `/` are in the
+  first indexable wave (approved 16 Nov). Both are in
+  `notes/launch/indexable-topic-ids.txt` and the launch sitemap.
 - Photo rules draft, chat on/off, Google/Apple sign-in later, and
   Cloudflare later — not required for this cutover.
 
@@ -241,8 +240,8 @@ a later rebuild does not drop them.
 Checks (full GET, normal browser user agent), against
 `https://aliarchive.org`:
 
-- `/t/40` and `/t/19` (and a legal page, and `/t/115` if it is in
-  the list): **no** `X-Robots-Tag: noindex`.
+- `/`, `/t/115`, `/t/40` and `/t/19` (and a legal page): **no**
+  `X-Robots-Tag: noindex`.
 - An off-wave topic, `/latest`, `/t/40/print`, `/latest?page=2`,
   `/u/AliArchive`, `/tags`, a 404, `/raw/40`, `/t/40.json`:
   `X-Robots-Tag: noindex, nofollow`.

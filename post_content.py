@@ -1,7 +1,7 @@
 import csv,re,time,json,os,io,requests
 from PIL import Image
 B="https://<server-ip-dashed>.sslip.io"
-S=requests.Session();S.headers.update({"Api-Key":open("../.apikey").read().strip(),"Api-Username":"damon_admin"})
+S=requests.Session();S.headers.update({"Api-Key":open("../.apikey").read().strip(),"Api-Username":"aa_admin"})
 log=json.load(open("post_log.json")) if os.path.exists("post_log.json") else {}
 def save(): json.dump(log,open("post_log.json","w"),indent=1)
 def req(m,p,**k):
