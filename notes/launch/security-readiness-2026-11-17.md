@@ -71,3 +71,78 @@ If the Discourse security upgrade and the kernel reboot have not been done befor
 
 - HTTP requests to `http://2-28-226-249.sslip.io/` from this box can be hijacked by local DNS to `198.18.0.1` (a Pingora 500). All HTTP and HTTPS evidence above was collected with `--resolve` to `2.28.226.249`, or by connecting to that address directly. The server itself returns a 301 from HTTP to HTTPS.
 - No API keys, tokens, passwords or private keys are included in this file. Temporary restore files and the throwaway Postgres container were removed after the test.
+
+## Update applied 17 November 2026
+
+Damon approved only fix 1: a fresh Discourse backup, one Hetzner snapshot, a Discourse upgrade to a release that includes the 10 November 2026 security fixes, and a reboot. Nothing else from the audit was changed (no Hetzner backup add-on, no two-factor enforcement, no DNS, no other settings). Times below are GMT (Europe/London, UTC+0).
+
+### Baseline (before the work)
+
+Recorded at 16:03–16:04 GMT.
+
+- Discourse: `2026.10.0-latest.1` (git `eafa0d122`, described as `v2026.10.0-latest.1-14-geafa0d122`)
+- Kernel: `6.8.0-138-generic`, `/var/run/reboot-required` present
+- Counts: topics 115 (all with `deleted_at` null), posts 130 (all with `deleted_at` null), users 4, categories 13. Users and categories have no `deleted_at` column, so those are total rows.
+- `X-Robots-Tag: noindex, nofollow` was present on `/`, `/t/115` (301), `/t/how-we-check-our-facts/115`, `/t/…/115/print`, `/u/`, `/u/aa_admin`, `/tags`, `/search`, `/latest?page=2`, `/robots.txt` and the 404 path `/this-path-should-404-aa-audit-2026-11-17`.
+- `app.yml` SHA-256 `243eb70f541d7428757b866ad875ba1318009d6b45a36147192804734534b7e3` (noindex hooks present; this file is gitignored and was not changed).
+
+### Discourse backup
+
+- Taken on the server with `discourse backup` (uploads included) at 16:04:23–16:04:26 GMT. Result: `[SUCCESS]`.
+- Filename: `ali-archive-2026-11-17-160423-v2026-10-0-latest-1-20261020161054.tar.gz`
+- Size: 39,595,347 bytes (about 38 MB)
+- SHA-256: `17f795290095d67fa72faa009a60f21afe9b817e33cf33b277410a3f9cd7b7f0`
+- Downloaded to `/workspace/aliarchive/backups/`. `gzip -t` passed. The archive contains `dump.sql.gz` and 160 upload objects (161 entries).
+- Discourse keeps a maximum of 5 local backups, so the 10 November file was rotated off the server when this one was created. Copies of later backups, including this one, remain on the box and on the PC.
+- PC copy: split into five 8 MB parts, copied with CopyFromBox to `C:\Users\damon\Documents\Ali-Archive\backups\`, joined in PowerShell, SHA-256 and size matched, then the parts were deleted on the PC and on the box. Verified.
+
+### Hetzner snapshot
+
+- One live snapshot, description `pre-security-update-2026-11-17`.
+- Image id: `457502552`
+- Created 16:05:36 GMT, status `available` shortly afterwards.
+- Stored size: about 4.47 GB (`image_size` 4.472017786132812); disk size 40 GB.
+- After creation: still exactly one snapshot, and the backup add-on is still off (`backup_window` remains null). Delete/rebuild protection was not changed.
+
+### Discourse upgrade
+
+- `/var/discourse` was fast-forwarded `0f4628c` → `c89cce3` (`c89cce3546b724878d7ab158bbd9478cf0a7b507`, 17 Nov 2026 09:43 GMT, default base image `discourse/base:2.0.20261117-0016`).
+- `app.yml` hash was unchanged after `git pull` and after the rebuild. The nginx noindex hooks were written into the new image during the rebuild.
+- `./launcher rebuild app` ran 16:06:32–16:10:47 GMT and exited 0. The old container kept serving until it was removed at 16:10:47 GMT; the new container started then. The preview returned HTTP 503 at 16:11:10 and HTTP 200 at 16:11:16.
+- The only rebuild warning was the usual MaxMind notice (no MaxMind account is configured). That is not a rebuild failure.
+
+### Reboot
+
+- `sudo reboot` was issued at 16:11:29 GMT.
+- SSH was back at 16:11:52 GMT. The Discourse container had already auto-started (`restart=always`; started 16:11:49 GMT).
+- The preview returned 502/503 until HTTP 200 at 16:12:18 GMT.
+- New kernel: `6.8.0-149-generic` (`#149-Ubuntu`, 23 Oct 2026). `/var/run/reboot-required` is gone.
+
+### Verification against the baseline
+
+| Check | Result |
+|-------|--------|
+| Site loads at `https://2-28-226-249.sslip.io` | Yes. HTTP still 301s to HTTPS. |
+| New Discourse version | `2026.11.0-latest.1` (git `452a0dade`, described as `v2026.11.0-latest.1-222-g452a0dade`, 17 Nov 2026 15:41 GMT). This history contains the `v2026.11.0-latest.1` tag from 10 Nov 2026, which is the patched release for GHSA-6xwm-rw64-6mhg, GHSA-rj3x-4hxh-9859 and GHSA-5549-q35w-w4m6 (also patched in `v2026.10.1`). |
+| Counts | Unchanged: 115 topics, 130 posts, 4 users, 13 categories. |
+| Noindex | `X-Robots-Tag: noindex, nofollow` still present on every baseline URL, including `/search` and the 404. |
+| `must_approve_users` | Still true. `enforce_second_factor` is still `no`. `allow_index_in_robots_txt` is still false. Chat is still on. SMTP is still off. |
+| Admin API | Works as `aa_admin` (site settings and user id 1 both returned HTTP 200). |
+| Firewall / ufw | Unchanged: Hetzner `aliarchive-fw` (22/80/443), ufw the same, public listeners still 22/80/443 only. |
+| Backup add-on | Still off. |
+
+### Downtime
+
+Two short windows, both on 17 Nov 2026:
+
+1. Container swap at the end of the rebuild: about 16:10:47–16:11:16 GMT (29 seconds).
+2. Reboot: about 16:11:29–16:12:18 GMT (49 seconds).
+
+Total time the site was offline: about 1 minute 18 seconds. The rebuild itself ran for about 4 minutes, but the old container kept serving until the swap.
+
+### Problems and leftovers
+
+- None that blocked the update. The MaxMind warning during the rebuild is expected without a MaxMind licence and was not treated as a failure.
+- The 10 November Discourse backup was rotated off the server by the keep-5 policy when the new backup was created; the new backup is on the box and on the PC.
+- No one-time scripts were left on the server. Split parts were deleted after the PC hash check.
+- Fixes 2–12 from the audit were not applied, as agreed.
