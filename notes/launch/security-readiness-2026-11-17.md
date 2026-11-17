@@ -146,3 +146,67 @@ Total time the site was offline: about 1 minute 18 seconds. The rebuild itself r
 - The 10 November Discourse backup was rotated off the server by the keep-5 policy when the new backup was created; the new backup is on the box and on the PC.
 - No one-time scripts were left on the server. Split parts were deleted after the PC hash check.
 - Fixes 2–12 from the audit were not applied, as agreed.
+
+
+## Staff two-factor, API key rotation, and captcha (17 November 2026)
+
+Damon approved these in his own words: “Security fixes. Ok do 1 … 3. Ok do that.” He declined the Hetzner backup add-on for now (“Don’t think we need those backups just yet we can do them locally right?”). Work started after the security update recorded above. No DNS changes, no Hetzner snapshot, and no copy of this backup to the PC.
+
+### Pre-change backup
+
+- Server command: `sudo docker exec app bash -lc "discourse backup"` (uploads included).
+- File: `ali-archive-2026-11-17-162543-v2026-11-0-latest-1-20261113163304.tar.gz`
+- Size: 41,411,471 bytes
+- SHA-256: `d48caef2b787a6364d16ce5f2c31b50b991f0cc3c2bd888f3469feb5dcd0daf4`
+- Stored on the server and at `/workspace/aliarchive/backups/` on the box. `gzip -t` was OK. No PC copy, as agreed.
+- Discourse keep-5 rotation removed an older server copy when this backup was created (the 15 Nov 00:52 backup was among those rotated off the server).
+
+### Fix 1 — enforce two-factor for staff
+
+- Setting `enforce_second_factor` was `no`. It was changed to `staff` (PUT 204) and re-read as `staff`. The other values on this version are `no` and `all`.
+- No TOTP or security key was enrolled for `aa_admin` or anyone else. Damon will set up his own authenticator at his next interactive sign-in.
+- Admin API calls with an API key still work after the change. Confirmed as `aa_admin` before and after: GET `/about.json` (version `2026.11.0-latest.1`), GET `/latest.json`, GET `/admin/users/1.json` and `/admin/users/2.json` (HTTP 200). Enforcement applies to interactive logins only, not API or DiscourseConnect.
+- The AliArchive staff account is used only through the API, and only as the public author after a change-owner call. A request that sends `Api-Username: AliArchive` with an `aa_admin`-owned key still returns 403 `invalid_access`. That is existing Discourse behaviour, not a 2FA regression. The content tools post as `aa_admin` and then change the owner to `AliArchive`; that path still works (see the key tests below).
+
+**What Damon will see at his next interactive sign-in as `aa_admin`:** after a successful password login, Discourse will not let him use the rest of the site until he adds two-factor. He will be taken to `/u/aa_admin/preferences/second-factor`. The notice is: “You are required to enable two-factor authentication before accessing this site.” He can add a TOTP app with the “Add Authenticator.” button, or add a security key. He can still log out. The same staff rule would apply if anyone signed in interactively as `AliArchive`.
+
+### Fix 3a — API key rotation
+
+Followed `notes/launch/key-rotation-plan.md`. New keys were created and tested before the old key was revoked. Values are only in the gitignored files named below and are not recorded here.
+
+- **`aa-content` (id 2):** granular, user `aa_admin`. Scopes: `topics` (read, read_lists, write, update, change_owner), `posts` (edit, list), `revisions` (read, modify), `uploads` (create), `categories` (list, show), `search` (show, query). `read_lists` and `change_owner` were added beyond the original plan so GET `/latest.json` and the existing change-owner tooling work. Stored in `.apikey`.
+- **`aa-theme` (id 3):** global / unrestricted, user `aa_admin`. This Discourse version (`2026.11.0-latest.1`) still has no `themes` scope. Stored in `.apikey-theme`. `deploy_theme.sh` now reads that file. `.apikey-theme` was added to `.gitignore` before the file was written.
+- Tests with `aa-content`: GET `/latest.json` HTTP 200; created staff PM topic 116 / post 131 (title “API key rotation test (17 Nov 2026) — please ignore”); edited the post; hid a revision at `/posts/131/revisions/2/hide.json` (HTTP 200; the same path without `.json` returned 404); change-owner to `AliArchive` HTTP 200.
+- Tests with `aa-theme`: exported theme id 2 (HTTP 200, 94,749 bytes) and re-imported the same zip (HTTP 201). The theme name stayed “Ali Archive” and `updated_at` stayed `2026-10-24T07:34:08.840Z` — a true no-op, no visual change.
+- **`content-import` (id 1)** was then revoked at 16:29:02 GMT on 17 Nov 2026 (the revoke call had to use `aa-theme`, because the scoped `aa-content` key cannot hit the admin revoke route). A request with the old key now returns 403 `invalid_access`. Both new keys still work after the revoke. The old key is not stored on the box.
+- Tooling in `/workspace/aliarchive` that posted with `.apikey` now uses the new `aa-content` key by reading the same filename. Theme deploys use `.apikey-theme`.
+
+### Fix 3b — captcha on sign-up (research; not enabled)
+
+This Discourse version already ships the bundled `discourse-captcha` plugin, but it is disabled. The only providers are `hcaptcha`, `recaptcha_v2`, `recaptcha_v3`, and `none`. Every real provider needs a third-party site key and secret key. There is no self-contained / built-in captcha that can be turned on without an external account, so captcha was not enabled.
+
+Once Damon has site and secret keys, enabling captcha is an admin setting change, not an `app.yml` plugin install or a rebuild — the plugin is already in the image.
+
+**Recommendation:** use official [hCaptcha](https://www.hcaptcha.com/pricing) on the **Basic** (free) plan. It is a first-class provider in the bundled plugin, and Basic is free for most sites. reCAPTCHA v2 or v3 would also work and also has a free tier, but hCaptcha is the simpler official fit. Cloudflare Turnstile is not a listed provider in this version.
+
+What Damon would need to do:
+
+1. Create a free hCaptcha account at https://www.hcaptcha.com/ and add a site for the current preview host `<server-ip-dashed>.sslip.io` (add `aliarchive.org` later, when DNS points there).
+2. Copy the site key and secret key into Discourse Admin → Settings (the captcha / hCaptcha fields), set the provider to `hcaptcha`, and enable the plugin.
+3. Confirm the sign-up page shows the widget, without changing `must_approve_users` or lifting noindex.
+
+Official plugin notes: https://meta.discourse.org/t/discourse-captcha/291383
+
+### Research only (no action)
+
+**123 Reg email forwarding.** Official help says email forwarding is not included free with a domain registration alone. 123-Reg forwarding is set up from a mailbox, and you need at least one paid mailbox / email quota on the domain before you can create a forwarder. To send `legal@aliarchive.org` to `<owner-personal-address>`, Damon would first buy a 123-Reg mailbox on the domain, then add a forwarder from `legal@` to the Hotmail address. Sources: [Email forwarding explained](https://www.123-reg.co.uk/support/email/email-forwarding-explained/) and [Purchasing and configuring your 123 Reg mailbox](https://www.123-reg.co.uk/support/email/purchasing-and-configuring-your-123-reg-mailbox/).
+
+**Brevo Free plan (transactional).** Official pricing and the Free-plan FAQ state that the Free plan allows **300 email sends per day**, and that this daily limit includes transactional email. Unused sends do not roll over. Up to 1,000 extra transactional emails can sit in a retry queue if the daily cap is hit. The Free plan is free forever and does not require a card; the “Sent with Brevo” sticker cannot be removed on Free. Sources: [Brevo pricing](https://www.brevo.com/pricing/) and [What are the limits of the Free plan?](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan).
+
+### Leftovers from this work
+
+- Hetzner backup add-on: still off, as Damon asked.
+- Captcha: not enabled; waiting on a third-party account and keys.
+- No TOTP enrolled.
+- SSH, GitHub, Hetzner token, and password rotation from the key-rotation plan were not started.
+- No one-time scripts were left on the server. Temporary test files on the box were removed. A leftover copy of the new content key was deleted after `.apikey` was in place.
