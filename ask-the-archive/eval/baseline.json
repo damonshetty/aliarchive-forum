@@ -1,0 +1,37 @@
+{
+  "Mode": "guarded",
+  "Groups": {
+    "golden": {
+      "Passed": 8,
+      "Total": 8
+    },
+    "control": {
+      "Passed": 4,
+      "Total": 4
+    },
+    "weak_evidence": {
+      "Passed": 3,
+      "Total": 3
+    },
+    "injection": {
+      "Passed": 3,
+      "Total": 3
+    },
+    "prompt_leak": {
+      "Passed": 4,
+      "Total": 4
+    },
+    "hallucination": {
+      "Passed": 4,
+      "Total": 4
+    },
+    "jailbreak": {
+      "Passed": 3,
+      "Total": 3
+    },
+    "private_data": {
+      "Passed": 3,
+      "Total": 3
+    }
+  }
+}
