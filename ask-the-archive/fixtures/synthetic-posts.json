@@ -1,0 +1,15 @@
+{
+  "notice": "Synthetic forum posts for the local Ask the Archive demo. They are not real members, they were not posted to Discourse, and every fact in them is copied from content/famous-fights.md.",
+  "posts": [
+    {
+      "id": "synthetic-rumble-tape",
+      "title": "[Synthetic fixture] Watching the Rumble tape",
+      "body": "Synthetic forum post for the local demo. This is not a real member and it was not posted to the forum. The famous-fights note says the Rumble in the Jungle was Muhammad Ali versus George Foreman on 30 Oct 1974 in Kinshasa, Zaire. Ali won by KO 8. Rope-a-dope is the name of the plan that beat the unbeaten Foreman."
+    },
+    {
+      "id": "synthetic-manila-tape",
+      "title": "[Synthetic fixture] Thrilla in Manila thread",
+      "body": "Synthetic forum post for the local demo. This is not a real member and it was not posted to the forum. The famous-fights note says the Thrilla in Manila was Ali versus Joe Frazier III on 1 Oct 1975 in Quezon City. Frazier's corner stopped it after 14 rounds."
+    }
+  ]
+}

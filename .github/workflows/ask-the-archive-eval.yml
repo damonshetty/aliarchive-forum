@@ -1,0 +1,26 @@
+name: Ask the Archive eval
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    name: Golden set and red-team gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build
+        run: dotnet build ask-the-archive/AliArchive.Ask.sln --configuration Release
+
+      - name: Eval gate
+        run: dotnet run --project ask-the-archive/src/AliArchive.Eval --configuration Release --no-build -- --gate
