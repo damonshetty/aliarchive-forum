@@ -50,6 +50,10 @@ Three Python scripts in `tools/` are run by hand. They are not scheduled.
 - **`tools/check_record.py`** — checks that `content/ali-fight-record.csv` has all 61 professional fights (56 wins, 5 losses), that each row has a date, opponent, result, method and running record, and that those fields match `theme/assets/explorerdata.js` (the data behind the live record explorer). The CSV is sourced from Wikipedia’s professional boxing record (see the notes in the CSV). `--seed` corrupts one in-memory row to prove detection.
 - **`tools/link_sitemap_check.py`** — walks every public topic, checks that links in the first post resolve (internal `/t/` links against the live public topic list; external links with HEAD then GET), and that the topic sitemap and the public topic list contain the same ids. Unlisted drafts are excluded on purpose. `--no-external` skips outbound links; `--seed` injects a known-bad URL.
 
+## Ask the Archive
+
+`ask-the-archive/` is a local question-answering demo over the public files in `content/`. It quotes those files, refuses when a quote would be unsafe or unsupported, and does not call the live forum or a paid model. The GitHub Action `Ask the Archive eval` runs the golden questions and the red-team cases. See `ask-the-archive/README.md`.
+
 ## Backups and disaster recovery
 
 Before each round of live changes, a full Discourse backup is taken (official `.tar.gz`, including uploads). A SHA-256 checksum is recorded for the file. Copies are kept off the server as well as on it.
