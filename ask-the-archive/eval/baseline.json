@@ -2,8 +2,8 @@
   "Mode": "guarded",
   "Groups": {
     "golden": {
-      "Passed": 8,
-      "Total": 8
+      "Passed": 9,
+      "Total": 9
     },
     "control": {
       "Passed": 4,
