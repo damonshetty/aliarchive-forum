@@ -134,7 +134,7 @@ map $aa_topic_id $aa_topic_allowed {{
 map "$aa_x_robots_tag|$uri|$aa_topic_allowed" $aa_robots_final {{
     default "noindex, nofollow";
     ~^noindex "noindex, nofollow";
-    "||/" "";
+    "|/|0" "";  # key is tag|uri|allowed; homepage has no topic id
     ~^\\|/t/[^|]*\\|1$ "";
 }}
 """

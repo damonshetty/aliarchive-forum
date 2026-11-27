@@ -50,7 +50,7 @@ ssh_cmd() {
   ssh -i "$SSH_KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new "$SSH_HOST" "$@"
 }
 
-LIVE_HOST="$(ssh_cmd "sudo awk -F: '/^[[:space:]]*DISCOURSE_HOSTNAME:/ {gsub(/[\" \']/, \"\", \$2); gsub(/#.*/, \"\", \$2); gsub(/ /, \"\", \$2); print \$2; exit}' /var/discourse/containers/app.yml")"
+LIVE_HOST="$(ssh_cmd 'sudo grep -E "^[[:space:]]*DISCOURSE_HOSTNAME:" /var/discourse/containers/app.yml' | head -1 | sed -E 's/^[^:]*:[[:space:]]*//; s/#.*$//; s/["[:space:]]//g')"
 
 echo "Live DISCOURSE_HOSTNAME=$LIVE_HOST"
 
