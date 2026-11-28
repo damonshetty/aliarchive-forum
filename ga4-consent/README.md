@@ -69,8 +69,8 @@ hit is sent from those pages.
 
 Known limit, tested in `experiments/mock_referrer.py`: the first page view
 *after* leaving a skipped page can still carry that page as `page_referrer`.
-For search terms, turn on GA4 data redaction for the query parameter `q` (a
-decision for Damon in the GA admin, listed in `APPLY-LIVE.md`).
+For search terms, turn on GA4 data redaction for the query parameter `q` (decided:
+yes; listed in `APPLY-LIVE.md`).
 
 ## Content Security Policy and nginx indexing
 
