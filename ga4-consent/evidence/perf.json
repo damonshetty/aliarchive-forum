@@ -1,0 +1,158 @@
+{
+ "with": {
+  "/": {
+   "fcp": {
+    "median": 126.0,
+    "min": 92,
+    "max": 452
+   },
+   "lcp": {
+    "median": 126.0,
+    "min": 92,
+    "max": 452
+   },
+   "cls": {
+    "median": 0.148,
+    "min": 0.148,
+    "max": 0.152
+   },
+   "dcl": {
+    "median": 1140.2,
+    "min": 1046.8,
+    "max": 1305.4
+   },
+   "load": {
+    "median": 1147.3,
+    "min": 1054,
+    "max": 1313
+   },
+   "bytes": {
+    "median": 2344458.0,
+    "min": 2340388,
+    "max": 2344541
+   },
+   "requests": {
+    "median": 91.0,
+    "min": 89,
+    "max": 91
+   },
+   "n": 20
+  },
+  "/t/start-here-welcome-to-ali-archive/72": {
+   "fcp": {
+    "median": 116.0,
+    "min": 92,
+    "max": 348
+   },
+   "lcp": {
+    "median": 116.0,
+    "min": 92,
+    "max": 348
+   },
+   "cls": {
+    "median": 0.003,
+    "min": 0.003,
+    "max": 0.003
+   },
+   "dcl": {
+    "median": 1137.3,
+    "min": 1041.4,
+    "max": 1400.3
+   },
+   "load": {
+    "median": 1144.8,
+    "min": 1048.5,
+    "max": 1407
+   },
+   "bytes": {
+    "median": 2351528.0,
+    "min": 2347392,
+    "max": 2351637
+   },
+   "requests": {
+    "median": 91.0,
+    "min": 89,
+    "max": 91
+   },
+   "n": 20
+  }
+ },
+ "without": {
+  "/": {
+   "fcp": {
+    "median": 128.0,
+    "min": 84,
+    "max": 324
+   },
+   "lcp": {
+    "median": 128.0,
+    "min": 84,
+    "max": 324
+   },
+   "cls": {
+    "median": 0.148,
+    "min": 0.148,
+    "max": 0.148
+   },
+   "dcl": {
+    "median": 1186.65,
+    "min": 1063.7,
+    "max": 1526
+   },
+   "load": {
+    "median": 1194.75,
+    "min": 1072.2,
+    "max": 1532.8
+   },
+   "bytes": {
+    "median": 2340387.0,
+    "min": 2340380,
+    "max": 2344462
+   },
+   "requests": {
+    "median": 89.0,
+    "min": 89,
+    "max": 91
+   },
+   "n": 20
+  },
+  "/t/start-here-welcome-to-ali-archive/72": {
+   "fcp": {
+    "median": 164.0,
+    "min": 92,
+    "max": 332
+   },
+   "lcp": {
+    "median": 164.0,
+    "min": 92,
+    "max": 332
+   },
+   "cls": {
+    "median": 0.003,
+    "min": 0.003,
+    "max": 0.003
+   },
+   "dcl": {
+    "median": 1190.0,
+    "min": 1042.3,
+    "max": 1427.8
+   },
+   "load": {
+    "median": 1198.35,
+    "min": 1050,
+    "max": 1437.2
+   },
+   "bytes": {
+    "median": 2347429.0,
+    "min": 2347388,
+    "max": 2351636
+   },
+   "requests": {
+    "median": 89.0,
+    "min": 89,
+    "max": 91
+   },
+   "n": 20
+  }
+ }
+}

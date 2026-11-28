@@ -1,0 +1,30 @@
+[
+ {
+  "test": "5a BUILT-IN setting loads gtag.js on first visit, before any consent (this is why we do not use it)",
+  "pass": true,
+  "detail": [
+   {
+    "t": 0.35,
+    "method": "GET",
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-TESTAA0000",
+    "type": "script"
+   }
+  ]
+ },
+ {
+  "test": "5b BUILT-IN setting sets _ga cookies / sends hits before consent",
+  "pass": true,
+  "detail": {
+   "cookies": [
+    "_ga_TESTAA0000",
+    "_ga"
+   ],
+   "collect_hits": 1
+  }
+ },
+ {
+  "test": "5c BUILT-IN setting has no banner and no consent default (nothing asks the visitor)",
+  "pass": true,
+  "detail": null
+ }
+]

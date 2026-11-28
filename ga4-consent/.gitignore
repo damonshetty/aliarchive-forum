@@ -1,0 +1,13 @@
+# Throwaway Discourse used to test this component. Recreate from
+# backups/ali-archive-2026-11-27-175808-*.tar.gz if you need to re-test.
+test-instance/dd/
+test-instance/.testkey
+test-instance/*.log
+test-instance/*.rb
+test-instance/*.sh
+__pycache__/
+*.pyc
+# Playwright / mid-run leftovers (keep evidence/final)
+evidence/dev/
+evidence/run/
+evidence/run1/

@@ -1,0 +1,47 @@
+measurement_id:
+  type: string
+  default: "G-6GDQ93SPC9"
+  description: "GA4 measurement ID. Leave empty to turn analytics and the banner off."
+consent_expiry_days:
+  type: integer
+  default: 365
+  min: 30
+  max: 395
+  description: "How long a visitor's Accept or Reject choice is remembered (in this browser) before we ask again."
+banner_title:
+  type: string
+  default: "Can we use analytics cookies?"
+banner_text:
+  type: string
+  textarea: true
+  default: "We would like to use Google Analytics to count visits and see which pages are read. If you accept, Google sets cookies on your device and receives information about your visit (the pages you view, your device and approximate location). If you reject, nothing from Google is loaded and the forum works exactly the same. You can change your mind any time with “Cookie settings” in the footer."
+accept_label:
+  type: string
+  default: "Accept analytics"
+reject_label:
+  type: string
+  default: "Reject analytics"
+close_label:
+  type: string
+  default: "Close"
+settings_link_label:
+  type: string
+  default: "Cookie settings"
+current_accepted_text:
+  type: string
+  default: "Your current choice: analytics accepted."
+current_rejected_text:
+  type: string
+  default: "Your current choice: analytics rejected."
+privacy_url:
+  type: string
+  default: "/t/privacy-policy/16"
+privacy_label:
+  type: string
+  default: "Privacy policy"
+cookie_notice_url:
+  type: string
+  default: "/t/cookie-notice/17"
+cookie_notice_label:
+  type: string
+  default: "Cookie notice"

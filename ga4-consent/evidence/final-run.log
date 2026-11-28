@@ -1,0 +1,61 @@
+
+=== before
+PASS 1a banner shown to anonymous visitor
+PASS 1b Accept/Reject buttons: same size and identical computed style :: {'boxes': [{'x': 837.21875, 'y': 677.046875, 'width': 170.390625, 'height': 44.78125}, {'x': 1019.609375, 'y': 677.046875, 'width': 170.390625, 'height': 44.78125}], 'styles': ['rgb(212, 165, 55)|rgb(18, 18, 18)|16px|700|2px|rgb(212, 165, 55)', 'rgb(212, 165, 55)|rgb(18, 18, 18)|16px|700|2px|rgb(212, 165, 55)']}
+PASS 1c banner links to privacy policy and cookie notice
+PASS 1d NO request to any google domain before consent (after load, scroll, 2 SPA navigations)
+PASS 1e NO _ga* cookies before consent :: ['ukfd_check', 'ukfd_check', 'ukfd_check']
+PASS 1f window.dataLayer and window.gtag do not exist before consent
+PASS 1g no gtag script tag in the DOM
+PASS 1h banner visible on a 390px phone and Accept/Reject both inside the viewport
+
+=== reject
+PASS 2a banner closes on Reject
+PASS 2b choice remembered (denied), banner not shown again after reload :: {'v': 1, 'analytics': 'denied', 'ts': 1795884067669}
+PASS 2c after Reject: NO google requests, NO _ga cookies, no dataLayer :: {'google': [], 'cookies': ['ukfd_check', 'ukfd_check', 'ukfd_check']}
+PASS 2d footer 'Cookie settings' link exists
+PASS 2e footer link reopens banner, shows current choice and a Close button :: Your current choice: analytics rejected.
+PASS 2f Escape closes the reopened banner without changing the choice
+
+=== accept
+PASS 3a Accept loads gtag.js (exactly once) :: [{'t': 2.98, 'method': 'GET', 'url': 'https://www.googletagmanager.com/gtag/js?id=G-6GDQ93SPC9', 'type': 'script'}]
+PASS 3b Consent Mode v2 default: all four signals denied :: ['consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'}]
+PASS 3c Accept grants analytics_storage only (ad_* stay denied) :: ['consent', 'update', {'analytics_storage': 'granted'}]
+PASS 3d order: consent default -> consent update -> js -> config :: ['consent', 'consent', 'js', 'config']
+PASS 3e config disables Google signals and ad personalisation :: ['config', 'G-6GDQ93SPC9', {'send_page_view': False, 'allow_google_signals': False, 'allow_ad_personalization_signals': False, 'cookie_flags': 'SameSite=Lax;Secure', 'cookie_expires': 34128000}]
+PASS 3f page_view for the page the visitor was on when they pressed Accept (exactly one) :: [('http://localhost/latest', 'Ali Archive')]
+PASS 3g hit carries consent state: analytics granted, ads denied (gcs=G101) :: {'gcs': 'G101', 'gcd': '13p3r3p3p5l1'}
+PASS 3h _ga cookies set only now :: ['_ga_6GDQ93SPC9', '_ga']
+PASS 3i GA cookie flags: SameSite=Lax; lifetime within the 400-day browser cap :: {'_ga_6GDQ93SPC9': ('Lax', 400), '_ga': ('Lax', 400)}
+PASS 3j SPA click to a topic sends one new page_view with the topic URL :: {'nav_to': 'http://localhost:18095/t/start-here-welcome-to-ali-archive/72', 'hits': [('http://localhost/latest', 'Ali Archive', None), ('http://localhost:18095/t/start-here-welcome-to-ali-archive/72', 'Start here: welcome to Ali Archive - General - Ali Archive', 'http://localhost:18095/latest')]}
+PASS 3k page_view for the SPA hop has the NEW page title :: Start here: welcome to Ali Archive - General - Ali Archive
+PASS 3l browser Back sends one new page_view :: ['http://localhost/latest', 'http://localhost:18095/t/start-here-welcome-to-ali-archive/72', 'http://localhost:18095/latest']
+PASS 3m exactly one page_view per navigation after batches flush (3 navigations -> 3 page_views, no duplicates) :: ['http://localhost/latest', 'http://localhost:18095/t/start-here-welcome-to-ali-archive/72', 'http://localhost:18095/latest']
+PASS 3n token / private / search URLs (password-reset, search?q=, preferences) are NEVER sent to Google (full page loads)
+PASS 3o SPA navigation into /search?q=... is never sent :: {'url': 'http://localhost:18095/search?q=spa-secret', 'leaked': []}
+PASS 3p no CSP violations or script errors in the console
+PASS 3q reload with stored Accept: banner hidden, gtag loads straight away
+PASS 3r withdraw (Accept -> Reject): _ga cookies deleted :: {'current_text': 'Your current choice: analytics accepted.', 'cookies': ['ukfd_check', 'ukfd_check', 'ukfd_check', '_forum_session']}
+PASS 3s after withdrawing: no further hits when navigating :: ['page_view', 'page_view', 'page_view', 'page_view', 'scroll']
+PASS 3t after withdrawing: reload sends nothing new and no _ga cookie comes back :: ['ukfd_check', 'ukfd_check', 'ukfd_check', '_forum_session']
+
+=== links
+PASS 6a link in the Cookie Notice post reopens the banner :: 1
+PASS 6b link in the site-wide notice reopens the banner :: 1
+
+=== loggedin
+PASS 4a banner shown to a logged-in user
+PASS 4b logged-in, before consent: no google requests, no _ga cookies
+PASS 4c logged-in Accept: gtag loads and page_view fires :: ['http://localhost/latest']
+PASS 4d logged-in SPA navigation fires page_view :: ['http://localhost/latest', 'http://localhost:18095/t/start-here-welcome-to-ali-archive/72']
+PASS 4e logged-in private page (preferences) is not sent
+
+=== builtin
+PASS 5a BUILT-IN setting loads gtag.js on first visit, before any consent (this is why we do not use it)
+PASS 5b BUILT-IN setting sets _ga cookies / sends hits before consent
+PASS 5c BUILT-IN setting has no banner and no consent default (nothing asks the visitor)
+
+[These three were confirmed in an isolated run immediately afterwards, evidence/builtin-isolated-run.log and evidence/final/5-builtin-setting.json. Toggling Discourse's built-in setting in the same process as the other tests is racy; the isolated run is the reliable comparison.]
+
+
+44/44 passed

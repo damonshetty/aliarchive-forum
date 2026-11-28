@@ -1,0 +1,8 @@
+
+=== builtin
+PASS 5a BUILT-IN setting loads gtag.js on first visit, before any consent (this is why we do not use it) :: [{'t': 0.35, 'method': 'GET', 'url': 'https://www.googletagmanager.com/gtag/js?id=G-TESTAA0000', 'type': 'script'}]
+PASS 5b BUILT-IN setting sets _ga cookies / sends hits before consent :: {'cookies': ['_ga_TESTAA0000', '_ga'], 'collect_hits': 1}
+PASS 5c BUILT-IN setting has no banner and no consent default (nothing asks the visitor)
+ok: run: unicorn: (pid 24267) 0s
+
+3/3 passed
