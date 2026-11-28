@@ -1,6 +1,8 @@
 import { apiInitializer } from "discourse/lib/api";
 
-// Ali Archive games: [wrap=aa-game id=fotd|hilo|who][/wrap]. Data in theme asset "gamesdata" (record CSV + verified/misattributed quotes),
+// Ali Archive games: [wrap=aa-game id=fotd|hilo|who][/wrap]. Data in theme asset "gamesdata", built by fight-explorer/build_games.py:
+// fights and weigh-ins come ONLY from fights verified against contemporary sources (fight-explorer/data/fights.json),
+// so a fight game waits until enough fights are verified (MIN below) instead of falling back to unverified data. Quotes as before;
 // fetched only when a game is on the page. Device-only storage (best score + streak), no other network calls. Sound off by default.
 let D = null;
 function el(t, a = {}, ...kids) { const e = document.createElement(t); for (const k in a) { if (k === "on") for (const ev in a.on) e.addEventListener(ev, a.on[ev]); else e.setAttribute(k, a[k]); } for (const c of kids) if (c != null) e.append(c); return e; }
@@ -26,15 +28,28 @@ const shuffle = (a, r = Math.random) => { a = a.slice(); for (let i = a.length -
 const year = (f) => f[1].slice(-4);
 const ROUNDS = (f) => f[5] + (f[5] === 1 ? " round" : " rounds");
 
+// Minimum verified fights (f) or weigh-ins (w) each game needs to be worth playing.
+const MIN = { fotd: ["f", 8], hilo: ["f", 6], weigh: ["w", 5], heavier: ["w", 5] };
+function waiting(root, id) {
+  const [k, n] = MIN[id], have = D[k].length;
+  root.innerHTML = ""; root.classList.add("aa-game");
+  root.append(el("div", { class: "aa-g-head" }, el("h3", {}, "Coming back soon")),
+    el("div", { class: "aa-g-body" }, el("p", {}, "This game only uses fights checked against reports from the time. " +
+      (k === "w" ? "Weigh-ins verified so far: " : "Fights verified so far: ") + have + " (it needs " + n + ")."),
+      el("a", { class: "btn", href: "/t/fight-record-explorer-filter-all-61-fights/68" }, "See the source check in the Record Explorer")));
+}
+const fightOf = (w) => D.f.find((f) => f[0] === w[0]);
+const where = (f) => [f[10], f[6]].filter((x) => x != null).join(", ") || "venue not yet verified"; // unverified fields are null
+
 // ---------- 1. Fight of the Day ----------
 function ukDay() { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()); const g = (t) => +p.find((x) => x.type === t).value; return Math.round((Date.UTC(g("year"), g("month") - 1, g("day")) - Date.UTC(2026, 9, 26)) / 864e5); }
 function fotd(root) {
   shell(root, "Ali Fight of the Day", ["One fight from Ali's 61 pro bouts, the same for everyone each UK day.", "You start with one clue. Pick the opponent from the eight names.", "Each wrong guess reveals another clue. You have five guesses.", "Solve it on consecutive days to build your streak, then share your grid."], (body) => {
-    const day = ukDay(), n = ((day % 61) + 61) % 61, F = D.f, f = F[(n * 37) % 61];
+    const day = ukDay(), F = D.f, n = ((day % F.length) + F.length) % F.length, f = F[(n * 37) % F.length];
     let seed = day * 9301 + 49297; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
     const names = [...new Set(F.map((x) => x[2]))].filter((x) => x !== f[2]);
     const opts = shuffle([f[2], ...shuffle(names, rnd).slice(0, 7)], rnd);
-    const clues = [["Year", year(f)], ["Where", f[6] + ", " + f[7]], ["Result", (f[3] === "W" ? "Ali won, " : "Ali lost, ") + f[4] + " in round " + f[5]], ["Ali's record after", f[8]], ["At stake", f[9]]];
+    const clues = [["Year", year(f)], ["Where", f[6] != null ? f[6] + ", " + f[7] : null], ["Result", (f[3] === "W" ? "Ali won, " : "Ali lost, ") + f[4] + " in round " + f[5]], ["Ali's record after", f[8]], ["Venue", f[10]]].filter((c) => c[1] != null);
     const S = store("fotd"); const g = S.d === day ? (S.g || []) : [];
     const cl = el("dl", { class: "aa-g-clues" }), grid = el("div", { class: "aa-g-opts" }), out = el("div", { class: "aa-g-out" });
     body.append(el("p", { class: "aa-g-sub" }, "Fight #" + (day + 1) + " · Streak " + (S.s || 0) + " · Best " + (S.b || 0)), cl, grid, out);
@@ -58,7 +73,7 @@ function fotd(root) {
       const text = "Ali Fight of the Day #" + (day + 1) + " 🥊 " + (ok ? g.length : "X") + "/5\n" + row + "\n" + location.href.split("?")[0];
       out.innerHTML = "";
       out.append(el("div", { class: "aa-g-score" }, ok ? "Solved in " + g.length : "Not today"),
-        el("p", {}, f[1] + ": Ali vs " + f[2] + ", " + f[10] + ". Fight " + f[0] + " of 61."),
+        el("p", {}, f[1] + ": Ali vs " + f[2] + ", " + where(f) + ". Fight " + f[0] + " of 61."),
         el("div", { class: "aa-g-grid", "aria-label": "Your guesses" }, row),
         el("p", { class: "aa-g-sub" }, "Streak " + (st.s || 0) + " · Best " + (st.b || 0) + " · New fight tomorrow (UK time)"),
         shareBtn(text), el("a", { class: "btn", href: "/t/fight-record-explorer-filter-all-61-fights/68" }, "Look it up in the Record Explorer"));
@@ -76,7 +91,7 @@ function hilo(root) {
       el("button", { type: "button", class: "btn btn-primary", on: { click: () => go("first") } }, "Which came first?"),
       el("button", { type: "button", class: "btn btn-primary", on: { click: () => go("rounds") } }, "Which went more rounds?"));
     const stage = el("div"); body.append(modes, stage);
-    function pair() { for (;;) { a = F[Math.floor(Math.random() * 61)]; b = F[Math.floor(Math.random() * 61)]; if (a === b || a[2] === b[2]) continue; if (mode === "rounds" && a[5] === b[5]) continue; return; } }
+    function pair() { for (;;) { a = F[Math.floor(Math.random() * F.length)]; b = F[Math.floor(Math.random() * F.length)]; if (a === b || a[2] === b[2]) continue; if (mode === "rounds" && a[5] === b[5]) continue; return; } }
     function go(m) { mode = m; run = 0; modes.hidden = true; next(); }
     function card(f, other) {
       const sub = mode === "first" ? f[4] + " · " + f[6] : year(f) + " · " + f[6];
@@ -137,7 +152,6 @@ function who(root) {
 
 // ---------- 4. Weigh-In: Guess the Weight ----------
 const LB = (x) => (x % 1 ? Math.floor(x) + ({ .25: "¼", .5: "½", .75: "¾" }[x % 1] || "") : x) + " lb";
-const fightOf = (w) => D.f[w[0] - 1];
 function dial() {
   // scale from 180 to 240 lb across -120..120 degrees; needle eases via CSS (off for reduced motion)
   const ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");
@@ -184,7 +198,7 @@ function weigh(root) {
         dl.set(200);
         stage.innerHTML = "";
         stage.append(el("p", { class: "aa-g-sub" }, (daily ? "Daily #" + (day + 1) : "Free play") + " · Fight " + (i + 1) + " of 5 · Score " + tot),
-          el("div", { class: "aa-w-fight" }, el("strong", {}, "Ali vs " + f[2]), el("span", {}, f[1] + " · " + f[10] + ", " + f[6])),
+          el("div", { class: "aa-w-fight" }, el("strong", {}, "Ali vs " + f[2]), el("span", {}, f[1] + " · " + where(f))),
           dl.svg, val, sl, btn, out);
       }
       function finish() {
@@ -224,7 +238,7 @@ function heavier(root) {
         }
       };
       body.append(el("p", { class: "aa-g-sub" }, "Run " + run + " · Best " + (S.b || 0)),
-        el("div", { class: "aa-w-fight" }, el("strong", {}, "Ali vs " + f[2]), el("span", {}, f[1] + " · " + f[10] + ", " + f[6])),
+        el("div", { class: "aa-w-fight" }, el("strong", {}, "Ali vs " + f[2]), el("span", {}, f[1] + " · " + where(f))),
         el("div", { class: "aa-g-opts aa-g-two" },
           el("button", { type: "button", class: "aa-g-opt", on: { click: () => pick(true) } }, "Ali"),
           el("button", { type: "button", class: "aa-g-opt", on: { click: () => pick(false) } }, f[2])));
@@ -239,6 +253,10 @@ export default apiInitializer((api) => {
   const load = () => (loading ||= fetch(settings.theme_uploads.gamesdata).then((r) => r.json()).then((d) => (D = d)));
   api.decorateCookedElement((elem) => {
     const nodes = elem.querySelectorAll('[data-wrap="aa-game"]');
-    if (nodes.length) load().then(() => nodes.forEach((n) => G[n.dataset.id]?.(n)));
+    if (nodes.length) load().then(() => nodes.forEach((n) => {
+      const id = n.dataset.id, m = MIN[id];
+      if (m && D[m[0]].length < m[1]) return waiting(n, id);
+      G[id]?.(n);
+    }));
   }, { id: "aa-games" });
 });

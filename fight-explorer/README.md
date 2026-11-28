@@ -83,3 +83,21 @@ The API is optional and is not deployed by this PR.
 - Weights are verified for 3 fights only (+ Liston's 218 lb in #20). The old `weighins.csv` (Wikipedia infoboxes) is not used.
 - #19's 1:15 rests on one source; #21's time needs an official commission record if one survives.
 - "Here"/dateline-derived cities and "last night"-derived dates are marked `derived` in `fights.json`.
+
+## Games on verified data only (`build_games.py`)
+`theme/assets/gamesdata.js` is now generated from `fights.json`: the fight games get **only verified fights**, with their
+verified values (unverified fields are `null`, never the old value), and the weigh-in games get **only fights whose two
+weights are verified and undisputed**. Today that is 3 fights (#46, #47, #60) and 3 weigh-ins
+(212/209, 216½/220, 217½/211½ lb), all from NYT reports of the time.
+
+Each fight game has a minimum (Fight of the Day 8 fights, Higher or Lower 6, Weigh-In 5 weigh-ins, Who weighed more 5).
+Below it, the game shows "Coming back soon" with the current count and a link to the explorer, instead of falling back
+to unverified data. So **today the four fight games are paused**; "Who said it?" (quotes, sourced separately) still plays.
+They come back on their own as `evidence.json` grows and `build_games.py` is re-run.
+
+Tested: xUnit (3 more tests: only verified fights and values, weigh-ins verified + undisputed + equal to the cited
+figures, no old values in unverified fields); `harness/games.mjs` (real data: 4 games wait, quotes play; synthetic
+verified-shaped data with nulls: all 5 games start and play, no "null"/"undefined" on screen, no page errors, axe clean).
+
+Live apply: same theme deploy as the explorer; note that it pauses four games on the live forum until more fights are
+verified. Rollback: the saved theme export.
