@@ -7,11 +7,22 @@ document.
 Measurement ID: `G-6GDQ93SPC9`.
 Do **not** fill in Discourse's `ga_universal_tracking_code` setting.
 
-## 0. Decisions to confirm first
+## 0. Decisions already made (prep only — still no live change)
 
-See the list at the end of this file (banner wording, global_notice, GA admin).
-If Damon wants different banner text, change the theme-component settings after
-install rather than editing the code.
+Damon said, through Grok Bot on 28 November 2026, “do with what you recomend”.
+These choices are now written into this file and the legal drafts. They still
+need his explicit yes before anyone changes the live server.
+
+- Banner wording: the component defaults in `component/settings.yml`.
+- Remember the Accept or Reject choice for 365 days (`consent_expiry_days`).
+- Site-wide notice: use the drafted sentence in `legal-drafts/global-notice-DRAFT.md`
+  (do not clear `global_notice`).
+- Google Analytics data retention: 14 months, with “Reset user data on new
+  activity” turned off (so a later visit does not restart the 14 months).
+- Redact the search parameter `q`: yes.
+
+If he later wants different banner text, change the theme-component settings
+after install rather than editing the code.
 
 ## 1. Fresh backup, copied off the server
 
@@ -44,7 +55,7 @@ Export these to `backups/ga4-pre-apply/` on the box (and the same folder on the 
 ## 3. Google Analytics admin (Damon, in the GA UI)
 
 Do this before or immediately after the forum change; none of it touches the
-server. Recommended, and needed for some of the privacy-page wording:
+server. Use these exact choices:
 
 1. Confirm the web stream measurement ID is `G-6GDQ93SPC9` and that the stream
    URL is `https://aliarchive.org`.
@@ -55,14 +66,23 @@ server. Recommended, and needed for some of the privacy-page wording:
 3. Switch off **Google signals** if it is on (the tag already sends
    `allow_google_signals: false`).
 4. Under data redaction, redact the URL query parameter `q` (search terms).
-   This covers a known limit: a page view just after leaving `/search?q=…`
-   can still carry that URL as `page_referrer`.
-5. Choose a **data retention** period (2 months or 14 months) and write the
-   chosen figure into the privacy policy when the legal text is updated.
-6. Optional: filter internal / staff IP traffic; see "Decisions" below.
-7. Note the contracting Google entity shown in the Analytics terms (Ireland
-   or LLC) and which transfer safeguard the terms rely on, so the privacy
-   policy can name them instead of a placeholder.
+   This is decided: yes. It covers a known limit: a page view just after
+   leaving `/search?q=…` can still carry that URL as `page_referrer`.
+5. Data retention, decided: **14 months**. In Admin → Data Settings → Data
+   Retention, set **Event data retention** to 14 months (on a standard
+   property this is also the period for user-level data and key events).
+   Turn **Reset user data on new activity** **OFF**, so a later visit does
+   not restart the 14-month period. Google deletes data that has reached
+   the end of the period automatically on a monthly cycle. This setting
+   does not affect Google's standard aggregated reports.
+6. Optional: filter internal / staff IP traffic. Not decided; skip unless
+   Damon asks. GA4 has no Universal Analytics `anonymize_ip` flag; IP is
+   used for coarse geo and then discarded. Google signals should stay off.
+7. The privacy-policy drafts already name the contracting entity and
+   transfer wording from Google's published terms (see
+   `legal-drafts/privacy-policy-CHANGES-DRAFT.md`). In the GA account,
+   confirm that the Google Ads Data Processing Terms are in place (Google
+   says they are already incorporated for customers established in the UK).
 
 ## 4. Install the component (no rebuild, no app.yml change, no nginx change)
 
@@ -88,8 +108,8 @@ Then, as admin on https://aliarchive.org:
    | Setting | Value |
    |---|---|
    | `measurement_id` | `G-6GDQ93SPC9` |
-   | `consent_expiry_days` | `365` (or Damon's chosen figure) |
-   | banner title, text, button labels, footer label | defaults, or Damon's wording |
+   | `consent_expiry_days` | `365` (decided) |
+   | banner title, text, button labels, footer label | the component defaults (decided) |
 
    Leave the privacy and cookie-notice URLs at `/t/privacy-policy/16` and
    `/t/cookie-notice/17`.
@@ -106,12 +126,14 @@ banner is up. Operator-name placeholders stay as they are.
 1. Replace the Cookie Notice (topic 17) with the text in
    `legal-drafts/cookie-notice-DRAFT.md` (set a real "Last updated" date).
 2. Edit the Privacy Policy (topic 16) using the numbered changes in
-   `legal-drafts/privacy-policy-CHANGES-DRAFT.md`. Fill in only the facts
-   Damon has confirmed (Google entity, transfer safeguard, retention period).
-   Leave `[OPERATOR NAME]`, `[CONTACT ADDRESS]` and the ICO number as they are.
-3. Change `global_notice` to the proposed wording in
-   `legal-drafts/global-notice-DRAFT.md`, or clear it (Damon's choice). The
-   current text ("No tracking or analytics") must not remain.
+   `legal-drafts/privacy-policy-CHANGES-DRAFT.md`. The Google entity, transfer
+   wording and 14-month retention are already filled from Google's published
+   terms. Leave `[OPERATOR NAME]`, `[CONTACT ADDRESS]` and the ICO number as
+   they are.
+3. Change `global_notice` to the drafted sentence in
+   `legal-drafts/global-notice-DRAFT.md` (decided: use that sentence, do not
+   clear the notice). The current text ("No tracking or analytics") must not
+   remain.
 
 ## 6. What you should see immediately
 
@@ -183,26 +205,20 @@ If anything is wrong:
    rebuild, and we did not change `app.yml` or nginx), restore the backup
    from step 1.
 
-## Decisions for Damon
+## Decisions
 
-1. **Banner wording.** Default title: "Can we use analytics cookies?"
-   Default body and button labels are in `component/settings.yml`. Equal
-   prominence of Accept and Reject is fixed in the CSS (same class, same
-   size, same colour).
-2. **How long to remember the choice.** Default 365 days (within the
-   browser's 400-day cookie cap for `_ga`).
-3. **Site-wide notice.** Change the text as drafted, or clear
-   `global_notice` and rely on the banner plus the footer link. The current
-   "No tracking or analytics" sentence cannot stay.
-4. **GA data retention** (2 or 14 months) and whether to name that period
-   on the privacy page.
-5. **Redact query parameter `q`** in GA admin (recommended: yes).
-6. **Internal / staff IP filters** in GA admin, optional. GA4 does not have
-   Universal Analytics' `anonymize_ip` flag; IP is used for coarse geo and
-   then discarded. "Google signals" should stay off.
-7. **Privacy-policy facts still to fill in:** the contracting Google entity,
-   the transfer safeguard, the retention period. Operator name, address and
-   ICO number stay as the existing placeholders until Damon decides those
-   separately.
-8. **When to apply.** Needs an explicit yes. Nothing in this folder has
-   been pushed (the box has no GitHub login).
+Already decided (28 November 2026, “do with what you recomend”):
+
+1. Banner wording: the defaults in `component/settings.yml`.
+2. Remember the choice for 365 days.
+3. Site-wide notice: the drafted sentence, not a blank notice.
+4. GA data retention: 14 months, with “Reset user data on new activity” off.
+5. Redact query parameter `q`: yes.
+
+Still open:
+
+6. **Internal / staff IP filters** in GA admin, optional.
+7. **Operator name, contact address and ICO number** on the legal pages
+   (placeholders stay until Damon decides those separately).
+8. **When to apply live.** Needs an explicit yes. No live change has been
+   made in this step.
