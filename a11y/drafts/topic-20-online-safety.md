@@ -21,8 +21,8 @@ Ofcom says providers must assess "18 kinds of priority illegal content", and tha
 | Harm (Ofcom heading) | Likelihood | Impact | Risk level | Reasoning |
 |---|---|---|---|---|
 | Terrorism | Low | High | Low | Off-topic for the service; no history of this |
-| Child sexual exploitation and abuse (CSEA) | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
-| Grooming | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
+| Child sexual exploitation and abuse (CSEA) | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
+| Grooming | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
 | Image-based child sexual abuse material (CSAM) | Low | Very high | Low–Medium | Image uploads are enabled |
 | Child sexual abuse material (CSAM) URLs | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | Members can post links |
 | Hate | Medium | Medium | **Medium** | Ali's religion, race and politics can provoke hostile responses |
@@ -31,18 +31,20 @@ Ofcom says providers must assess "18 kinds of priority illegal content", and tha
 | Intimate image abuse | Low | High | Low | |
 | Extreme pornography offence | Low | Medium | Low | |
 | Sexual exploitation of adults | Low | High | Low | |
-| Human trafficking | Low | High | Low | |
-| Unlawful immigration | Low | High | Low | |
+| Human trafficking | Low | High | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
+| Unlawful immigration | Low | High | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
 | Fraud and financial services offences | Medium | Medium | **Medium** | Memorabilia scams, fake autographs, phishing spam |
 | Proceeds of crime | Low | Medium | Low | Stolen memorabilia |
-| Drugs and psychoactive substances | Low | Medium | Low | |
-| Firearms, knives and other weapons | Low | Medium | Low | |
+| Drugs and psychoactive substances | Low | Medium | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
+| Firearms, knives and other weapons | Low | Medium | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
 | Encouraging or assisting suicide and serious self-harm | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | New priority offence (serious self-harm) from June 2026. The previous assessment rated "suicide / self-harm" Low / High / Low. Users aged 13–17 may be present |
 | Foreign interference offence | Low | Low | Low | |
 | Animal cruelty | Low | Low | Low | |
 | Cyberflashing | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | New priority offence from June 2026. Members can upload images and send PMs (restricted by trust level) |
 | Other illegal content, including false communications (not on Ofcom's priority list) | Low | Low | Low | Previously grouped with foreign interference |
 | IP infringement (not a priority harm) | Medium | Low | Medium (handled under the copyright policy) | |
+
+Rows marked *owner to confirm* were one combined row before (CSEA / grooming; human trafficking / unlawful immigration; drugs / psychoactive substances, firearms / weapons). Their ratings were copied to each split row unchanged and have not been reassessed separately.
 
 **Overall: a low-risk small service, with medium risk for CSEA/grooming, hate and fraud. [TO CONFIRM after the three [TO ASSESS] rows are rated.]**
 

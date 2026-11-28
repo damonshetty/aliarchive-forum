@@ -14,7 +14,7 @@
  
  ## 1. Understand the service
  - Small (expected users: [<1,000]), volunteer-run, non-commercial fan forum about Muhammad Ali.
-@@ -14,28 +15,36 @@
+@@ -14,28 +15,38 @@
  - Users must be 13 or older and confirm this at sign-up. No highly effective age assurance is in place.
  - Risk profile factors that apply (Ofcom): user profiles, posting content, direct messaging, image sharing, possible child users.
  
@@ -30,8 +30,8 @@
 -| CSAM (image) | Low | Very high | Low–Medium | Image uploads are enabled |
 -| Hate offences | Medium | Medium | **Medium** | Ali's religion, race and politics can provoke hostile responses |
 -| Harassment / stalking / threats | Low–Medium | Medium | Low–Medium | Heated debates |
-+| Child sexual exploitation and abuse (CSEA) | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
-+| Grooming | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
++| Child sexual exploitation and abuse (CSEA) | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
++| Grooming | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
 +| Image-based child sexual abuse material (CSAM) | Low | Very high | Low–Medium | Image uploads are enabled |
 +| Child sexual abuse material (CSAM) URLs | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | Members can post links |
 +| Hate | Medium | Medium | **Medium** | Ali's religion, race and politics can provoke hostile responses |
@@ -45,13 +45,13 @@
 -| Encouraging or assisting suicide / self-harm | Low | High | Low | |
 -| Drugs / psychoactive substances, firearms / weapons | Low | Medium | Low | |
 -| Fraud and financial offences | Medium | Medium | **Medium** | Memorabilia scams, fake autographs, phishing spam |
-+| Human trafficking | Low | High | Low | |
-+| Unlawful immigration | Low | High | Low | |
++| Human trafficking | Low | High | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
++| Unlawful immigration | Low | High | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
 +| Fraud and financial services offences | Medium | Medium | **Medium** | Memorabilia scams, fake autographs, phishing spam |
  | Proceeds of crime | Low | Medium | Low | Stolen memorabilia |
 -| Foreign interference / false communications | Low | Low | Low | |
-+| Drugs and psychoactive substances | Low | Medium | Low | |
-+| Firearms, knives and other weapons | Low | Medium | Low | |
++| Drugs and psychoactive substances | Low | Medium | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
++| Firearms, knives and other weapons | Low | Medium | Low | *(Rating copied from the combined row in the 28 Nov 2026 assessment; owner to confirm.)* |
 +| Encouraging or assisting suicide and serious self-harm | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | New priority offence (serious self-harm) from June 2026. The previous assessment rated "suicide / self-harm" Low / High / Low. Users aged 13–17 may be present |
 +| Foreign interference offence | Low | Low | Low | |
  | Animal cruelty | Low | Low | Low | |
@@ -60,11 +60,13 @@
  | IP infringement (not a priority harm) | Medium | Low | Medium (handled under the copyright policy) | |
  
 -**Overall: a low-risk small service, with medium risk for CSEA/grooming, hate and fraud.**
++Rows marked *owner to confirm* were one combined row before (CSEA / grooming; human trafficking / unlawful immigration; drugs / psychoactive substances, firearms / weapons). Their ratings were copied to each split row unchanged and have not been reassessed separately.
++
 +**Overall: a low-risk small service, with medium risk for CSEA/grooming, hate and fraud. [TO CONFIRM after the three [TO ASSESS] rows are rated.]**
  
  ## 3. Decide and implement measures
  - Terms, guidelines and this procedure are published and linked in the footer of every page.
-@@ -70,4 +79,4 @@
+@@ -70,4 +81,4 @@
  
  **Appeals:** if your content or account was actioned, reply to our message or email legal@aliarchive.org within [28] days. A different moderator, or the operator, will review the decision where possible and reply within [14] days. If we got it wrong, we will restore the content or account.
  

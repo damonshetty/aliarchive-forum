@@ -1,0 +1,44 @@
+name: Accessibility (axe)
+
+# Runs axe-core (WCAG 2.2 AA + best practice) with this PR's theme CSS, JS, footer and alt-text
+# drafts injected into the public aliarchive.org pages (audit.mjs --after), at 1280/375/320 px,
+# then gates with a11y/axe_gate.py: no serious/critical violation, nothing outside the known
+# upstream list, no horizontal scroll, an h1 on every page, no image without alt.
+# Read-only page loads; analytics hosts are blocked and the cookie banner is never accepted.
+on:
+  pull_request:
+    paths:
+      - "theme/**"
+      - "theme-components/legal-footer/**"
+      - "a11y/**"
+      - ".github/workflows/a11y.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: a11y tool tests (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd a11y && python3 -m unittest test_axe_gate test_apply_alt_text -v
+  axe:
+    name: axe gate (PR changes injected into the public pages)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cd a11y && npm ci && npx playwright install --with-deps chromium
+      - run: cd a11y && node audit.mjs https://aliarchive.org work/ci --after
+      - run: cd a11y && python3 axe_gate.py work/ci/results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axe-results
+          path: a11y/work/ci/results.json
+          retention-days: 14

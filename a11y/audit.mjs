@@ -42,8 +42,13 @@ for (const [vn, [w, h]] of Object.entries(vps)) {
     const key = `${pn}@${vn}`;
     const o = {};
     try {
-      await p.goto(base + pth, { waitUntil: "load", timeout: 60000 });
+      for (let attempt = 0; ; attempt++) {  // up to two retries: CI and box networks blip (ERR_NETWORK_CHANGED, interrupted navigation)
+        try { await p.goto(base + pth, { waitUntil: "load", timeout: 60000 }); break; }
+        catch (e) { if (attempt >= 2) throw e; await p.waitForTimeout(3000); }
+      }
       await p.waitForTimeout(2500);
+      // The Ember app can still be rendering on a slow runner: give the main content up to 10 s more.
+      await p.waitForSelector("#main-outlet h1, #main-outlet h2, body.crawler", { timeout: 10000 }).catch(() => {});
       o.url = p.url();
       o.crawlerView = await p.evaluate(() => !!document.querySelector("body.crawler, .crawler-nav, .noscript-footer-nav") || !document.querySelector("#main-outlet-wrapper"));
       if (injectCss) await p.addStyleTag({ content: injectCss });

@@ -208,6 +208,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
    which made the active tab gold on gold for no-JS visitors. */
 .nav-pills > li > a.active, .nav-pills > li > a.active:hover,
 body.crawler .nav-pills > li > a.active, body.crawler .nav-pills > li > a.active:visited { background: var(--aa-gold); color: var(--aa-ink) !important; }
+/* Active icon-only pills (user nav on phones): icon was gold on gold. */
+.nav-pills > li > a.active .d-icon, .nav-pills > li > a.active:hover .d-icon { color: var(--aa-ink); fill: currentColor; }
 /* M2: the four-item About/Guidelines/Terms/Privacy strip must wrap at 320-375 px (WCAG 1.4.10 reflow). */
 .nav-pills { flex-wrap: wrap; row-gap: .35em; max-width: 100%; }
 .nav-pills > li { min-width: 0; }
