@@ -1,0 +1,73 @@
+--- live/topic-20-post-1.md
++++ draft/topic-20-online-safety.md
+@@ -1,3 +1,4 @@
++# Online Safety Act 2023: Illegal Content Risk Assessment and Reporting & Complaints Procedure
+ 
+ > **Draft, not legal advice, review before launch.** Last updated: [DATE]
+ 
+@@ -5,7 +6,7 @@
+ **Provider:** [OPERATOR NAME], [CONTACT ADDRESS]
+ **Named person accountable for online safety:** [NAME]
+ **Assessment date:** [DATE] · **Next review:** [DATE + 12 months], or sooner if there is a significant change (for example adding chat, DMs for all users, or large growth)
+-**Method:** follows the Ofcom four-step approach (Illegal Content Risk Assessment Guidance and Risk Profiles, Dec 2024)
++**Method:** follows Ofcom's four-step approach in its [Risk Assessment Guidance and Risk Profiles](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/online-safety-regulatory-documents) (updated version dated 25 June 2026, which replaced the version published 7 February 2025), and Ofcom's page [Illegal content duties under the Online Safety Act](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/illegal-content-duties-under-the-online-safety-act) (published 18 February 2026, last updated 25 June 2026). Ofcom's [statement on new priority offences (serious self-harm and cyberflashing)](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/online-safety-regulatory-documents) was published on 25 June 2026.
+ 
+ ## 1. Understand the service
+ - Small (expected users: [<1,000]), volunteer-run, non-commercial fan forum about Muhammad Ali.
+@@ -14,28 +15,36 @@
+ - Users must be 13 or older and confirm this at sign-up. No highly effective age assurance is in place.
+ - Risk profile factors that apply (Ofcom): user profiles, posting content, direct messaging, image sharing, possible child users.
+ 
+-## 2. Assess the risks (17 priority illegal harms + other illegal content)
+-| Harm | Likelihood | Impact | Risk level | Reasoning |
++## 2. Assess the risks (the 18 kinds of priority illegal content Ofcom lists, plus other illegal content)
++Ofcom says providers must assess "18 kinds of priority illegal content", and that a review must now also cover the new priority offences of encouraging or assisting serious self-harm and cyberflashing. The rows below follow the headings on Ofcom's illegal content duties page, in Ofcom's order. Ofcom lists grooming, image-based CSAM and CSAM URLs as separate headings next to CSEA, so the table has more rows than 18.
++
++| Harm (Ofcom heading) | Likelihood | Impact | Risk level | Reasoning |
+ |---|---|---|---|---|
+ | Terrorism | Low | High | Low | Off-topic for the service; no history of this |
+-| CSEA / grooming | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
+-| CSAM (image) | Low | Very high | Low–Medium | Image uploads are enabled |
+-| Hate offences | Medium | Medium | **Medium** | Ali's religion, race and politics can provoke hostile responses |
+-| Harassment / stalking / threats | Low–Medium | Medium | Low–Medium | Heated debates |
++| Child sexual exploitation and abuse (CSEA) | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
++| Grooming | Low | Very high | **Medium** | Users aged 13–17 may be present, PMs and images are available |
++| Image-based child sexual abuse material (CSAM) | Low | Very high | Low–Medium | Image uploads are enabled |
++| Child sexual abuse material (CSAM) URLs | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | Members can post links |
++| Hate | Medium | Medium | **Medium** | Ali's religion, race and politics can provoke hostile responses |
++| Harassment, stalking, threats and abuse offences | Low–Medium | Medium | Low–Medium | Heated debates |
+ | Controlling or coercive behaviour | Low | Medium | Low | |
+ | Intimate image abuse | Low | High | Low | |
+-| Extreme pornography | Low | Medium | Low | |
++| Extreme pornography offence | Low | Medium | Low | |
+ | Sexual exploitation of adults | Low | High | Low | |
+-| Human trafficking / unlawful immigration | Low | High | Low | |
+-| Encouraging or assisting suicide / self-harm | Low | High | Low | |
+-| Drugs / psychoactive substances, firearms / weapons | Low | Medium | Low | |
+-| Fraud and financial offences | Medium | Medium | **Medium** | Memorabilia scams, fake autographs, phishing spam |
++| Human trafficking | Low | High | Low | |
++| Unlawful immigration | Low | High | Low | |
++| Fraud and financial services offences | Medium | Medium | **Medium** | Memorabilia scams, fake autographs, phishing spam |
+ | Proceeds of crime | Low | Medium | Low | Stolen memorabilia |
+-| Foreign interference / false communications | Low | Low | Low | |
++| Drugs and psychoactive substances | Low | Medium | Low | |
++| Firearms, knives and other weapons | Low | Medium | Low | |
++| Encouraging or assisting suicide and serious self-harm | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | New priority offence (serious self-harm) from June 2026. The previous assessment rated "suicide / self-harm" Low / High / Low. Users aged 13–17 may be present |
++| Foreign interference offence | Low | Low | Low | |
+ | Animal cruelty | Low | Low | Low | |
++| Cyberflashing | [TO ASSESS] | [TO ASSESS] | [TO ASSESS] | New priority offence from June 2026. Members can upload images and send PMs (restricted by trust level) |
++| Other illegal content, including false communications (not on Ofcom's priority list) | Low | Low | Low | Previously grouped with foreign interference |
+ | IP infringement (not a priority harm) | Medium | Low | Medium (handled under the copyright policy) | |
+ 
+-**Overall: a low-risk small service, with medium risk for CSEA/grooming, hate and fraud.**
++**Overall: a low-risk small service, with medium risk for CSEA/grooming, hate and fraud. [TO CONFIRM after the three [TO ASSESS] rows are rated.]**
+ 
+ ## 3. Decide and implement measures
+ - Terms, guidelines and this procedure are published and linked in the footer of every page.
+@@ -70,4 +79,4 @@
+ 
+ **Appeals:** if your content or account was actioned, reply to our message or email legal@aliarchive.org within [28] days. A different moderator, or the operator, will review the decision where possible and reply within [14] days. If we got it wrong, we will restore the content or account.
+ 
+-**Emergencies:** if someone is in immediate danger, call 999.
+\ No newline at end of file
++**Emergencies:** if someone is in immediate danger, call 999.

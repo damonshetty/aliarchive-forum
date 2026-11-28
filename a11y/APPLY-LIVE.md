@@ -1,0 +1,87 @@
+# Applying the accessibility and content fix pack to the live forum
+
+Nothing in this PR has been applied to the live server. Every step below is for the forum owner to run, in order, after review.
+Each step lists its rollback. Steps 1–3 are code/config; steps 4–5 edit posts and need a human read-through first.
+
+## 0. Before you start
+1. Take a full backup: Admin → Backups → **Backup** (or on the server: `cd /var/discourse && ./launcher enter app` then `discourse backup`).
+   Wait for it to finish and download it. The restore drill in `ops/restore-drill/` can prove it restores.
+2. Have an admin API key in `.apikey-theme` (it is gitignored; never commit it).
+
+## 1. Main theme (theme id 2): CSS + JS fixes
+What changes: `theme/common/common.scss` (block "Round 18: accessibility fix pack"), new
+`theme/javascripts/discourse/lib/aa-a11y-fixes.js` and `theme/javascripts/discourse/api-initializers/aa-a11y.js`.
+
+Apply (the existing script exports the live theme first, then uploads):
+```bash
+git checkout fix/a11y-content-pack && ./deploy_theme.sh pre-a11y
+```
+Check: Admin → Customize → Themes → Ali Archive shows no red error banner; hard-refresh `/tos` and `/guidelines`.
+
+Rollback: re-import the export the script saved:
+```bash
+curl -s -H "Api-Key: $(cat .apikey-theme)" -H "Api-Username: aa_admin" \
+  -F "theme=@backups/theme/theme2-pre-pre-a11y.zip;type=application/zip" -F theme_id=2 \
+  https://<forum-host>/admin/themes/import.json
+```
+
+## 2. Legal footer (theme id 1, field common → footer)
+What changes: the footer becomes `<aside aria-label="Legal information">` with a labelled `<nav>` and a real list, moved out of
+inline styles into the theme CSS, and "Community Guidelines" now points at `/guidelines` (see step 3).
+The source of truth is now `theme-components/legal-footer/common/footer.html`.
+
+Apply: Admin → Customize → Themes → (theme 1) → Edit CSS/HTML → Common → **Footer**, replace the content with
+`theme-components/legal-footer/common/footer.html`, Save. Or by API:
+```bash
+python3 - <<'PY'
+import json, os, urllib.request
+html = open("theme-components/legal-footer/common/footer.html").read()
+body = json.dumps({"theme": {"theme_fields": [{"name": "footer", "target": "common", "value": html}]}}).encode()
+req = urllib.request.Request("https://<forum-host>/admin/themes/1.json", data=body, method="PUT",
+  headers={"Api-Key": open(".apikey-theme").read().strip(), "Api-Username": "aa_admin", "Content-Type": "application/json"})
+print(urllib.request.urlopen(req).status)
+PY
+```
+Rollback: put back `a11y/rollback/theme1-footer-before.html` the same way (the literal `\n` in that file are newlines).
+
+Order matters: do step 1 before step 2, because the new footer relies on the `.aa-legal-footer` styles in step 1.
+
+## 3. One guidelines page everywhere
+Problem (reproduced): the header/tab `/guidelines` (and `/faq`, and the link Discourse puts in flag dialogs) shows the
+**private** topic 4 because `guidelines_topic_id = 4`, while the footer links the public Community Guidelines topic 18.
+
+Apply: Admin → Settings → search `guidelines topic id` → set **18** → Save.
+(Console alternative: `SiteSetting.guidelines_topic_id = 18`.) Leave `faq_url` empty.
+Check: `/guidelines`, `/faq` and the footer link all show the Community Guidelines (topic 18) text; open a flag dialog on any
+post and follow its guidelines link.
+Rollback: set it back to **4**.
+
+## 4. Image alt text on 63 topic title cards (post edits)
+Diff: `a11y/drafts/alt-text.diff`. Each edit only changes the alt text, for example
+`![tile-72.jpg|600x400]` → `![Title card: Start here: welcome to Ali Archive|600x400]`.
+```bash
+cd a11y
+python3 apply_alt_text.py                       # dry run: lists the 63 edits, changes nothing
+AA_BASE=https://<forum-host> AA_API_KEY=… AA_API_USER=system python3 apply_alt_text.py --apply
+```
+`--apply` saves each post's current raw to `a11y/rollback/alt-text-raws/` (gitignored) before editing it, and skips posts whose
+old alt has gone. Edits are 1 per second and show as "edited by system" with reason "Accessibility: descriptive image alt text".
+Rollback: `AA_BASE=… AA_API_KEY=… python3 apply_alt_text.py --rollback`.
+
+## 5. Online Safety risk assessment (topic 20) — needs the owner first
+Draft: `a11y/drafts/topic-20-online-safety.md`; diff against live: `a11y/drafts/topic-20.diff`.
+**Do not apply until** the three `[TO ASSESS]` rows (CSAM URLs; encouraging or assisting suicide and serious self-harm;
+cyberflashing) are filled in and the legal placeholders ([OPERATOR NAME], address, ICO number, time limits) are completed.
+Those were deliberately left untouched.
+Apply: edit topic 20's first post, paste the finished draft, edit reason "Updated for Ofcom guidance of 25 June 2026".
+Rollback: paste `a11y/rollback/topic-20-post-1-before.md` (the live text on 28 Nov 2026), or use the post's revision history.
+
+## 6. Verify (read-only)
+```bash
+cd a11y && npm ci
+node audit.mjs https://aliarchive.org work/live-after-app && python3 summarise.py work/live-after-app/results.json
+node audit.mjs https://aliarchive.org work/live-after-crawler --ua "AliArchiveReviewBot/1.0 (+read-only review)" \
+  && python3 summarise.py work/live-after-crawler/results.json
+node lh-a11y.mjs work/live-lh.json      # the "before" columns are now the live site
+```
+Expected: the same results as `evidence/after-app` and `evidence/after-crawler`; anything else means a step didn't apply.
