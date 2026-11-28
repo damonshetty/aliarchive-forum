@@ -21,3 +21,7 @@ screens/
 __pycache__/
 
 .apikey-theme
+
+# Ask the Archive build output
+ask-the-archive/**/bin/
+ask-the-archive/**/obj/
