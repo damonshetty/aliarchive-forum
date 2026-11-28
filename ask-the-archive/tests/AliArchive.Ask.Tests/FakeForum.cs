@@ -26,6 +26,8 @@ public sealed class FakeForum : HttpMessageHandler
     public List<Topic> Topics { get; } = [];
     public string Robots { get; set; } = "User-agent: *\nDisallow: /admin/\n";
     public List<string> Requests { get; } = [];
+    /// <summary>username -> value of user field 1 ("true" = opted out of Ask the Archive).</summary>
+    public Dictionary<string, string> OptOutField { get; } = [];
     public Func<string, HttpResponseMessage?>? Override { get; set; }
 
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
@@ -48,6 +50,13 @@ public sealed class FakeForum : HttpMessageHandler
             var visible = Topics.Where(t => t.Archetype == "regular" && t.Visible && !t.Deleted && !Categories[t.Category]).ToList();
             var items = page == 0 ? visible : [];
             return Json(new JsonObject { ["topic_list"] = new JsonObject { ["topics"] = new JsonArray(items.Select(t => (JsonNode)new JsonObject { ["id"] = t.Id }).ToArray()) } });
+        }
+        if (path.StartsWith("/u/"))
+        {
+            var name = Uri.UnescapeDataString(path[3..].Split('.')[0]);
+            var fields = new JsonObject();
+            if (OptOutField.TryGetValue(name, out var v)) fields["1"] = v;
+            return Json(new JsonObject { ["user"] = new JsonObject { ["username"] = name, ["user_fields"] = fields } });
         }
         if (path.StartsWith("/t/"))
         {

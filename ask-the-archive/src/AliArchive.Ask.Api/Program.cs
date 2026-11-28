@@ -6,6 +6,16 @@ using AliArchive.Ask.Forum;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 
+// Container health check: the aspnet image has no curl, so the binary checks itself.
+if (args.Length == 1 && args[0] == "--healthcheck")
+{
+    var port = (Environment.GetEnvironmentVariable("ASPNETCORE_URLS") ?? "http://0.0.0.0:8080").Split(':').Last().TrimEnd('/');
+    using var hc = new HttpClient { Timeout = TimeSpan.FromSeconds(4) };
+    try { return (await hc.GetAsync($"http://127.0.0.1:{port}/ask-api/health")).IsSuccessStatusCode ? 0 : 1; }
+    catch (HttpRequestException) { return 1; }
+    catch (TaskCanceledException) { return 1; }
+}
+
 // CLI: one-off public sync to a file (no web server).
 if (args.Length >= 2 && args[0] == "--sync")
 {
@@ -37,10 +47,10 @@ public sealed record AskSettings
     {
         ForumBase = Env("ASK_FORUM_BASE") ?? "https://aliarchive.org",
         DataPath = Env("ASK_DATA_PATH") ?? "data/forum-snapshot.json",
-        WebhookSecret = Env("ASK_WEBHOOK_SECRET_FILE") is { } f && File.Exists(f) ? File.ReadAllText(f).Trim() : Env("ASK_WEBHOOK_SECRET"),
+        WebhookSecret = Env("ASK_WEBHOOK_SECRET_FILE") is { } sf && File.Exists(sf) ? File.ReadAllText(sf).Trim() : Env("ASK_WEBHOOK_SECRET"),
         ResyncMinutes = int.TryParse(Env("ASK_RESYNC_MINUTES"), out var m) ? m : 15,
         AsksPerMinute = int.TryParse(Env("ASK_PER_MINUTE"), out var r) ? r : 10,
-        OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var f) ? f : null
+        OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var o) ? o : null
     };
 
     private static string? Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : null;

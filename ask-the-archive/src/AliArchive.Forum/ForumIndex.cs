@@ -77,11 +77,13 @@ public static class WebhookEvents
             var name = (PublicPolicy.Str(user, "username") ?? "").ToLowerInvariant();
             if (name.Length == 0 || optOutFieldId is not int field)
                 return new Outcome(snapshot, null, "ignored");
-            if (ev is "user_destroyed" || DiscourseSync.IsOptOut(user, field))
+            if (ev is "user_destroyed" or "user_anonymized" || DiscourseSync.IsOptOut(user, field))
                 return new Outcome(OptOut(snapshot, name), null, "opted-out");
+            if (!user.TryGetProperty("user_fields", out _))
+                return new Outcome(snapshot, null, "ignored"); // payload without fields: say nothing about the choice
             if (snapshot.IsOptedOut(name))
                 // Opting back in only takes effect at the next full sync, which re-reads the profile.
-                return new Outcome(snapshot with { OptedOut = snapshot.OptedOut.Where(x => x != name).ToList(), Posts = snapshot.Posts }, null, "opt-in-at-next-sync");
+                return new Outcome(snapshot with { OptedOut = snapshot.OptedOut.Where(x => x != name).ToList() }, null, "opt-in-at-next-sync");
             return new Outcome(snapshot, null, "ignored");
         }
         if (payload.TryGetProperty("post", out var post))
