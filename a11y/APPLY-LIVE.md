@@ -1,7 +1,7 @@
 # Applying the accessibility and content fix pack to the live forum
 
 Nothing in this PR has been applied to the live server. Every step below is for the forum owner to run, in order, after review.
-Each step lists its rollback. Steps 1–3 are code/config; steps 4–5 edit posts and need a human read-through first.
+Each step lists its rollback. Steps 1–3 are code/config (step 2 waits for topic 18's `[DATE]`); steps 4–5 edit posts and need a human read-through first.
 
 ## 0. Before you start
 1. Take a full backup: Admin → Backups → **Backup** (or on the server: `cd /var/discourse && ./launcher enter app` then `discourse backup`).
@@ -25,9 +25,23 @@ curl -s -H "Api-Key: $(cat .apikey-theme)" -H "Api-Username: aa_admin" \
   https://<forum-host>/admin/themes/import.json
 ```
 
-## 2. Legal footer (theme id 1, field common → footer)
+## 2. One guidelines page everywhere (before the footer)
+Problem (reproduced): the header/tab `/guidelines` (and `/faq`, and the link Discourse puts in flag dialogs) shows the
+**private** topic 4 because `guidelines_topic_id = 4`, while the footer links the public Community Guidelines topic 18.
+
+**Do not do this step until topic 18 is final:** its `[DATE]` placeholder (and any other placeholder in it) must be
+filled in first, because this setting makes topic 18 the page behind `/guidelines`, `/faq` and every flag dialog.
+Check: `curl -s https://<forum-host>/t/18.json | grep -c '\[DATE\]'` prints `0`.
+
+Apply: Admin → Settings → search `guidelines topic id` → set **18** → Save.
+(Console alternative: `SiteSetting.guidelines_topic_id = 18`.) Leave `faq_url` empty.
+Check: `/guidelines`, `/faq` and the footer link all show the Community Guidelines (topic 18) text; open a flag dialog on any
+post and follow its guidelines link.
+Rollback: set it back to **4**.
+
+## 3. Legal footer (theme id 1, field common → footer)
 What changes: the footer becomes `<aside aria-label="Legal information">` with a labelled `<nav>` and a real list, moved out of
-inline styles into the theme CSS, and "Community Guidelines" now points at `/guidelines` (see step 3).
+inline styles into the theme CSS, and "Community Guidelines" now points at `/guidelines` (which step 2 has made show topic 18).
 The source of truth is now `theme-components/legal-footer/common/footer.html`.
 
 Apply: Admin → Customize → Themes → (theme 1) → Edit CSS/HTML → Common → **Footer**, replace the content with
@@ -44,24 +58,17 @@ PY
 ```
 Rollback: put back `a11y/rollback/theme1-footer-before.html` the same way (the literal `\n` in that file are newlines).
 
-Order matters: do step 1 before step 2, because the new footer relies on the `.aa-legal-footer` styles in step 1.
-
-## 3. One guidelines page everywhere
-Problem (reproduced): the header/tab `/guidelines` (and `/faq`, and the link Discourse puts in flag dialogs) shows the
-**private** topic 4 because `guidelines_topic_id = 4`, while the footer links the public Community Guidelines topic 18.
-
-Apply: Admin → Settings → search `guidelines topic id` → set **18** → Save.
-(Console alternative: `SiteSetting.guidelines_topic_id = 18`.) Leave `faq_url` empty.
-Check: `/guidelines`, `/faq` and the footer link all show the Community Guidelines (topic 18) text; open a flag dialog on any
-post and follow its guidelines link.
-Rollback: set it back to **4**.
+Order matters: do step 1 before this step, because the new footer relies on the `.aa-legal-footer` styles in step 1, and step 2
+before this step, because the new footer links `/guidelines`, which shows the **private** topic 4 until step 2 is done.
+If topic 18 is not final yet, stop after step 1 and do steps 2–3 together later.
 
 ## 4. Image alt text on 63 topic title cards (post edits)
 Diff: `a11y/drafts/alt-text.diff`. Each edit only changes the alt text, for example
 `![tile-72.jpg|600x400]` → `![Title card: Start here: welcome to Ali Archive|600x400]`.
 ```bash
 cd a11y
-python3 apply_alt_text.py                       # dry run: lists the 63 edits, changes nothing
+python3 apply_alt_text.py                       # offline dry run: checks and lists the 63 edits, no network
+python3 apply_alt_text.py --online              # read-only: fetches live raws (UA contains "bot"), reports which still apply
 AA_BASE=https://<forum-host> AA_API_KEY=… AA_API_USER=system python3 apply_alt_text.py --apply
 ```
 `--apply` saves each post's current raw to `a11y/rollback/alt-text-raws/` (gitignored) before editing it, and skips posts whose

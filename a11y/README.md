@@ -15,7 +15,7 @@ a11y/drafts/                                 post/text changes as drafts + diffs
 a11y/audit.mjs                               Playwright + axe-core audit, DOM checks, screenshots; --after injects the PR's fixes
 a11y/lh-a11y.mjs                             Lighthouse 13 accessibility score, snapshot mode, before vs after
 a11y/local-discourse.sh                      throwaway empty Discourse in Docker to prove the theme installs and compiles
-a11y/apply_alt_text.py                       dry-run-by-default post editor with save-and-rollback
+a11y/apply_alt_text.py                       post editor: offline dry run by default, --online read-only check, --apply with save-and-rollback (tests: test_apply_alt_text.py)
 ```
 The "after" audit loads each live page, then injects only what this PR ships (the CSS block, the new footer HTML, the JS
 helpers and the drafted alt text) before running axe and Lighthouse. Analytics hosts are blocked during audits.
@@ -80,3 +80,20 @@ The local Discourse is empty, bound to 127.0.0.1, and `down` deletes it and its 
 ## Tech
 Discourse theme (SCSS, Ember api-initializer), Playwright, axe-core 4, Lighthouse 13 (user-flow snapshot API),
 Docker (discourse_docker launcher), Python.
+
+## Review follow-ups (28 Nov 2026)
+- **CI:** `.github/workflows/a11y.yml` runs on every PR touching the theme, footer or `a11y/`. Job 1 runs the offline tool
+  tests (`test_axe_gate.py`, `test_apply_alt_text.py`). Job 2 runs `audit.mjs --after` (this PR's CSS, JS, footer and
+  alt-text drafts injected into the public pages at 1280/375/320 px) and gates with `axe_gate.py`: no serious/critical
+  violation, nothing outside the three known upstream rules, no horizontal scroll, an h1 everywhere, no image without alt.
+  Local run against aliarchive.org on 28 Nov 2026: 24/24 page/viewport checks pass.
+- **320 px signed-in pages** (profile, activity, four preference pages, three admin pages) on the throwaway local Discourse,
+  compared with Discourse safe mode: the theme adds no axe violation and no horizontal scroll. One visual bug was found
+  and fixed (active icon-only pill was gold on gold). Details and screenshots: `evidence/local-320/README.md`.
+  Re-run: `./local-discourse.sh up && python3 install-themes.py && node local-check-320.mjs && SAFE=1 node local-check-320.mjs && ./local-discourse.sh down`.
+- **`apply_alt_text.py`:** the default dry run is offline (validates and lists the 63 drafts, no network). `--online` does
+  the read-only live check with a User-Agent containing "bot".
+- **Topic 20 draft:** the six split rows carry "copied from the combined row, owner to confirm".
+- **APPLY-LIVE.md:** the guidelines setting is now step 2 and waits until topic 18's `[DATE]` is filled; the footer is step 3.
+- **CSS budget:** the theme CSS is 5,455 gzip bytes as source. PR #2's size check now ignores SCSS comments (they are not
+  shipped), which puts it at about 4,490 of 5,500 (about 18 % headroom).
