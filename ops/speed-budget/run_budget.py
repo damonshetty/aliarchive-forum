@@ -90,12 +90,15 @@ def measure(base, runs, keep_dir):
     return results
 
 
-def from_dir(d, base):
+def from_dir(dirs, base):
+    """Median over every raw Lighthouse JSON in one or more directories (e.g. artifacts from several runner jobs)."""
     host = urlparse(base).hostname
     results = {}
     for name in PAGES:
         for form in FORMS:
-            files = sorted(Path(d).glob(f"{name}-{form}-*.json"))
+            files = sorted(f for d in dirs for f in Path(d).glob(f"{name}-{form}-*.json"))
+            if not files:
+                raise SystemExit(f"no Lighthouse JSON for {name}/{form} in {dirs}")
             results[f"{name}/{form}"] = median_of([summarise(json.loads(f.read_text()), host) for f in files])
     return results
 
@@ -124,7 +127,9 @@ def main():
     ap.add_argument("--base", default=os.environ.get("SPEED_BASE", "https://aliarchive.org"))
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--record", action="store_true")
-    ap.add_argument("--from-dir")
+    ap.add_argument("--from-dir", nargs="+", help="re-score saved Lighthouse JSON (one or more directories)")
+    ap.add_argument("--record-runner", action="store_true",
+                    help="write baseline-runner.json (GitHub-runner figures) instead of checking the budget")
     ap.add_argument("--keep", help="directory to keep raw Lighthouse JSON")
     args = ap.parse_args()
 
@@ -134,6 +139,14 @@ def main():
         keep = args.keep or tempfile.mkdtemp(prefix="aa-lh-")
         Path(keep).mkdir(parents=True, exist_ok=True)
         results = measure(args.base, args.runs, keep)
+
+    if args.record_runner:
+        n = len(args.from_dir or [1])
+        (HERE / "baseline-runner.json").write_text(json.dumps(
+            {"base": args.base, "source": f"median of every Lighthouse run in {n} GitHub-runner job artifact(s)",
+             "jobs": n, "pages": results}, indent=2) + "\n")
+        print("baseline-runner.json written")
+        return 0
 
     if args.record:
         (HERE / "baseline.json").write_text(json.dumps({"base": args.base, "runs": args.runs, "pages": results}, indent=2) + "\n")
