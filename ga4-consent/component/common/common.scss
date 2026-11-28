@@ -1,0 +1,65 @@
+.aa-consent {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  padding: 0.9rem max(1rem, env(safe-area-inset-right)) calc(0.9rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: var(--secondary);
+  color: var(--primary);
+  border-top: 2px solid var(--tertiary);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.35);
+  font-size: var(--font-0);
+  line-height: 1.45;
+
+  &[hidden] { display: none; }
+
+  &__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__copy { flex: 1 1 28rem; min-width: 0; }
+  &__title { margin: 0 0 0.25rem; font-size: var(--font-up-1); font-weight: 700; }
+  &__text { margin: 0 0 0.35rem; }
+  &__current { margin: 0 0 0.35rem; font-weight: 600; }
+  &__links { margin: 0; font-size: var(--font-down-1); a { text-decoration: underline; margin-right: 1rem; } }
+  &__actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.75rem; flex: 0 0 auto; }
+
+  // Accept and Reject share ONE rule, so they are always the same size, colour and weight.
+  &__btn {
+    min-width: 9.5rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--tertiary);
+    border-radius: 6px;
+    background: var(--tertiary);
+    color: var(--secondary);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    &:hover { filter: brightness(1.12); }
+    &:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  }
+  &__close {
+    position: absolute; top: 0.4rem; right: 0.6rem;
+    background: none; border: 0; color: var(--primary-medium); font: inherit; text-decoration: underline; cursor: pointer;
+    padding: 0.25rem 0.5rem;
+  }
+}
+@media (max-width: 40rem) {
+  .aa-consent__actions { width: 100%; }
+  .aa-consent__btn { min-width: 0; }
+}
+.aa-cookie-settings {
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: var(--font-down-1);
+  &__link { background: none; border: 0; padding: 0.25rem; font: inherit; color: var(--primary-medium); text-decoration: underline; cursor: pointer; &:hover { color: var(--primary); } }
+}

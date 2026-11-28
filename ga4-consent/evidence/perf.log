@@ -1,0 +1,12 @@
+round 0 without
+round 0 with
+round 1 with
+round 1 without
+round 2 without
+round 2 with
+round 3 with
+round 3 without
+with / {'fcp': 126.0, 'lcp': 126.0, 'cls': 0.148, 'dcl': 1140.2, 'load': 1147.3, 'bytes': 2344458.0, 'requests': 91.0}
+with /t/start-here-welcome-to-ali-archive/72 {'fcp': 116.0, 'lcp': 116.0, 'cls': 0.003, 'dcl': 1137.3, 'load': 1144.8, 'bytes': 2351528.0, 'requests': 91.0}
+without / {'fcp': 128.0, 'lcp': 128.0, 'cls': 0.148, 'dcl': 1186.65, 'load': 1194.75, 'bytes': 2340387.0, 'requests': 89.0}
+without /t/start-here-welcome-to-ali-archive/72 {'fcp': 164.0, 'lcp': 164.0, 'cls': 0.003, 'dcl': 1190.0, 'load': 1198.35, 'bytes': 2347429.0, 'requests': 89.0}

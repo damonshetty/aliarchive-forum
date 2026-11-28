@@ -1,0 +1,17 @@
+{
+ "google_requests": [],
+ "cookies": [
+  "ukfd_check",
+  "ukfd_check",
+  "ukfd_check"
+ ],
+ "console": [
+  "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+  "debug: DEBUG: For more advanced debugging, install the Ember Inspector from https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi",
+  "log: \u2139\ufe0f Discourse v2026.11.0-latest.1 \u2014 https://github.com/discourse/discourse/commits/452a0dadea \u2014 Ember v7.3.0",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+ ]
+}

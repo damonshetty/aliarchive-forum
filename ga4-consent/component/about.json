@@ -1,0 +1,10 @@
+{
+  "name": "Ali Archive Analytics Consent",
+  "about_url": "https://aliarchive.org/t/cookie-notice/17",
+  "license_url": null,
+  "component": true,
+  "assets": {},
+  "color_schemes": {},
+  "modifiers": {},
+  "learn_more": "Cookie consent banner for Ali Archive. Loads Google Analytics 4 only after the visitor presses Accept. Written for Ali Archive, UK GDPR / PECR."
+}

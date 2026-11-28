@@ -1,0 +1,180 @@
+{
+ "google_requests": [
+  {
+   "t": 2.98,
+   "method": "GET",
+   "url": "https://www.googletagmanager.com/gtag/js?id=G-6GDQ93SPC9",
+   "type": "script"
+  },
+  {
+   "t": 3.18,
+   "method": "POST",
+   "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-6GDQ93SPC9&gtm=45je6bh1v9289285460za208zd9289285460xf1&_p=1795884078703&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&cid=558255328.1795884079&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x800&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromi",
+   "type": "fetch"
+  },
+  {
+   "t": 12.55,
+   "method": "POST",
+   "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-6GDQ93SPC9&gtm=45je6bh1v9289285460za200zd9289285460xf1&_p=1795884078703&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEAAAAQ&ae=a&cid=558255328.1795884079&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x800&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3",
+   "type": "fetch"
+  },
+  {
+   "t": 18.87,
+   "method": "POST",
+   "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-6GDQ93SPC9&gtm=45je6bh1v9289285460za200zd9289285460xf1&_p=1795884078703&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEAAAAQ&ae=a&cid=558255328.1795884079&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x800&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3",
+   "type": "fetch"
+  },
+  {
+   "t": 32.61,
+   "method": "GET",
+   "url": "https://www.googletagmanager.com/gtag/js?id=G-6GDQ93SPC9",
+   "type": "script"
+  },
+  {
+   "t": 45.2,
+   "method": "GET",
+   "url": "https://www.googletagmanager.com/gtag/js?id=G-6GDQ93SPC9",
+   "type": "script"
+  },
+  {
+   "t": 50.6,
+   "method": "POST",
+   "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-6GDQ93SPC9&gtm=45je6bh1h1v9289285460za208zd9289285460xf1&_p=1795884120912&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AAAAAAQ&cid=558255328.1795884079&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x800&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.",
+   "type": "fetch"
+  },
+  {
+   "t": 66.07,
+   "method": "GET",
+   "url": "https://www.googletagmanager.com/gtag/js?id=G-6GDQ93SPC9",
+   "type": "script"
+  },
+  {
+   "t": 69.07,
+   "method": "POST",
+   "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-6GDQ93SPC9&gtm=45je6bh1v9289285460za208zd9289285460xf1&_p=1795884141572&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AAAAAAQ&cid=558255328.1795884079&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x800&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3B8.0.",
+   "type": "fetch"
+  },
+  {
+   "t": 74.07,
+   "method": "POST",
+   "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-6GDQ93SPC9&gtm=45je6bh1v9289285460za200zd9289285460xf1&_p=1795884141572&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEAAAAQ&ae=a&cid=558255328.1795884079&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x800&uaa=x86&uab=64&uafvl=Not%253AA-Brand%3",
+   "type": "fetch"
+  }
+ ],
+ "events": [
+  {
+   "t": 3.18,
+   "en": "page_view",
+   "dl": "http://localhost/latest",
+   "dt": "Ali Archive",
+   "dr": null,
+   "gcs": "G101",
+   "gcd": "13p3r3p3p5l1"
+  },
+  {
+   "t": 12.55,
+   "en": "page_view",
+   "dl": "http://localhost:18095/t/start-here-welcome-to-ali-archive/72",
+   "dt": "Start here: welcome to Ali Archive - General - Ali Archive",
+   "dr": "http://localhost:18095/latest",
+   "gcs": "G101",
+   "gcd": "13p3r3p3p5l1"
+  },
+  {
+   "t": 18.87,
+   "en": "page_view",
+   "dl": "http://localhost:18095/latest",
+   "dt": "Ali Archive",
+   "dr": "http://localhost:18095/t/start-here-welcome-to-ali-archive/72",
+   "gcs": "G101",
+   "gcd": "13p3r3p3p5l1"
+  },
+  {
+   "t": 50.6,
+   "en": "page_view",
+   "dl": "http://localhost/latest",
+   "dt": "Ali Archive",
+   "dr": null,
+   "gcs": "G101",
+   "gcd": "13p3r3p3p5l1"
+  },
+  {
+   "t": 69.07,
+   "en": "page_view",
+   "dl": "http://localhost/latest",
+   "dt": "Ali Archive",
+   "dr": null,
+   "gcs": "G101",
+   "gcd": "13p3r3p3p5l1"
+  },
+  {
+   "t": 74.07,
+   "en": "scroll",
+   "dl": "http://localhost/latest",
+   "dt": "Ali Archive",
+   "dr": null,
+   "gcs": "G101",
+   "gcd": "13p3r3p3p5l1"
+  }
+ ],
+ "dataLayer": [
+  [
+   "consent",
+   "default",
+   {
+    "analytics_storage": "denied",
+    "ad_storage": "denied",
+    "ad_user_data": "denied",
+    "ad_personalization": "denied"
+   }
+  ],
+  [
+   "consent",
+   "update",
+   {
+    "analytics_storage": "granted"
+   }
+  ],
+  [
+   "js",
+   "2026-11-28T16:41:18.703Z"
+  ],
+  [
+   "config",
+   "G-6GDQ93SPC9",
+   {
+    "send_page_view": false,
+    "allow_google_signals": false,
+    "allow_ad_personalization_signals": false,
+    "cookie_flags": "SameSite=Lax;Secure",
+    "cookie_expires": 34128000
+   }
+  ]
+ ],
+ "console": [
+  "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+  "debug: DEBUG: For more advanced debugging, install the Ember Inspector from https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi",
+  "log: \u2139\ufe0f Discourse v2026.11.0-latest.1 \u2014 https://github.com/discourse/discourse/commits/452a0dadea \u2014 Ember v7.3.0",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+  "debug: DEBUG: For more advanced debugging, install the Ember Inspector from https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi",
+  "log: \u2139\ufe0f Discourse v2026.11.0-latest.1 \u2014 https://github.com/discourse/discourse/commits/452a0dadea \u2014 Ember v7.3.0",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+  "debug: DEBUG: For more advanced debugging, install the Ember Inspector from https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi",
+  "log: \u2139\ufe0f Discourse v2026.11.0-latest.1 \u2014 https://github.com/discourse/discourse/commits/452a0dadea \u2014 Ember v7.3.0",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+  "debug: DEBUG: For more advanced debugging, install the Ember Inspector from https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi",
+  "log: \u2139\ufe0f Discourse v2026.11.0-latest.1 \u2014 https://github.com/discourse/discourse/commits/452a0dadea \u2014 Ember v7.3.0",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "verbose: [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) %o",
+  "debug: DEBUG: For more advanced debugging, install the Ember Inspector from https://chrome.google.com/webstore/detail/ember-inspector/bmdblncegkenkacieihfhpjfppoconhi",
+  "log: \u2139\ufe0f Discourse v2026.11.0-latest.1 \u2014 https://github.com/discourse/discourse/commits/452a0dadea \u2014 Ember v7.3.0",
+  "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+ ]
+}
