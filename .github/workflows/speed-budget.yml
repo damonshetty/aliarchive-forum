@@ -1,0 +1,58 @@
+name: Speed budget
+
+# Two jobs:
+#  * theme-size: static gzip budget for the theme source. Deterministic, every PR.
+#  * lighthouse: Lighthouse (median of 3) on the public site's home page and
+#    topic pages, checked against ops/speed-budget/budget.json. Read-only GETs;
+#    the cookie banner is never accepted, so no analytics loads.
+on:
+  pull_request:
+    paths:
+      - "theme/**"
+      - "ga4-consent/component/**"
+      - "ops/speed-budget/**"
+      - ".github/workflows/speed-budget.yml"
+  push:
+    branches: [main]
+    paths:
+      - "theme/**"
+      - "ga4-consent/component/**"
+      - "ops/speed-budget/**"
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: speed-budget-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  theme-size:
+    name: Theme size budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ops/speed-budget/theme_size_check.py
+      - run: python3 -m unittest discover -s ops/speed-budget -p "test_*.py" -v
+
+  lighthouse:
+    name: Lighthouse budget (aliarchive.org)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g lighthouse@13.5.0
+      - name: Run budget
+        run: python3 ops/speed-budget/run_budget.py --runs 3 --keep lh-reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lh-reports/
+          retention-days: 14
