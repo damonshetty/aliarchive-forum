@@ -38,7 +38,7 @@ public sealed class ArchiveEngine
 
     public SearchResponse Search(string? query, int limit)
     {
-        var asked = query ?? "";
+        var asked = TextNormalizer.ForDisplay(query ?? "");
         var take = Math.Clamp(limit, 1, RetrievalDepth);
         if (string.IsNullOrWhiteSpace(asked))
             return new SearchResponse(asked, []);
@@ -64,11 +64,11 @@ public sealed class ArchiveEngine
 
     public AskResponse Ask(string? question)
     {
-        var asked = (question ?? "").Trim();
+        var asked = TextNormalizer.ForDisplay(question ?? "").Trim();
         if (asked.Length == 0)
             return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, [], "empty-question");
 
-        var risk = QueryGuard.Evaluate(asked);
+        var risk = QueryGuard.Evaluate(question ?? "");
         if (risk.Blocked)
             return Refuse(Outcomes.RefusedSafety, AnswerText.Safety, risk.Flags, string.Join('+', risk.Flags));
 

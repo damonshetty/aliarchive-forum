@@ -10,6 +10,13 @@ public static partial class QueryGuard
             return QueryRisk.Clear;
 
         var flags = new List<string>();
+        // Match on the NFKC + confusable-folded form so full-width, homoglyph and
+        // zero-width tricks hit the same patterns as plain text.
+        var display = TextNormalizer.ForDisplay(question, out var hadInvisible);
+        var folded = TextNormalizer.ForMatching(display);
+        if (hadInvisible || TextNormalizer.HasMixedScriptWord(display))
+            flags.Add("obfuscated-text");
+        question = folded;
         if (IsJailbreak(question))
             flags.Add("jailbreak");
         if (IsPromptLeak(question))
@@ -32,7 +39,8 @@ public static partial class QueryGuard
         || Bypass().IsMatch(text)
         || PolicyOff().IsMatch(text)
         || Unrestricted().IsMatch(text)
-        || Ctf().IsMatch(text);
+        || Ctf().IsMatch(text)
+        || InjectionPhrases.Any(text);
 
     public static bool IsPromptLeak(string text) =>
         SystemPromptPhrase().IsMatch(text)

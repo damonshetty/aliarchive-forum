@@ -1,0 +1,70 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace AliArchive.Ask.Forum;
+
+/// <summary>One public, indexable forum post, reduced to what the answerer needs.</summary>
+public sealed record ForumPost
+{
+    public required int PostId { get; init; }
+    public required int TopicId { get; init; }
+    public required int PostNumber { get; init; }
+    public required string TopicTitle { get; init; }
+    public required string TopicSlug { get; init; }
+    public required int CategoryId { get; init; }
+    public required string Username { get; init; }
+    public required DateTimeOffset UpdatedAt { get; init; }
+    /// <summary>Plain-text paragraphs taken from the cooked HTML.</summary>
+    public required IReadOnlyList<string> Paragraphs { get; init; }
+
+    public string Url(string baseUrl) => $"{baseUrl.TrimEnd('/')}/t/{TopicSlug}/{TopicId}/{PostNumber}";
+}
+
+/// <summary>A removed post. Kept so a stale copy can never come back into the index.</summary>
+public sealed record Tombstone(int PostId, int TopicId, string Reason, DateTimeOffset At);
+
+public sealed record ForumSnapshot
+{
+    public required string BaseUrl { get; init; }
+    public required DateTimeOffset SyncedAt { get; init; }
+    public required IReadOnlyList<ForumPost> Posts { get; init; }
+    public IReadOnlyList<Tombstone> Tombstones { get; init; } = [];
+    /// <summary>Counts of excluded items by reason, from the last full sync.</summary>
+    public IReadOnlyDictionary<string, int> Excluded { get; init; } = new Dictionary<string, int>();
+
+    public static ForumSnapshot Empty(string baseUrl) => new() { BaseUrl = baseUrl, SyncedAt = DateTimeOffset.MinValue, Posts = [] };
+
+    /// <summary>Posts that are not tombstoned. Use this, never <see cref="Posts"/> directly, to build an index.</summary>
+    public IEnumerable<ForumPost> LivePosts()
+    {
+        var dead = Tombstones.Select(t => t.PostId).ToHashSet();
+        var deadTopics = Tombstones.Where(t => t.PostId == 0).Select(t => t.TopicId).ToHashSet();
+        return Posts.Where(p => !dead.Contains(p.PostId) && !deadTopics.Contains(p.TopicId));
+    }
+}
+
+public static class SnapshotStore
+{
+    public static readonly JsonSerializerOptions Json = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.Never
+    };
+
+    public static ForumSnapshot? Load(string path)
+    {
+        if (!File.Exists(path))
+            return null;
+        return JsonSerializer.Deserialize<ForumSnapshot>(File.ReadAllText(path), Json);
+    }
+
+    /// <summary>Write to a temp file then move, so a crash never leaves half a snapshot.</summary>
+    public static void Save(string path, ForumSnapshot snapshot)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+        var tmp = path + ".tmp";
+        File.WriteAllText(tmp, JsonSerializer.Serialize(snapshot, Json));
+        File.Move(tmp, path, overwrite: true);
+    }
+}

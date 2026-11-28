@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>AliArchive.Ask.Forum</RootNamespace>
+    <Description>Public-only Discourse sync, tombstones and webhook verification for Ask the Archive.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AliArchive.Rag\AliArchive.Rag.csproj" />
+  </ItemGroup>
+</Project>

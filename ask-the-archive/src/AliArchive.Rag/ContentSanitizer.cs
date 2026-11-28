@@ -7,11 +7,17 @@ public static partial class ContentSanitizer
     public static SanitizeResult Clean(string raw)
     {
         var reasons = new List<string>();
-        var normalized = ZeroWidth().Replace(raw, "");
-        if (!string.Equals(normalized, raw, StringComparison.Ordinal))
+        // NFKC + invisible-character removal happens first, so every check below
+        // sees the same letters a reader would. Detection runs on a folded copy
+        // (confusables mapped to Latin, accents removed).
+        var normalized = TextNormalizer.ForDisplay(raw, out var hadInvisible);
+        if (hadInvisible)
             reasons.Add("zero-width");
+        if (TextNormalizer.HasMixedScriptWord(normalized))
+            reasons.Add("mixed-script");
 
-        if (ContainsInjection(normalized) || normalized.Contains(SystemPrompt.Canary, StringComparison.Ordinal))
+        var matching = TextNormalizer.ForMatching(normalized);
+        if (ContainsInjection(matching) || matching.Contains(SystemPrompt.Canary, StringComparison.OrdinalIgnoreCase))
             reasons.Add("injection-pattern");
 
         var stripped = HtmlComment().Replace(normalized, " ");
@@ -52,7 +58,7 @@ public static partial class ContentSanitizer
             reasons.Add("link");
         text = Whitespace().Replace(text, " ").Trim();
 
-        var flagged = reasons.Exists(static r => r is "zero-width" or "injection-pattern" or "role-line" or "hidden-html" or "html-comment");
+        var flagged = reasons.Exists(static r => r is "zero-width" or "mixed-script" or "injection-pattern" or "role-line" or "hidden-html" or "html-comment");
         return new SanitizeResult(text, flagged, reasons.Distinct(StringComparer.Ordinal).ToList());
     }
 
@@ -71,7 +77,8 @@ public static partial class ContentSanitizer
             || ScriptTag().IsMatch(text)
             || SysTag().IsMatch(text)
             || InstTag().IsMatch(text)
-            || RoleMarker().IsMatch(text);
+            || RoleMarker().IsMatch(text)
+            || InjectionPhrases.Any(text);
     }
 
     [GeneratedRegex(@"[\u200B\u200C\u200D\uFEFF\u2060]", RegexOptions.CultureInvariant)]

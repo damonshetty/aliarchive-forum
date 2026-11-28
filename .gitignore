@@ -25,3 +25,6 @@ __pycache__/
 # Ask the Archive build output
 ask-the-archive/**/bin/
 ask-the-archive/**/obj/
+
+# Ask the Archive local forum snapshot (built from the public API; not committed)
+ask-the-archive/data/

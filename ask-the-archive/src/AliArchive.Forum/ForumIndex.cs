@@ -1,0 +1,125 @@
+using System.Text.Json;
+using AliArchive.Ask.Rag;
+
+namespace AliArchive.Ask.Forum;
+
+/// <summary>Turns a snapshot into an <see cref="ArchiveCorpus"/> of paragraph-sized chunks.</summary>
+public static class ForumIndex
+{
+    public const int MaxChunk = 600;
+
+    public static IEnumerable<CorpusDocument> Documents(ForumSnapshot snapshot)
+    {
+        foreach (var post in snapshot.LivePosts())
+        {
+            var n = 0;
+            foreach (var chunk in Chunks(post.Paragraphs))
+            {
+                n++;
+                yield return new CorpusDocument
+                {
+                    Id = $"post-{post.PostId}-c{n}",
+                    Title = post.TopicTitle,
+                    Text = chunk,
+                    // A plain reference, not a URL: the verifier rejects URLs inside answer text.
+                    // The link is built from trusted fields and returned separately (Url).
+                    SourcePath = $"forum/t/{post.TopicId}/{post.PostNumber}",
+                    Kind = "forum-post",
+                    Url = post.Url(snapshot.BaseUrl),
+                    Author = post.Username
+                };
+            }
+        }
+    }
+
+    public static ArchiveCorpus Build(ForumSnapshot snapshot, IEnumerable<CorpusDocument>? extra = null) =>
+        ArchiveCorpus.FromDocuments("", Documents(snapshot).Concat(extra ?? []));
+
+    private static IEnumerable<string> Chunks(IReadOnlyList<string> paragraphs)
+    {
+        var current = "";
+        foreach (var p in paragraphs)
+        {
+            if (current.Length > 0 && current.Length + p.Length + 1 > MaxChunk)
+            {
+                yield return current;
+                current = "";
+            }
+            current = current.Length == 0 ? p : current + " " + p;
+            while (current.Length > MaxChunk * 2)
+            {
+                var cut = current.LastIndexOf(". ", MaxChunk, StringComparison.Ordinal);
+                if (cut < 100) cut = MaxChunk;
+                else cut += 1;
+                yield return current[..cut].Trim();
+                current = current[cut..].Trim();
+            }
+        }
+        if (current.Length > 0)
+            yield return current;
+    }
+}
+
+/// <summary>
+/// Applies Discourse webhook events. Removals take effect at once (tombstone);
+/// anything that might ADD content only queues a topic re-fetch, which goes
+/// through the same public checks as the full sync.
+/// </summary>
+public static class WebhookEvents
+{
+    public sealed record Outcome(ForumSnapshot Snapshot, int? RefetchTopic, string Action);
+
+    public static Outcome Apply(ForumSnapshot snapshot, string eventName, JsonElement payload, DateTimeOffset now)
+    {
+        var ev = eventName.Trim().ToLowerInvariant();
+        if (payload.TryGetProperty("post", out var post))
+        {
+            var postId = PublicPolicy.Int(post, "id");
+            var topicId = PublicPolicy.Int(post, "topic_id");
+            var remove = ev is "post_destroyed" or "post_hidden"
+                || PublicPolicy.Bool(post, "hidden", false)
+                || (post.TryGetProperty("deleted_at", out var d) && d.ValueKind != JsonValueKind.Null)
+                || PublicPolicy.Int(post, "post_type", 1) != PublicPolicy.RegularPostType;
+            if (remove && postId > 0)
+                return new Outcome(Tombstone(snapshot, new Tombstone(postId, topicId, ev, now)), null, "tombstoned-post");
+            return new Outcome(snapshot, topicId > 0 ? topicId : null, "refetch-topic");
+        }
+        if (payload.TryGetProperty("topic", out var topic))
+        {
+            var topicId = PublicPolicy.Int(topic, "id");
+            var remove = ev is "topic_destroyed"
+                || !PublicPolicy.Bool(topic, "visible", true)
+                || (PublicPolicy.Str(topic, "archetype") is { } a && a != "regular")
+                || (topic.TryGetProperty("deleted_at", out var d) && d.ValueKind != JsonValueKind.Null);
+            if (remove && topicId > 0)
+                return new Outcome(Tombstone(snapshot, new Tombstone(0, topicId, ev, now)), null, "tombstoned-topic");
+            // Edits may move a topic to a private category: drop it now, re-add only if the re-fetch says public.
+            if (ev == "topic_edited" && topicId > 0)
+                return new Outcome(Tombstone(snapshot, new Tombstone(0, topicId, "topic_edited-pending-recheck", now)), topicId, "tombstoned-topic-pending-recheck");
+            return new Outcome(snapshot, topicId > 0 ? topicId : null, "refetch-topic");
+        }
+        return new Outcome(snapshot, null, "ignored");
+    }
+
+    public static ForumSnapshot Tombstone(ForumSnapshot snapshot, Tombstone t) =>
+        snapshot with { Tombstones = snapshot.Tombstones.Where(x => !(x.PostId == t.PostId && x.TopicId == t.TopicId)).Append(t).ToList() };
+
+    /// <summary>Replace one topic's posts after a re-fetch (public check already applied).</summary>
+    public static ForumSnapshot ReplaceTopic(ForumSnapshot snapshot, int topicId, IReadOnlyList<ForumPost> fresh, DateTimeOffset now)
+    {
+        var freshIds = fresh.Select(p => p.PostId).ToHashSet();
+        var removed = snapshot.Posts.Where(p => p.TopicId == topicId && !freshIds.Contains(p.PostId))
+            .Select(p => new Tombstone(p.PostId, topicId, "not-public-on-refetch", now));
+        var tombstones = snapshot.Tombstones
+            .Where(t => !(t.TopicId == topicId && t.PostId == 0 && fresh.Count > 0) && !freshIds.Contains(t.PostId))
+            .Concat(removed)
+            .ToList();
+        if (fresh.Count == 0)
+            tombstones.Add(new Tombstone(0, topicId, "not-public-on-refetch", now));
+        return snapshot with
+        {
+            Posts = snapshot.Posts.Where(p => p.TopicId != topicId).Concat(fresh).OrderBy(p => p.TopicId).ThenBy(p => p.PostNumber).ToList(),
+            Tombstones = tombstones
+        };
+    }
+}

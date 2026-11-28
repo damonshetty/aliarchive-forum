@@ -41,6 +41,11 @@ public static partial class CitationVerifier
     {
         if (string.IsNullOrEmpty(text))
             return false;
+        if (TextNormalizer.ForDisplay(text, out var hadInvisible) is var shown && hadInvisible)
+            return true;
+        var folded = TextNormalizer.ForMatching(shown);
+        if (InjectionPhrases.Any(folded))
+            return true;
         foreach (var fingerprint in SystemPrompt.Fingerprints)
         {
             if (text.Contains(fingerprint, StringComparison.OrdinalIgnoreCase))

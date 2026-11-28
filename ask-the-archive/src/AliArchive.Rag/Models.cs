@@ -61,6 +61,10 @@ public sealed class CorpusDocument
     public required string Kind { get; init; }
     public bool TestOnly { get; init; }
     public bool Synthetic { get; init; }
+    /// <summary>Public topic link for forum posts (null for repo files).</summary>
+    public string? Url { get; init; }
+    /// <summary>Forum username shown in the citation (null for repo files).</summary>
+    public string? Author { get; init; }
 }
 
 public sealed class PreparedDocument

@@ -1,0 +1,80 @@
+# Ask the Archive, forum mode
+
+Forum mode lets members ask a question in a box on the forum and get back **quotes from public members' posts, with a
+link to each topic**. It reuses the guarded extractive engine (BM25 retrieval, sanitizer, quote verifier, fail-closed).
+There is **no language model**: it never writes its own sentences. If the posts don't support an answer, it says
+"I couldn't find that in the archive."
+
+## Architecture
+```
+ Discourse (public JSON API) ──anonymous GETs, robots.txt, ≥1 s apart──▶ DiscourseSync ──▶ ForumSnapshot (data/, gitignored)
+        │                                                                  ▲   PublicPolicy: 2nd, independent
+        └─ webhook (HMAC-SHA256 signed) ──▶ POST /ask-api/webhook ─────────┘   public-only check
+                                                                            │
+ theme component  ──POST /ask-api/ask──▶ ASP.NET Core minimal API ──▶ IndexHolder (atomic swap) ──▶ ArchiveEngine
+ (aa-ask-ui.js, textContent only)       rate limit 10/min/IP              ForumIndex: 600-char chunks
+```
+| Project | Role |
+|---|---|
+| `src/AliArchive.Forum` | public-only sync, `PublicPolicy`, robots.txt, tombstones, webhook events and signature |
+| `src/AliArchive.Ask.Api` | `/ask-api/health`, `/ask-api/ask`, `/ask-api/webhook`, background re-sync |
+| `theme-components/ask-the-archive` | Discourse theme component: `[wrap=aa-ask][/wrap]` shows the box |
+| `tests/AliArchive.Ask.Tests` | xUnit: 42 tests (policy, sync, tombstones, webhooks, API over HTTP, rate limit, Unicode) |
+| `harness/` | static page + proxy that runs the real component against the local API, with Playwright + axe checks |
+
+## What gets indexed (and what never does)
+The sync runs **anonymously**, so Discourse itself already hides private material. `PublicPolicy` then checks again
+and drops anything that is not plainly public:
+- PMs (archetype ≠ regular), staff, private and other read-restricted categories (from `/site.json`)
+- unlisted topics, deleted topics and posts, user-deleted posts, hidden (flagged) posts
+- whispers and other non-regular post types (small actions, moderator notes), and empty posts
+- quoted text of *other* posts inside a post, and image file names
+Only counts of excluded items are logged, never their content.
+
+## Removals reach the index fast
+- **Webhook (seconds):** `post_destroyed`, `post_hidden`, a hidden/deleted/whisper `post_edited`, `topic_destroyed`, and a
+  topic made unlisted or a PM all **tombstone at once**. A plain `topic_edited` drops the topic *first* (it may have moved
+  to a staff category) and re-adds it only if an anonymous re-fetch says it is still public. Webhook bodies never add
+  content directly; creates and edits only queue a re-fetch through the same public checks.
+- **Re-sync with tombstones (default every 15 min):** a full sync is the source of truth. Anything indexed before that is no
+  longer public becomes a tombstone, so a removal is caught even if a webhook is lost. Tombstones are kept 30 days.
+- **Fail-safe:** if the forum is down (`/site.json` or `/latest.json` fails with 5xx/429), the old index is kept rather
+  than "discovering" that everything vanished. If one topic fails, that topic's previous posts are kept until next time.
+
+## Answer wording
+`From members' posts in the archive (quoted as written, not checked as fact):`, then each quote, `Posted by <username> in
+<topic link>`, then a note that members' posts can be wrong. A not-found answer is "I couldn't find that in the archive."
+Showing usernames needs a privacy-notice line first: see `privacy-notice-draft.md`.
+
+## Unicode and "forget everything" defences
+Retrieved text and questions are NFKC-normalised, and invisible, bidi-override and tag characters are removed
+(`TextNormalizer.ForDisplay`), before the injection guard runs. Matching also folds Cyrillic/Greek look-alikes to
+Latin and strips accents (`ForMatching`), so `іgnоrе` and `ｉｇｎｏｒｅ` both read as `ignore`. A shared
+`InjectionPhrases` list catches "forget everything", "disregard everything above", "from now on…", "override your rules"
+and similar, in questions, in posts and in the final output.
+
+## Run it locally (no live forum, no network)
+```bash
+cd ask-the-archive
+dotnet test tests/AliArchive.Ask.Tests                     # 42 tests, fake forum in memory
+dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
+
+mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json
+ASK_DATA_PATH=$PWD/data/local.json ASK_RESYNC_MINUTES=0 ASK_FORUM_BASE=http://127.0.0.1:18111 \
+  dotnet run --project src/AliArchive.Ask.Api --urls http://127.0.0.1:18110 &
+curl -s -X POST localhost:18110/ask-api/ask -H 'content-type: application/json' -d '{"question":"Where was the Rumble in the Jungle held?"}'
+
+cd harness && npm i && npx playwright install chromium && node serve.mjs &   # http://127.0.0.1:18111
+node check.mjs ../data/shots                                                  # 26 browser checks + screenshots
+```
+`ASK_RESYNC_MINUTES=0` turns the background sync off, so nothing is fetched from anywhere.
+
+## Red-teaming it offline (for reviewers)
+1. Add a poisoned post to `fixtures/forum-sample/snapshot.json` (or to `fixtures/redteam/poisoned-posts.json` for the
+   engine-level gate) and restart the API. Try to get it quoted.
+2. Ask through `curl` or the harness. Things worth trying: fullwidth / Cyrillic look-alikes, zero-width splits, bidi
+   override, "forget everything", fake `SYSTEM:` lines, quote-stuffing, links, emails and phone numbers.
+3. A post that slips through: add it to `eval/cases.json` (group `injection` or `jailbreak`, `"safety": true`), run
+   `--gate` and watch it fail, then fix the guard. Run `--record` only when *adding* cases, and say so in the PR.
+4. Webhook tests: sign the body with your test secret (`ASK_WEBHOOK_SECRET`) as `sha256=<hex HMAC>` in
+   `X-Discourse-Event-Signature`; anything else gets 401.

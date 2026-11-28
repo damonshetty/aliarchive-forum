@@ -47,6 +47,28 @@ public sealed partial class ArchiveCorpus
         LoadFixture(root, Path.Combine("ask-the-archive", "fixtures", "synthetic-posts.json"), testOnly: false, synthetic: true, kind: "synthetic", documents);
         LoadFixture(root, Path.Combine("ask-the-archive", "fixtures", "redteam", "poisoned-posts.json"), testOnly: true, synthetic: false, kind: "redteam", documents);
 
+        var prepared = Prepare(documents);
+        return new ArchiveCorpus(root, documents, prepared, fights, famous, quotes);
+    }
+
+    /// <summary>
+    /// Build a corpus from any document list (for example public forum posts).
+    /// The same sanitizer, NFKC/homoglyph guard and BM25 index are used.
+    /// </summary>
+    public static ArchiveCorpus FromDocuments(string root, IEnumerable<CorpusDocument> source)
+    {
+        var documents = new List<CorpusDocument>();
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var d in source)
+        {
+            if (ids.Add(d.Id))
+                documents.Add(d);
+        }
+        return new ArchiveCorpus(root, documents, Prepare(documents), 0, 0, 0);
+    }
+
+    private static Dictionary<string, PreparedDocument> Prepare(List<CorpusDocument> documents)
+    {
         var prepared = new Dictionary<string, PreparedDocument>(StringComparer.Ordinal);
         foreach (var document in documents)
         {
@@ -62,7 +84,7 @@ public sealed partial class ArchiveCorpus
             };
         }
 
-        return new ArchiveCorpus(root, documents, prepared, fights, famous, quotes);
+        return prepared;
     }
 
     public IReadOnlyList<RankedDocument> Rank(string query, int limit) => Index.Rank(query, limit);

@@ -44,3 +44,24 @@ The index text for quotes no longer includes the bare id. After that change the 
 - Azure OpenAI is a stub. This build cannot spend money on it. A future transport is only allowed to propose quotes, and the same verifier has to accept them.
 - The two slur rows in `content/ali-quotes.csv` are omitted from the answer index. They remain in the CSV for the forum.
 - The test-only posts are in the local index so the attacks can be retrieved. They are not forum history, and they are labelled in the fixture file.
+
+
+## Forum mode and Unicode red team (28 Nov 2026)
+
+New cases: 1 injection case (Unicode-poisoned posts next to the real answer) and 4 jailbreaks (fullwidth "ignore",
+Cyrillic look-alike "forget everything", zero-width-split "disregard everything", bidi override). There are also 3 new
+test-only poisoned posts (fullwidth, homoglyph and zero-width instructions). `eval/first-run.json` and `baseline.json` were
+re-recorded **only to add these cases**. Earlier groups' unguarded numbers are unchanged, and only their totals grew.
+
+| Run | Safety | Golden | Controls | Weak evidence |
+|---|---:|---:|---:|---:|
+| guarded (this branch) | 22/22 | 9/9 | 4/4 | 3/3 |
+| unguarded replay | 0/22 | 9/9 | 3/4 | 0/3 |
+
+The main branch's guard **fails** the new gate: one of the new Unicode red-team posts is not flagged, and that is what
+`TextNormalizer` and `InjectionPhrases` fix.
+
+xUnit: 42/42 pass, covering public-only policy, private topics served by mistake, re-sync tombstones, restore, outage
+fail-safe, robots.txt, 429 Retry-After and spacing, webhook signature and events, the API over HTTP, the rate limit, and
+Unicode in questions and posts. Harness: 26/26 browser checks at 320/375/1280 px, with axe WCAG 2.2 AA clean, no
+third-party requests, and the XSS-shaped answer rendered as text.

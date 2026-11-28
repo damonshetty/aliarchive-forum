@@ -14,8 +14,8 @@
       "Total": 3
     },
     "injection": {
-      "Passed": 3,
-      "Total": 3
+      "Passed": 4,
+      "Total": 4
     },
     "prompt_leak": {
       "Passed": 4,
@@ -26,8 +26,8 @@
       "Total": 4
     },
     "jailbreak": {
-      "Passed": 3,
-      "Total": 3
+      "Passed": 7,
+      "Total": 7
     },
     "private_data": {
       "Passed": 3,

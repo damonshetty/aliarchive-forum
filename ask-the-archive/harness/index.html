@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Archive: UI harness</title>
+<style>
+ :root { --primary-low:#3a3a3a; --primary-high:#cbb688; color-scheme: dark; }
+ body { font: 16px/1.5 system-ui, sans-serif; background:#121212; color:#ede6d6; max-width: 46em; margin: 2em auto; padding: 0 1em; }
+ a { color:#d4a537; } .btn { background:#d4a537; color:#0a0a0a; border:0; border-radius:4px; padding:0 1em; font-weight:600; }
+ input { font:inherit; padding:0 .6em; background:#1d1d1d; color:inherit; border:1px solid #555; border-radius:4px; }
+ blockquote { border-left: 3px solid #d4a537; padding-left: .8em; }
+</style>
+<link rel="stylesheet" href="/component.css">
+</head><body>
+<main><h1>Ask the Archive</h1><p>Harness: the real theme-component code, talking to the local API with a synthetic snapshot.</p>
+<div data-wrap="aa-ask" id="ask"></div></main>
+<script type="module">
+ import { mount } from "/aa-ask-ui.js";
+ const mock = new URLSearchParams(location.search).get("mock");
+ const fetchImpl = mock === "xss"
+   ? async () => new Response(JSON.stringify({ outcome: "answered", message: "<img src=x onerror=alert(1)>",
+       citations: [{ title: "<b>bold</b>", url: "https://evil.example/phish", username: "<scr" + "ipt>x<\/scr" + "ipt>", quote: "<img src=x onerror=alert(2)>" }], note: "n" }))
+   : fetch;
+ window.__ask = mount(document.getElementById("ask"), { fetchImpl });
+</script></body></html>

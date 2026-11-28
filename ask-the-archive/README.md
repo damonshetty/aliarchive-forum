@@ -4,6 +4,23 @@ Ask the Archive answers questions about Muhammad Ali from the public files alrea
 
 Nothing here talks to the live Discourse server, DNS, or a deploy script. The default path does not call a model and does not need an API key.
 
+## Forum mode (new)
+
+Ask the Archive can also run **on the forum**: a box on a forum page asks a small .NET 8 API, which quotes *public
+members' posts* with a link to each topic. It is still retrieval-only, with no model. PMs, staff and private categories,
+and deleted, hidden, unlisted and whisper posts are never indexed, and removals reach the index within seconds by a signed
+webhook, or by the next tombstoning re-sync. Unicode tricks (fullwidth, look-alike letters, zero-width, bidi) are
+normalised before the injection guard. Full details, how to run it offline, and how to red-team it:
+[`docs/forum-mode.md`](docs/forum-mode.md). Deployment plan (not deployed): [`docs/deployment-plan.md`](docs/deployment-plan.md).
+
+| Project | Role |
+| --- | --- |
+| `src/AliArchive.Forum` | Public-only Discourse sync, robots.txt, tombstones, webhook events and HMAC check |
+| `src/AliArchive.Ask.Api` | ASP.NET Core minimal API at `/ask-api`, rate limited, background re-sync |
+| `tests/AliArchive.Ask.Tests` | 42 xUnit tests against an in-memory fake forum and the real API over HTTP |
+| `../theme-components/ask-the-archive` | Discourse theme component (plain DOM, `textContent` only) |
+| `harness/` | Playwright + axe checks of the real component against the local API (26 checks, screenshots in `docs/screens/`) |
+
 ## What it reads
 
 The index is built at startup from:
