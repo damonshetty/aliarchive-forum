@@ -1,5 +1,7 @@
 # Cookie Notice
 
+> **Note (28 November 2026):** In Google Analytics admin, redaction of the query parameter `q` was not possible — GA rejected `q` on 28 November 2026. The published Cookie Notice therefore does not claim that search terms are redacted in Google Analytics. Google Analytics is still not run on search results or private pages. Google signals is off. Event data retention is 14 months, with “Reset user data on new activity” off. Damon clicked the user-data collection acknowledgement in GA admin; this is harmless because the site sends no user-provided data.
+
 > **Draft, not legal advice, review before publication.** Last updated: [DATE]
 
 Ali Archive uses two kinds of cookies and similar storage.
@@ -21,7 +23,7 @@ Ali Archive uses two kinds of cookies and similar storage.
 | \_ga | Tells unique visitors apart (Google describes this cookie as “Used to distinguish users”) | Google’s default is 2 years. This site’s tag sets 13 months. Browsers may shorten this if you do not return (Google states a maximum of 400 days for Chrome and 7 days for Safari). |
 | \_ga_6GDQ93SPC9 | Keeps track of your visit (Google describes `_ga_<container-id>` as “Used to persist session state”) | Same as `_ga` above. |
 
-With analytics on, Google receives information about your visit, such as the page address and title, the page you came from, your browser and device type, your language, and an approximate location worked out from your IP address. We have switched off Google’s advertising features (Google signals and ad personalisation), and we do not use this data for advertising. We do not run Google Analytics on private pages (for example password-reset links, your account settings, your messages, admin pages) or on search results. In Google Analytics we also redact the search parameter `q`, so a search term is not kept if a page address is sent.
+With analytics on, Google receives information about your visit, such as the page address and title, the page you came from, your browser and device type, your language, and an approximate location worked out from your IP address. We have switched off Google’s advertising features (Google signals and ad personalisation), and we do not use this data for advertising. We do not run Google Analytics on private pages (for example password-reset links, your account settings, your messages, admin pages) or on search results.
 
 **Your choice.** You can accept or reject, and change your mind at any time: use **Cookie settings** in the footer of any page, or [change your cookie choice here](#cookie-settings). If you reject, or withdraw consent after accepting, we stop sending data and delete the Google Analytics cookies from your browser. Rejecting does not change what you can do on the Forum.
 

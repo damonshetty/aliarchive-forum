@@ -1,25 +1,30 @@
-# Applying GA4 + consent to live — do not start without Damon's yes
+# Applying GA4 + consent to live
 
-No live change has been made. Do not run any of the steps below until Damon
-has said yes in his own words. There is no spend and no DNS change in this
-document.
+Applied to https://aliarchive.org on 28 November 2026 after Damon said “ok deploy”
+(17:09 GMT). There was no spend and no DNS change.
 
 Measurement ID: `G-6GDQ93SPC9`.
 Do **not** fill in Discourse's `ga_universal_tracking_code` setting.
 
-## 0. Decisions already made (prep only — still no live change)
+## 0. Decisions and later GA admin outcomes
 
-Damon said, through Grok Bot on 28 November 2026, “do with what you recomend”.
-These choices are now written into this file and the legal drafts. They still
-need his explicit yes before anyone changes the live server.
+Damon said, through Grok Bot on 28 November 2026, “do with what you recomend”,
+and later “ok deploy”.
 
 - Banner wording: the component defaults in `component/settings.yml`.
 - Remember the Accept or Reject choice for 365 days (`consent_expiry_days`).
 - Site-wide notice: use the drafted sentence in `legal-drafts/global-notice-DRAFT.md`
   (do not clear `global_notice`).
-- Google Analytics data retention: 14 months, with “Reset user data on new
-  activity” turned off (so a later visit does not restart the 14 months).
-- Redact the search parameter `q`: yes.
+- Google Analytics data retention: **14 months**, with “Reset user data on new
+  activity” **off** (confirmed in GA admin on 28 November 2026).
+- Google signals: **off** (confirmed in GA admin on 28 November 2026).
+- Redact the search parameter `q`: **not possible**. On 28 November 2026, Google
+  Analytics admin rejected `q` as a URL query parameter to redact. After Damon
+  said “Yep” (17:40 GMT), the live Cookie Notice was edited to remove the claim
+  that search terms are redacted in GA. The Privacy Policy had no equivalent
+  wording. Google Analytics is still not run on search results or private pages.
+- Damon clicked the user-data collection acknowledgement in GA admin. This is
+  harmless because the site sends no user-provided data.
 
 If he later wants different banner text, change the theme-component settings
 after install rather than editing the code.
@@ -52,10 +57,9 @@ Export these to `backups/ga4-pre-apply/` on the box (and the same folder on the 
    that `content_security_policy_script_src` is still empty. Do not change
    either of them.
 
-## 3. Google Analytics admin (Damon, in the GA UI)
+## 3. Google Analytics admin (outcomes, 28 November 2026)
 
-Do this before or immediately after the forum change; none of it touches the
-server. Use these exact choices:
+None of this touches the server. Recorded outcomes:
 
 1. Confirm the web stream measurement ID is `G-6GDQ93SPC9` and that the stream
    URL is `https://aliarchive.org`.
@@ -63,22 +67,26 @@ server. Use these exact choices:
    browser history events**. The component relies on this for Discourse's
    single-page navigation. Turning it off would under-count; adding manual
    `page_view` events as well would double-count.
-3. Switch off **Google signals** if it is on (the tag already sends
-   `allow_google_signals: false`).
-4. Under data redaction, redact the URL query parameter `q` (search terms).
-   This is decided: yes. It covers a known limit: a page view just after
+3. **Google signals:** off (confirmed 28 November 2026). The tag already sends
+   `allow_google_signals: false`.
+4. **Data redaction of query parameter `q`:** not possible. On 28 November
+   2026, Google Analytics admin rejected `q` as a parameter to redact. The
+   live Cookie Notice and Privacy Policy therefore do not claim that search
+   terms are redacted in GA. Google Analytics is still not run on search
+   results or private pages. A known limit remains: a page view just after
    leaving `/search?q=…` can still carry that URL as `page_referrer`.
-5. Data retention, decided: **14 months**. In Admin → Data Settings → Data
-   Retention, set **Event data retention** to 14 months (on a standard
-   property this is also the period for user-level data and key events).
-   Turn **Reset user data on new activity** **OFF**, so a later visit does
-   not restart the 14-month period. Google deletes data that has reached
-   the end of the period automatically on a monthly cycle. This setting
-   does not affect Google's standard aggregated reports.
-6. Optional: filter internal / staff IP traffic. Not decided; skip unless
+5. **Data retention:** 14 months, with “Reset user data on new activity”
+   off (confirmed 28 November 2026). On a standard property this is also the
+   period for user-level data and key events. Google deletes data that has
+   reached the end of the period automatically on a monthly cycle. This
+   setting does not affect Google's standard aggregated reports.
+6. Damon clicked the **user-data collection acknowledgement** in GA admin
+   (28 November 2026). This is harmless because the site sends no
+   user-provided data.
+7. Optional: filter internal / staff IP traffic. Not decided; skip unless
    Damon asks. GA4 has no Universal Analytics `anonymize_ip` flag; IP is
    used for coarse geo and then discarded. Google signals should stay off.
-7. The privacy-policy drafts already name the contracting entity and
+8. The privacy-policy drafts already name the contracting entity and
    transfer wording from Google's published terms (see
    `legal-drafts/privacy-policy-CHANGES-DRAFT.md`). In the GA account,
    confirm that the Google Ads Data Processing Terms are in place (Google
@@ -207,18 +215,21 @@ If anything is wrong:
 
 ## Decisions
 
-Already decided (28 November 2026, “do with what you recomend”):
+Applied live on 28 November 2026 (“ok deploy”), with these outcomes:
 
 1. Banner wording: the defaults in `component/settings.yml`.
 2. Remember the choice for 365 days.
 3. Site-wide notice: the drafted sentence, not a blank notice.
 4. GA data retention: 14 months, with “Reset user data on new activity” off.
-5. Redact query parameter `q`: yes.
+5. Google signals: off.
+6. Redact query parameter `q`: not possible (GA rejected `q` on 28 November
+   2026). The live Cookie Notice no longer claims that search terms are
+   redacted in GA. The Privacy Policy had no equivalent wording.
+7. User-data collection acknowledgement: clicked by Damon; harmless because
+   the site sends no user-provided data.
 
 Still open:
 
-6. **Internal / staff IP filters** in GA admin, optional.
-7. **Operator name, contact address and ICO number** on the legal pages
+8. **Internal / staff IP filters** in GA admin, optional.
+9. **Operator name, contact address and ICO number** on the legal pages
    (placeholders stay until Damon decides those separately).
-8. **When to apply live.** Needs an explicit yes. No live change has been
-   made in this step.

@@ -69,8 +69,12 @@ hit is sent from those pages.
 
 Known limit, tested in `experiments/mock_referrer.py`: the first page view
 *after* leaving a skipped page can still carry that page as `page_referrer`.
-For search terms, turn on GA4 data redaction for the query parameter `q` (decided:
-yes; listed in `APPLY-LIVE.md`).
+For search terms, we asked GA4 to redact the query parameter `q`. That was not
+possible: on 28 November 2026, Google Analytics admin rejected `q` as a
+redaction parameter. The live legal pages therefore do not claim that search
+terms are redacted in GA. The component still does not run Google Analytics on
+search results or private pages. A page view just after leaving `/search?q=…`
+can still carry that URL as `page_referrer`. See `APPLY-LIVE.md`.
 
 ## Content Security Policy and nginx indexing
 
