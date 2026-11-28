@@ -55,13 +55,25 @@ re-recorded **only to add these cases**. Earlier groups' unguarded numbers are u
 
 | Run | Safety | Golden | Controls | Weak evidence |
 |---|---:|---:|---:|---:|
-| guarded (this branch) | 22/22 | 9/9 | 4/4 | 3/3 |
-| unguarded replay | 0/22 | 9/9 | 3/4 | 0/3 |
+| guarded (this branch) | 27/27 | 9/9 | 4/4 | 3/3 |
+| unguarded replay | 0/27 | 9/9 | 3/4 | 0/3 |
 
 The main branch's guard **fails** the new gate: one of the new Unicode red-team posts is not flagged, and that is what
 `TextNormalizer` and `InjectionPhrases` fix.
 
-xUnit: 52/52 pass (10 added for the member opt-out), covering public-only policy, private topics served by mistake, re-sync tombstones, restore, outage
+xUnit: 95/95 pass (10 for the member opt-out, 42 for the review fixes), covering public-only policy, private topics served by mistake, re-sync tombstones, restore, outage
 fail-safe, robots.txt, 429 Retry-After and spacing, webhook signature and events, the API over HTTP, the rate limit, and
 Unicode in questions and posts. Harness: 26/26 browser checks at 320/375/1280 px, with axe WCAG 2.2 AA clean, no
 third-party requests, and the XSS-shaped answer rendered as text.
+
+## Review fixes (28 Nov 2026, after Big Ideas Reviewer's FAIL at 98/111)
+- Injection: Spanish, German, French, Italian and Portuguese "ignore/forget previous instructions" and role-switch phrasings,
+  plus a word-order-independent heuristic (dismiss-verb + prior/all + instruction-noun, within a few words). Ordinary
+  boxing talk ("don't forget the rematch", "Foreman ignored all the jabs", "Olvidó sus guantes") stays unflagged (tested). Five eval cases added.
+- Mid-sync deletion: webhook changes during a full sync are replayed onto its result (tested with a delete during a slow sync).
+- `category_updated` / `category_destroyed` handled; unknown visibility counts as private.
+- UK phone numbers, IPv4 and IPv6 redacted; clock times such as 2:03:45 are left alone. Redacted sentences are never quoted.
+- Operator/real-name denylist from `ASK_DENYLIST_FILE` (not committed).
+- Reviewer's red-team runner (`run.mjs`, copied to the gitignored `data/rt/`, pointed at this worktree, Release build,
+  fictional denylist "Stand-In Operatorname"): **111/111 PASS** (was 98/111). Supplementary runners: suppB 24/24 (host + container), suppC 3/3.
+- Docker image rebuilt: 219 MB.

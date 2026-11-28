@@ -31,11 +31,19 @@ and drops anything that is not plainly public:
 - quoted text of *other* posts inside a post, and image file names
 Only counts of excluded items are logged, never their content.
 
+Personal data is redacted from indexed text: emails, North American and UK phone numbers, IPv4 and IPv6 addresses, and
+any name in the operator's denylist file (`ASK_DENYLIST_FILE`, never committed). A sentence that had personal data
+removed is never quoted, and an answer that still contains a phone number, IP or denylisted name is blocked.
+
 ## Removals reach the index fast
 - **Webhook (seconds):** `post_destroyed`, `post_hidden`, a hidden/deleted/whisper `post_edited`, `topic_destroyed`, and a
   topic made unlisted or a PM all **tombstone at once**. A plain `topic_edited` drops the topic *first* (it may have moved
   to a staff category) and re-adds it only if an anonymous re-fetch says it is still public. Webhook bodies never add
   content directly; creates and edits only queue a re-fetch through the same public checks.
+  `category_destroyed`, or a `category_updated` whose payload is not explicitly `read_restricted: false`, drops every
+  topic in that category at once. A tombstone also drops the stored post text (only ids and the time are kept).
+- **No race with the full sync:** webhook changes that arrive while a full sync is running are recorded and replayed onto
+  the sync's result before it is swapped in, so a deletion made mid-sync is never undone.
 - **Re-sync with tombstones (default every 15 min):** a full sync is the source of truth. Anything indexed before that is no
   longer public becomes a tombstone, so a removal is caught even if a webhook is lost. Tombstones are kept 30 days.
 - **Fail-safe:** if the forum is down (`/site.json` or `/latest.json` fails with 5xx/429), the old index is kept rather

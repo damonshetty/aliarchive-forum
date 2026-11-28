@@ -31,7 +31,7 @@ Nothing was changed on the server and no files were left there. The commands wer
 
 ## Container (`ask-the-archive/Dockerfile`, built and tested locally)
 - Two-stage build (sdk:8.0 → aspnet:8.0), runs as the non-root `app` user, with a built-in `--healthcheck` (the aspnet image has no curl).
-- Local test on the box, 28 Nov 2026: **image 218 MB**, about 27 MiB RAM idle with the sample snapshot. `/ask-api/health`
+- Local test on the box, 28 Nov 2026: **image 218–219 MB** (rebuilt 23:20 GMT after the review fixes: 219 MB), about 27 MiB RAM idle with the sample snapshot. `/ask-api/health`
   answered, `/ask-api/ask` answered with a cited quote, `/webhook` gave 503 without a secret, and Docker health turned `healthy`.
 ```bash
 cd ask-the-archive && docker build -t ask-the-archive:1 .
@@ -41,8 +41,15 @@ docker run -d --name ask-the-archive --restart unless-stopped \
   -p 127.0.0.1:8090:8080 -p 172.17.0.1:8090:8080 \
   -v ask-data:/data -v /root/ask-webhook-secret:/run/secrets/ask:ro \
   -e ASK_FORUM_BASE=https://aliarchive.org -e ASK_WEBHOOK_SECRET_FILE=/run/secrets/ask \
-  -e ASK_OPTOUT_FIELD_ID=<user field id> --memory 256m ask-the-archive:1
+  -e ASK_OPTOUT_FIELD_ID=<user field id> -e ASK_TRUSTED_PROXIES=<Discourse container IP> \
+  -v /root/ask-denylist.txt:/run/secrets/denylist:ro -e ASK_DENYLIST_FILE=/run/secrets/denylist \
+  --memory 256m ask-the-archive:1
 ```
+- `ASK_TRUSTED_PROXIES`: the `app` container's address on the bridge (`sudo docker inspect -f '{{.NetworkSettings.IPAddress}}' app`,
+  expected 172.17.0.x). Not checked on the live server yet. If requests arrive from the gateway (172.17.0.1, docker-proxy)
+  instead, use that address; check `/ask-api/health` from outside and the rate-limit log after turning it on.
+- `ASK_DENYLIST_FILE`: names that must never be quoted (operator, real names), one per line. Written by Damon on the server
+  only; never in git. Matching names (and each capitalised word of them) become `[redacted-name]` and the sentence is not quoted.
 (The app user is uid 1654. If the secret file is root-only, `chmod 644` a copy that only this container mounts, or use Docker secrets.)
 
 ## nginx (no rebuild needed)
@@ -53,7 +60,7 @@ sudo docker exec app nginx -t && sudo docker exec app nginx -s reload
 ```
 To keep it after a future `./launcher rebuild app`, add the same file to `app.yml` under `run:` as a `- file:` entry
 (as the X-Robots map already is). That edit only takes effect at the next rebuild, and nothing needs rebuilding now.
-The API trusts `X-Forwarded-For` only from loopback and 172.16.0.0/12 (the bridge), so per-IP rate limits see the real client.
+The API trusts `X-Forwarded-For` only from loopback and the addresses in `ASK_TRUSTED_PROXIES` (the Discourse container), so per-IP rate limits see the real client and nothing else on the bridge can spoof it.
 
 ## CSP
 No change (see above). Re-check `curl -I` after any Discourse upgrade: if `connect-src` ever appears, `'self'` covers `/ask-api/`.
@@ -61,7 +68,8 @@ No change (see above). Re-check `curl -I` after any Discourse upgrade: if `conne
 ## Discourse webhook
 Admin → API → Webhooks → New: payload URL `https://aliarchive.org/ask-api/webhook`, content type JSON, secret = the same
 secret, "Check TLS certificate" on. Events: **Topic** and **Post** events, plus **user_updated, user_destroyed and user_anonymized**
-(for the opt-out). Leave the other user events off. Discourse signs each body with
+(for the opt-out), and **Category** events (a category made private or deleted is dropped at once; a payload without
+`read_restricted: false` counts as private). Leave the other user events off. Discourse signs each body with
 `X-Discourse-Event-Signature: sha256=…`.
 
 ## Turning it on
@@ -83,4 +91,5 @@ Remove the `[wrap=aa-ask]` (or disable the component), delete the webhook,
 - The opt-out field has to be visible on profiles, so anyone can see who opted out. The alternative (a hidden field read with an admin API key) was rejected because it would mean keeping a key on the API container.
 - The full sync makes about one request per topic every 15 minutes (≈120 now). At 1 request/second that's 2 minutes of
   light anonymous traffic. Raise `ASK_RESYNC_MINUTES` if the forum grows.
+- A webhook that arrives during a full sync is replayed onto the sync's result, so a deletion is not undone by the sync (tested).
 - Retrieval quality on informal posts is untested on real data (only on the synthetic snapshot and the curated corpus).

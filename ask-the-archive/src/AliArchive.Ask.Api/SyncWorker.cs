@@ -23,7 +23,9 @@ public sealed class SyncWorker : BackgroundService
 
     public void QueueTopic(int topicId) => _topics.Writer.TryWrite(topicId);
 
-    private DiscourseSync Client() => new(_http.CreateClient("forum"), new SyncOptions { BaseUrl = _settings.ForumBase, OptOutFieldId = _settings.OptOutFieldId });
+    private DiscourseSync? _client;
+    // One shared client, so the 1 s minimum gap holds across full syncs and topic re-fetches.
+    private DiscourseSync Client() => _client ??= new(_http.CreateClient("forum"), new SyncOptions { BaseUrl = _settings.ForumBase, OptOutFieldId = _settings.OptOutFieldId });
 
     public async Task RefetchAsync(int topicId, CancellationToken ct)
     {
@@ -35,9 +37,19 @@ public sealed class SyncWorker : BackgroundService
 
     public async Task FullSyncAsync(CancellationToken ct)
     {
-        var (snap, stats) = await Client().FullSyncAsync(_holder.Snapshot, ct);
-        if (!stats.KeepPrevious)
-            _holder.Update(_ => snap);
+        _holder.BeginSync();
+        ForumSnapshot snap; SyncStats stats;
+        try
+        {
+            (snap, stats) = await Client().FullSyncAsync(_holder.Snapshot, ct);
+        }
+        catch
+        {
+            _holder.AbortSync();
+            throw;
+        }
+        if (stats.KeepPrevious) _holder.AbortSync();
+        else _holder.CompleteSync(snap);
         _log.LogInformation("sync: {Topics} topics, {Posts} posts, {New} new tombstones, {Req} requests", stats.Topics, stats.Posts, stats.NewTombstones, stats.Requests);
     }
 

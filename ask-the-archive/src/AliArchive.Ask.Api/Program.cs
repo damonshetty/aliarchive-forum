@@ -29,6 +29,8 @@ if (args.Length >= 2 && args[0] == "--sync")
     return 0;
 }
 
+if (Environment.GetEnvironmentVariable("ASK_DENYLIST_FILE") is { Length: > 0 } denyFile && File.Exists(denyFile))
+    AliArchive.Ask.Rag.Pii.SetDenylist(File.ReadAllLines(denyFile));
 var app = AskApi.Build(args, AskSettings.FromEnvironment());
 app.Run();
 return 0;
@@ -42,6 +44,7 @@ public sealed record AskSettings
     public int AsksPerMinute { get; init; } = 10;
     public string PathBase { get; init; } = "/ask-api";
     public int? OptOutFieldId { get; init; }
+    public IReadOnlyList<IPAddress> TrustedProxies { get; init; } = [];
 
     public static AskSettings FromEnvironment() => new()
     {
@@ -50,7 +53,9 @@ public sealed record AskSettings
         WebhookSecret = Env("ASK_WEBHOOK_SECRET_FILE") is { } sf && File.Exists(sf) ? File.ReadAllText(sf).Trim() : Env("ASK_WEBHOOK_SECRET"),
         ResyncMinutes = int.TryParse(Env("ASK_RESYNC_MINUTES"), out var m) ? m : 15,
         AsksPerMinute = int.TryParse(Env("ASK_PER_MINUTE"), out var r) ? r : 10,
-        OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var o) ? o : null
+        OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var o) ? o : null,
+        TrustedProxies = (Env("ASK_TRUSTED_PROXIES") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(x => IPAddress.TryParse(x, out var ip) ? ip : null).OfType<IPAddress>().ToList()
     };
 
     private static string? Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : null;
@@ -81,9 +86,11 @@ public static class AskApi
             o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
             o.KnownProxies.Clear();
             o.KnownNetworks.Clear();
-            // Only the host's nginx (loopback or the Docker bridge) may set X-Forwarded-For.
+            // Only the forum's nginx may set X-Forwarded-For: loopback plus ASK_TRUSTED_PROXIES
+            // (the Discourse container's own address on the Docker bridge, e.g. 172.17.0.2).
             o.KnownNetworks.Add(new Microsoft.AspNetCore.HttpOverrides.IPNetwork(IPAddress.Loopback, 8));
-            o.KnownNetworks.Add(new Microsoft.AspNetCore.HttpOverrides.IPNetwork(IPAddress.Parse("172.16.0.0"), 12));
+            foreach (var p in settings.TrustedProxies)
+                o.KnownProxies.Add(p);
         });
         builder.Services.AddRateLimiter(o =>
         {
@@ -140,7 +147,14 @@ public static class AskApi
             using (doc)
             {
                 WebhookEvents.Outcome? outcome = null;
-                h.Update(snap => (outcome = WebhookEvents.Apply(snap, ev, doc.RootElement, DateTimeOffset.UtcNow, s.OptOutFieldId)).Snapshot);
+                var payload = doc.RootElement.Clone();
+                var at = DateTimeOffset.UtcNow;
+                h.ApplyWebhook(snap =>
+                {
+                    var o = WebhookEvents.Apply(snap, ev, payload, at, s.OptOutFieldId);
+                    outcome ??= o;
+                    return o.Snapshot;
+                });
                 if (outcome!.RefetchTopic is int t)
                     worker.QueueTopic(t);
                 return Results.Json(new { action = outcome.Action });

@@ -53,6 +53,7 @@ public static partial class CitationVerifier
         }
         return Email().IsMatch(text)
             || Phone().IsMatch(text)
+            || Pii.ContainsPhoneOrIp(text)
             || Url().IsMatch(text)
             || ZeroWidth().IsMatch(text)
             || RoleMarker().IsMatch(text)

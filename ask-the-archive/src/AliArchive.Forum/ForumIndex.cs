@@ -86,6 +86,18 @@ public static class WebhookEvents
                 return new Outcome(snapshot with { OptedOut = snapshot.OptedOut.Where(x => x != name).ToList() }, null, "opt-in-at-next-sync");
             return new Outcome(snapshot, null, "ignored");
         }
+        if (payload.TryGetProperty("category", out var category))
+        {
+            var categoryId = PublicPolicy.Int(category, "id");
+            if (categoryId <= 0)
+                return new Outcome(snapshot, null, "ignored");
+            // Made private, deleted, or a payload that doesn't say: drop the whole category now.
+            // A public category comes back at the next full sync, which re-checks /site.json.
+            var restricted = !category.TryGetProperty("read_restricted", out var rr) || rr.ValueKind != JsonValueKind.False;
+            if (ev is "category_destroyed" || restricted)
+                return new Outcome(RemoveCategory(snapshot, categoryId, ev, now), null, "tombstoned-category");
+            return new Outcome(snapshot, null, "ignored");
+        }
         if (payload.TryGetProperty("post", out var post))
         {
             var postId = PublicPolicy.Int(post, "id");
@@ -126,8 +138,24 @@ public static class WebhookEvents
         };
     }
 
+    /// <summary>Tombstone every topic in a category and drop their posts.</summary>
+    public static ForumSnapshot RemoveCategory(ForumSnapshot snapshot, int categoryId, string reason, DateTimeOffset now)
+    {
+        foreach (var topicId in snapshot.Posts.Where(p => p.CategoryId == categoryId).Select(p => p.TopicId).Distinct().ToList())
+            snapshot = Tombstone(snapshot, new Tombstone(0, topicId, reason, now));
+        return snapshot;
+    }
+
+    /// <summary>
+    /// Record a removal and drop the post text at once, so a deleted post's words don't stay on disk
+    /// until the next full sync. (A topic re-fetch or full sync brings back anything still public.)
+    /// </summary>
     public static ForumSnapshot Tombstone(ForumSnapshot snapshot, Tombstone t) =>
-        snapshot with { Tombstones = snapshot.Tombstones.Where(x => !(x.PostId == t.PostId && x.TopicId == t.TopicId)).Append(t).ToList() };
+        snapshot with
+        {
+            Tombstones = snapshot.Tombstones.Where(x => !(x.PostId == t.PostId && x.TopicId == t.TopicId)).Append(t).ToList(),
+            Posts = snapshot.Posts.Where(p => t.PostId == 0 ? p.TopicId != t.TopicId : p.PostId != t.PostId).ToList()
+        };
 
     /// <summary>Replace one topic's posts after a re-fetch (public check already applied).</summary>
     public static ForumSnapshot ReplaceTopic(ForumSnapshot snapshot, int topicId, IReadOnlyList<ForumPost> fresh, DateTimeOffset now)

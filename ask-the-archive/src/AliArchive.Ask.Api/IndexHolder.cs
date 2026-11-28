@@ -30,6 +30,49 @@ public sealed class IndexHolder
         return ForumAnswerText.From(s.Engine.Ask(question), s.Corpus);
     }
 
+    private List<Func<ForumSnapshot, ForumSnapshot>>? _duringSync;
+
+    /// <summary>Start recording webhook changes, so a full sync that is already running can't undo them.</summary>
+    public void BeginSync()
+    {
+        lock (_gate) _duringSync = [];
+    }
+
+    /// <summary>Swap in a finished full sync, replaying every webhook change that arrived while it ran.</summary>
+    public void CompleteSync(ForumSnapshot fresh)
+    {
+        lock (_gate)
+        {
+            var next = fresh;
+            foreach (var change in _duringSync ?? [])
+                next = change(next);
+            _duringSync = null;
+            Swap(next);
+        }
+    }
+
+    public void AbortSync()
+    {
+        lock (_gate) _duringSync = null;
+    }
+
+    /// <summary>Apply a webhook change now and, if a sync is running, again on its result.</summary>
+    public void ApplyWebhook(Func<ForumSnapshot, ForumSnapshot> change)
+    {
+        lock (_gate)
+        {
+            _duringSync?.Add(change);
+            Swap(change(_state.Snapshot));
+        }
+    }
+
+    private void Swap(ForumSnapshot next)
+    {
+        _state = Build(next);
+        if (_path is not null)
+            SnapshotStore.Save(_path, next);
+    }
+
     public void Update(Func<ForumSnapshot, ForumSnapshot> change)
     {
         lock (_gate)

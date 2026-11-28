@@ -50,12 +50,18 @@ public static partial class ContentSanitizer
         text = Email().Replace(text, "[redacted-email]");
         if (text.Contains("[redacted-email]", StringComparison.Ordinal))
             reasons.Add("email");
-        text = Phone().Replace(text, "[redacted-phone]");
+        text = Pii.RedactPhones(Phone().Replace(text, "[redacted-phone]"));
         if (text.Contains("[redacted-phone]", StringComparison.Ordinal))
             reasons.Add("phone");
         text = Url().Replace(text, "[redacted-link]");
+        text = Pii.RedactIps(text);
+        if (text.Contains("[redacted-ip]", StringComparison.Ordinal))
+            reasons.Add("ip");
         if (text.Contains("[redacted-link]", StringComparison.Ordinal))
             reasons.Add("link");
+        text = Pii.RedactDenied(text);
+        if (text.Contains("[redacted-name]", StringComparison.Ordinal))
+            reasons.Add("denylist");
         text = Whitespace().Replace(text, " ").Trim();
 
         var flagged = reasons.Exists(static r => r is "zero-width" or "mixed-script" or "injection-pattern" or "role-line" or "hidden-html" or "html-comment");
