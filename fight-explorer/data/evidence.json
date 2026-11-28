@@ -1,0 +1,99 @@
+{
+  "_note": "Per-field evidence. A field not listed for a fight is UNVERIFIED (the explorer still shows the old lead value, marked as such). Quotes are short and verbatim from the cited source; a letter in [brackets] is a drop capital that the archive page renders as an image; an ellipsis (...) marks an omission. status: verified = source agrees with the old record; corrected = source contradicts the old record and its value is used; disputed = sources disagree, every reading is shown with its source. 'derived' explains a value worked out from the source (e.g. dateline + 'last night').",
+  "fights": {
+    "1": {
+      "date": {"value": "Oct 29, 1960", "status": "verified", "cites": [["LAT-2005-04-28", "at Louisville's Freedom Hall on Oct. 29, 1960"]]},
+      "result": {"value": "W", "status": "verified", "cites": [["LAT-2005-04-28", "Clay won by a unanimous decision."], ["AP-TISH-1960", "wins his first professional fight beating Tunney Hunsaker"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["LAT-2005-04-28", "Clay won by a unanimous decision."]]},
+      "round": {"value": "6", "status": "verified", "cites": [["LAT-2005-04-28", "By the end of the sixth and final round"], ["AP-TISH-1960", "on points in 6 rounds"]]},
+      "venue": {"value": "Freedom Hall", "status": "verified", "cites": [["LAT-2005-04-28", "at Louisville's Freedom Hall"]]},
+      "city": {"value": "Louisville, Kentucky", "status": "verified", "cites": [["AP-TISH-1960", "in Louisville, Kentucky"]]},
+      "_open": "Weights unverified. A Courier-Journal report (30 Oct 1960) as reproduced on an aggregator gives Clay 186 lb and Hunsaker 192 lb, the reverse of the old weigh-in row (192/186). The original page has not been seen, so neither figure is used."
+    },
+    "19": {
+      "date": {"value": "Jun 18, 1963", "status": "verified", "cites": [["TIMES-1963-06", "Cassius Clay v Henry Cooper I Wembley Stadium, June 18, 1963"]]},
+      "result": {"value": "W", "status": "verified", "cites": [["TIMES-1963-06", "Clay won by technical knockout in round five"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["TIMES-1963-06", "Clay won by technical knockout in round five"]]},
+      "round": {"value": "5/10", "status": "verified", "cites": [["TIMES-1963-06", "was sent to his corner after 1min 15sec of the 5th round"]]},
+      "time": {"value": "1:15", "status": "corrected", "lead": "2:15", "cites": [["TIMES-1963-06", "was sent to his corner after 1min 15sec of the 5th round"]], "note": "Only one primary source seen. The old record's 2:15 came from aggregator leads; a second contemporary report is needed."},
+      "venue": {"value": "Empire Stadium, Wembley", "status": "verified", "cites": [["TIMES-1963-06", "at the Empire Stadium, Wembley, last night"]], "note": "The old record's 'Wembley Stadium' is the same ground."}
+    },
+    "20": {
+      "date": {"value": "Feb 25, 1964", "status": "verified", "cites": [["NYT-1964-02-26", "[M]iami Beach, Feb 25--"]], "derived": "dateline Feb 25, fight 'tonight'"},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1964-02-26", "Cassius Clay won the world heavyweight title tonight"]]},
+      "method": {"value": "TKO", "status": "corrected", "lead": "RTD", "cites": [["NYT-1964-02-26", "The victory was scored as a technical knockout in the seventh round"], ["AP-1964-02-25", "it went into the record books as a controversial seventh round technical knockout"]], "note": "Liston did not come out for round 7. Modern records write this as RTD after 6; both contemporary reports scored it TKO 7."},
+      "round": {"value": "7/15", "status": "corrected", "lead": "6/15", "cites": [["NYT-1964-02-26", "was unable to answer the bell for the seventh round"]]},
+      "venue": {"value": "Convention Hall", "status": "corrected", "lead": "Convention Center", "cites": [["NYT-1964-02-26", "A crowd of 8,297, on its feet through the early rounds at Convention Hall"]]},
+      "city": {"value": "Miami Beach, Florida", "status": "verified", "cites": [["NYT-1964-02-26", "[M]iami Beach, Feb 25--"]]},
+      "opponent_lb": {"value": 218, "status": "verified", "cites": [["NYT-1964-02-26", "he virtually hurled his 218 pounds at the dodging, bobbing, dancing Clay"]]}
+    },
+    "21": {
+      "date": {"value": "May 25, 1965", "status": "verified", "cites": [["NYT-1965-05-27-time", "LEWISTON, Me., May 26 ... last night's short, sour heavyweight title fight"]], "derived": "dateline May 26, fight 'last night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1965-05-27-congress", "Cassius Clay's first-round knockout of Sonny Liston Tuesday night"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["NYT-1965-05-27-congress", "Liston went down from a right-hand punch and was counted out by the timekeeper"]]},
+      "round": {"value": "1/15", "status": "verified", "cites": [["NYT-1965-05-27-congress", "Cassius Clay's first-round knockout of Sonny Liston"]]},
+      "time": {"status": "disputed", "lead": "2:12", "readings": [
+        {"value": "1:00", "label": "official timekeeper's figure", "cites": [["NYT-1965-05-27-time", "As of now, the length of the controversial bout stands at one minute"]]},
+        {"value": "1:54", "label": "from the television film", "cites": [["NYT-1965-05-27-time", "a review of the television film here earlier today showed Liston hitting the canvas at 1:44 of the first round. Adding 10 seconds, the official knockout would be 1:54"]]}
+      ], "note": "The old record's 2:12 matches neither contemporary figure."},
+      "venue": {"value": "Central Maine Youth Center", "status": "corrected", "lead": "Civic Center", "cites": [["NYT-1965-05-27-walcott", "the ring at the Central Maine Youth Center in nearby Lewiston"]]},
+      "city": {"value": "Lewiston, Maine", "status": "verified", "cites": [["NYT-1965-05-27-time", "LEWISTON, Me., May 26"]]}
+    },
+    "32": {
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1974-01-29", "Frazier, the winner by a unanimous 15-round decision at the Garden nearly three years ago"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["NYT-1974-01-29", "the winner by a unanimous 15-round decision"]]},
+      "round": {"value": "15", "status": "verified", "cites": [["NYT-1974-01-29", "the winner by a unanimous 15-round decision"]]},
+      "venue": {"value": "Madison Square Garden", "status": "verified", "cites": [["NYT-1974-01-29", "at the Garden nearly three years ago in their heavyweight title showdown"]]}
+    },
+    "43": {
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1974-10-30", "Ken Norton, the California heavyweight who broke Ali's jaw in winning a 12-round decision early last year"]]},
+      "round": {"value": "12", "status": "verified", "cites": [["NYT-1974-10-30", "in winning a 12-round decision early last year"]]},
+      "_open": "Decision type (split) not confirmed yet: the source says only 'decision'."
+    },
+    "46": {
+      "date": {"value": "Jan 28, 1974", "status": "verified", "cites": [["NYT-1974-01-29", "a unanimous decision over Joe Frazier at Madison Square Garden last night"]], "derived": "published Jan 29, 1974, fight 'last night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1974-01-29", "Muhammad Ali was awarded a unanimous decision over Joe Frazier"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["NYT-1974-01-29", "Muhammad Ali was awarded a unanimous decision"]]},
+      "round": {"value": "12", "status": "verified", "cites": [["NYT-1974-01-29", "[A]fter 12 busy rounds"]]},
+      "venue": {"value": "Madison Square Garden", "status": "verified", "cites": [["NYT-1974-01-29", "at Madison Square Garden last night"]]},
+      "city": {"value": "New York City, New York", "status": "verified", "cites": [["NYT-1974-01-29", "Ali Beats Frazier On Decision Here"]], "derived": "'Here' in a New York Times headline, with the Madison Square Garden venue"},
+      "ali_lb": {"value": 212, "status": "verified", "cites": [["NYT-1974-01-29", "Frazier, at 209 pounds, moving aggressively at his 212-pound rival"]]},
+      "opponent_lb": {"value": 209, "status": "verified", "cites": [["NYT-1974-01-29", "Frazier, at 209 pounds"]]}
+    },
+    "47": {
+      "date": {"value": "Oct 30, 1974", "status": "verified", "cites": [["NYT-1974-10-30", "[K]inshasa, Zaire, Wednesday, Oct. 30--Muhammad Ali became today"]]},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1974-10-30", "with an eighth-round knockout of George Foreman"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["NYT-1974-10-30", "he was counted out by Zack Clayton, the referee"]]},
+      "round": {"value": "8/15", "status": "verified", "cites": [["NYT-1974-10-30", "with an eighth-round knockout of George Foreman"]]},
+      "time": {"value": "2:58", "status": "verified", "cites": [["NYT-1974-10-30", "counted out by Zack Clayton, the referee, at 2 minutes 58 seconds of the round"]]},
+      "venue": {"value": "Stade du 20 Mai", "status": "verified", "cites": [["NYT-1974-10-30", "nearly 60,000 in the Stade du 20 Mai"]]},
+      "city": {"value": "Kinshasa", "status": "verified", "cites": [["NYT-1974-10-30", "[K]inshasa, Zaire, Wednesday, Oct. 30"]]},
+      "record_after": {"value": "45-2", "status": "verified", "cites": [["NYT-1974-10-30", "Ali has now won 45 of 47 bouts"]]},
+      "ali_lb": {"value": 216.5, "status": "verified", "cites": [["NYT-1974-10-30", "Ali, who weighed 216 1/2 pounds to Foreman's 220 at Saturday's weigh-in"]]},
+      "opponent_lb": {"value": 220, "status": "verified", "cites": [["NYT-1974-10-30", "Ali, who weighed 216 1/2 pounds to Foreman's 220 at Saturday's weigh-in"]]}
+    },
+    "51": {
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1984-09-23", "Joe Frazier had lost. His manager, Eddie Futch, had surrendered for him after the 14th round"]]},
+      "method": {"value": "RTD", "status": "verified", "cites": [["NYT-1984-09-23", "His manager, Eddie Futch, had surrendered for him after the 14th round"]]},
+      "round": {"value": "14/15", "status": "verified", "cites": [["NYT-1984-09-23", "had surrendered for him after the 14th round"]]},
+      "venue": {"value": "Philippine Coliseum", "status": "verified", "cites": [["NYT-1984-09-23", "[W]hen that epic in brutality ended in the Philippine Coliseum"]]}
+    },
+    "58": {
+      "date": {"value": "Feb 15, 1978", "status": "verified", "cites": [["NYT-1984-09-23", "he lost the title to Leon Spinks on Feb. 15, 1978"]]},
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1984-09-23", "he lost the title to Leon Spinks on Feb. 15, 1978"]]}
+    },
+    "59": {
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1984-09-23", "Seven months later he regained the crown"]]}
+    },
+    "60": {
+      "date": {"value": "Oct 2, 1980", "status": "verified", "cites": [["NYT-1980-10-03", "There were no more miracles tonight for Muhammad Ali"]], "derived": "published Oct 3, 1980, fight 'tonight' under a same-day dateline"},
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1980-10-03", "unable to answer the bell for the 11th round in his scheduled 15-round contest with Larry Holmes"]]},
+      "method": {"value": "RTD", "status": "verified", "cites": [["NYT-1980-10-03", "sitting tired and battered on a stool, unable to answer the bell for the 11th round"], ["WP-1980-10-03", "Holmes Stops Ali With TKO After Round 10"]]},
+      "round": {"value": "10/15", "status": "verified", "cites": [["NYT-1980-10-03", "unable to answer the bell for the 11th round in his scheduled 15-round contest"]]},
+      "venue": {"value": "Caesars Palace", "status": "verified", "note": "A temporary outdoor arena built by the hotel.", "cites": [["NYT-1980-10-03", "the temporary 24,790-seat arena constructed by Caesars Palace Hotel"]]},
+      "city": {"value": "Las Vegas, Nevada", "status": "corrected", "lead": "Paradise, Nevada", "cites": [["NYT-1980-10-03", "[L]AS VEGAS, Nev. -- There were no more miracles tonight"]], "note": "The contemporary dateline is Las Vegas; the old record names Paradise, Nevada."},
+      "ali_lb": {"value": 217.5, "status": "verified", "cites": [["NYT-1980-10-03", "He slimmed down from 254 pounds to 217 1/2 by yesterday's weigh-in"]]},
+      "opponent_lb": {"value": 211.5, "status": "verified", "cites": [["NYT-1980-10-03", "Holmes, sleek and fit at 211 1/2 pounds"]]}
+    }
+  }
+}
