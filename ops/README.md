@@ -22,7 +22,8 @@ Two automated checks that protect the live forum without touching it.
                      ─► dump_counts.py (counts rows straight from dump.sql.gz)
                      ─► discourse_docker @ live commit ─► throwaway container on 127.0.0.1:18096
                      ─► discourse restore ─► /srv/status, /, /latest.json ─► psql counts ─► PASS/FAIL
-                     ─► trap: launcher destroy, docker rmi, rm -rf work/   (always, even on failure)
+                     ─► bootstrap, then move to an --internal network (no egress, checked) before the restore
+                     ─► trap: launcher destroy, docker rmi, network rm, rm -rf $WORK   (always, even on failure)
 ```
 
 Tech: Bash, Python 3 (stdlib only), Lighthouse 13, Docker, the official `discourse_docker` launcher, PostgreSQL 16, GitHub Actions (service containers, step summaries, artifacts, cron).
@@ -31,7 +32,9 @@ Tech: Bash, Python 3 (stdlib only), Lighthouse 13, Docker, the official `discour
 
 * `ops/speed-budget/pages.json`: the pages measured: home `/`, a fight topic (`/t/…/34`) and a quiz topic that loads theme JS data (`/t/…/82`).
 * `run_budget.py`: runs Lighthouse (mobile and desktop presets, median of 3), extracts scores, LCP, FCP, TBT, CLS, bytes, request counts, **theme bytes** (`/theme-javascripts/` and theme stylesheets) and **third-party hosts**, then checks `budget.json`.
-  `--record` writes `baseline.json`; `--from-dir` re-checks saved reports without network.
+  `--record` writes `baseline.json` (box figures); `--from-dir DIR…` re-checks saved reports without network, and with `--record-runner` writes `baseline-runner.json` from the raw reports of several GitHub-runner jobs (the figures the budget limits are set from).
+
+The Lighthouse job is a **live monitor**: it measures what is deployed on aliarchive.org, not the PR's code. A red result there means the live site (or the runner) was slow, not that the PR is broken.
 * `theme_size_check.py`: gzip size of the theme source, so a regression is caught in the PR before deploy.
 * `test_budget.py`: unit tests for the parser, the median and the checker.
 
@@ -48,7 +51,7 @@ Read-only: Lighthouse only loads public pages. The cookie banner is never accept
 | quiz 82 mobile | 72 | 97 | 100 | 69 | 1310 ms | 1249 ms | 0.001 | 2.39 MB | 28.7 kB | 0 |
 | quiz 82 desktop | 93 | 97 | 100 | 69 | 659 ms | 170 ms | 0.003 | 2.03 MB | 28.7 kB | 0 |
 
-Raw numbers: `ops/speed-budget/baseline.json`.
+Raw numbers: `ops/speed-budget/baseline.json` (box) and `baseline-runner.json` (GitHub runners).
 
 ### Why the limits are what they are (`budget.json`)
 
@@ -70,8 +73,9 @@ Run locally: `npm i -g lighthouse@13.5.0 && python3 ops/speed-budget/run_budget.
 
 Rules it enforces (from the 28 Nov 2026 review):
 
-* **Throwaway only.** A fresh container named `aa-restore-drill`, bound to `127.0.0.1` only, built from the same `discourse_docker` and Discourse commits as live. A `trap` destroys the container, deletes its image and deletes `ops/restore-drill/work/` on every exit, pass or fail.
-* **Restored data never leaves the container.** Nothing is copied out; `work/` is gitignored and wiped.
+* **Throwaway only.** A fresh container named `aa-restore-drill`, bound to `127.0.0.1` only, built from the same `discourse_docker` and Discourse commits as live. A `trap` destroys the container, its image and its network and deletes the work directory on every exit, pass or fail (and on Ctrl-C/TERM). The work directory is `mktemp -d /var/tmp/aa-drill.XXXXXX` with `chmod 700`, outside the repo; any `aa-drill.*` left by a killed run and older than 6 h is swept at the start.
+* **Restored data never leaves the container.** Nothing is copied out; the work directory is private and wiped.
+* **No network once real data is in.** After bootstrap (which needs the internet for gems) the container is detached from the default bridge and attached to an `--internal` Docker network, and the script checks egress is blocked (it stops before the restore if not). Straight after the restore it pauses Sidekiq and runs `WebHook.update_all(active: false)`, so the restored live webhooks can never fire. The box reaches the drill site on its internal-network address. Tested on the box 28 Nov 2026 with a stand-in container: egress open → blocked after the switch, host → container HTTP 200.
 * **Counts only in the log.** The log (`ops/restore-drill/results/`, gitignored) holds file name, size, hash result, timings, HTTP status codes, row counts and the verdict. Discourse's own restore output is discarded with the work directory.
 * **No mail.** SMTP points at `127.0.0.1:2` and `disable_emails` is set to `yes` before and after the restore.
 * **Independent expected values.** `dump_counts.py` counts rows straight from `dump.sql.gz` inside the backup (no database), so the comparison does not trust the restore to grade itself.

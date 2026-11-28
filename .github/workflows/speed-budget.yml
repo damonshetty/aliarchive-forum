@@ -2,9 +2,12 @@ name: Speed budget
 
 # Two jobs:
 #  * theme-size: static gzip budget for the theme source. Deterministic, every PR.
-#  * lighthouse: Lighthouse (median of 3) on the public site's home page and
-#    topic pages, checked against ops/speed-budget/budget.json. Read-only GETs;
-#    the cookie banner is never accepted, so no analytics loads.
+#  * live-monitor: Lighthouse (median of 3) on the LIVE public site's home page
+#    and topic pages, checked against ops/speed-budget/budget.json. It measures
+#    what is deployed on aliarchive.org, NOT the code in the PR, so a red result
+#    means "the live site is over budget" (or the runner was slow), not "this PR
+#    is broken". Read-only GETs; the cookie banner is never accepted, so no
+#    analytics loads. Limits are set from baseline-runner.json (runner figures).
 on:
   pull_request:
     paths:
@@ -39,7 +42,7 @@ jobs:
       - run: python3 -m unittest discover -s ops/speed-budget -p "test_*.py" -v
 
   lighthouse:
-    name: Lighthouse budget (aliarchive.org)
+    name: "Live monitor: Lighthouse on aliarchive.org (measures the live site, not this PR)"
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
