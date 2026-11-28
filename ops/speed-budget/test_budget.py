@@ -41,5 +41,15 @@ class BudgetTests(unittest.TestCase):
                 self.assertIn(f"{name}/{form}", budget["pages"])
 
 
+class ScssComments(unittest.TestCase):
+    def test_comments_do_not_count_but_code_does(self):
+        import theme_size_check as t
+        src = "/* note\n long */\n.a { color: red; }\n  // line note\n.b { background: url(//x.org/i.png); }\n"
+        out = t.strip_scss_comments(src)
+        self.assertNotIn("note", out)
+        self.assertIn(".a { color: red; }", out)
+        self.assertIn("url(//x.org/i.png)", out)
+
+
 if __name__ == "__main__":
     unittest.main()

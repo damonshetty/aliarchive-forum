@@ -51,7 +51,9 @@ Read-only: Lighthouse only loads public pages. The cookie banner is never accept
 | quiz 82 mobile | 72 | 97 | 100 | 69 | 1310 ms | 1249 ms | 0.001 | 2.39 MB | 28.7 kB | 0 |
 | quiz 82 desktop | 93 | 97 | 100 | 69 | 659 ms | 170 ms | 0.003 | 2.03 MB | 28.7 kB | 0 |
 
-Raw numbers: `ops/speed-budget/baseline.json` (box) and `baseline-runner.json` (GitHub runners).
+The theme-size check ignores SCSS comments (they are not shipped), which gives the CSS budget about 19 % headroom after the accessibility pack (4,461 of 5,500 gzip bytes).
+
+Raw numbers: `ops/speed-budget/baseline.json` (box) and `baseline-runner.json` (GitHub runners: the median of all 12 Lighthouse runs per page from 4 runner jobs on 28 Nov 2026, runs 46193997392, 46195935317, 46201865029 and 46201868245; the budget passes 66/66 against them). Runner figures are slower than the box (home mobile performance 68 vs 74, TBT 2,210 ms vs 1,236 ms), which is why the limits are set from them.
 
 ### Why the limits are what they are (`budget.json`)
 
