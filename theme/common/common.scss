@@ -201,3 +201,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 /* Round 13: site-wide disclaimer footer */
 .aa-footer { max-width: 900px; margin: 2em auto 1.5em; padding: 1em 1em 0; border-top: 1px solid rgba(255,255,255,.12); font-size: .85em; color: var(--primary-medium); text-align: center; }
 .aa-footer a { color: var(--aa-gold-2, var(--tertiary)); text-decoration: underline; text-underline-offset: 2px; margin-left: .3em; }
+
+/* Fight explorer: source status */
+.aa-ex-cover { font-size: .9em; opacity: .9; }
+.aa-ex-st { display: inline-block; font-size: .8em; padding: 0 .4em; border-radius: 3px; border: 1px solid currentColor; cursor: pointer; }
+.aa-ex-st.v { color: var(--success); } .aa-ex-st.d { color: var(--danger); } .aa-ex-st.u { opacity: .75; cursor: default; }
+.aa-ex-src ul { margin: .3em 0 0 1em; font-size: .8em; min-width: 16em; }
