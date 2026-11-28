@@ -52,10 +52,10 @@ Raw numbers: `ops/speed-budget/baseline.json`.
 
 ### Why the limits are what they are (`budget.json`)
 
-* **Performance ≥ 55 mobile / ≥ 75 desktop.** About 15–20 points under the baseline: GitHub's shared runners are noisier and slower than the box, and the job is meant to catch real regressions, not runner jitter.
-* **LCP ≤ 2.5 s mobile** (Google's "good" threshold) and **≤ 1.5 s desktop**. **TBT ≤ 2 s / 0.5 s.** Most of the TBT is Discourse's own Ember bundle, not the theme.
+* **Performance ≥ 50 mobile / ≥ 65 desktop.** GitHub's shared runners are slower and noisier than the box. On the first runner run (28 Nov 2026, 22:14 GMT) the same pages scored 66–69 mobile and 70–84 desktop, with mobile TBT up to 2.5 s. The floors sit about 15 points under the runner numbers so the job catches real regressions, not runner jitter.
+* **LCP ≤ 2.5 s mobile** (Google's "good" threshold) and **≤ 1.5 s desktop**. **TBT ≤ 3.5 s mobile / 0.8 s desktop.** Most of the TBT is Discourse's own Ember bundle, not the theme.
 * **CLS ≤ 0.1**, except **home desktop ≤ 0.2**: the hero already measures 0.151 (known, recorded in `ga4-consent/README.md` too). Tighten this when the hero gets a fixed height.
-* **Total bytes ≤ baseline + 15 %**, **theme bytes ≤ 35 kB**, **theme requests ≤ 10**.
+* **Total bytes ≤ 3.0 MB.** Page weight varies between runs by about 0.35 MB (2.16–2.52 MB on the home page), because lazy-loaded topic thumbnails land inside or outside the measurement window. **Theme bytes ≤ 35 kB** and **theme requests ≤ 10** are stable (28,703 bytes, 8 requests on every run) and are the real theme guard.
 * **Third-party hosts = 0** before consent.
 * **SEO ≥ 65 on the two topics**: both are deliberately `noindex` (they are not in the 63 approved indexed URLs), and Lighthouse scores `noindex` as a failed `is-crawlable` audit. Home must stay ≥ 95.
 * **Accessibility ≥ 95**: topics are at 97 because of a 22 px category badge (`target-size`), fixed in the accessibility PR.
