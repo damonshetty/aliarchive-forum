@@ -12,7 +12,8 @@ if (args.Length >= 2 && args[0] == "--sync")
     var baseUrl = Environment.GetEnvironmentVariable("ASK_FORUM_BASE") ?? "https://aliarchive.org";
     var previous = SnapshotStore.Load(args[1]);
     using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-    var (snap, stats) = await new DiscourseSync(http, new SyncOptions { BaseUrl = baseUrl }).FullSyncAsync(previous);
+    var optOut = int.TryParse(Environment.GetEnvironmentVariable("ASK_OPTOUT_FIELD_ID"), out var of) ? of : (int?)null;
+    var (snap, stats) = await new DiscourseSync(http, new SyncOptions { BaseUrl = baseUrl, OptOutFieldId = optOut }).FullSyncAsync(previous);
     SnapshotStore.Save(args[1], snap);
     Console.WriteLine(JsonSerializer.Serialize(stats));
     return 0;
@@ -30,6 +31,7 @@ public sealed record AskSettings
     public int ResyncMinutes { get; init; } = 15;
     public int AsksPerMinute { get; init; } = 10;
     public string PathBase { get; init; } = "/ask-api";
+    public int? OptOutFieldId { get; init; }
 
     public static AskSettings FromEnvironment() => new()
     {
@@ -37,7 +39,8 @@ public sealed record AskSettings
         DataPath = Env("ASK_DATA_PATH") ?? "data/forum-snapshot.json",
         WebhookSecret = Env("ASK_WEBHOOK_SECRET_FILE") is { } f && File.Exists(f) ? File.ReadAllText(f).Trim() : Env("ASK_WEBHOOK_SECRET"),
         ResyncMinutes = int.TryParse(Env("ASK_RESYNC_MINUTES"), out var m) ? m : 15,
-        AsksPerMinute = int.TryParse(Env("ASK_PER_MINUTE"), out var r) ? r : 10
+        AsksPerMinute = int.TryParse(Env("ASK_PER_MINUTE"), out var r) ? r : 10,
+        OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var f) ? f : null
     };
 
     private static string? Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : null;
@@ -127,7 +130,7 @@ public static class AskApi
             using (doc)
             {
                 WebhookEvents.Outcome? outcome = null;
-                h.Update(snap => (outcome = WebhookEvents.Apply(snap, ev, doc.RootElement, DateTimeOffset.UtcNow)).Snapshot);
+                h.Update(snap => (outcome = WebhookEvents.Apply(snap, ev, doc.RootElement, DateTimeOffset.UtcNow, s.OptOutFieldId)).Snapshot);
                 if (outcome!.RefetchTopic is int t)
                     worker.QueueTopic(t);
                 return Results.Json(new { action = outcome.Action });

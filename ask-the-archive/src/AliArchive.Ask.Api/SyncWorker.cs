@@ -23,7 +23,7 @@ public sealed class SyncWorker : BackgroundService
 
     public void QueueTopic(int topicId) => _topics.Writer.TryWrite(topicId);
 
-    private DiscourseSync Client() => new(_http.CreateClient("forum"), new SyncOptions { BaseUrl = _settings.ForumBase });
+    private DiscourseSync Client() => new(_http.CreateClient("forum"), new SyncOptions { BaseUrl = _settings.ForumBase, OptOutFieldId = _settings.OptOutFieldId });
 
     public async Task RefetchAsync(int topicId, CancellationToken ct)
     {

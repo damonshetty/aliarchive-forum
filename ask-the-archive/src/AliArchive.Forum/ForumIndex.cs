@@ -69,9 +69,21 @@ public static class WebhookEvents
 {
     public sealed record Outcome(ForumSnapshot Snapshot, int? RefetchTopic, string Action);
 
-    public static Outcome Apply(ForumSnapshot snapshot, string eventName, JsonElement payload, DateTimeOffset now)
+    public static Outcome Apply(ForumSnapshot snapshot, string eventName, JsonElement payload, DateTimeOffset now, int? optOutFieldId = null)
     {
         var ev = eventName.Trim().ToLowerInvariant();
+        if (payload.TryGetProperty("user", out var user))
+        {
+            var name = (PublicPolicy.Str(user, "username") ?? "").ToLowerInvariant();
+            if (name.Length == 0 || optOutFieldId is not int field)
+                return new Outcome(snapshot, null, "ignored");
+            if (ev is "user_destroyed" || DiscourseSync.IsOptOut(user, field))
+                return new Outcome(OptOut(snapshot, name), null, "opted-out");
+            if (snapshot.IsOptedOut(name))
+                // Opting back in only takes effect at the next full sync, which re-reads the profile.
+                return new Outcome(snapshot with { OptedOut = snapshot.OptedOut.Where(x => x != name).ToList(), Posts = snapshot.Posts }, null, "opt-in-at-next-sync");
+            return new Outcome(snapshot, null, "ignored");
+        }
         if (payload.TryGetProperty("post", out var post))
         {
             var postId = PublicPolicy.Int(post, "id");
@@ -101,12 +113,24 @@ public static class WebhookEvents
         return new Outcome(snapshot, null, "ignored");
     }
 
+    /// <summary>Drop every stored post by this member at once and remember the choice.</summary>
+    public static ForumSnapshot OptOut(ForumSnapshot snapshot, string username)
+    {
+        var name = username.ToLowerInvariant();
+        return snapshot with
+        {
+            Posts = snapshot.Posts.Where(p => p.Username.ToLowerInvariant() != name).ToList(),
+            OptedOut = snapshot.OptedOut.Append(name).Distinct().Order().ToList()
+        };
+    }
+
     public static ForumSnapshot Tombstone(ForumSnapshot snapshot, Tombstone t) =>
         snapshot with { Tombstones = snapshot.Tombstones.Where(x => !(x.PostId == t.PostId && x.TopicId == t.TopicId)).Append(t).ToList() };
 
     /// <summary>Replace one topic's posts after a re-fetch (public check already applied).</summary>
     public static ForumSnapshot ReplaceTopic(ForumSnapshot snapshot, int topicId, IReadOnlyList<ForumPost> fresh, DateTimeOffset now)
     {
+        fresh = fresh.Where(p => !snapshot.IsOptedOut(p.Username)).ToList();
         var freshIds = fresh.Select(p => p.PostId).ToHashSet();
         var removed = snapshot.Posts.Where(p => p.TopicId == topicId && !freshIds.Contains(p.PostId))
             .Select(p => new Tombstone(p.PostId, topicId, "not-public-on-refetch", now));

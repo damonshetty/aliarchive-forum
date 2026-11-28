@@ -31,6 +31,10 @@ public sealed record ForumSnapshot
     public IReadOnlyList<Tombstone> Tombstones { get; init; } = [];
     /// <summary>Counts of excluded items by reason, from the last full sync.</summary>
     public IReadOnlyDictionary<string, int> Excluded { get; init; } = new Dictionary<string, int>();
+    /// <summary>Lower-case usernames of members who opted out. Their posts are never stored or served.</summary>
+    public IReadOnlyList<string> OptedOut { get; init; } = [];
+
+    public bool IsOptedOut(string username) => OptedOut.Contains(username.ToLowerInvariant());
 
     public static ForumSnapshot Empty(string baseUrl) => new() { BaseUrl = baseUrl, SyncedAt = DateTimeOffset.MinValue, Posts = [] };
 
@@ -39,7 +43,8 @@ public sealed record ForumSnapshot
     {
         var dead = Tombstones.Select(t => t.PostId).ToHashSet();
         var deadTopics = Tombstones.Where(t => t.PostId == 0).Select(t => t.TopicId).ToHashSet();
-        return Posts.Where(p => !dead.Contains(p.PostId) && !deadTopics.Contains(p.TopicId));
+        var opted = OptedOut.ToHashSet();
+        return Posts.Where(p => !dead.Contains(p.PostId) && !deadTopics.Contains(p.TopicId) && !opted.Contains(p.Username.ToLowerInvariant()));
     }
 }
 

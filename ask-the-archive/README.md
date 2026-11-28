@@ -17,7 +17,7 @@ normalised before the injection guard. Full details, how to run it offline, and 
 | --- | --- |
 | `src/AliArchive.Forum` | Public-only Discourse sync, robots.txt, tombstones, webhook events and HMAC check |
 | `src/AliArchive.Ask.Api` | ASP.NET Core minimal API at `/ask-api`, rate limited, background re-sync |
-| `tests/AliArchive.Ask.Tests` | 42 xUnit tests against an in-memory fake forum and the real API over HTTP |
+| `tests/AliArchive.Ask.Tests` | 52 xUnit tests against an in-memory fake forum and the real API over HTTP |
 | `../theme-components/ask-the-archive` | Discourse theme component (plain DOM, `textContent` only) |
 | `harness/` | Playwright + axe checks of the real component against the local API (26 checks, screenshots in `docs/screens/`) |
 

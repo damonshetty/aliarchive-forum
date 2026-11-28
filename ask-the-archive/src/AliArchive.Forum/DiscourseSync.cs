@@ -13,6 +13,11 @@ public sealed record SyncOptions
     public int MaxRetries { get; init; } = 3;
     /// <summary>Tombstones older than this are dropped (the post is long gone from every copy).</summary>
     public TimeSpan TombstoneTtl { get; init; } = TimeSpan.FromDays(30);
+    /// <summary>
+    /// Id of the Discourse user field (a checkbox, built in: Admin → Users → User fields) that means
+    /// "leave my posts out of Ask the Archive". Null = no opt-out field configured.
+    /// </summary>
+    public int? OptOutFieldId { get; init; }
 }
 
 public sealed record SyncStats(int Requests, int Topics, int Posts, int NewTombstones, IReadOnlyDictionary<string, int> Excluded, bool RobotsBlocked, bool Aborted = false)
@@ -101,6 +106,10 @@ public sealed class DiscourseSync
         }
 
         var now = _clock.GetUtcNow();
+        var optedOut = await OptedOutAsync(posts.Select(p => p.Username), previous, ct);
+        var before = posts.Count;
+        posts = posts.Where(p => !optedOut.Contains(p.Username.ToLowerInvariant())).ToList();
+        if (posts.Count < before) excluded["opted-out"] = before - posts.Count;
         var seen = posts.Select(p => p.PostId).ToHashSet();
         var tombstones = (previous?.Tombstones ?? [])
             .Where(t => now - t.At < _options.TombstoneTtl && !seen.Contains(t.PostId) && !(t.PostId == 0 && posts.Any(p => p.TopicId == t.TopicId)))
@@ -119,7 +128,8 @@ public sealed class DiscourseSync
             SyncedAt = now,
             Posts = posts.OrderBy(p => p.TopicId).ThenBy(p => p.PostNumber).ToList(),
             Tombstones = tombstones,
-            Excluded = excluded
+            Excluded = excluded,
+            OptedOut = optedOut.Order().ToList()
         };
         return (snapshot, new SyncStats(_requests, posts.Select(p => p.TopicId).Distinct().Count(), posts.Count, fresh, excluded, false));
     }
@@ -179,6 +189,38 @@ public sealed class DiscourseSync
             });
         }
         return (result, excluded);
+    }
+
+    /// <summary>
+    /// Reads each author's public profile for the opt-out user field. If a profile can't be read
+    /// (server error), the member's previous choice is kept; members never silently opt back in.
+    /// </summary>
+    public async Task<HashSet<string>> OptedOutAsync(IEnumerable<string> usernames, ForumSnapshot? previous, CancellationToken ct = default)
+    {
+        var result = (previous?.OptedOut ?? []).ToHashSet();
+        if (_options.OptOutFieldId is not int field)
+            return result;
+        foreach (var name in usernames.Select(u => u.ToLowerInvariant()).Distinct().Order())
+        {
+            if (name.Length == 0) continue;
+            using var doc = await GetJsonAsync($"/u/{Uri.EscapeDataString(name)}.json", ct);
+            if (doc is null)
+            {
+                if (!_lastFailedTransient) result.Remove(name); // 404: account gone; its posts are gone too
+                continue;
+            }
+            if (doc.RootElement.TryGetProperty("user", out var user) && IsOptOut(user, field)) result.Add(name);
+            else result.Remove(name);
+        }
+        return result;
+    }
+
+    /// <summary>True when the user payload (profile JSON or a user webhook) has the opt-out field ticked.</summary>
+    public static bool IsOptOut(JsonElement user, int fieldId)
+    {
+        if (!user.TryGetProperty("user_fields", out var fields) || fields.ValueKind != JsonValueKind.Object) return false;
+        if (!fields.TryGetProperty(fieldId.ToString(System.Globalization.CultureInfo.InvariantCulture), out var v)) return false;
+        return v.ValueKind == JsonValueKind.True || (v.ValueKind == JsonValueKind.String && v.GetString()?.Trim().ToLowerInvariant() is "true" or "t" or "1" or "yes");
     }
 
     public async Task<IReadOnlySet<int>> PublicCategoriesAsync(CancellationToken ct = default)

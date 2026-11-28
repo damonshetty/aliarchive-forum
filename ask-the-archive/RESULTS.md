@@ -61,7 +61,7 @@ re-recorded **only to add these cases**. Earlier groups' unguarded numbers are u
 The main branch's guard **fails** the new gate: one of the new Unicode red-team posts is not flagged, and that is what
 `TextNormalizer` and `InjectionPhrases` fix.
 
-xUnit: 42/42 pass, covering public-only policy, private topics served by mistake, re-sync tombstones, restore, outage
+xUnit: 52/52 pass (10 added for the member opt-out), covering public-only policy, private topics served by mistake, re-sync tombstones, restore, outage
 fail-safe, robots.txt, 429 Retry-After and spacing, webhook signature and events, the API over HTTP, the rate limit, and
 Unicode in questions and posts. Harness: 26/26 browser checks at 320/375/1280 px, with axe WCAG 2.2 AA clean, no
 third-party requests, and the XSS-shaped answer rendered as text.

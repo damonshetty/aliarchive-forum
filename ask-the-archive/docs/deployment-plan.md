@@ -1,70 +1,86 @@
 # Deployment plan (not deployed)
 
-Nothing here has been run on the live server. It is the plan, for review.
+Nothing here has been run on the live server, apart from the read-only checks listed below. It is the plan, for review.
+
+## Where things are on the live server (checked read-only, 28 Nov 2026 22:50 GMT)
+- `docker ps`: one container, `app` (`local_discourse/app`), publishing **80 and 443 directly** (`0.0.0.0:80->80`, `443->443`).
+- No nginx on the host: `/etc/nginx` doesn't exist and `systemctl is-active nginx` gives `inactive`. Ports 80/443 belong to docker-proxy.
+- **nginx runs inside the Discourse container.** `/etc/nginx/conf.d/discourse.conf` includes
+  `conf.d/outlets/before-server/*.conf`, `conf.d/outlets/server/*.conf` and `conf.d/outlets/discourse/*.conf`.
+  The server outlet already holds `10-http.conf`, `10-launch-sitemap.conf`, `20-https.conf` and `30-offline-page.conf`.
+- `app.yml` templates: postgres, redis, web, web.ratelimited, web.ssl, web.letsencrypt.ssl. The container's network mode is
+  `bridge`, and the host's `docker0` is `172.17.0.1/16`.
+- Host: 3.8 GB RAM (about 1.8 GB available), 21 GB free disk.
+- Live CSP (`curl -I https://aliarchive.org/`):
+  `upgrade-insecure-requests; base-uri 'self'; object-src 'none'; script-src 'nonce-…' 'strict-dynamic' 'wasm-unsafe-eval'; worker-src 'self' blob:; frame-ancestors 'self'; manifest-src 'self'`.
+  There is **no `connect-src` and no `default-src`**, so a same-origin `fetch("/ask-api/ask")` is allowed with **no CSP change**.
+  The component's JS ships inside the theme, which already runs under the nonce, so `script-src` doesn't change either.
+- Anonymous `GET /u/<username>.json` returns 200 on live, so the sync can read the public opt-out field.
+
+Nothing was changed on the server and no files were left there. The commands were `docker ps`, `ss -ltn`, `ls`,
+`systemctl is-active`, `grep` of the templates/expose lines of `app.yml`, `ip addr show docker0`, `free`, `df`, and a
+`docker exec … ls/grep` of the nginx conf.d directory.
 
 ## Shape
-- One container, `ask-the-archive`, on the same Hetzner host, bound to `127.0.0.1:8090` only.
-- The forum's own nginx (inside the Discourse container) proxies **`/ask-api/`** to it, so the browser only ever talks to
-  the forum's origin and CSP needs no new host.
-- Data: a Docker volume at `/data` holding `forum-snapshot.json` (public posts only). Not backed up; it can be rebuilt by a sync.
+- One container, `ask-the-archive`, on the same host, published on **`127.0.0.1:8090` and `172.17.0.1:8090`** only, so the
+  Discourse container can reach it over the Docker bridge and the internet can't.
+- The Discourse container's nginx proxies **`/ask-api/`** to it through a new server outlet
+  (`server/nginx/outlets/server/40-ask-api.conf`), so the browser only ever talks to the forum's origin.
+- Data: a Docker volume at `/data` holding `forum-snapshot.json` (public posts only; opted-out members' posts are never stored).
+  It isn't backed up, because a sync can rebuild it.
 
-## Container (proposed `Dockerfile`, not yet built)
-```dockerfile
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
-WORKDIR /src
-COPY ask-the-archive/ ask-the-archive/
-COPY content/ content/
-RUN dotnet publish ask-the-archive/src/AliArchive.Ask.Api -c Release -o /out
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
-WORKDIR /app
-COPY --from=build /out .
-USER app
-ENV ASPNETCORE_URLS=http://0.0.0.0:8080 ASK_DATA_PATH=/data/forum-snapshot.json ASK_RESYNC_MINUTES=15
-ENTRYPOINT ["dotnet", "AliArchive.Ask.Api.dll"]
-```
+## Container (`ask-the-archive/Dockerfile`, built and tested locally)
+- Two-stage build (sdk:8.0 → aspnet:8.0), runs as the non-root `app` user, with a built-in `--healthcheck` (the aspnet image has no curl).
+- Local test on the box, 28 Nov 2026: **image 218 MB**, about 27 MiB RAM idle with the sample snapshot. `/ask-api/health`
+  answered, `/ask-api/ask` answered with a cited quote, `/webhook` gave 503 without a secret, and Docker health turned `healthy`.
 ```bash
-docker run -d --name ask-the-archive --restart unless-stopped -p 127.0.0.1:8090:8080 \
-  -v ask-data:/data -e ASK_FORUM_BASE=https://aliarchive.org -e ASK_WEBHOOK_SECRET_FILE=… ask-the-archive:1
+cd ask-the-archive && docker build -t ask-the-archive:1 .
+# secret: root-only file, never on the command line or in git
+install -m 600 /dev/null /root/ask-webhook-secret && openssl rand -hex 32 > /root/ask-webhook-secret
+docker run -d --name ask-the-archive --restart unless-stopped \
+  -p 127.0.0.1:8090:8080 -p 172.17.0.1:8090:8080 \
+  -v ask-data:/data -v /root/ask-webhook-secret:/run/secrets/ask:ro \
+  -e ASK_FORUM_BASE=https://aliarchive.org -e ASK_WEBHOOK_SECRET_FILE=/run/secrets/ask \
+  -e ASK_OPTOUT_FIELD_ID=<user field id> --memory 256m ask-the-archive:1
 ```
-Pass the webhook secret from a root-only file or Docker secret, never on the command line or in git.
-(`ASK_WEBHOOK_SECRET_FILE` takes precedence over `ASK_WEBHOOK_SECRET`.)
+(The app user is uid 1654. If the secret file is root-only, `chmod 644` a copy that only this container mounts, or use Docker secrets.)
 
-## nginx (Discourse `app.yml` hook, after the existing location blocks)
-```nginx
-location /ask-api/ {
-  proxy_pass http://172.17.0.1:8090;       # Docker bridge to the host port
-  proxy_set_header X-Forwarded-For $remote_addr;
-  proxy_set_header X-Forwarded-Proto $scheme;
-  client_max_body_size 64k;
-  proxy_read_timeout 10s;
-}
+## nginx (no rebuild needed)
+Same method already used for the sitemap and X-Robots outlets (`tools/apply_launch_indexing.sh`):
+```bash
+sudo docker cp server/nginx/outlets/server/40-ask-api.conf app:/etc/nginx/conf.d/outlets/server/40-ask-api.conf
+sudo docker exec app nginx -t && sudo docker exec app nginx -s reload
 ```
-The API trusts `X-Forwarded-For` only from loopback and 172.16.0.0/12, so per-IP rate limits see the real client.
-Then rebuild with `./launcher rebuild app` (this restarts the forum for a few minutes, so plan a quiet time).
+To keep it after a future `./launcher rebuild app`, add the same file to `app.yml` under `run:` as a `- file:` entry
+(as the X-Robots map already is). That edit only takes effect at the next rebuild, and nothing needs rebuilding now.
+The API trusts `X-Forwarded-For` only from loopback and 172.16.0.0/12 (the bridge), so per-IP rate limits see the real client.
 
 ## CSP
-Discourse's default CSP doesn't restrict `connect-src` (it sets script-src, object-src, base-uri and similar), and `/ask-api/` is same-origin anyway, so **no CSP change** is needed. Check the live response header once before launch: if `connect-src` is ever set, `'self'` covers it.
-The component makes no third-party requests (checked in the harness). Do not add the API host to
-`content_security_policy_script_src`, because the component's script is part of the theme.
+No change (see above). Re-check `curl -I` after any Discourse upgrade: if `connect-src` ever appears, `'self'` covers `/ask-api/`.
 
 ## Discourse webhook
 Admin → API → Webhooks → New: payload URL `https://aliarchive.org/ask-api/webhook`, content type JSON, secret = the same
-secret, events **Topic** and **Post** only, "Check TLS certificate" on. Discourse signs each body with
+secret, "Check TLS certificate" on. Events: **Topic** and **Post** events, plus **user_updated, user_destroyed and user_anonymized**
+(for the opt-out). Leave the other user events off. Discourse signs each body with
 `X-Discourse-Event-Signature: sha256=…`.
 
 ## Turning it on
+0. Admin → Users → User fields → New: type **Checkbox**, name "Leave my posts out of Ask the Archive", editable, optional,
+   **show on profile = on** (the anonymous sync can only read profile-visible fields). Note its id for `ASK_OPTOUT_FIELD_ID`.
 1. Run the container, check `curl 127.0.0.1:8090/ask-api/health` shows posts > 0 after the first sync.
-2. Add the nginx block and rebuild, then check `https://aliarchive.org/ask-api/health`.
+2. Copy the nginx outlet in and reload nginx (no rebuild), then check `https://aliarchive.org/ask-api/health`.
 3. Publish the privacy-notice change (`privacy-notice-draft.md`) **before** the box is visible.
 4. Install `theme-components/ask-the-archive` as a component of the main theme, then add `[wrap=aa-ask][/wrap]` to one pinned topic.
 5. Add the webhook and check one test edit shows up within seconds.
 
 ## Rollback
-Remove the `[wrap=aa-ask]` (or disable the component), delete the webhook, remove the nginx block and rebuild, then
+Remove the `[wrap=aa-ask]` (or disable the component), delete the webhook,
+`sudo docker exec app rm /etc/nginx/conf.d/outlets/server/40-ask-api.conf && sudo docker exec app nginx -s reload`, then
 `docker rm -f ask-the-archive && docker volume rm ask-data`. Nothing in the forum's database changes at any step.
 
 ## Risks
-- Where the proxy lives is unverified: if the host runs its own nginx in front of the Discourse container, put the block there instead, and skip the rebuild.
+- `docker cp`'d outlets disappear on a launcher rebuild unless they are also added to `app.yml` (see the nginx section).
+- The opt-out field has to be visible on profiles, so anyone can see who opted out. The alternative (a hidden field read with an admin API key) was rejected because it would mean keeping a key on the API container.
 - The full sync makes about one request per topic every 15 minutes (≈120 now). At 1 request/second that's 2 minutes of
   light anonymous traffic. Raise `ASK_RESYNC_MINUTES` if the forum grows.
 - Retrieval quality on informal posts is untested on real data (only on the synthetic snapshot and the curated corpus).

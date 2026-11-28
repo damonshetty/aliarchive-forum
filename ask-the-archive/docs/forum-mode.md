@@ -19,7 +19,7 @@ There is **no language model**: it never writes its own sentences. If the posts 
 | `src/AliArchive.Forum` | public-only sync, `PublicPolicy`, robots.txt, tombstones, webhook events and signature |
 | `src/AliArchive.Ask.Api` | `/ask-api/health`, `/ask-api/ask`, `/ask-api/webhook`, background re-sync |
 | `theme-components/ask-the-archive` | Discourse theme component: `[wrap=aa-ask][/wrap]` shows the box |
-| `tests/AliArchive.Ask.Tests` | xUnit: 42 tests (policy, sync, tombstones, webhooks, API over HTTP, rate limit, Unicode) |
+| `tests/AliArchive.Ask.Tests` | xUnit: 52 tests (policy, sync, tombstones, webhooks, API over HTTP, rate limit, Unicode) |
 | `harness/` | static page + proxy that runs the real component against the local API, with Playwright + axe checks |
 
 ## What gets indexed (and what never does)
@@ -41,6 +41,19 @@ Only counts of excluded items are logged, never their content.
 - **Fail-safe:** if the forum is down (`/site.json` or `/latest.json` fails with 5xx/429), the old index is kept rather
   than "discovering" that everything vanished. If one topic fails, that topic's previous posts are kept until next time.
 
+## Member opt-out
+A built-in Discourse **user field** (a checkbox, "Leave my posts out of Ask the Archive", visible on the profile) needs
+no plugin and no rebuild. Set `ASK_OPTOUT_FIELD_ID` to its id.
+- **At once:** Discourse's signed `user_updated` webhook carries `user_fields`. If the box is ticked, all of that member's
+  stored posts are deleted from the snapshot and the username is remembered, so topic re-fetches can't bring them back.
+  `user_destroyed` and `user_anonymized` do the same. A `user_updated` without `user_fields` changes nothing.
+- **Every re-sync:** each author's public profile (`/u/<name>.json`) is read and opted-out members' posts are never
+  stored. If a profile can't be read (5xx), the previous choice is kept, so members are never silently opted back in.
+  Unticking takes effect at the next full sync.
+- **Tested** by 10 xUnit cases, and end to end on a throwaway local Discourse 2026.11.0. I created the field through the
+  admin API and confirmed it appears in anonymous `/u/<name>.json` only when "show on profile" is on. A real signed
+  `user_updated` webhook to the local API then took it from 4 posts to 3 and stopped quoting that member.
+
 ## Answer wording
 `From members' posts in the archive (quoted as written, not checked as fact):`, then each quote, `Posted by <username> in
 <topic link>`, then a note that members' posts can be wrong. A not-found answer is "I couldn't find that in the archive."
@@ -56,7 +69,7 @@ and similar, in questions, in posts and in the final output.
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 42 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 52 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json
