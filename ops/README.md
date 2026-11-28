@@ -1,0 +1,118 @@
+# Ali Archive ops checks: speed budget and backup restore drill
+
+Two automated checks that protect the live forum without touching it.
+
+| Check | What it proves | Where it runs | Trigger |
+|---|---|---|---|
+| **Theme size budget** | A PR cannot bloat the theme's JS, CSS or data files | GitHub Actions | Every PR touching the theme, push to `main` |
+| **Lighthouse speed budget** | Home and topic pages stay fast, ship no third-party requests before consent, and keep accessibility/best-practice scores | GitHub Actions (and the box) | Weekly (Mon 06:17 UTC), theme PRs, manual |
+| **Restore drill (real backup)** | The newest real backup restores into a clean Discourse, boots, and has the same row counts as the backup itself | The box only (backups are never in git) | Manual or scheduled on the box |
+| **Restore drill (fixture)** | The drill's parser and count comparison work end to end | GitHub Actions + Postgres service | Weekly (Mon 05:41 UTC), PRs touching the drill |
+
+## Architecture
+
+```
+            ┌──────────── GitHub Actions ────────────┐
+ PR / cron ─┤ theme_size_check.py  (gzip, no network) │
+            │ run_budget.py ──► Lighthouse 13 ×3 ──► median ──► budget.json ──► step summary + artifacts
+            │ restore_fixture_ci.sh ──► synthetic backup ──► Postgres 16 service ──► counts == dump? │
+            └─────────────────────────────────────────┘
+ Box (shared Linux machine, Docker):
+   restore_drill.sh ─► newest backups/ali-archive-*.tar.gz ─► sha256 check
+                     ─► dump_counts.py (counts rows straight from dump.sql.gz)
+                     ─► discourse_docker @ live commit ─► throwaway container on 127.0.0.1:18096
+                     ─► discourse restore ─► /srv/status, /, /latest.json ─► psql counts ─► PASS/FAIL
+                     ─► trap: launcher destroy, docker rmi, rm -rf work/   (always, even on failure)
+```
+
+Tech: Bash, Python 3 (stdlib only), Lighthouse 13, Docker, the official `discourse_docker` launcher, PostgreSQL 16, GitHub Actions (service containers, step summaries, artifacts, cron).
+
+## Speed budget
+
+* `ops/speed-budget/pages.json`: the pages measured: home `/`, a fight topic (`/t/…/34`) and a quiz topic that loads theme JS data (`/t/…/82`).
+* `run_budget.py`: runs Lighthouse (mobile and desktop presets, median of 3), extracts scores, LCP, FCP, TBT, CLS, bytes, request counts, **theme bytes** (`/theme-javascripts/` and theme stylesheets) and **third-party hosts**, then checks `budget.json`.
+  `--record` writes `baseline.json`; `--from-dir` re-checks saved reports without network.
+* `theme_size_check.py`: gzip size of the theme source, so a regression is caught in the PR before deploy.
+* `test_budget.py`: unit tests for the parser, the median and the checker.
+
+Read-only: Lighthouse only loads public pages. The cookie banner is never accepted, so Google Analytics never loads (and the `third_party_hosts: 0` budget would fail if anything external loaded before consent).
+
+### Baseline (28 Nov 2026, measured from the box, Lighthouse 13.5.0, median of 3)
+
+| Page | Perf | A11y | BP | SEO | LCP | TBT | CLS | Bytes | Theme bytes | 3rd-party |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| home mobile | 74 | 100 | 100 | 100 | 1103 ms | 1236 ms | 0.004 | 2.16 MB | 28.7 kB | 0 |
+| home desktop | 85 | 100 | 100 | 100 | 573 ms | 209 ms | 0.151 | 2.10 MB | 28.7 kB | 0 |
+| topic 34 mobile | 75 | 97 | 100 | 69 | 1351 ms | 1071 ms | 0.001 | 2.03 MB | 28.7 kB | 0 |
+| topic 34 desktop | 95 | 97 | 100 | 69 | 654 ms | 141 ms | 0.002 | 2.03 MB | 28.7 kB | 0 |
+| quiz 82 mobile | 72 | 97 | 100 | 69 | 1310 ms | 1249 ms | 0.001 | 2.39 MB | 28.7 kB | 0 |
+| quiz 82 desktop | 93 | 97 | 100 | 69 | 659 ms | 170 ms | 0.003 | 2.03 MB | 28.7 kB | 0 |
+
+Raw numbers: `ops/speed-budget/baseline.json`.
+
+### Why the limits are what they are (`budget.json`)
+
+* **Performance ≥ 55 mobile / ≥ 75 desktop.** About 15–20 points under the baseline: GitHub's shared runners are noisier and slower than the box, and the job is meant to catch real regressions, not runner jitter.
+* **LCP ≤ 2.5 s mobile** (Google's "good" threshold) and **≤ 1.5 s desktop**. **TBT ≤ 2 s / 0.5 s.** Most of the TBT is Discourse's own Ember bundle, not the theme.
+* **CLS ≤ 0.1**, except **home desktop ≤ 0.2**: the hero already measures 0.151 (known, recorded in `ga4-consent/README.md` too). Tighten this when the hero gets a fixed height.
+* **Total bytes ≤ baseline + 15 %**, **theme bytes ≤ 35 kB**, **theme requests ≤ 10**.
+* **Third-party hosts = 0** before consent.
+* **SEO ≥ 65 on the two topics**: both are deliberately `noindex` (they are not in the 63 approved indexed URLs), and Lighthouse scores `noindex` as a failed `is-crawlable` audit. Home must stay ≥ 95.
+* **Accessibility ≥ 95**: topics are at 97 because of a 22 px category badge (`target-size`), fixed in the accessibility PR.
+
+Theme source budgets (gzip): JS 14,029 → limit 16,500; CSS 4,572 → 5,500; data assets 12,592 → 15,000; consent component 4,714 → 5,500.
+
+Run locally: `npm i -g lighthouse@13.5.0 && python3 ops/speed-budget/run_budget.py` (about 1 minute per Lighthouse run).
+
+## Backup restore drill
+
+`ops/restore-drill/restore_drill.sh [backups-dir]` (box only; needs `sudo docker`, about 4 minutes).
+
+Rules it enforces (from the 28 Nov 2026 review):
+
+* **Throwaway only.** A fresh container named `aa-restore-drill`, bound to `127.0.0.1` only, built from the same `discourse_docker` and Discourse commits as live. A `trap` destroys the container, deletes its image and deletes `ops/restore-drill/work/` on every exit, pass or fail.
+* **Restored data never leaves the container.** Nothing is copied out; `work/` is gitignored and wiped.
+* **Counts only in the log.** The log (`ops/restore-drill/results/`, gitignored) holds file name, size, hash result, timings, HTTP status codes, row counts and the verdict. Discourse's own restore output is discarded with the work directory.
+* **No mail.** SMTP points at `127.0.0.1:2` and `disable_emails` is set to `yes` before and after the restore.
+* **Independent expected values.** `dump_counts.py` counts rows straight from `dump.sql.gz` inside the backup (no database), so the comparison does not trust the restore to grade itself.
+
+Pass criteria: SHA-256 sidecar matches (when present), restore exits 0 with `[SUCCESS]`, `/srv/status`, `/` and `/latest.json` return 200, and `topics`, `posts`, `users`, `categories`, `uploads`, `themes`, `tags` counts equal the dump.
+
+### Last run (box, 28 Nov 2026, Europe/London)
+
+```
+21:22:26 backup: ali-archive-2026-11-28-171034-v2026-11-0-latest-1-20261113163304.tar.gz (46548029 bytes)
+21:22:26 sha256: OK
+21:22:27 expected (from dump): topics 116, posts 131, users 4, categories 13, uploads 161, themes 5, tags 1
+21:24:33 bootstrap: done in 124 s
+21:25:28 restore: exit 0, success marker: yes, 36 s
+21:25:37 boot after restore: /srv/status 200, / 200, /latest.json 200
+21:25:38 restored counts: topics 116, posts 131, users 4, categories 13, uploads 161, themes 5, tags 1
+21:25:38 verdict: PASS
+21:25:42 cleanup: container, image and data removed
+```
+
+Total 3 min 16 s. Recovery-time evidence: image build ~2 min, restore 36 s.
+
+### Scheduling on the box
+
+The box is shared, so no cron entry has been installed. To run it weekly, add (with Damon's or Grok Bot's go):
+
+```
+41 4 * * 1 cd /workspace/aliarchive && ops/restore-drill/restore_drill.sh >/dev/null 2>&1
+```
+
+and read `ops/restore-drill/results/latest.log`. Backups reach the box by the existing hash-verified copy step; the drill always picks the newest `ali-archive-*.tar.gz` by name (names start with the UTC timestamp).
+
+### CI version
+
+Backups are never in git or CI. `restore_fixture_ci.sh` builds a **synthetic** backup (`make_fixture.py`: same tar.gz + `dump.sql.gz` layout, `COPY … FROM stdin` blocks, plus an uncounted table to prove the parser skips it), restores it into a Postgres 16 service container, and runs the same count comparison. It proves the drill logic, not the real backup.
+
+## Files
+
+| Path | Purpose |
+|---|---|
+| `.github/workflows/speed-budget.yml` | Theme size job + Lighthouse job |
+| `.github/workflows/restore-drill.yml` | Fixture restore job |
+| `ops/speed-budget/{run_budget.py,theme_size_check.py,test_budget.py,pages.json,budget.json,baseline.json}` | Speed budget |
+| `ops/restore-drill/{restore_drill.sh,drill.yml.template,dump_counts.py,make_fixture.py,restore_fixture_ci.sh}` | Restore drill |
