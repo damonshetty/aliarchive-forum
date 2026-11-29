@@ -1,7 +1,7 @@
 # URLs that may appear in the launch sitemap and be indexable.
 # Approved set (16 Nov): the 54 wave-1 editorial-core topics, the 7
 # legal pages, /t/115 (How we check our facts), and the homepage.
-# Lifted only after Damon's review of the live result. Do not run the
+# Lifted only after the owner's review of the live result. Do not run the
 # indexing step until then.
 #
 # Topic lines are: id<TAB>set

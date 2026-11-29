@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: perf/lh.sh <tag>
 cd "$(dirname "$0")"; export CHROME_PATH=/usr/bin/google-chrome
-for p in "home=/" "fight=/t/34" "quiz=/t/82"; do n=${p%%=*}; u=https://<server-ip-dashed>.sslip.io${p#*=}
+for p in "home=/" "fight=/t/34" "quiz=/t/82"; do n=${p%%=*}; u=${ALIARCHIVE_BASE:-https://aliarchive.org}${p#*=}
  for f in mobile desktop; do
   extra=""; [ $f = desktop ] && extra="--preset=desktop"
   lighthouse "$u" $extra --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=$1-$n-$f.json >/dev/null 2>&1

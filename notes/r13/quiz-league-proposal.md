@@ -9,4 +9,4 @@
   2. Auto-scoring needs a plugin or a server-side store, which adds an attack surface and work for moderators. The client-side quiz can be faked, so scores can't be trusted.
   3. Prizes would bring in UK prize-competition rules, so there should be no prizes and no paid entry.
 - **Legal:** don't call it "The Greatest Quiz" or use other slogans (brand lint catches this). Questions are facts, sourced to the fight record (Wikipedia).
-- **Decision for Damon:** after launch, run month 1 by hand (topic plus poll). Only think about a plugin if more than about 30 people take part.
+- **Decision for the owner:** after launch, run month 1 by hand (topic plus poll). Only think about a plugin if more than about 30 people take part.

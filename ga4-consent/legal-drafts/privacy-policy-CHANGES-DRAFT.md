@@ -3,7 +3,7 @@
 Make these edits to the existing Privacy Policy (topic 16). Operator name, contact
 address and ICO number stay as the existing placeholders. This is not legal advice.
 
-**Note (28 November 2026):** These edits were applied on the live forum on 28 November 2026. The published Privacy Policy never claimed that search terms are redacted in Google Analytics. After apply, Damon could not save redaction of query parameter `q` in GA admin (GA rejected `q` on 28 November 2026). Google signals is off. Event data retention is 14 months, with “Reset user data on new activity” off. Damon clicked the user-data collection acknowledgement in GA admin; this is harmless because the site sends no user-provided data.
+**Note (28 November 2026):** These edits were applied on the live forum on 28 November 2026. The published Privacy Policy never claimed that search terms are redacted in Google Analytics. After apply, the owner could not save redaction of query parameter `q` in GA admin (GA rejected `q` on 28 November 2026). Google signals is off. Event data retention is 14 months, with “Reset user data on new activity” off. The owner clicked the user-data collection acknowledgement in GA admin; this is harmless because the site sends no user-provided data.
 
 Facts about Google below are taken only from Google’s own published pages, read on
 28 November 2026. Sources are listed at the end. Where Google does not state a fact
