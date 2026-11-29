@@ -25,5 +25,14 @@ __pycache__/
 # Ask the Archive build output
 ask-the-archive/**/bin/
 ask-the-archive/**/obj/
+
+# Restore drill scratch (throwaway Discourse, wiped after every run)
+ops/restore-drill/work/
+restore-drill-work/
+ops/speed-budget/work/
+ops/speed-budget/work.log
+ops/restore-drill/results/
+
+# Python bytecode; rendered server config (real values, never committed)
 *.pyc
 server/rendered/
