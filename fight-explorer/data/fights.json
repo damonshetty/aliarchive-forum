@@ -1,7 +1,7 @@
 {
  "_about": "Ali's 61 professional fights. Each field carries a status and citations to primary or contemporary sources. verified/corrected need at least one contemporary source read in full text; a field resting only on later, editorial or excerpt-only sources is 'partial'. 'unverified' fields show the old Wikipedia-derived record value as a lead only.",
  "credit": {
-  "text": "Values marked “not yet verified”, and the nickname and title notes, come from an older record adapted from the “Professional boxing record” table in the Wikipedia article “Boxing career of Muhammad Ali” (revision 1376342853 of 23 Sep 2026, the version current when it was read on 24 Oct 2026), by Wikipedia contributors, licensed CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
+  "text": "Values marked “not yet verified”, and the nickname and title notes, come from an older record adapted from the “Professional boxing record” table in the Wikipedia article “Boxing career of Muhammad Ali” (revision 1376342853 of 23 Sep 2026, the version current when it was read on 24 Oct 2026), by Wikipedia contributors. That Wikipedia text is licensed under CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
   "source_url": "https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record",
   "revision": 1376342853,
   "table": "Professional boxing record",
@@ -23,11 +23,11 @@
    "unverified": 42
   },
   "fields_by_status": {
-   "corrected": 9,
+   "corrected": 7,
    "disputed": 4,
    "partial": 29,
    "unverified": 527,
-   "verified": 102
+   "verified": 104
   }
  },
  "sources": {
@@ -883,7 +883,7 @@
      "value": "10"
     },
     "city": {
-     "status": "corrected",
+     "status": "verified",
      "cites": [
       {
        "source": "OSJ-1961-06-27",
@@ -891,8 +891,9 @@
       }
      ],
      "lead": "Winchester, Nevada",
-     "value": "Las Vegas",
-     "note": "The AP dateline gives Las Vegas; the old record's 'Winchester, Nevada' is not in the report."
+     "value": "Winchester, Nevada",
+     "note": "Period reports were datelined Las Vegas, as this AP report is. Winchester is an unincorporated town in the Las Vegas area, so the old record's name is kept: a naming difference, not an error.",
+     "derived": "dateline: Las Vegas"
     },
     "time": {
      "value": null,
@@ -5849,7 +5850,7 @@
      "note": "All sources agree Ali completed 10 rounds and did not answer the bell for the 11th. Whether the record says round 10 or round 11 depends on the convention, and the WBC's own record has not been seen."
     },
     "city": {
-     "status": "corrected",
+     "status": "verified",
      "cites": [
       {
        "source": "NYT-1980-10-03",
@@ -5857,8 +5858,9 @@
       }
      ],
      "lead": "Paradise, Nevada",
-     "value": "Las Vegas, Nevada",
-     "note": "The contemporary dateline is Las Vegas; the old record names Paradise, Nevada."
+     "value": "Paradise, Nevada",
+     "note": "Period reports were datelined Las Vegas, as this New York Times report is. Paradise is an unincorporated town in the Las Vegas area, where Caesars Palace stands, so the old record's name is kept: a naming difference, not an error.",
+     "derived": "dateline: Las Vegas"
     },
     "time": {
      "value": "3:00",

@@ -20,7 +20,7 @@ every explorer line shows them, with the quote and a link.
 | Disputed | 3 | #19 Cooper I stoppage time (single excerpt-only source vs the old record), #21 Liston II knockout time, #60 Holmes method and round (loss and stoppage verified) |
 | Not yet verified | 42 | no primary source checked yet; old values shown as leads |
 
-Fields: 102 verified, 9 corrected, 29 partial, 4 disputed, 527 not yet verified (11 fields × 61 fights).
+Fields: 104 verified, 7 corrected, 29 partial, 4 disputed, 527 not yet verified (11 fields × 61 fights).
 Under the stricter rule these dropped to partial: **#1** (2005 LA Times obituary and an undated AP "Today in Sports History",
 both excerpt-only), **#51, #58, #59** (a 1984 NYT retrospective), **#19** (the 2016 page's own heading and a reprint excerpt)
 and all of **#21** except its disputed time (NYT 1965 pages read only as excerpts).
@@ -39,7 +39,8 @@ facts, so the line says "official result (old record: …)" rather than calling 
 
 **Credit.** Values marked "not yet verified", and the nickname and title notes, still come from the older record adapted from
 Wikipedia (the "Professional boxing record" table in "Boxing career of Muhammad Ali", revision 1376342853 of 23 Sep 2026,
-current when it was read on 24 Oct 2026, [https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record](https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record); CC BY-SA 4.0). The explorer shows that
+current when it was read on 24 Oct 2026, [https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record](https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record),
+by Wikipedia contributors; that Wikipedia text is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The explorer shows that
 credit with links under the table, and each such row says "shown from the older Wikipedia-derived record". Values worked out
 from a source (dateline + "last night", "a quote names him") show that explanation in the line.
 
@@ -47,7 +48,6 @@ from a source (dateline + "last night", "a quote names him") show that explanati
 
 | Fight | Field | Old record | Contemporary source says |
 |---|---|---|---|
-| #7 Sabedong (1961) | city | Winchester, Nevada | **Las Vegas** (AP dateline, Oregon Statesman) |
 | #11 Banks (1962) | weights | 194 / 191 | **194½ / 191¼** (The New Yorker, Liebling) |
 | #16 Moore (1962) | rounds scheduled | 10 | **12** (AP, Oregon Statesman) |
 | #16 | Moore's weight | 192 | **197** (AP) |
@@ -56,8 +56,11 @@ from a source (dateline + "last night", "a quote names him") show that explanati
 | #21 Liston II (1965) | knockout time | 2:12 | **Disputed**: 1:00 official timekeeper's figure vs 1:54 from the TV film (both NYT, 27 May 1965, excerpts); the old record's 2:12 is shown as the old-record reading |
 | #21 | venue | Civic Center | Central Maine Youth Center (NYT excerpt; partial) |
 | #19 Cooper I (1963) | stoppage time | 2:15 | **Disputed / single source**: 1:15, "sent to his corner after 1min 15sec of the 5th round" (The Times' 1963 report, reprinted 2016, excerpt only) vs the old record's 2:15 |
-| #60 Holmes (1980) | city | Paradise, Nevada | **Las Vegas** (NYT dateline) |
 | #1 Hunsaker (1960) | weights | 192 / 186 | not used: a Courier-Journal text seen only via an aggregator gives them the other way round |
+
+Not changed: #7 Sabedong (1961, "Winchester, Nevada") and #60 Holmes (1980, "Paradise, Nevada"). The contemporary reports
+are datelined Las Vegas, but Winchester and Paradise are unincorporated towns in the Las Vegas area (Caesars Palace is in
+Paradise), so the old record's names stand. Both are shown as verified with the note "dateline: Las Vegas".
 
 ## Architecture
 
@@ -81,7 +84,7 @@ such), **unverified**. A fight is *verified* only when all core fields and both 
 
 ## Tech
 - Python 3 (build, quote re-check), static JSON (no server needed for the forum)
-- .NET 8 minimal API + xUnit (15 tests: data integrity and the API over HTTP)
+- .NET 8 minimal API + xUnit (29 tests: data integrity and the API over HTTP)
 - Playwright + axe-core harness that runs the real theme explorer code in a browser
 - GitHub Actions: `.github/workflows/fight-explorer.yml`
 
