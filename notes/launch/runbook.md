@@ -1,7 +1,7 @@
 # Ali Archive launch runbook
 
 Do only these steps on launch day. Until then the preview stays on
-`https://<server-ip-dashed>.sslip.io`, stays `noindex`, and no DNS is
+`https://SERVER_IP_DASHED.sslip.io`, stays `noindex`, and no DNS is
 changed. There is no spend in this document except the hosting
 already in place and the domain already at 123 Reg.
 
@@ -9,11 +9,11 @@ Defaults already agreed (16 Nov 2026): Cloudflare later; approval
 required for TL0 members (already on); email-only sign-in at launch
 (social logins already off; do not turn them on); repo stays private;
 lift noindex only on the wave-1 topics plus the legal pages, after
-Damon's review.
+the owner's review.
 
 ## 0. Before you start
 
-Damon still needs to have, or decide:
+The owner still needs to have, or decide:
 
 - Brevo account and SMTP values (host, port, user, password, and the
   SPF / DKIM records Brevo displays).
@@ -31,8 +31,8 @@ Damon still needs to have, or decide:
 Current server addresses, taken from the live host (already visible
 on the preview hostname):
 
-- IPv4: `<server-ipv4>`
-- IPv6: `<server-ipv6>`
+- IPv4: `SERVER_IP`
+- IPv6: `SERVER_IPV6`
 
 ## 1. Snapshot plus backup
 
@@ -43,17 +43,17 @@ Do this immediately before any hostname or DNS change.
 2. Official Discourse backup:
 
    ```bash
-   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes <admin-user>@<server-ipv4> \
+   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes SSH_USER@SERVER_IP \
      'sudo docker exec app discourse backup'
    ```
 
 3. Copy the new `ali-archive-*.tar.gz` off the server (box
-   `backups/` and Damon's PC). Record the SHA-256. Confirm `tar -tzf`
+   `backups/` and the owner's PC). Record the SHA-256. Confirm `tar -tzf`
    lists `dump.sql.gz` and `uploads/`.
 4. Keep the snapshot and the tarball until the post-launch checks
    have passed.
 
-## 2. DNS records Damon must add at 123 Reg
+## 2. DNS records the owner must add at 123 Reg
 
 Lower the TTL on existing records first if 123 Reg allows it (for
 example 300 seconds), a few hours before cutover if possible.
@@ -62,13 +62,13 @@ Add or update:
 
 | Type | Host | Value | Notes |
 |---|---|---|---|
-| A | `@` (apex) | `<server-ipv4>` | Required |
-| A | `www` | `<server-ipv4>` | Required |
-| AAAA | `@` | `<server-ipv6>` | Recommended; the server has this address |
-| AAAA | `www` | `<server-ipv6>` | Recommended |
+| A | `@` (apex) | `SERVER_IP` | Required |
+| A | `www` | `SERVER_IP` | Required |
+| AAAA | `@` | `SERVER_IPV6` | Recommended; the server has this address |
+| AAAA | `www` | `SERVER_IPV6` | Recommended |
 | TXT | `@` | `v=spf1 include:spf.brevo.com -all` | **Placeholder.** Replace the `include:` with whatever Brevo's dashboard shows if it differs. |
 | TXT | `[BREVO_DKIM_HOST]` | `[BREVO_DKIM_VALUE]` | **Placeholder.** Copy both the host (often a `mail._domainkey` or Brevo-specific selector) and the value from Brevo after the domain is added there. |
-| TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:legal@aliarchive.org` | **Placeholder.** Confirm the policy (`p=`) and the rua address with Damon. Start with `p=none` if we want to watch first. |
+| TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:legal@aliarchive.org` | **Placeholder.** Confirm the policy (`p=`) and the rua address with the owner. Start with `p=none` if we want to watch first. |
 | TXT | `@` | `google-site-verification=[PLACEHOLDER]` | Search Console, step 10. Add the exact string Google shows, not this placeholder. |
 
 Inbound mail: keep 123 Reg's MX (or its mailbox-forwarding MX) so
@@ -77,17 +77,36 @@ unless we have chosen Brevo for inbound as well. Brevo is used here
 for outbound SMTP only (`noreply@aliarchive.org`).
 
 Wait until the A record for `aliarchive.org` resolves to
-`<server-ipv4>` from somewhere other than the server itself before
+`SERVER_IP` from somewhere other than the server itself before
 continuing (`dig +short aliarchive.org A`).
 
 ## 3. `app.yml` hostname change and rebuild
+
+First, on the box, fill this server's values into the committed
+config. The committed files keep `SERVER_IP_DASHED` and
+`[DEVELOPER_EMAILS]` as placeholders; used as they are, the sslip
+redirect never matches and a rebuild asks Let's Encrypt for a name
+that doesn't resolve. The script writes `server/rendered/`
+(gitignored) and refuses to finish if either placeholder is left, or
+if a value doesn't look like an IPv4 or email address:
+
+```bash
+SERVER_IP=<IPv4 from the local private notes> \
+ALIARCHIVE_DEVELOPER_EMAILS=<developer email(s), comma-separated> \
+LETSENCRYPT_EMAIL=<ACME account address> \
+tools/render_server_config.sh
+```
+
+Compare `server/rendered/app.yml` with the live file and copy only
+the lines below across. Never copy anything from `server/` itself
+onto the server.
 
 On the server, edit `/var/discourse/containers/app.yml` only:
 
 - Set `DISCOURSE_HOSTNAME: aliarchive.org` (the committed
   `server/app.yml.template` already uses this value; the live file
-  still has the preview `<server-ip-dashed>.sslip.io`).
-- Confirm `LETSENCRYPT_ACCOUNT_EMAIL` is an address Damon can read
+  still has the preview `SERVER_IP_DASHED.sslip.io`).
+- Confirm `LETSENCRYPT_ACCOUNT_EMAIL` is an address the owner can read
   (`damon@aliarchive.org` once forwarding works; otherwise a working
   mailbox for the ACME account).
 - Fill in the SMTP block (step 6) in the same edit if the Brevo
@@ -137,17 +156,23 @@ preview before cutover:
 
 `server/nginx/outlets/server/20-sslip-redirect.conf`
 
-After step 3, copy it into the container outlet and reload nginx
-(and add the same block to the `app.yml` `run:` hooks so a later
-rebuild keeps it):
+After step 3, install the **rendered** copy,
+`server/rendered/nginx/outlets/server/20-sslip-redirect.conf` (step 3
+made it; the committed file still says `SERVER_IP_DASHED` and would
+silently never match). Copy it to the server, put it into the
+container outlet and reload nginx (and add the same block to the
+`app.yml` `run:` hooks so a later rebuild keeps it):
 
 ```bash
-# after hostname is aliarchive.org
+# on the box
+scp -i ssh/id_ed25519 -o IdentitiesOnly=yes server/rendered/nginx/outlets/server/20-sslip-redirect.conf "$SSH_HOST":
+# on the server, after hostname is aliarchive.org
+grep -q SERVER_IP_DASHED 20-sslip-redirect.conf && echo "STOP: unrendered placeholder" || \
 sudo docker cp 20-sslip-redirect.conf app:/etc/nginx/conf.d/outlets/server/20-sslip-redirect.conf
 sudo docker exec app nginx -t && sudo docker exec app nginx -s reload
 ```
 
-Check `curl -sI http://<server-ip-dashed>.sslip.io/` is a 301 to
+Check `curl -sI http://SERVER_IP_DASHED.sslip.io/` is a 301 to
 `https://aliarchive.org/`. HTTPS to the old name may show a
 certificate warning, because the new cert is for `aliarchive.org`
 only. That is expected.
@@ -158,7 +183,7 @@ If the SMTP values were not filled in step 3, add them now and
 rebuild again (env changes do not apply with a simple restart).
 
 Then in Discourse `/admin/email` (or a Rails test delivery) send a
-test message to Damon. Confirm it arrives from
+test message to the owner. Confirm it arrives from
 `noreply@aliarchive.org` and is not spam-folder only. Confirm a
 fresh signup would be able to receive the activation / "we will
 approve your account" mail.
@@ -175,7 +200,7 @@ At 123 Reg, create mailbox forwarding (or a mailbox) for:
 - `damon@aliarchive.org` — already used as
   `DISCOURSE_DEVELOPER_EMAILS` and the Let's Encrypt account email.
 
-The destination address is Damon's choice. Send a test message to
+The destination address is the owner's choice. Send a test message to
 `legal@aliarchive.org` from a third-party account and confirm it
 arrives. Do not skip this: the legal pages already publish that
 address.
@@ -202,7 +227,7 @@ SiteSetting.allow_index_in_robots_txt       # still false at this point
 On `/signup`, the page must still say that approval is required, and
 must not show Google / Apple / Facebook buttons.
 
-Chat (`chat_enabled`, currently true) is a separate Damon decision
+Chat (`chat_enabled`, currently true) is a separate decision for the owner
 and is not changed by this runbook.
 
 ## 9. Search Console verification (DNS TXT)
@@ -217,10 +242,10 @@ and is not changed by this runbook.
 5. Do not submit a sitemap until the indexing step (step 10) has
    been run and checked.
 
-## 10. Indexing step (after Damon's review)
+## 10. Indexing step (after the owner's review)
 
 Do not run this while the site is still on the preview hostname, and
-do not run it before Damon has reviewed the ID list.
+do not run it before the owner has reviewed the ID list.
 
 Full method: `notes/launch/sitemap-staging.md`.
 
@@ -253,7 +278,7 @@ Checks (full GET, normal browser user agent), against
 
 Follow `notes/launch/key-rotation-plan.md` in the order written:
 create and test the new Discourse keys, then revoke
-`content-import`; add Damon's SSH key and rotate the box key; replace
+`content-import`; add the owner's SSH key and rotate the box key; replace
 the GitHub and Hetzner tokens; change the two Discourse passwords
 once mail works. Do not revoke anything before its replacement has
 been tested.
@@ -263,7 +288,7 @@ been tested.
 If the cutover fails before indexing is flipped, the site is still
 noindex and the risk is mainly downtime or a bad certificate.
 
-1. Point `DISCOURSE_HOSTNAME` back to `<server-ip-dashed>.sslip.io` in
+1. Point `DISCOURSE_HOSTNAME` back to `SERVER_IP_DASHED.sslip.io` in
    `app.yml` and `launcher rebuild app` (Let's Encrypt will re-issue
    for the preview name).
 2. Remove `20-sslip-redirect.conf` if it was installed.
@@ -290,13 +315,13 @@ browser user agent, full GET requests, after steps 1–11:
   pages load.
 - `/signup` still shows approval required and email-only sign-in.
 - `http://` apex redirects to `https://`.
-- `http://<server-ip-dashed>.sslip.io/` is a 301 to `https://aliarchive.org/`.
+- `http://SERVER_IP_DASHED.sslip.io/` is a 301 to `https://aliarchive.org/`.
 - Test mail from `/admin/email` arrives.
-- A message to `legal@aliarchive.org` arrives at Damon's chosen
+- A message to `legal@aliarchive.org` arrives at the owner's chosen
   mailbox.
 - Indexing checks from step 10 still pass.
-- No `Damon` / `Shetty` personal name on public pages; legal pages
-  show the operator name Damon approved, not a leftover
+- No personal name of the owner on public pages; legal pages
+  show the operator name the owner approved, not a leftover
   `[OPERATOR NAME]` placeholder.
 - `tools/link_sitemap_check.py` (point it at the new host first) and
   `tools/brand_lint.py` are clean enough to ship.

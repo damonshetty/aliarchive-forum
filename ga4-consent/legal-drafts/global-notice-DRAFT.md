@@ -1,6 +1,6 @@
 # Site-wide notice (Admin > Settings > global_notice)
 
-Damon chose this wording on 28 November 2026 (“do with what you recomend”).
+The owner chose this wording on 28 November 2026 (“do with what you recomend”).
 The live global notice currently says “No tracking or analytics”. That must
 change in the same step as the component install. Use this sentence, not a
 blank notice.

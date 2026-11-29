@@ -1,6 +1,6 @@
 # Suggested photo rules for donated items (DRAFT, not published)
 
-**Status:** draft for Damon's approval. Once approved, this text replaces every `[ALI PHOTO RULES TBC]` (in the live category 9 topic template and in the r14 drafts). It isn't on the site yet.
+**Status:** draft for the owner's approval. Once approved, this text replaces every `[ALI PHOTO RULES TBC]` (in the live category 9 topic template and in the r14 drafts). It isn't on the site yet.
 
 ---
 
