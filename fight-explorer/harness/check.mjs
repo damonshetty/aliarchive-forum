@@ -39,6 +39,9 @@ for (const [w, h] of [[1280, 900], [320, 640]]) {
   ok(r.badges.filter((t) => t === "Not yet verified").length === stats.unverified, `${w}px: ${stats.unverified} 'Not yet verified' badges`);
   ok(r.disputed.some((t) => t.includes("1:00") && t.includes("1:54") && t.includes("2:12 (old record")), `${w}px: #21 disputed time shows both readings and the old-record reading`);
   ok(r.disputed.some((t) => t.includes("1:15") && t.includes("2:15 (old record")), `${w}px: #19 time 1:15 shown as disputed`);
+  ok(r.disputed.some((t) => t.startsWith("Method DISPUTED") && t.includes("RTD") && t.includes("KO") && t.includes("TKO")), `${w}px: #60 method shows the three readings`);
+  ok(r.disputed.some((t) => t.startsWith("Round DISPUTED") && t.includes("10/15") && t.includes("11/15")), `${w}px: #60 round shows 10 and 11`);
+  ok(/Professional boxing record/.test(r.credit) && /revision 1376342853/.test(r.credit), `${w}px: credit names the table and the revision`);
   ok(r.cites > 0 && r.checkedLines === r.cites, `${w}px: every citation shows quote, link, how it was read and the checked-on date (${r.checkedLines}/${r.cites})`);
   ok(/CC BY-SA 4\.0/.test(r.credit) && /Wikipedia/.test(r.credit), `${w}px: CC BY-SA credit for the Wikipedia-derived values`);
   ok(r.scrollW <= w, `${w}px: no page-level horizontal scroll (${r.scrollW})`);

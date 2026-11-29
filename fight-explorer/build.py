@@ -46,9 +46,11 @@ def num(v):
 
 WIKI_CREDIT = {
     "text": "Values marked \u201cnot yet verified\u201d, and the nickname and title notes, come from an older record adapted from "
-            "Wikipedia, \u201cBoxing career of Muhammad Ali\u201d (professional record table, read 24 Oct 2026), by Wikipedia contributors, "
+            "the \u201cProfessional boxing record\u201d table in the Wikipedia article \u201cBoxing career of Muhammad Ali\u201d (revision 1376342853 of "
+            "23 Sep 2026, the version current when it was read on 24 Oct 2026), by Wikipedia contributors, "
             "licensed CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
-    "source_url": "https://en.wikipedia.org/wiki/Boxing_career_of_Muhammad_Ali",
+    "source_url": "https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record",
+    "revision": 1376342853, "table": "Professional boxing record",
     "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"}
 PARTIAL_WHY = "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
 
@@ -167,7 +169,7 @@ def explorer_rows(data):
     rows = []
     for f in data["fights"]:
         o = old[f["no"]]; fl = f["fields"]
-        val = lambda k, d: (fl[k]["value"] if fl[k]["value"] is not None else d)
+        val = lambda k, d: (fl[k]["value"] if fl[k]["value"] is not None else fl[k].get("lead") or d)  # disputed: show the old record, marked
         city = val("city", lead[f["no"]]["city"]); country = lead[f["no"]]["country"]
         loc = o[6] if fl["city"]["status"] in ("unverified", "verified") else f"{city}, {country}"
         prov = []
@@ -193,9 +195,9 @@ def explorer_rows(data):
                     tag = "verified"
                 line = f"{LABEL[k]} {v['value']}: {tag}, " + read_tag(src, v["cites"])
             if v.get("derived"):
-                line += f". Worked out from the source: {v['derived']}"
+                line += f". Worked out from the source: {v['derived'].rstrip('.')}"
             if v.get("note"):
-                line += f". Note: {v['note']}"
+                line += f". Note: {v['note'].rstrip('.')}"
             for c in v.get("differs", []):
                 line += f". A contemporary headline differs: \u201c{c['quote']}\u201d ({short(src, c['source'])}; {src[c['source']]['read']})"
                 cites.append(c)
