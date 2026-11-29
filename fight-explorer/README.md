@@ -127,8 +127,10 @@ The API is optional and is not deployed by this PR.
 `theme/assets/gamesdata.js` is generated from `fights.json` and `data/quotes.json`: the fight games get **only verified fights**
 (the stricter rule above: a contemporary source read in full), with their verified values (unverified fields are `null`, never
 the old value), and the weigh-in games get **only fights whose two weights are verified and undisputed**. Today that is
-8 fights (#11, #14, #15, #16, #17, #46, #47, #60) and 8 weigh-ins, so **all five games play**. #60 now carries the official
-result (KO 11).
+7 fights (#11, #14, #15, #16, #17, #46, #47) and 7 weigh-ins. #60 Holmes left the games in round 3: its method and round
+are now disputed (Ali completed 10 rounds and didn't answer the bell for the 11th; the sources write that as RTD 10, KO 11 or
+TKO after 10), so no game says "11 rounds" any more. With 7 fights, **Fight of the Day pauses** ("coming back soon"; its
+minimum is 8) until one more fight is verified; Higher or Lower, Who said it?, Weigh-In and Who weighed more? play.
 
 Each fight game has a minimum (Fight of the Day 8 fights, Higher or Lower 6, Weigh-In 5 weigh-ins, Who weighed more 5).
 Below it, the game stays visible as "<game name>: coming back soon" with the current count and a link to the explorer,
@@ -151,8 +153,17 @@ Round 2 changes (reviewer):
 
 Tested: xUnit (games use only verified fights and values; weigh-ins verified + undisputed; no old values in unverified
 fields; quiz lines cite no Wikiquote/Wikipedia/QI tag or category page; the disputed line is marked; quotes built from
-`quotes.json`; no streak text). `harness/games.mjs`: real data (all five play), a paused data set (four games wait, each
+`quotes.json`; no streak text; #60 absent and every game round count equals a verified round; the Impossible line names TBWA,
+Lehto and Coyner and not 180 Amsterdam; QI/Popik/BBC labelled secondary and the BBC never alone behind an origin claim). `harness/games.mjs`: real data (Fight of the Day waits at 7 fights; the other four play), a paused data set (four games wait, each
 under its own heading), synthetic data with nulls, a tie and equal round counts (every game plays; no "null"; Higher or
 Lower reports instead of hanging; focus after Play, answer and Next; disputed line not scored); no streak text; axe clean.
+
+Round 3 changes (reviewer):
+- **"Impossible is nothing"** now follows the cited Quote Investigator article: an Adidas campaign by **TBWA** (2004); the
+  passage was written by Aimee Lehto and the final line by **Boyd Coyner**. "180 Amsterdam" is gone.
+- **Holmes:** no "KO, 11 rounds" anywhere; #60 is disputed and out of the games (above).
+- **Secondary sources are labelled** in the quiz: Quote Investigator and Barry Popik ("secondary: quote research"), the BBC
+  Sport list ("secondary: an editorial list"), Snopes and Slate. The BBC list is never the only support for an origin claim
+  (a "not Ali" line); today it supports only "Ali said it" lines (tested).
 
 Live apply: same theme deploy as the explorer. Rollback: the saved theme export.
