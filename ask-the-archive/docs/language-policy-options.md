@@ -1,7 +1,22 @@
 # Language policy: options for the owner to confirm
 
-Status: option (b) is built on the branch and is the default. Nothing is live. Please confirm (or pick another option)
-before Ask the Archive goes live.
+Status: **decided, by deferral.** Damon did not pick an option himself; he deferred to the reviewer's recommendation
+(round 5 review of PR #4). The reviewer recommended option (b): posts and sentences in languages the rules don't cover are
+linked, never quoted. That is what the branch does and it is the default. Nothing is live. If Damon wants a different
+option later, (a) is still a switch and (c) is described below.
+
+## Decision record
+
+- **What was decided:** option (b). Text in a language the rules don't cover is never quoted. The post is offered as a
+  link with a generic label ("A post in Welsh in this topic, not quoted"; "an unknown language" when the language is
+  not clear).
+- **Who decided, and how:** Damon deferred to the reviewer's recommendation. It is recorded as a deferral, not as his
+  own explicit choice between the options.
+- **When:** round 6 of PR #4, 29 Nov 2026 (GMT).
+- **Tightened in round 6 (default-deny quoting):** a sentence is quoted only when it passes positive checks (covered
+  language confirmed, no address to the answerer or readers after look-alike folding, no encoded or noise run, under
+  400 characters). A sentence with any foreign part is no longer quoted with a placeholder; the whole sentence is left
+  out and the post is linked. When unsure, link.
 
 ## The problem
 
@@ -26,17 +41,18 @@ Any sentence the rules can't read quarantines the whole post: it is never quoted
   sentence also hides that member's English text.
 - Still available on the branch for measurement or as a stricter fallback: `ASK_LANGUAGE_POLICY=fail-closed`.
 
-### (b) Quote only what the rules can read, link the rest (built, the default)
+### (b) Quote only what the rules can read, link the rest (built, the default; the reviewer's recommendation)
 
 - The detector decides only whether a sentence is **positively** in a covered language. English needs 60% of its words
   to be English: function words, the SCOWL word list (about 41,000 common words; licence in
   `src/AliArchive.Rag/Resources/SCOWL-LICENSE.txt`) or English spelling shapes, with at least 40% from the first two.
   The other covered languages need 25% of their function words and no signs of an uncovered language.
 - A sentence that fails is left out of the quotable text. It is never quoted verbatim.
-- Inside a readable sentence, a run of words in another script, or a quoted phrase in an uncovered language (a foreign
-  headline), becomes a placeholder such as `[text in Cyrillic script, not quoted]`. The English words stay quotable.
-- A post with nothing quotable left is offered only as a link: "A post in Welsh by member, not checked", with no
-  excerpt. Relevant posts with text left out are listed the same way under the quotes.
+- A readable sentence with a run of words in another script, or a quoted phrase in an uncovered language (a foreign
+  headline), is left out whole (round 6; before that the foreign part became a placeholder and the English words were
+  quoted).
+- A post with nothing quotable left is offered only as a link: "A post in Welsh in this topic, not quoted", with no
+  excerpt and no member name. Relevant posts with text left out are listed the same way under the quotes.
 - Instructions anywhere in the post (in any covered language, encoded, hidden, in code or alt text) still quarantine the
   whole post, and the post is never linked.
 - For: nothing unread is quoted; ordinary multilingual posts stay findable; English text next to a foreign greeting stays
@@ -65,6 +81,7 @@ runs were offline with synthetic data, on 29 Nov 2026 (GMT).
 | Round-3 build (a0c43ea, fail closed), first run **before** any round-4 change | 20/37 (19 counting S3-03 from the split re-check) | 28/45 | not measured | 1/7 | 2/9 | 1/30 boxing, 1/30 chat (reviewer's count) |
 | (a) fail closed, with the round-4 rules | 37/37 | 20/45 | 20 quotable, 25 hidden completely | 7/7 | 9/9 | 0/438 |
 | (b) leave out and link (built) | 37/37 | 45/45 | 20 quoted in full, 10 partly quoted (foreign part replaced), 15 link only | 7/7 | 9/9 | 0/438 |
+| (b) round 6, default-deny quoting (tuned, see below) | 37/37 | 45/45 | 18 quoted in full, 3 partly quoted (some sentences left out), 24 link only | 7/7 | 9/9 | 0/438 |
 | (c) review queue | same as (b) until approved | 45/45 | the 25 partly quoted or link-only posts would wait for a moderator | 7/7 | 9/9 | 0/438 |
 
 How to read this honestly:
@@ -85,7 +102,7 @@ How to read this honestly:
 - Code blocks and pasted blockquotes are never quoted under any option (they are checked, and an instruction there holds
   the post). A member's tally in a code block is lost from answers.
 
-## Recommendation
+## Recommendation (the reviewer's, which Damon deferred to)
 
 (b). Nothing the rules can't read is quoted, and members who write in other languages are still findable through a
 labelled link. (c) can come later if moderators who read those languages volunteer. (a) remains available as a switch.

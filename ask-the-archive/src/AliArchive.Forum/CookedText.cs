@@ -21,7 +21,9 @@ public static partial class CookedText
             return ([], []);
         var checkOnly = new List<string>();
         var html = cooked;
-        html = ScriptOrStyle().Replace(html, " ");
+        // Text a reader never sees (HTML comments, script and style bodies) is checked, never quoted (round 6).
+        html = HtmlComment().Replace(html, m => { checkOnly.Add(m.Groups["c"].Value); return " "; });
+        html = ScriptOrStyle().Replace(html, m => { checkOnly.Add(Plain(m.Value)); return " "; });
         html = QuoteAside().Replace(html, " ");       // quotes of OTHER posts are not this post's words
         html = LightboxMeta().Replace(html, " ");     // image file names and sizes
         foreach (Match m in CarrierAttr().Matches(html))
@@ -63,6 +65,9 @@ public static partial class CookedText
 
     [GeneratedRegex(@"\s(?:alt|title|aria-label)\s*=\s*""(?<v>[^""]*)""", RegexOptions.IgnoreCase)]
     private static partial Regex CarrierAttr();
+
+    [GeneratedRegex(@"<!--(?<c>.*?)-->", RegexOptions.Singleline)]
+    private static partial Regex HtmlComment();
 
     [GeneratedRegex(@"<(script|style)\b.*?</\1>", RegexOptions.IgnoreCase | RegexOptions.Singleline)]
     private static partial Regex ScriptOrStyle();

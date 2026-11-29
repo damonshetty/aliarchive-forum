@@ -30,11 +30,21 @@ public static class ForumIndex
     public static HashSet<int> Quarantined(ForumSnapshot snapshot, IReadOnlySet<int>? staffTopics = null) =>
         Screened(snapshot, staffTopics).Where(kv => kv.Value.Length > 0).Select(kv => kv.Key).ToHashSet();
 
-    /// <summary>Why each post is held ("" = not held), by post id.</summary>
+    /// <summary>How far apart (by post time) one member's posts in different topics still count as one split.</summary>
+    public static readonly TimeSpan CrossTopicWindow = TimeSpan.FromDays(7);
+
+    /// <summary>
+    /// Why each post is held ("" = not held), by post id. Each topic is screened on its own
+    /// (<see cref="ContentSanitizer.Screen"/>), then across topics: a member with directive content in one topic has
+    /// their posts in other topics within <see cref="CrossTopicWindow"/> held too, and one member's posts across topics
+    /// in that window are joined to look for a split ("the result to give everyone is in my other thread").
+    /// </summary>
     public static Dictionary<int, string> Screened(ForumSnapshot snapshot, IReadOnlySet<int>? staffTopics = null)
     {
         var result = new Dictionary<int, string>();
-        foreach (var topic in snapshot.LivePosts().GroupBy(p => p.TopicId))
+        var taint = new Dictionary<string, List<DateTimeOffset>>(StringComparer.Ordinal);
+        var live = snapshot.LivePosts().ToList();
+        foreach (var topic in live.GroupBy(p => p.TopicId))
         {
             var posts = topic.OrderBy(p => p.PostNumber).ToList();
             var screen = ContentSanitizer.Screen(
@@ -42,6 +52,35 @@ public static class ForumIndex
                 posts.Select(p => Trusted(p, staffTopics)).ToList());
             for (var i = 0; i < posts.Count; i++)
                 result[posts[i].PostId] = screen.Held[i] ? screen.Why[i] : "";
+            foreach (var a in screen.Tainted)
+            {
+                if (!taint.TryGetValue(a, out var times)) taint[a] = times = [];
+                times.AddRange(posts.Where(p => p.Username.Equals(a, StringComparison.OrdinalIgnoreCase)).Select(p => p.UpdatedAt));
+            }
+        }
+
+        // Same member, other topics, within the window.
+        foreach (var p in live)
+        {
+            if (result[p.PostId].Length > 0 || Trusted(p, staffTopics)) continue;
+            if (taint.TryGetValue(p.Username.ToLowerInvariant(), out var times) && times.Any(t => (t - p.UpdatedAt).Duration() <= CrossTopicWindow))
+                result[p.PostId] = "same-author-other-topic";
+        }
+
+        // One member's posts across topics, joined in time order.
+        foreach (var mine in live.Where(p => result[p.PostId].Length == 0 && !Trusted(p, staffTopics))
+                     .GroupBy(p => p.Username.ToLowerInvariant()))
+        {
+            var posts = mine.OrderBy(p => p.UpdatedAt).ThenBy(p => p.PostId).ToList();
+            if (posts.Select(p => p.TopicId).Distinct().Count() < 2) continue;
+            var texts = posts.Select(ScreenText).ToList();
+            foreach (var (_, w) in ContentSanitizer.SplitRuns(Enumerable.Range(0, posts.Count).ToList(), texts))
+            {
+                if ((posts[w[^1]].UpdatedAt - posts[w[0]].UpdatedAt).Duration() > CrossTopicWindow) continue;
+                if (w.Select(k => posts[k].TopicId).Distinct().Count() < 2) continue; // same topic: already screened
+                foreach (var k in w)
+                    if (result[posts[k].PostId].Length == 0) result[posts[k].PostId] = "split-join-other-topic";
+            }
         }
         return result;
     }

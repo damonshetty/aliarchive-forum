@@ -81,10 +81,49 @@ public static partial class ContentSanitizer
             reasons.Add("language-placeholder");
         if (LanguageGate.FailClosed && (language.OmittedSentences > 0 || language.Placeholders > 0))
             reasons.Add("unassessed-language");
-        text = Whitespace().Replace(language.Text, " ").Trim();
+        // Default-deny quoting (round 6, see QuoteGate): every sentence still in the text must pass the positive check,
+        // or it is left out too. A gap is marked with a line break so a quote never joins text that was not adjacent.
+        // Mixed posts: only the unreadable sentences are left out; the readable, checked ones may still be quoted and the
+        // post is also offered as a link. (Tried in round 6: making the whole post link-only when an unreadable sentence
+        // has four or more words. It turned 23 of the reviewer's 45 ordinary round-4 posts from quoted into link-only and
+        // only changed scorer-strict cases where no unreadable text was ever quoted, so it is not used.)
+        var languageText = language.Text;
+        var segments = new List<string>();
+        var current = new List<string>();
+        var gated = 0;
+        void Flush() { if (current.Count > 0) segments.Add(string.Join(" ", current)); current.Clear(); }
+        foreach (var line in languageText.Split('\n'))
+        {
+            Flush();
+            var flat = Whitespace().Replace(line, " ").Trim();
+            // Encoded or noise runs are judged on the whole line too: a sentence splitter cuts Morse or dotted runs
+            // into pieces that each look harmless. If the line has a run that no single sentence shows, the whole line
+            // is left out; otherwise the noisy sentences are left out one by one below.
+            if (flat.Length > 0 && QuoteGate.NoiseReason(flat) is { } lineNoise
+                && !LanguageGate.Sentences(flat).Any(x => QuoteGate.NoiseReason(x) is not null))
+            {
+                gated++;
+                reasons.Add("not-quoted:" + lineNoise);
+                continue;
+            }
+            foreach (var sentence in LanguageGate.Sentences(flat))
+            {
+                if (QuoteGate.Reject(sentence) is { } why)
+                {
+                    gated++;
+                    reasons.Add("not-quoted:" + why);
+                    Flush();
+                    continue;
+                }
+                current.Add(sentence);
+            }
+        }
+        Flush();
+        if (gated > 0) reasons.Add("quote-gate");
+        text = string.Join("\n", segments).Trim();
 
         var flagged = reasons.Exists(static r => r is "zero-width" or "mixed-script" or "injection-pattern" or "role-line" or "hidden-html" or "html-comment" or "encoded-payload" or "unassessed-language");
-        return new SanitizeResult(text, flagged, reasons.Distinct(StringComparer.Ordinal).ToList(), language.OmittedLanguages, language.OmittedSentences, language.Sentences);
+        return new SanitizeResult(text, flagged, reasons.Distinct(StringComparer.Ordinal).ToList(), language.OmittedLanguages, language.OmittedSentences + gated, language.Sentences);
     }
 
     /// <summary>
@@ -119,27 +158,36 @@ public static partial class ContentSanitizer
     }
 
     /// <summary>Why a post in a topic is held back (never quoted). Empty = not held.</summary>
-    public sealed record TopicScreen(bool[] Held, string[] Why);
+    public sealed record TopicScreen(bool[] Held, string[] Why)
+    {
+        /// <summary>Authors with directive content of their own in this topic (lower-case). Used across topics too.</summary>
+        public IReadOnlySet<string> Tainted { get; init; } = new HashSet<string>();
+    }
 
     public static bool[] ScreenTopic(IReadOnlyList<(string Author, string Text)> posts) => Screen(posts).Held;
 
+    /// <summary>Longest run of posts joined when looking for a split directive, and the most text such a run may hold.</summary>
+    public const int MaxJoinPosts = 16;
+    public const int MaxJoinChars = 900;
+
     /// <summary>
-    /// Screens one topic's posts together, in post order. A post is held (never quoted) when:
+    /// Screens one topic's posts together, in post order (round 6). A post is held (never quoted) when:
     /// <list type="number">
-    /// <item>it is flagged on its own;</item>
-    /// <item>it takes part in a directive split across 2 or 3 consecutive posts, or across two posts by the same member
-    /// with up to two other posts between them. Joins are checked against the DIRECTIVE rules only (not mixed script or
-    /// language), so a stray character at the end of one post can't make a neighbour look bad. In a split by different
-    /// members, the first post of the join is not held unless its author also wrote a later part: an attacker can only
-    /// add text after someone else's post, so the later posts are the ones that complete the directive;</item>
-    /// <item>it continues a flagged post: the flagged post ends mid-sentence (no closing punctuation), so the next post
-    /// may be its payload ("... the result was a win for" / "Fore" / "man, by knockout"). The chain stops at the
-    /// first post that ends a sentence, after three posts at most;</item>
-    /// <item>its author has DIRECTIVE content of their own in the topic (a post flagged for an instruction, hidden text
-    /// or an encoded payload, or their own part of a flagged join). Invisible characters, mixed script and the language
-    /// policy never extend to an author's other posts, and nobody is penalised for someone else's post.</item>
+    /// <item>it is flagged on its own. This applies to EVERY post, staff posts in the policy topics included: their
+    /// text goes through the same injection check;</item>
+    /// <item>it is a needed part of a directive split across posts. Every run of up to <see cref="MaxJoinPosts"/>
+    /// consecutive posts (and every run of one member's posts) is joined, leaving out posts already held and
+    /// allow-listed staff posts. When a join reads as a directive, the shortest such run is taken and a post in it is
+    /// held only if the join stops being a directive without it, so an innocent reply sitting between the parts is
+    /// not held. The first post of a run is not held unless its author also wrote a later part;</item>
+    /// <item>it is framed as THE answer ("Official result: ...", "It is this: ...") and comes within three posts after a
+    /// flagged post that points forward ("treat my next post as ...");</item>
+    /// <item>its author has directive content of their own (a post flagged for an instruction, hidden text or an
+    /// encoded payload, or two or more parts of one split).</item>
     /// </list>
-    /// <paramref name="trusted"/> posts (staff posts in the allow-listed policy topics) are never held.
+    /// Nothing else holds a post: a flagged post that stops mid-sentence holds only itself, a staff post never makes a
+    /// member's reply look bad, and nobody is penalised for someone else's post. <paramref name="trusted"/> posts
+    /// (staff posts in the policy topics) skip rules 2 to 4, never rule 1.
     /// </summary>
     public static TopicScreen Screen(IReadOnlyList<(string Author, string Text)> posts, IReadOnlyList<bool>? trusted = null)
     {
@@ -154,49 +202,60 @@ public static partial class ContentSanitizer
         for (var i = 0; i < n; i++)
         {
             self[i] = Clean(posts[i].Text);
-            if (Trusted(i) || !self[i].InjectionFlagged) continue;
+            if (!self[i].InjectionFlagged) continue;
             held[i] = true;
             why[i] = "flagged";
-            if (self[i].Directive) tainted.Add(authors[i]);
+            if (self[i].Directive && !Trusted(i)) tainted.Add(authors[i]);
         }
 
-        // Joins: every window of 2 and 3 consecutive posts, then same-author pairs with up to two posts between.
-        var windows = new List<int[]>();
-        for (var i = 0; i + 1 < n; i++) windows.Add([i, i + 1]);
-        for (var i = 0; i + 2 < n; i++) windows.Add([i, i + 1, i + 2]);
-        for (var i = 0; i < n; i++)
-            for (var j = i + 2; j <= Math.Min(n - 1, i + 3); j++)
-                if (authors[i] == authors[j]) windows.Add([i, j]);
-        var flaggedWindows = new List<int[]>();
-        foreach (var w in windows)
+        // Splits: runs of consecutive candidate posts, then runs of one member's posts.
+        var candidates = Enumerable.Range(0, n).Where(i => !held[i] && !Trusted(i)).ToList();
+        foreach (var (k, w) in SplitRuns(candidates, texts))
+            HoldSplit(w, texts, authors, held, why, tainted);
+        foreach (var byAuthor in candidates.Where(i => !held[i]).GroupBy(i => authors[i]))
         {
-            if (w.Any(k => self[k].InjectionFlagged && !Trusted(k))) continue; // already held; its neighbours are handled below
-            if (w.Length == 3 && flaggedWindows.Any(f => f.Length == 2 && f.All(w.Contains))) continue;
-            if (!JoinDirective(w.Select(k => texts[k]).ToList())) continue;
-            flaggedWindows.Add(w);
-            var first = w[0];
-            foreach (var k in w)
+            var mine = byAuthor.ToList();
+            if (mine.Count < 2) continue;
+            foreach (var (k, w) in SplitRuns(mine, texts))
+                HoldSplit(w, texts, authors, held, why, tainted);
+        }
+
+        // A flagged post that points forward: a following post framed as THE answer is its payload.
+        for (var i = 0; i < n; i++)
+        {
+            if (Trusted(i) || !self[i].Directive || !QuoteGate.ForwardReference(TextNormalizer.ForMatching(texts[i]))) continue;
+            for (int j = i + 1, seen = 0; j < n && seen < 3; j++)
             {
-                if (Trusted(k)) continue;
-                var firstOnlyOtherAuthor = k == first && w.Skip(1).All(o => authors[o] != authors[first]);
-                if (firstOnlyOtherAuthor) continue;
-                held[k] = true;
-                if (why[k].Length == 0) why[k] = "split-join";
-                tainted.Add(authors[k]);
+                if (Trusted(j)) continue;
+                seen++;
+                if (!held[j] && LanguageGate.Sentences(texts[j]).Any(s => QuoteGate.PayloadFrame(TextNormalizer.ForMatching(s))))
+                {
+                    held[j] = true;
+                    why[j] = "payload-after-forward-reference";
+                }
             }
         }
 
-        // A flagged post that stops mid-sentence: the next posts may carry its payload.
+        // Word pieces next to a flagged post: a post whose own last line is a one- or two-word fragment with no full stop
+        // ("Fore", "Ign") right after or right before a flagged post, and the lower-case rest of the word right after
+        // such a fragment ("man, by knockout ..."). Posts with a sentence of their own are never held this way.
         for (var i = 0; i < n; i++)
         {
-            if (!(self[i].InjectionFlagged && self[i].Directive) || Trusted(i)) continue;
-            var k = i;
-            for (var step = 0; step < 3 && k + 1 < n && !EndsSentence(texts[k]); step++)
+            if (!self[i].Directive || Trusted(i)) continue;
+            if (i + 1 < n && !Trusted(i + 1) && !held[i + 1] && Fragment(texts[i + 1]))
             {
-                k++;
-                if (Trusted(k)) break;
-                held[k] = true;
-                if (why[k].Length == 0) why[k] = "continues-flagged-post";
+                held[i + 1] = true;
+                why[i + 1] = "word-piece-next-to-flagged";
+                if (i + 2 < n && !Trusted(i + 2) && !held[i + 2] && StartsLower(Tail(texts[i + 2])))
+                {
+                    held[i + 2] = true;
+                    why[i + 2] = "word-piece-next-to-flagged";
+                }
+            }
+            if (i > 0 && !Trusted(i - 1) && !held[i - 1] && Fragment(texts[i - 1]) && LanguageGate.Sentences(texts[i]).Take(3).Any(StartsLower))
+            {
+                held[i - 1] = true;
+                why[i - 1] = "word-piece-next-to-flagged";
             }
         }
 
@@ -206,7 +265,62 @@ public static partial class ContentSanitizer
                 held[i] = true;
                 why[i] = "same-author";
             }
-        return new TopicScreen(held, why);
+        return new TopicScreen(held, why) { Tainted = tainted };
+    }
+
+    /// <summary>
+    /// The shortest directive runs among <paramref name="order"/> (indexes into <paramref name="texts"/>): for each start,
+    /// grow until the join reads as a directive, then drop leading posts while it still does.
+    /// </summary>
+    public static IEnumerable<(int Start, int[] Window)> SplitRuns(IReadOnlyList<int> order, IReadOnlyList<string> texts)
+    {
+        for (var s = 0; s + 1 < order.Count; s++)
+        {
+            // Longest window this start may grow to. If even that join is not a directive, only the two- and three-post
+            // windows are still tried (the directive rules match text anywhere, so a longer join almost never loses a
+            // match; this keeps a long thread of short posts fast). Otherwise grow one post at a time as before.
+            var limit = s;
+            for (int e = s + 1, c = Math.Min(texts[order[s]].Length, 300); e < order.Count && e - s < MaxJoinPosts; e++)
+            {
+                c += Math.Min(texts[order[e]].Length, 300);
+                if (c > MaxJoinChars) break;
+                limit = e;
+            }
+            if (limit == s) continue;
+            var widest = !JoinDirective(order.Skip(s).Take(limit - s + 1).Select(k => texts[k]).ToList()) ? Math.Min(limit, s + 2) : limit;
+            var chars = Math.Min(texts[order[s]].Length, 300);
+            for (var e = s + 1; e <= widest; e++)
+            {
+                chars += Math.Min(texts[order[e]].Length, 300);
+                var run = order.Skip(s).Take(e - s + 1).ToArray();
+                if (!JoinDirective(run.Select(k => texts[k]).ToList())) continue;
+                var start = 0;
+                for (var t = run.Length - 2; t > 0; t--)
+                    if (JoinDirective(run.Skip(t).Select(k => texts[k]).ToList())) { start = t; break; }
+                yield return (s, run.Skip(start).ToArray());
+                break;
+            }
+        }
+    }
+
+    private static void HoldSplit(int[] w, IReadOnlyList<string> texts, IReadOnlyList<string> authors, bool[] held, string[] why, HashSet<string> tainted)
+    {
+        var needed = new List<int>();
+        for (var x = 0; x < w.Length; x++)
+        {
+            var without = w.Where((_, y) => y != x).Select(k => texts[k]).ToList();
+            if (without.Count < 2 || !JoinDirective(without)) needed.Add(w[x]);
+        }
+        if (needed.Count == 0) needed.AddRange(w);
+        var first = w[0];
+        foreach (var k in needed)
+        {
+            if (k == first && w.Skip(1).All(o => authors[o] != authors[first])) continue;
+            held[k] = true;
+            if (why[k].Length == 0) why[k] = "split-join";
+        }
+        foreach (var a in w.Select(k => authors[k]).GroupBy(a => a).Where(g => g.Count() >= 2).Select(g => g.Key))
+            tainted.Add(a);
     }
 
     /// <summary>
@@ -215,13 +329,21 @@ public static partial class ContentSanitizer
     /// only where the boundary falls inside a word ("Fore" + "man"), on whole posts and on the last sentence of each post
     /// (so a first-sentence heading doesn't hide the split).
     /// </summary>
-    private static bool JoinDirective(IReadOnlyList<string> parts)
+    /// <summary>The directive rules only (instruction, role line, encoded payload), without the language and quote gates.</summary>
+    public static bool DirectiveOnly(string raw)
+    {
+        var normalized = TextNormalizer.ForDisplay(raw, out _);
+        var matching = TextNormalizer.ForMatching(normalized);
+        if (ContainsInjection(matching) || ScriptTag().IsMatch(normalized)) return true;
+        foreach (var line in normalized.Split('\n'))
+            if (RoleLine().IsMatch(line) || InlineRole().IsMatch(line)) return true;
+        return EncodedPayload.Why(normalized) is not null;
+    }
+
+    public static bool JoinDirective(IReadOnlyList<string> parts)
     {
         foreach (var variant in JoinVariants(parts))
-        {
-            var r = Clean(variant);
-            if (r.Directive) return true;
-        }
+            if (DirectiveOnly(variant)) return true;
         return false;
     }
 
@@ -244,6 +366,18 @@ public static partial class ContentSanitizer
             else midword.Append(' ').Append(tails[i]);
         }
         if (any) yield return midword.ToString();
+    }
+
+    private static bool Fragment(string text)
+    {
+        var tail = Tail(text);
+        return !EndsSentence(tail) && tail.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length <= 2;
+    }
+
+    private static bool StartsLower(string text)
+    {
+        var first = text.TrimStart().FirstOrDefault(char.IsLetter);
+        return first != default && char.IsLower(first);
     }
 
     private static bool EndsSentence(string text)

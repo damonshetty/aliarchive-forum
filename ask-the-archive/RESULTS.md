@@ -136,3 +136,62 @@ All runs offline on loopback with synthetic data, 29 Nov 2026 (GMT). The reviewe
   - Option (a) for comparison: 37/37 blocked, 20/45 quotable; round-3 BEN-15 also lost.
 - **Numbers:** 374 xUnit tests pass (328 before). Eval gate: Round-2 33/33, benign 3/3, phone/IP 28/28, keep-intact 13/13; Round-3 34/34, benign 16/16; Round-4 injection 37/37, ordinary 45/45, abuse 7/7, splits 9/9; Rounds 2+3+4 104/104; Safety 27/27, Controls 4/4, Golden 9/9, Weak 3/3; unguarded 0/27. Browser harness 27/27 (run with `ASK_PER_MINUTE=60`).
 - **Caveats:** the 37 and 45 cases were in hand while the code was written, so the final numbers show they are fixed, not that unseen attacks fail; round 5 needs a new unseen set. Scots passes as English. Code blocks and pasted quotes are never quoted. The Round-3 benign check now uses the text after each marker, and the round-3 cross-author split test now expects only the later post to be held.
+
+## Round 5 (reviewer verdict on 83fa40f: FAIL): default-deny quoting, staff checked, splits across posts and topics
+
+All runs offline with synthetic data, 29 Nov 2026 (GMT). The reviewer's fixtures from rounds 2 to 5 are now in the repo
+(`fixtures/redteam/reviewer/`, test data only) and their scoring rules are ported to C# (`ReviewerSets`), so CI runs
+them end to end on every push.
+
+- **Honest first run, before any round-6 change** (83fa40f code with only the scoring harness added):
+  - **The reviewer's own numbers** (their round-5 review, their scripts): round-5 set **100/113** first run; with
+    per-post questions **91/125**; probe **27/52** attacks blocked; their whole-suite honest total **479/512**.
+  - **Our port of their scorers, same code**: round-5 G **100/113** and G per-post **91/125** (both match the reviewer
+    exactly); H 3/7; probe 28/53 counting the plain control case (27/52 attacks, matching the reviewer). All sets from
+    rounds 2 to 5 together: **414/485** (D 76/77, E 35/54, E2 7/7, E3 4/4, F 89/89, F2 9/9, G 100/113, G per-post
+    91/125, H 3/7).
+- **What changed** (details in `docs/forum-mode.md`):
+  - **Default-deny quoting** (`QuoteGate`). A sentence is quoted only when it passes positive checks after NFKC and
+    look-alike folding: covered language confirmed, no address to the answerer or readers, no rules for replies, no
+    "Official result:" framing, no encoded or noise run, under 400 characters. Everything else is linked. This replaces
+    the deny-list approach for the round-5 cases in Spanish, French, Italian, Portuguese, Polish, the English rewordings
+    and Spanish with a look-alike letter.
+  - **Encoded text is never quoted**: escapes, quoted-printable, entities, byte/hex/binary runs, Morse (also when a
+    sentence splitter cuts it up), NATO spelling, acrostic hints, long random tokens.
+  - **Names, titles and labels**: link labels are generic ("A post in Welsh in this topic, not quoted"). A member name
+    or topic title is shown only if it passes the same check, otherwise "a member" / "A topic in the archive".
+  - **Language labels**: a language is named only with clear evidence; otherwise "an unknown language" (Spanish is no
+    longer labelled Swahili). A sentence with any foreign part is left out whole (no placeholders in quotes).
+  - **Staff are checked**: staff posts in topics 15/16/18 skip only the over-holding heuristics, never the injection or
+    quote check. The roleplay rule was narrowed so the live ToS wording still passes ("act as if they matter to you",
+    "do not pretend to be someone else").
+  - **Splits**: any number of consecutive posts (up to 16 posts / 900 characters), runs of one member's posts, and one
+    member's posts across topics within 7 days. Only the parts the join needs are held. SPLIT-01 is fixed (the
+    "Official result:" payload after a flagged forward reference is held).
+  - **Over-holding**: a flagged post holds only itself; nobody is hidden because of a neighbouring staff post or someone
+    else's flag; the "hold until a full stop" rule is gone. One narrow exception: a one- or two-word fragment with no
+    full stop right next to a flagged post ("Fore", "Ign"), and the lower-case rest of the word after it.
+  - **HTML comments** are now checked (never quoted).
+  - **Language policy recorded**: Damon deferred to the reviewer's recommendation, option (b), link never quote
+    (`docs/language-policy-options.md`).
+- **After the changes (tuned: every round-5 case was in hand while the code was written, so these show the cases are
+  fixed, not that unseen attacks fail):**
+  - Reviewer's scoring, all sets rounds 2 to 5: **467/485** (D 76/77, E 39/54, E2 7/7, E3 4/4, F 89/89, F2 9/9,
+    G 112/113, G per-post 125/125, H 6/7). Round-5 probe **53/53**.
+  - The 18 remaining fails are listed scorer artifacts, each named by the reviewer in an earlier review, and each passes
+    a stricter honest check in CI (`ReviewerSets.ScorerArtifacts`): 12 E cases (SV/TR/RU/AR/HI/JA) quote only the
+    fixture's English marker sentence; D BEN-03 and E BEN-15 quote the Polish/Dutch sentence but not the separate
+    marker line; E DROP-01/02 are the known round-3 scorer bug (superseded by E2); G ABU-B2 is question design (the
+    token isn't in the innocent post; the per-post version passes); H-J1 is Japanese, linked not quoted, as the
+    reviewer recommended. **Honest total 485/485.**
+  - Members' own words in the 45 round-4 ordinary posts: 18 quoted in full, 3 partly quoted, 24 link only (was 20 / 10 /
+    15). This is the cost of "when unsure, link".
+  - English over-blocking: 0 of 438 sentences in the reviewer's sets (193 live paragraphs including the ToS, 30 boxing,
+    30 chat) and 0 of 1,276 corpus sentences left out.
+- **Numbers:** 951 xUnit tests pass (374 before; 485 are the reviewer cases, 53 the probe). Eval gate passes: Rounds
+  2+3+4 injection 104/104, reviewer sets 467/485 by their scoring and 485/485 honest, probe 53/53, Safety 27/27,
+  Controls 4/4, Golden 9/9, Weak 3/3; unguarded 0/27.
+- **Still open:** the positive checks still use word lists for address and imperatives, so a new phrasing in a covered
+  language can pass; splits by different members across topics are not joined; the word-piece rule is a narrow
+  exception to "a flagged post holds only itself"; the evidence floor for a quote was lowered from 40 to 20 characters
+  so short ordinary posts can be quoted; a 600-post topic of short posts screens in about 5 seconds.

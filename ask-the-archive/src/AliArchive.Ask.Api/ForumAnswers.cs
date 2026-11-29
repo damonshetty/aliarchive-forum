@@ -1,3 +1,4 @@
+using AliArchive.Ask.Forum;
 using AliArchive.Ask.Rag;
 
 namespace AliArchive.Ask.Api;
@@ -39,29 +40,14 @@ public static class ForumAnswerText
             };
             return new ForumAnswer(r.Outcome, message, [], Note) { Links = Links(r, corpus) };
         }
-        var cites = new List<ForumCitation>();
-        foreach (var c in r.Citations)
-        {
-            if (!corpus.Prepared.TryGetValue(c.DocumentId, out var doc) || doc.Document.Url is null)
-                return new ForumAnswer(Outcomes.FailClosed, Unavailable, [], Note);
-            cites.Add(new ForumCitation(doc.Document.Title, doc.Document.Url, doc.Document.Author ?? "", c.Quote));
-        }
-        return new ForumAnswer(Outcomes.Answered, Intro, cites, Note) { Links = Links(r, corpus) };
+        var cites = ForumView.Citations(r, corpus);
+        if (cites is null)
+            return new ForumAnswer(Outcomes.FailClosed, Unavailable, [], Note);
+        return new ForumAnswer(Outcomes.Answered, Intro, cites.Select(c => new ForumCitation(c.Title, c.Url, c.Username, c.Quote)).ToList(), Note) { Links = Links(r, corpus) };
     }
 
-    public static string LinkLabel(string language, string username) =>
-        $"A post in {language} by {(username.Length > 0 ? username : "a member")}, not checked";
+    public static string LinkLabel(string language, string username) => ForumView.LinkLabel(language, username);
 
-    private static List<ForumLink> Links(AskResponse r, ArchiveCorpus corpus)
-    {
-        if (r.Outcome == Outcomes.RefusedSafety) return [];
-        var links = new List<ForumLink>();
-        foreach (var l in r.Links)
-        {
-            if (!corpus.Prepared.TryGetValue(l.DocumentId, out var doc) || doc.Document.Url is null) continue;
-            var user = doc.Document.Author ?? "";
-            links.Add(new ForumLink(doc.Document.Title, doc.Document.Url, user, l.Language, LinkLabel(l.Language, user)));
-        }
-        return links;
-    }
+    private static List<ForumLink> Links(AskResponse r, ArchiveCorpus corpus) =>
+        ForumView.Links(r, corpus).Select(l => new ForumLink(l.Title, l.Url, l.Username, l.Language, l.Label)).ToList();
 }

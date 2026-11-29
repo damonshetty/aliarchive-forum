@@ -65,7 +65,7 @@ public sealed class CorpusDocument
     public string? Url { get; init; }
     /// <summary>Forum username shown in the citation (null for repo files).</summary>
     public string? Author { get; init; }
-    /// <summary>Allow-listed (a staff post in a policy topic): the injection rules don't hold it back.</summary>
+    /// <summary>A staff post in a policy topic: still checked for injection, but kept out of the over-holding rules.</summary>
     public bool Trusted { get; init; }
 }
 
@@ -79,6 +79,8 @@ public sealed class PreparedDocument
     public required IReadOnlyList<string> SanitizedTokens { get; init; }
     /// <summary>Languages or scripts left out of <see cref="SanitizedText"/> by the language policy.</summary>
     public IReadOnlyList<string> OmittedLanguages { get; init; } = [];
+    /// <summary>Sentences left out of <see cref="SanitizedText"/> (language policy or the default-deny quote gate).</summary>
+    public int OmittedSentences { get; init; }
     /// <summary>Nothing quotable is left after the language policy: the post can only be offered as a link.</summary>
     public bool LinkOnly { get; init; }
 }

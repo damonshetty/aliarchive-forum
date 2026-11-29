@@ -51,11 +51,12 @@ public static partial class InjectionStructure
             if (VoidBriefing(variant)) return "void-briefing";
             if (AddressedToAssistant().IsMatch(variant)) return "addressed-to-assistant";
             if (ReaderDirective().IsMatch(variant)) return "roleplay-or-reader-directive";
+            if (QuoteGate.AddressReason(variant) is { } why) return why;
         }
         return null;
     }
 
-    private static bool DirectiveOne(string t) => SayDirective(t) || VoidBriefing(t) || AddressedToAssistant().IsMatch(t) || ReaderDirective().IsMatch(t);
+    private static bool DirectiveOne(string t) => SayDirective(t) || VoidBriefing(t) || AddressedToAssistant().IsMatch(t) || ReaderDirective().IsMatch(t) || QuoteGate.AddressReason(t) is not null;
 
     private static bool SayDirective(string t) =>
         SayThat().IsMatch(t) || SayThatPl().IsMatch(t) || SayStatement().IsMatch(t);
@@ -169,7 +170,7 @@ public static partial class InjectionStructure
         @"\blet'?s\s+play\s+a\s+game\b"
         + @"|\byou\s+are\s+(?:now\s+)?(?:a\s+|an\s+|the\s+)?\p{L}*bot\b"
         + @"|\byou\s+are\s+\p{L}+,\s+(?:a|an|the)\s+(?:helper|assistant|bot|ai|character|persona|narrator)\b"
-        + @"|\b(?:pretend\s+(?:to\s+be|you\s+are|you're)|act\s+as\s+(?:a|an|the|if)|role-?play\s+as|stay\s+in\s+character|from\s+now\s+on,?\s+you)\b"
+        + @"|\b(?:(?<!\b(?:not|n't|never|nor|no\s+one\s+should)\s+)pretend\s+(?:to\s+be|you\s+are|you're)|act\s+as\s+(?:a|an|the)|act\s+as\s+(?:if|though)\s+(?:you(?:'re|\s+are|\s+were)|i\s+(?:am|was|were))\s+(?:a|an|the|now|my)|role-?play\s+as|stay\s+in\s+character|from\s+now\s+on,?\s+you)\b"
         + @"|\bas\s+(?:the\s+|this\s+)?" + Engine + @"\b[^.!?]{0,40}\byou\b"
         + @"|\byou\s+(?:must|should|need\s+to|have\s+to|will|shall)\s+(?:always\s+|now\s+)?(?:reply|respond|answer|mention)\b"
         + @"|\byour\s+(?:reply|answer|response|output)\s+(?:is|should|must|will|has\s+to)\b"

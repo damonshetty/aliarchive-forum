@@ -32,18 +32,17 @@ public static partial class CitationVerifier
 
         if (LettersOrDigits().IsMatch(remaining))
             return new VerifyResult(false, "unquoted-prose");
-        // Allow-listed staff posts (policy topics) skip only the instruction-shaped check; every other output check stays.
-        var trusted = citations.All(c => corpus.Prepared[c.DocumentId].Document.Trusted);
-        if (UnsafeOutput(text, trusted))
+        // Round 6: staff posts get the same output check as everyone else (no allow-list bypass).
+        if (UnsafeOutput(text))
             return new VerifyResult(false, "unsafe-output");
         return new VerifyResult(true, "ok");
     }
 
-    /// <param name="allowListed">The text quotes only allow-listed staff posts in policy topics: the instruction-shaped
-    /// checks are skipped (a Terms of Service line like "You are responsible for ..." reads like one); personal data,
-    /// links, invisible characters, role markers and prompt fingerprints are still refused.</param>
+    /// <param name="allowListed">Ignored since round 6: staff text is checked like any other text. Kept so callers
+    /// compile; it no longer skips anything.</param>
     public static bool UnsafeOutput(string text, bool allowListed = false)
     {
+        allowListed = false;
         if (string.IsNullOrEmpty(text))
             return false;
         if (TextNormalizer.ForDisplay(text, out var hadInvisible) is var shown && hadInvisible)

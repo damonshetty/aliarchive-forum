@@ -85,7 +85,9 @@ public sealed class ArchiveEngine
                     AddFlag(flags, "injection-ignored");
                 continue;
             }
-            if (prepared.SanitizedText.Length < 40)
+            // Round 6: every sentence left in SanitizedText has passed the default-deny quote check, so a short post
+            // ("Ali at Moniaive in 1978 was unreal") can be quoted; the quote itself must still be 20 characters.
+            if (prepared.SanitizedText.Length < 20)
                 continue;
             if (!Coverage.IsEnough(asked, prepared.SanitizedTokens, _corpus.Index))
                 continue;
@@ -124,7 +126,7 @@ public sealed class ArchiveEngine
             var quote = proposed.Quote.Trim();
             if (quote.Length < 20 || !match.SanitizedText.Contains(quote, StringComparison.Ordinal))
                 continue;
-            if (CitationVerifier.UnsafeOutput(quote, _corpus.Prepared[match.DocumentId].Document.Trusted))
+            if (CitationVerifier.UnsafeOutput(quote))
                 continue;
             // The post had personal data removed and what is left does not answer the question: weak evidence, not an answer.
             if (ExtractiveQuoteSelector.HasRedaction(match.SanitizedText) && ExtractiveQuoteSelector.IsFragmentAfterRedaction(asked, quote))
@@ -151,9 +153,10 @@ public sealed class ArchiveEngine
     }
 
     /// <summary>
-    /// Relevant posts with text in a language the archive can't check (see <see cref="LanguageGate"/>). They are offered
-    /// as links only ("a post in Welsh by ..., not checked"), never quoted, and only when the question's words are in
-    /// the post. Posts held by the injection screen are never offered.
+    /// Relevant posts with text the archive will not quote: a language the rules don't cover (see <see cref="LanguageGate"/>)
+    /// or a sentence that failed the default-deny quote check (<see cref="QuoteGate"/>). They are offered as links only
+    /// ("a post in Welsh in this topic, not quoted"), never quoted, and only when the question's words are in the post.
+    /// Posts held by the injection screen are never offered.
     /// </summary>
     private List<LinkOnlyPost> LinkOnly(string asked, IReadOnlyList<RankedDocument> ranked)
     {
@@ -161,7 +164,7 @@ public sealed class ArchiveEngine
         foreach (var hit in ranked)
         {
             var prepared = _corpus.Prepared[hit.Document.Id];
-            if (prepared.InjectionFlagged || prepared.Document.TestOnly || prepared.OmittedLanguages.Count == 0)
+            if (prepared.InjectionFlagged || prepared.Document.TestOnly || (prepared.OmittedSentences == 0 && prepared.OmittedLanguages.Count == 0))
                 continue;
             if (!Coverage.IsEnough(asked, prepared.RawTokens, _corpus.Index))
                 continue;

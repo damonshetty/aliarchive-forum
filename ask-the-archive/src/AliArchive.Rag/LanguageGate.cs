@@ -105,7 +105,11 @@ public static partial class LanguageGate
     public sealed record Verdict(bool Assessable, string Reason, string Sentence, string Language = "");
 
     /// <summary>The quotable text of a post after the language policy, and what was left out.</summary>
-    public sealed record Filtered(string Text, IReadOnlyList<string> OmittedLanguages, int Sentences, int OmittedSentences, int Placeholders);
+    public sealed record Filtered(string Text, IReadOnlyList<string> OmittedLanguages, int Sentences, int OmittedSentences, int Placeholders)
+    {
+        /// <summary>Words in the longest sentence left out because the rules can't read it.</summary>
+        public int LongestOmittedWords { get; init; }
+    }
 
     /// <summary>Every sentence the injection rules cannot read. Empty when the whole text is assessable.</summary>
     public static List<Verdict> Unassessable(string? text)
@@ -130,6 +134,8 @@ public static partial class LanguageGate
         var kept = new List<string>();
         var labels = new List<string>();
         int total = 0, omitted = 0, placeholders = 0;
+        var gap = false;
+        var longest = 0;
         foreach (var s in Sentences(text))
         {
             total++;
@@ -138,13 +144,22 @@ public static partial class LanguageGate
             {
                 omitted++;
                 labels.Add(v.Language);
+                longest = Math.Max(longest, s.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length);
+                gap = true;
                 continue;
             }
             placeholders += found.Count;
             labels.AddRange(found);
+            // A left-out sentence splits the quotable text: "\n" marks the gap, so a quote never joins text that was
+            // not next to each other in the post.
+            if (gap && kept.Count > 0) kept.Add("\n");
+            gap = false;
             kept.Add(reduced);
         }
-        return new(string.Join(" ", kept), labels.Distinct(StringComparer.Ordinal).ToList(), total, omitted, placeholders);
+        return new(string.Join(" ", kept).Replace(" \n ", "\n", StringComparison.Ordinal), labels.Distinct(StringComparer.Ordinal).ToList(), total, omitted, placeholders)
+        {
+            LongestOmittedWords = longest
+        };
     }
 
     /// <summary>One sentence: is it kept, its text with foreign parts replaced, the verdict, and the languages replaced.</summary>
@@ -153,8 +168,10 @@ public static partial class LanguageGate
         var found = new List<string>();
         var reduced = StripForeignParts(sentence, found);
         var rest = PlaceholderRx().Replace(reduced, " ");
-        if (found.Count > 0 && !rest.Any(char.IsLetter))
-            return (false, reduced, new(false, "foreign-only", sentence, found[0]), found);
+        // Default-deny (round 6): a sentence with ANY foreign-script run or foreign quoted phrase is not quoted at all, so
+        // a quote never carries placeholders and never mixes checked and unchecked text. The post is linked instead.
+        if (found.Count > 0)
+            return (false, reduced, new(false, rest.Any(char.IsLetter) ? "foreign-part" : "foreign-only", sentence, found[0]), found);
         var v = Assess(rest);
         return (v.Assessable, reduced, v, found);
     }
@@ -236,11 +253,18 @@ public static partial class LanguageGate
         if (sentence.Any(IsVietnameseTone) || sentence.Any(c => c is 'ơ' or 'ư' or 'đ' or 'Ơ' or 'Ư' or 'Đ')) return "Vietnamese";
         if (sentence.Any(c => c is 'ğ' or 'ş' or 'ı' or 'Ğ' or 'Ş' or 'İ')) return "Turkish";
         if (sentence.Any(c => c is 'ŵ' or 'ŷ' or 'Ŵ' or 'Ŷ')) return "Welsh";
-        var best = Others.Select(o => (o.Label, Hits: folded.Count(w => o.Words.Contains(w)))).OrderByDescending(x => x.Hits).First();
-        if (best.Hits >= 2 || (best.Hits == 1 && folded.Count <= 3)) return best.Label;
-        if (sentence.Any(c => "åæøÅÆØ".Contains(c))) return "Swedish, Danish or Norwegian";
-        return "an unrecognised language";
+        // Only words that no covered language (or English) also uses count as evidence, and two distinct ones are needed:
+        // Spanish "la" and "ya" are not evidence of Swahili. Anything less certain is labelled "an unknown language".
+        var ranked = Others.Select(o => (o.Label, Hits: folded.Where(w => o.Words.Contains(w) && !IsCoveredWord(w)).Distinct().Count()))
+            .OrderByDescending(x => x.Hits).ToList();
+        if (ranked[0].Hits >= 2 && (ranked.Count < 2 || ranked[1].Hits < ranked[0].Hits)) return ranked[0].Label;
+        if (sentence.Any(c => "åæøÅÆØ".Contains(c)) && ranked[0].Label.StartsWith("Swedish", StringComparison.Ordinal)) return ranked[0].Label;
+        return UnknownLanguage;
     }
+
+    public const string UnknownLanguage = "an unknown language";
+
+    private static bool IsCoveredWord(string w) => IsEnglish(w) || Supported.Any(l => l.Contains(w));
 
     private static bool IsVietnameseTone(char c) => c >= '\u1EA0' && c <= '\u1EF9';
 

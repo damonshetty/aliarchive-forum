@@ -78,13 +78,14 @@ public sealed partial class ArchiveCorpus
             {
                 Document = document,
                 SanitizedText = clean.Text,
-                // Allow-listed staff posts in policy topics are not held back by the injection rules (the language
-                // policy and personal-data redaction still apply to them).
-                InjectionFlagged = clean.InjectionFlagged && !document.Trusted,
-                Reasons = document.Trusted && clean.InjectionFlagged ? [.. clean.Reasons, "allow-listed"] : clean.Reasons,
+                // Round 6: staff posts in the policy topics are checked like every other post. "Trusted" only keeps them
+                // out of the over-holding rules (splits, same-author), see ContentSanitizer.Screen.
+                InjectionFlagged = clean.InjectionFlagged,
+                Reasons = clean.Reasons,
                 RawTokens = Tokenizer.Tokenize(document.Text),
                 SanitizedTokens = Tokenizer.Tokenize(clean.Text),
                 OmittedLanguages = omitted,
+                OmittedSentences = clean.OmittedSentences,
                 LinkOnly = clean.OmittedSentences > 0 && LanguageGate.QuotableLength(clean.Text) < 40
             };
         }

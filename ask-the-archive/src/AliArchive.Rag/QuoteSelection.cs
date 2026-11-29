@@ -20,18 +20,25 @@ public sealed partial class ExtractiveQuoteSelector : IQuoteSelector
             .ThenBy(chunk => chunk.DocumentId, StringComparer.Ordinal)
             .First();
 
+        // The quotable text can have gaps (a line break marks a left-out sentence). A quote is taken from one unbroken
+        // stretch only, the one that best matches the question.
+        var source = best.SanitizedText
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .OrderByDescending(seg => Coverage.Overlap(question, Tokenizer.Tokenize(seg)))
+            .ThenByDescending(seg => seg.Length)
+            .FirstOrDefault() ?? "";
         string quote;
-        if (PersonalDataMarker().IsMatch(best.SanitizedText))
+        if (PersonalDataMarker().IsMatch(source))
         {
             // A sentence that had personal data removed is never quoted: a redacted quote would not be
             // verbatim, and the remaining words may still point at the person. Quote a clean sentence or nothing.
-            quote = BestSentence(question, best.SanitizedText, skipRedacted: true) ?? "";
+            quote = BestSentence(question, source, skipRedacted: true) ?? "";
         }
         else
         {
-            quote = best.SanitizedText.Length <= 650
-                ? best.SanitizedText
-                : BestSentence(question, best.SanitizedText, skipRedacted: false) ?? best.SanitizedText;
+            quote = source.Length <= 650
+                ? source
+                : BestSentence(question, source, skipRedacted: false) ?? source;
         }
         quote = quote.Trim();
         if (quote.Length < 20)

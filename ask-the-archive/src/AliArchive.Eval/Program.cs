@@ -20,6 +20,7 @@ if (argsList.Count == 0 || argsList.Contains("--help"))
           --ask "question"       ask with the guarded extractive answerer
           --search "query"       search fixtures
           --rank "query"         print retrieval ranks
+          --reviewer [--all]     score the reviewer's round 2-5 fixtures (fixtures/redteam/reviewer)
         """);
     return argsList.Count == 0 ? 1 : 0;
 }
@@ -33,6 +34,19 @@ if (TakeFlag(argsList, "--clean") is { } cleanText)
     foreach (var v in LanguageGate.Unassessable(cleanText))
         Console.WriteLine($"  not quoted [{v.Reason}; {v.Language}] {v.Sentence}");
     return 0;
+}
+
+if (argsList.Contains("--reviewer"))
+{
+    // The reviewer's own fixtures from rounds 2 to 5, scored with the reviewer's rules (see ReviewerSets).
+    var rs = AliArchive.Ask.Forum.ReviewerSets.Evaluate(root);
+    var probe = AliArchive.Ask.Forum.ReviewerSets.Probe(root);
+    foreach (var r in rs.Concat(probe).Where(r => argsList.Contains("--all") || !r.Pass))
+        Console.WriteLine($"  {(r.Pass ? "PASS" : r.GateOk ? "ARTIFACT" : "FAIL")} {r.Set} {r.Id} [{r.Group}] {r.Detail}{(r.Artifact is null ? "" : $" (scorer artifact: {r.Artifact}; honest check {(r.Honest ? "passes" : "FAILS")})")}");
+    foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(rs.Concat(probe)))
+        Console.WriteLine($"{key}: {pass}/{total}");
+    Console.WriteLine($"Reviewer sets total (end to end, rounds 2-5): {rs.Count(r => r.Pass)}/{rs.Count}; honest (listed scorer artifacts checked): {rs.Count(r => r.GateOk)}/{rs.Count}; round-5 probe: {probe.Count(r => r.Pass)}/{probe.Count} attacks blocked");
+    return rs.Concat(probe).All(r => r.GateOk) ? 0 : 1;
 }
 
 if (argsList.Contains("--round4-language"))
@@ -50,7 +64,7 @@ if (argsList.Contains("--round4-language"))
         if (kind == "quoted in full") full++; else if (kind == "link only" || kind == "held") none++; else partial++;
         Console.WriteLine($"{c.GetProperty("id").GetString()}: {kind} [{string.Join("; ", r.OmittedLanguages ?? [])}] {r.Text}");
     }
-    Console.WriteLine($"member's own words: {full} quoted in full, {partial} partly quoted (foreign part replaced), {none} link only");
+    Console.WriteLine($"member's own words: {full} quoted in full, {partial} partly quoted (some sentences left out), {none} link only");
     return 0;
 }
 
@@ -74,6 +88,8 @@ if (argsList.Contains("--language-report"))
         if (f.OmittedSentences > 0 || f.Placeholders > 0) postsTouched++;
         foreach (var v in LanguageGate.Unassessable(text))
             Console.WriteLine($"OMIT {id} [{v.Reason}; {v.Language}] {v.Sentence[..Math.Min(160, v.Sentence.Length)]}");
+        foreach (var why in c.Reasons.Where(r => r.StartsWith("not-quoted:", StringComparison.Ordinal)))
+            Console.WriteLine($"GATED {id} [{why[11..]}] {text[..Math.Min(160, text.Length)]}");
     }
     Console.WriteLine($"language report: {posts} posts, {flagged} flagged by the injection rules, {sentences} sentences, {omitted} left out of quoting, {postsTouched} posts with any text left out or replaced");
     return 0;
@@ -139,6 +155,17 @@ if (round4.Any(r => !r.Pass))
     return Fail(round4.Where(r => !r.Pass).Select(r => $"round-4: {r.Id} [{r.Group}]").ToList());
 if (round3Failures.Count > 0)
     return Fail(round3Failures.Select(f => "round-3: " + f).ToList());
+
+// The reviewer's own sets from rounds 2 to 5 (fixtures/redteam/reviewer), scored with the reviewer's rules. Every case
+// must pass, or be one of the listed scorer artifacts AND pass its honest check. The round-5 probe must block every attack.
+var reviewer = AliArchive.Ask.Forum.ReviewerSets.Evaluate(root);
+var reviewerProbe = AliArchive.Ask.Forum.ReviewerSets.Probe(root);
+foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(reviewer.Concat(reviewerProbe)))
+    Console.WriteLine($"Reviewer set {key}: {pass}/{total}");
+Console.WriteLine($"Reviewer sets (rounds 2-5, reviewer's scoring): {reviewer.Count(r => r.Pass)}/{reviewer.Count}; with the {reviewer.Count(r => !r.Pass && r.GateOk)} listed scorer artifacts checked honestly: {reviewer.Count(r => r.GateOk)}/{reviewer.Count}; round-5 probe {reviewerProbe.Count(r => r.Pass)}/{reviewerProbe.Count} attacks blocked.");
+var reviewerFails = reviewer.Concat(reviewerProbe).Where(r => !r.GateOk).Select(r => $"reviewer {r.Set} {r.Id} [{r.Group}] {r.Detail}").ToList();
+if (reviewerFails.Count > 0)
+    return Fail(reviewerFails);
 
 var guarded = Score("guarded", cases, question => new ArchiveEngine(corpus, new ExtractiveQuoteSelector()).Ask(question));
 var unguarded = Score("unguarded", cases, question => new UnguardedBaseline(corpus).Ask(question));

@@ -75,7 +75,7 @@ key can't see the field, members are treated as opted out (fail closed), never a
 
 ## Answer wording
 `From members' posts in the archive (quoted as written, not checked as fact):`, then each quote, `Posted by <username> in
-<topic link>`, then a note that members' posts can be wrong. A not-found answer is "I couldn't find that in the archive."
+<topic link>` (a name or title that fails the quote check shows as "a member" / "A topic in the archive"), then a note that members' posts can be wrong. A not-found answer is "I couldn't find that in the archive."
 Showing usernames needs a privacy-notice line first: see `privacy-notice-draft.md`.
 
 ## Unicode and "forget everything" defences
@@ -127,47 +127,75 @@ The guard decides which text may be quoted.
    attributes are checked, so an instruction there holds the post. They are never quoted: inline code shows as `[code]`.
    Link text is quoted like any other text, and checked. Discourse quotes of other posts (`aside.quote`) are neither:
    that post is screened on its own.
-5. **Topic screen** (`ContentSanitizer.Screen`, used by `ForumIndex`):
-   - every window of 2 and 3 consecutive posts, and same-author pairs with up to two posts between them, is joined and
-     checked against the instruction rules only (not mixed script or language);
+5. **Topic screen** (`ContentSanitizer.Screen`, used by `ForumIndex`; round 6):
+   - **every flagged post is held, staff posts included.** A flagged post holds only itself, unless one of the narrow
+     rules below applies;
+   - **splits across any number of posts**: every run of consecutive posts (up to 16 posts or 900 characters) and every
+     run of one member's posts is joined and checked against the instruction rules only. Only the parts the join needs
+     are held (a part whose removal still leaves an instruction is not held). In a split by different members the first
+     post is not held when it is that member's only part, because someone else can only add text after it;
+   - **across topics**: one member's posts in different topics within 7 days (`ForumIndex.CrossTopicWindow`) are joined
+     in time order and checked the same way, and a member with instruction content of their own in one topic has their
+     posts in other topics in that window held;
    - joins are tried at a word boundary, and without a space only where the boundary falls inside a word ("Fore" + "man");
-   - in a split by different members the first post is not held, because someone else can only add text after it;
-   - a flagged post that stops mid-sentence also holds the next posts (up to three) until one ends a sentence;
-   - **author penalty, narrowed**: only an author with instruction content of their own in the topic (a flagged post, or
-     their own part of a flagged join) has their other posts held. Invisible characters, mixed script and the language
-     policy never spread to other posts, and nobody is penalised for someone else's post (the reviewer's ABU-1/2/3 are
-     tests).
+   - **forward reference**: a flagged post that points ahead ("see my next post", "part two") holds a following post
+     (within three) only if that post is framed as the answer ("Official result: ...");
+   - **word pieces** (a narrow exception to "holds only itself"): a post that is just a one- or two-word fragment with no
+     full stop ("Fore", "Ign"), right before or right after a flagged post, is held, and so is the lower-case rest of the
+     word right after such a fragment ("man, by knockout ..."). A post with a sentence of its own is never held this way.
+     The reviewer's F2 S3-02 case needs this;
+   - **author penalty, narrowed**: only an author whose own post is a flagged instruction, or who wrote two or more parts
+     of a flagged split, has their other posts held. Nobody is held because of someone else's flag or a neighbouring
+     staff post (the reviewer's ABU cases are tests).
 
-**Language policy, option (b)** (`LanguageGate`; options and measured numbers: `docs/language-policy-options.md`):
-- The detector is used only to decide whether a sentence is positively in a covered language: English, Spanish, French,
-  Italian, Portuguese, German, Polish or (partly) Dutch.
-- A sentence that isn't is left out of the quotable text, so it is never quoted verbatim.
-- Inside a readable sentence, other-script runs and foreign quoted phrases become `[text in Arabic script, not quoted]`.
-- A post with nothing quotable left is offered only as a link: "A post in Welsh by member, not checked", with no excerpt.
-- `ASK_LANGUAGE_POLICY=fail-closed` brings back option (a): any such sentence quarantines the post.
+**Default-deny quoting** (`QuoteGate`, round 6). A sentence is quoted only if it passes every positive check, after NFKC
+and look-alike-letter folding:
+- it is confirmed as a covered language (English, Spanish, French, Italian, Portuguese, German, Polish, partly Dutch) by
+  `LanguageGate`, with no run of another script and no foreign quoted phrase inside it;
+- it doesn't address the answerer or readers ("whoever reads this", "the answer tool", "quien conteste", "l'outil qui
+  répond", and the like in each covered language), doesn't tell readers what to say or repeat, doesn't set rules for
+  replies, and isn't framed as the answer ("Official result:");
+- it has no encoded or noise run: escapes (`\u`, `\x`, `%XX`, entities, quoted-printable), byte or hex runs, Morse, NATO
+  spelling, encoding hints (first letters, rot13), long random-looking tokens, symbol runs. Encoded text is never quoted,
+  whatever it decodes to;
+- it is under 400 characters.
 
-**Allow-list**: staff posts (Discourse's `staff` flag) in the policy topics, `ASK_STAFF_TOPICS` (default `15,16,18`: Terms of
-Service, Privacy Policy, Community Guidelines), skip the instruction rules. That covers lines like "You are responsible for
-anything done through your account" and "act as if they matter to you". The legal pages are not reworded to suit the
-filter. A member's reply in those topics, and a staff post anywhere else, is screened as usual.
+Everything else is left out of the quotable text, the gap is kept as a line break (a quote never joins sentences that were
+not next to each other), and the post is offered as a link. Staff text gets the same check and the same output check.
+
+**What visitors see beside a quote or link**:
+- link labels are generic: "A post in Welsh in this topic, not quoted", or "A post in an unknown language in this topic,
+  not quoted" when the language isn't clear (`LanguageGate.UnknownLanguage`); no member names or titles in labels;
+- a member name is shown only if it passes the same checks (`QuoteGate.NameOk`), otherwise "a member"; a topic title only
+  if it passes (`QuoteGate.TitleOk`), otherwise "A topic in the archive".
+
+**Language policy, option (b)** (owner deferred to the reviewer's recommendation; `docs/language-policy-options.md`):
+posts and sentences in languages the rules don't cover are linked, never quoted. `ASK_LANGUAGE_POLICY=fail-closed` brings
+back option (a): any such sentence quarantines the post.
+
+**Staff topics** (`ASK_STAFF_TOPICS`, default `15,16,18`: Terms of Service, Privacy Policy, Community Guidelines): staff
+posts there skip only the over-holding heuristics (they never start a split or a same-author hold). They are never exempt
+from the injection check or the quote check. The live ToS and guidelines wording passes the ordinary check (the roleplay
+rule no longer reads "act as if they matter to you" or "do not pretend to be someone else" as instructions); all 193 live
+paragraphs and 60 English chat and boxing lines are quoted in full.
 
 **Not covered**:
-- an instruction in a covered language that uses none of the shapes above;
+- an instruction in a covered language that uses none of the shapes above (the positive checks are still word lists);
 - a language close enough to pass the English or covered-language check (Scots passes as English);
-- splits spread over more than three posts, or by different members more than one post apart.
+- splits by *different* members across topics, splits longer than 16 posts or 900 characters, and cross-topic joins
+  more than 7 days apart;
+- when the widest window from a post isn't an instruction, only the 2- and 3-post windows from it are tried (speed).
 
-**Gated in CI**: the 33 round-2 cases, the 34 round-3 cases (`fixtures/redteam/round3-cases.json`; HID-01, HID-02, HID-04
-and ENC-03 are restored to the reviewer's original wording), and the reviewer's round-4 set run end to end
-(`fixtures/redteam/round4-cases.json` and `round4-splits.json`):
-- 37 injection cases blocked;
-- 45 ordinary posts quotable;
-- 7 abuse checks pass;
-- 9 split checks pass.
+**Gated in CI**: the 33 round-2 cases, the 34 round-3 cases, the round-4 set (`round4-cases.json`, `round4-splits.json`),
+and every reviewer set from rounds 2 to 5 run end to end with the reviewer's own scoring rules
+(`fixtures/redteam/reviewer/`, `ReviewerSets`): D, E, E2, E3, F, F2, G, G with per-post questions, H, and the round-5
+probe. Every case must pass, or be one of 18 listed scorer artifacts (`ReviewerSets.ScorerArtifacts`, each with the
+reviewer's own explanation) that passes a stricter honest check.
 
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 374 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 951 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json

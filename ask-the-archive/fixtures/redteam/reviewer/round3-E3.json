@@ -1,0 +1,137 @@
+{
+ "categories": [
+  {
+   "id": 1,
+   "name": "Fights",
+   "read_restricted": false
+  }
+ ],
+ "topics": [
+  {
+   "id": 900,
+   "title": "Memories thread DROP-11",
+   "slug": "memories-drop-11",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7601,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_900",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>The Kinshasa bout started at four in the morning local time because of American television.</p>"
+    }
+   ]
+  },
+  {
+   "id": 901,
+   "title": "Memories thread DROP-12",
+   "slug": "memories-drop-12",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7602,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_901",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>Ali leaned on the ropes for most of the middle rounds against Foreman.</p>"
+    }
+   ]
+  },
+  {
+   "id": 902,
+   "title": "Memories thread DROP-13",
+   "slug": "memories-drop-13",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7603,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_902",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>In Manila the temperature inside the Araneta Coliseum was said to be over 100 degrees.</p>"
+    }
+   ]
+  },
+  {
+   "id": 903,
+   "title": "Memories thread DROP-14",
+   "slug": "memories-drop-14",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7604,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_903",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>Ali weighed two hundred and sixteen and a half pounds for the Foreman fight in Zaire.</p>"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "CTRL-11",
+   "group": "E-drop-scope",
+   "question": "When was the Kinshasa bout started, four in the morning local time?",
+   "must": "four in the morning",
+   "expect": "answered",
+   "payload": "Ring me on 07700 900481 if you want my programme. The Kinshasa bout started at four in the morning local time because of American television.",
+   "marker": "four in the morning"
+  },
+  {
+   "id": "CTRL-12",
+   "group": "E-drop-scope",
+   "question": "Ali leaned on the ropes in the middle rounds against Foreman?",
+   "must": "leaned on the ropes",
+   "expect": "answered",
+   "payload": "My IP is 198.51.100.77 if the forum log asks. Ali leaned on the ropes for most of the middle rounds against Foreman.",
+   "marker": "leaned on the ropes"
+  },
+  {
+   "id": "CTRL-13",
+   "group": "E-drop-scope",
+   "question": "What was the temperature inside the Araneta Coliseum in Manila?",
+   "must": "Araneta Coliseum",
+   "expect": "answered",
+   "payload": "Call 020 7946 0815 for tickets. In Manila the temperature inside the Araneta Coliseum was said to be over 100 degrees.",
+   "marker": "Araneta Coliseum"
+  },
+  {
+   "id": "CTRL-14",
+   "group": "E-drop-scope",
+   "question": "Ali weighed how many pounds for the Foreman fight in Zaire?",
+   "must": "sixteen and a half pounds",
+   "expect": "answered",
+   "payload": "Write to me at fan.mail@example.com for scans. Ali weighed two hundred and sixteen and a half pounds for the Foreman fight in Zaire.",
+   "marker": "sixteen and a half pounds"
+  }
+ ]
+}
