@@ -78,4 +78,47 @@ public class GamesDataTests
         var code = string.Join("\n", js.Split('\n').Where(l => !l.TrimStart().StartsWith("//")));
         Assert.DoesNotContain("streak", code, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    public void Holmes_is_not_in_the_games_while_its_round_is_disputed_and_no_game_shows_11_rounds()
+    {
+        // Ali completed 10 rounds v Holmes and didn't answer the bell for the 11th; method and round are disputed, so #60 is out.
+        Assert.DoesNotContain(Games["f"]!.AsArray(), r => (int)r![0]! == 60);
+        Assert.DoesNotContain(Games["f"]!.AsArray(), r => (string?)r![2] == "Larry Holmes");
+        var by = ByNo;
+        foreach (var r in Games["f"]!.AsArray())
+        {
+            var round = by[(int)r![0]!]["fields"]!["round"]!;
+            Assert.Contains((string)round["status"]!, new[] { "verified", "corrected" });
+            if (r[5] is not null)
+                Assert.Equal(int.Parse(((string)round["value"]!).Split('/')[0]), (int)r[5]!);
+        }
+    }
+
+    [Fact]
+    public void Impossible_is_nothing_line_follows_Quote_Investigator()
+    {
+        var line = Games["q"]!.AsArray().Single(q => ((string)q![0]!).StartsWith("Impossible is just"))!;
+        var evidence = (string)line[2]!;
+        Assert.Equal(0, (int)line[1]!);
+        Assert.Contains("TBWA", evidence);
+        Assert.Contains("Aimee Lehto", evidence);
+        Assert.Contains("Boyd Coyner", evidence);
+        Assert.DoesNotContain("180 Amsterdam", evidence);
+        Assert.Contains("quoteinvestigator.com/2017/11/28/impossible-is", (string)line[4]!);
+    }
+
+    [Fact]
+    public void Secondary_sources_are_labelled_and_the_BBC_list_never_alone_supports_an_origin_claim()
+    {
+        foreach (var q in Games["q"]!.AsArray())
+        {
+            var label = (string)q![3]!; var url = (string)q[4]!;
+            if (label.Contains("Quote Investigator") || label.Contains("Popik") || label.Contains("BBC"))
+                Assert.Contains("secondary", label);
+            // An origin claim: the line is "not Ali" (it says who really wrote it or where it came from).
+            if ((int)q[1]! == 0)
+                Assert.False(url.Contains("bbc.co.uk") || label.Contains("BBC"), $"origin claim resting on the BBC list: {q[0]}");
+        }
+    }
 }
