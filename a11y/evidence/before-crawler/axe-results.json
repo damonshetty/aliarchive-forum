@@ -1,0 +1,1334 @@
+{
+ "home@desktop": {
+  "url": "https://aliarchive.org/",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".navigation"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/25.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "latest@desktop": {
+  "url": "https://aliarchive.org/latest",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".navigation"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/25.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "categories@desktop": {
+  "url": "https://aliarchive.org/categories",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "topic104@desktop": {
+  "url": "https://aliarchive.org/t/who-weighed-more-ali-vs-his-opponents-at-the-weigh-in/104",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 1,
+    "sel": [
+     "time"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [
+    "WHO WEIGHED MORE? ALI VS HIS OPPONENTS AT THE WEIGH-IN"
+   ],
+   "activeTab": null,
+   "time": {
+    "cls": "post-time",
+    "color": "rgb(102, 102, 102)"
+   },
+   "imgsNoAlt": [],
+   "imgsFileAlt": [
+    "tile-game_heavier.webp"
+   ]
+  }
+ },
+ "about@desktop": {
+  "url": "https://aliarchive.org/about",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "empty-table-header",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     "th:nth-child(1)"
+    ]
+   },
+   {
+    "id": "image-alt",
+    "impact": "critical",
+    "nodes": 3,
+    "sel": [
+     ".admins-list > div[itemprop=\"itemListElement\"][itemtype=\"http://schema.org/ListItem\"] > a[href$=\"aa_admin\"][rel=\"nofollow\"][itemprop=\"item\"] > span[itemprop=\"image\"] > img",
+     "a[href$=\"aliarchive\"] > span[itemprop=\"image\"] > img",
+     "div[itemprop=\"itemListElement\"][itemtype=\"http://schema.org/ListItem\"]:nth-child(2) > a[href$=\"aa_admin\"][rel=\"nofollow\"][itemprop=\"item\"] > span[itemprop=\"image\"] > img"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [
+    "ABOUT ALI ARCHIVE"
+   ],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/45.png",
+    "/user_avatar/aliarchive.org/aliarchive/45/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/45.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "guidelines@desktop": {
+  "url": "https://aliarchive.org/guidelines",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [],
+   "activeTab": {
+    "text": "GUIDELINES",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "tos@desktop": {
+  "url": "https://aliarchive.org/tos",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [],
+   "activeTab": {
+    "text": "TERMS OF SERVICE",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "privacy@desktop": {
+  "url": "https://aliarchive.org/privacy",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 1280,
+   "clientW": 1280,
+   "h1": [],
+   "activeTab": {
+    "text": "PRIVACY",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "home@m375": {
+  "url": "https://aliarchive.org/",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".navigation"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 375,
+   "clientW": 375,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/25.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "latest@m375": {
+  "url": "https://aliarchive.org/latest",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".navigation"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 375,
+   "clientW": 375,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/25.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "categories@m375": {
+  "url": "https://aliarchive.org/categories",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 375,
+   "clientW": 375,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "topic104@m375": {
+  "url": "https://aliarchive.org/t/who-weighed-more-ali-vs-his-opponents-at-the-weigh-in/104",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 1,
+    "sel": [
+     "time"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 375,
+   "clientW": 375,
+   "h1": [
+    "WHO WEIGHED MORE? ALI VS HIS OPPONENTS AT THE WEIGH-IN"
+   ],
+   "activeTab": null,
+   "time": {
+    "cls": "post-time",
+    "color": "rgb(102, 102, 102)"
+   },
+   "imgsNoAlt": [],
+   "imgsFileAlt": [
+    "tile-game_heavier.webp"
+   ]
+  }
+ },
+ "about@m375": {
+  "url": "https://aliarchive.org/about",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "empty-table-header",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     "th:nth-child(1)"
+    ]
+   },
+   {
+    "id": "image-alt",
+    "impact": "critical",
+    "nodes": 3,
+    "sel": [
+     ".admins-list > div[itemprop=\"itemListElement\"][itemtype=\"http://schema.org/ListItem\"] > a[href$=\"aa_admin\"][rel=\"nofollow\"][itemprop=\"item\"] > span[itemprop=\"image\"] > img",
+     "a[href$=\"aliarchive\"] > span[itemprop=\"image\"] > img",
+     "div[itemprop=\"itemListElement\"][itemtype=\"http://schema.org/ListItem\"]:nth-child(2) > a[href$=\"aa_admin\"][rel=\"nofollow\"][itemprop=\"item\"] > span[itemprop=\"image\"] > img"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 375,
+   "clientW": 375,
+   "h1": [
+    "ABOUT ALI ARCHIVE"
+   ],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/45.png",
+    "/user_avatar/aliarchive.org/aliarchive/45/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/45.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "guidelines@m375": {
+  "url": "https://aliarchive.org/guidelines",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 461,
+   "clientW": 375,
+   "h1": [],
+   "activeTab": {
+    "text": "GUIDELINES",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "tos@m375": {
+  "url": "https://aliarchive.org/tos",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 461,
+   "clientW": 375,
+   "h1": [],
+   "activeTab": {
+    "text": "TERMS OF SERVICE",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "privacy@m375": {
+  "url": "https://aliarchive.org/privacy",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 461,
+   "clientW": 375,
+   "h1": [],
+   "activeTab": {
+    "text": "PRIVACY",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "home@m320": {
+  "url": "https://aliarchive.org/",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".navigation"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 320,
+   "clientW": 320,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/25.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "latest@m320": {
+  "url": "https://aliarchive.org/latest",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".navigation"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 320,
+   "clientW": 320,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/25.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png",
+    "/user_avatar/aliarchive.org/aliarchive/25/75_2.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "categories@m320": {
+  "url": "https://aliarchive.org/categories",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 320,
+   "clientW": 320,
+   "h1": [],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "topic104@m320": {
+  "url": "https://aliarchive.org/t/who-weighed-more-ali-vs-his-opponents-at-the-weigh-in/104",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 1,
+    "sel": [
+     "time"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 320,
+   "clientW": 320,
+   "h1": [
+    "WHO WEIGHED MORE? ALI VS HIS OPPONENTS AT THE WEIGH-IN"
+   ],
+   "activeTab": null,
+   "time": {
+    "cls": "post-time",
+    "color": "rgb(102, 102, 102)"
+   },
+   "imgsNoAlt": [],
+   "imgsFileAlt": [
+    "tile-game_heavier.webp"
+   ]
+  }
+ },
+ "about@m320": {
+  "url": "https://aliarchive.org/about",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "empty-table-header",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     "th:nth-child(1)"
+    ]
+   },
+   {
+    "id": "image-alt",
+    "impact": "critical",
+    "nodes": 3,
+    "sel": [
+     ".admins-list > div[itemprop=\"itemListElement\"][itemtype=\"http://schema.org/ListItem\"] > a[href$=\"aa_admin\"][rel=\"nofollow\"][itemprop=\"item\"] > span[itemprop=\"image\"] > img",
+     "a[href$=\"aliarchive\"] > span[itemprop=\"image\"] > img",
+     "div[itemprop=\"itemListElement\"][itemtype=\"http://schema.org/ListItem\"]:nth-child(2) > a[href$=\"aa_admin\"][rel=\"nofollow\"][itemprop=\"item\"] > span[itemprop=\"image\"] > img"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 320,
+   "clientW": 320,
+   "h1": [
+    "ABOUT ALI ARCHIVE"
+   ],
+   "activeTab": null,
+   "time": null,
+   "imgsNoAlt": [
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/45.png",
+    "/user_avatar/aliarchive.org/aliarchive/45/75_2.png",
+    ".org/letter_avatar_proxy/v4/letter/a/8e7dd6/45.png"
+   ],
+   "imgsFileAlt": []
+  }
+ },
+ "guidelines@m320": {
+  "url": "https://aliarchive.org/guidelines",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 461,
+   "clientW": 320,
+   "h1": [],
+   "activeTab": {
+    "text": "GUIDELINES",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "tos@m320": {
+  "url": "https://aliarchive.org/tos",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 461,
+   "clientW": 320,
+   "h1": [],
+   "activeTab": {
+    "text": "TERMS OF SERVICE",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ },
+ "privacy@m320": {
+  "url": "https://aliarchive.org/privacy",
+  "crawlerView": true,
+  "axe": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".nav-pills"
+    ]
+   },
+   {
+    "id": "listitem",
+    "impact": "serious",
+    "nodes": 4,
+    "sel": [
+     ".nav-item-about",
+     ".nav-item-guidelines",
+     ".nav-item-tos",
+     ".nav-item-privacy"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     "html"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "nodes": 1,
+    "sel": [
+     ".aa-legal-footer"
+    ]
+   }
+  ],
+  "dom": {
+   "scrollW": 461,
+   "clientW": 320,
+   "h1": [],
+   "activeTab": {
+    "text": "PRIVACY",
+    "color": "rgb(212, 165, 55)",
+    "bg": "rgb(212, 165, 55)"
+   },
+   "time": null,
+   "imgsNoAlt": [],
+   "imgsFileAlt": []
+  }
+ }
+}

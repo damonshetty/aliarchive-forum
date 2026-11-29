@@ -1,6 +1,6 @@
 # Cookie Notice
 
-> **Note (28 November 2026):** In Google Analytics admin, redaction of the query parameter `q` was not possible — GA rejected `q` on 28 November 2026. The published Cookie Notice therefore does not claim that search terms are redacted in Google Analytics. Google Analytics is still not run on search results or private pages. Google signals is off. Event data retention is 14 months, with “Reset user data on new activity” off. Damon clicked the user-data collection acknowledgement in GA admin; this is harmless because the site sends no user-provided data.
+> **Note (28 November 2026):** In Google Analytics admin, redaction of the query parameter `q` was not possible — GA rejected `q` on 28 November 2026. The published Cookie Notice therefore does not claim that search terms are redacted in Google Analytics. Google Analytics is still not run on search results or private pages. Google signals is off. Event data retention is 14 months, with “Reset user data on new activity” off. The owner clicked the user-data collection acknowledgement in GA admin; this is harmless because the site sends no user-provided data.
 
 > **Draft, not legal advice, review before publication.** Last updated: [DATE]
 
