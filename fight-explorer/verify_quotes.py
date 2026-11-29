@@ -14,7 +14,7 @@ cache = Path(a.cache)
 texts = json.loads((cache / "excerpts.json").read_text()) if (cache / "excerpts.json").exists() else {}
 for p in cache.glob("*.txt"):
     texts.setdefault(p.stem, p.read_text())
-norm = lambda s: re.sub(r"\s+", " ", s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u2014", "--").replace("\u00ed", "'")).strip().lower()
+norm = lambda s: re.sub(r"\s+", " ", s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u2014", "--")).strip().lower()
 ev = json.loads((HERE / "data/evidence.json").read_text())["fights"]
 ok = bad = missing = 0
 for no, fields in ev.items():
