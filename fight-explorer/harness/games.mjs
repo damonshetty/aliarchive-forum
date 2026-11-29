@@ -1,4 +1,6 @@
-// Renders the real theme games (aa-games.js) in a bare page.
+// Renders the real theme games in a bare page: the initializer (api-initializers/aa-games.js) lazy-loads the games
+// asset (theme/assets/gamescode.js) only when a game block is present.
+// 0) A page with no game block requests neither the games code nor the games data.
 // 1) Real gamesdata: each fight game plays or waits exactly as its minimum says; the quote game plays.
 // 2) "paused": too few fights: every fight game shows its own "<name>: coming back soon" heading (all different).
 // 3) A synthetic data set shaped like build_games.py output with nulls (unverified fields), a tied weigh-in and every
@@ -10,8 +12,9 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../.
 const require = createRequire(path.join(process.env.NODE_MODULES || path.join(ROOT, "a11y/node_modules"), "x.js"));
 const { chromium } = require("playwright");
 const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const js = fs.readFileSync(path.join(ROOT, "theme/javascripts/discourse/api-initializers/aa-games.js"), "utf8")
+const init = fs.readFileSync(path.join(ROOT, "theme/javascripts/discourse/api-initializers/aa-games.js"), "utf8")
   .replace(/^import .*$/m, "const apiInitializer = (fn) => fn;").replace("export default", "window.AAInit =").replace(/settings\./g, "window.settings.");
+const js = fs.readFileSync(path.join(ROOT, "theme/assets/gamescode.js"), "utf8");
 // The theme's game rules (plain-CSS lines of common.scss) so axe sees the real target sizes, not bare UA buttons.
 const css = fs.readFileSync(path.join(ROOT, "theme/common/common.scss"), "utf8").split("\n").filter((l) => /^(:root|\.aa-[gw]|@media[^{]*\{ *\.aa-g)/.test(l)).join("\n")
   // Stand-in for Discourse core .btn (dark scheme: --primary text on --primary-low), which the bare page lacks.
@@ -28,14 +31,28 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 const chrome = `${process.env.HOME}/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome`;
 const b = await chromium.launch({ executablePath: fs.existsSync(chrome) ? chrome : undefined });
 const fails = []; const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? "PASS " : "FAIL ") + m); };
+const SETTINGS = { theme_uploads: { gamesdata: "https://x.invalid/gamesdata", gamescode: "https://x.invalid/gamescode" } };
+async function boot(p, data, page) {
+  const asked = [];
+  await p.route("**/gamesdata", (r) => { asked.push("gamesdata"); r.fulfill({ body: JSON.stringify(data), contentType: "application/json" }); });
+  await p.route("**/gamescode", (r) => { asked.push("gamescode"); r.fulfill({ body: js, contentType: "text/javascript" }); });
+  await p.setContent(page);
+  await p.evaluate(([src, s]) => { window.settings = s; (0, eval)(src); }, [init, SETTINGS]);
+  await p.evaluate(() => { let cb; window.AAInit({ decorateCookedElement: (f) => (cb = f) }); cb(document.querySelector(".cooked")); });
+  await p.waitForTimeout(400);
+  return asked;
+}
+{ // 0) no game block: nothing games-related is fetched or defined
+  const p = await b.newPage();
+  const asked = await boot(p, real, `<!doctype html><html lang="en"><head><title>x</title></head><body><main><div class="cooked"><p>An ordinary post.</p></div></main></body></html>`);
+  ok(asked.length === 0 && !(await p.evaluate(() => "AAGames" in window)), `page without a game: games code and data not loaded (${asked.join(",") || "none"})`);
+  await p.close();
+}
 for (const [name, data] of [["real", real], ["paused", paused], ["synthetic", fake]]) {
   const p = await b.newPage({ viewport: { width: 375, height: 800 } }); const errs = [];
   p.on("pageerror", (e) => errs.push(String(e)));
-  await p.route("**/gamesdata", (r) => r.fulfill({ body: JSON.stringify(data), contentType: "application/json" }));
-  await p.setContent(html);
-  await p.evaluate((src) => { window.settings = { theme_uploads: { gamesdata: "https://x.invalid/gamesdata" } }; (0, eval)(src); }, js);
-  await p.evaluate(() => { let cb; window.AAInit({ decorateCookedElement: (f) => (cb = f) }); cb(document.querySelector(".cooked")); });
-  await p.waitForTimeout(300);
+  const asked = await boot(p, data, html);
+  ok(asked.filter((x) => x === "gamescode").length === 1, `${name}: games code fetched once, on demand (${asked.join(",")})`);
   const heads = await p.evaluate(() => [...document.querySelectorAll('[data-wrap="aa-game"]')].map((n) => [n.dataset.id, n.querySelector("h3")?.textContent || ""]));
   for (const [id, h] of heads) {
     const waits = h.endsWith(": coming back soon");
