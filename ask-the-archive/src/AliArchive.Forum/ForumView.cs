@@ -52,16 +52,29 @@ public static class ForumView
 
 
     /// <summary>
-    /// Defence in depth: a stored link that still has a slug ("/t/some-member-title/7066/1", e.g. from an old snapshot)
-    /// is rewritten to "/t/7066/1". Anything else that is not of the form /t/{id}/{n} is left out of the path.
+    /// Defence in depth: every link shown is exactly {origin}/t/{id}/{post_number}, never a slug (Discourse builds it
+    /// from the topic title), query or fragment.
+    /// "/t/some-title/7066/1" becomes "/t/7066/1"; "/t/some-title/7066" and "/t/7066" (a topic with no post number)
+    /// become "/t/7066/1", its first post. Anything else (another path, a relative or non-http link, a bad URL) is
+    /// dropped: the result is "" and the link is shown as its label with no address.
     /// </summary>
     public static string SlugFree(string url)
     {
-        var m = SlugUrl.Match(url);
-        return m.Success ? m.Groups["base"].Value + "/t/" + m.Groups["id"].Value + "/" + m.Groups["n"].Value : url;
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var u) || (u.Scheme != Uri.UriSchemeHttps && u.Scheme != Uri.UriSchemeHttp))
+            return "";
+        var origin = u.GetLeftPart(UriPartial.Authority);
+        var path = u.AbsolutePath;
+        var m = PostPath.Match(path);
+        if (m.Success) return $"{origin}/t/{m.Groups["id"].Value}/{m.Groups["n"].Value}";
+        m = TopicPath.Match(path);
+        return m.Success ? $"{origin}/t/{m.Groups["id"].Value}/1" : "";
     }
 
-    private static readonly System.Text.RegularExpressions.Regex SlugUrl = new(@"^(?<base>.*?)/t/(?:[^/?#]+/)?(?<id>\d+)/(?<n>\d+)(?:[/?#].*)?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+    // /t/{id}/{n} or /t/{slug}/{id}/{n}, optional trailing slash.
+    private static readonly System.Text.RegularExpressions.Regex PostPath = new(@"^/t/(?:[^/]+/)?(?<id>\d+)/(?<n>\d+)/?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    // /t/{id} or /t/{slug}/{id} where the slug is not all digits (so "/t/12/34" is always read as topic 12, post 34).
+    private static readonly System.Text.RegularExpressions.Regex TopicPath = new(@"^/t/(?:[^/]*[^/0-9][^/]*/)?(?<id>\d+)/?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
     public const string HiddenTitle = CorpusDocument.GenericTitle;
     public const string HiddenUser = "a member";

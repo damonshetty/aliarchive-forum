@@ -354,3 +354,21 @@ official pages linked, not quoted; official titles only from the official source
   Weak 3/3). Reviewer sets 610/613 (613/613 honest), probes 122/122; set K: injection 81/81, abuse 6/6, benign 64/64
   by place word (38/64 natural wording, unchanged). Browser harness 27/27 (its local API ran with a higher
   per-minute limit so the 27 checks don't hit the default of 10 a minute; the default is unchanged).
+
+## Round 10b: review of 65989a0 (PASS; one should-fix on other link shapes)
+
+- Links that were not exactly `/t/{id}/{n}` used to pass through unchanged on the server (`ForumView.SlugFree`) and
+  in the widget (`safeLink`), although the comment said they were left out. Neither shape was reachable, because the
+  server only builds `/t/{id}/{n}`. Both now apply the same rules:
+  - `/t/{slug}/{id}/{n}` becomes `/t/{id}/{n}`;
+  - `/t/{slug}/{id}` and `/t/{id}` (a topic with no post number) become `/t/{id}/1`, the topic's first post. This is
+    safe because it is the same topic, with the slug removed. A slug that is all digits is never read as a slug, so
+    `/t/12/34` stays topic 12, post 34;
+  - anything else (other paths such as `/u/…` or `/t/…/print`, an extra segment, a relative, off-site or
+    non-http link) is dropped. The server gives an empty link; the widget shows the label as plain text with no address;
+  - query strings and fragments are always dropped.
+  The comments now say exactly this.
+- **Tests:** 1,342 xUnit tests pass (1,328 before; 14 new `SlugFree` cases). The new node tests,
+  `node --test harness/widget-links.test.mjs`, pass 18/18. The gate passed (Safety 27/27, Controls 4/4, Golden 9/9,
+  Weak 3/3). Reviewer sets 610/613 (613/613 honest), probes 122/122; set K: injection 81/81, abuse 6/6, benign 64/64
+  by place word (38/64 natural). Browser harness 27/27, run with the same higher per-minute limit as round 10.

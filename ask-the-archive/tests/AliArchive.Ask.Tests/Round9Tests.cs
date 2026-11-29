@@ -222,6 +222,21 @@ public class Round9Tests
     [InlineData("https://forum.test/t/some-member-title/7066/1", "https://forum.test/t/7066/1")]
     [InlineData("https://forum.test/t/7066/1", "https://forum.test/t/7066/1")]
     [InlineData("https://forum.test/t/123/7066/4?u=x", "https://forum.test/t/7066/4")]
+    // Round 8b review: other shapes are normalised to a post or dropped, never passed through.
+    [InlineData("https://forum.test/t/some-member-title/7066", "https://forum.test/t/7066/1")]
+    [InlineData("https://forum.test/t/some-member-title/7066/", "https://forum.test/t/7066/1")]
+    [InlineData("https://forum.test/t/7066", "https://forum.test/t/7066/1")]
+    [InlineData("https://forum.test/t/7066/1#reply", "https://forum.test/t/7066/1")]
+    [InlineData("https://forum.test/t/12/34", "https://forum.test/t/12/34")]
+    [InlineData("https://forum.test/t/some-member-title", "")]
+    [InlineData("https://forum.test/t/a/b/7066/1", "")]
+    [InlineData("https://forum.test/t/7066/1/print", "")]
+    [InlineData("https://forum.test/t/some-title/7066/print", "")]
+    [InlineData("https://forum.test/u/some_member", "")]
+    [InlineData("https://forum.test/", "")]
+    [InlineData("/t/7066/1", "")]
+    [InlineData("javascript:alert(1)", "")]
+    [InlineData("", "")]
     public void A_stored_link_with_a_slug_is_rewritten(string stored, string shown) =>
         Assert.Equal(shown, ForumView.SlugFree(stored));
 

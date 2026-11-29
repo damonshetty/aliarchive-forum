@@ -11,18 +11,22 @@ function el(tag, attrs = {}, text) {
   return e;
 }
 
-// Topic links are /t/{id}/{post_number}. A slug (built from the member's topic title) is never shown, even if a
-// response carries one: "/t/some-title/7066/1" becomes "/t/7066/1".
+// Every link followed is exactly {origin}/t/{id}/{post_number}: never a slug (built from the member's topic title),
+// query or fragment. "/t/some-title/7066/1" becomes "/t/7066/1"; "/t/some-title/7066" and "/t/7066" (a topic with no
+// post number) become "/t/7066/1", its first post. Any other path gives null, and the link is shown as plain text.
 export function stripSlug(pathname) {
-  const m = /^\/t\/(?:[^/]+\/)?(\d+)\/(\d+)\/?$/.exec(pathname);
-  return m ? `/t/${m[1]}/${m[2]}` : pathname;
+  let m = /^\/t\/(?:[^/]+\/)?(\d+)\/(\d+)\/?$/.exec(pathname);
+  if (m) return `/t/${m[1]}/${m[2]}`;
+  m = /^\/t\/(?:[^/]*[^/0-9][^/]*\/)?(\d+)\/?$/.exec(pathname);
+  return m ? `/t/${m[1]}/1` : null;
 }
 
 export function safeLink(url, origin) {
   try {
     const u = new URL(url, origin);
     if (u.origin !== origin || !(u.protocol === "https:" || u.protocol === "http:")) return null;
-    return u.origin + stripSlug(u.pathname);
+    const path = stripSlug(u.pathname);
+    return path ? u.origin + path : null;
   } catch {
     return null;
   }
