@@ -68,11 +68,17 @@ Diff: `a11y/drafts/alt-text.diff`. Each edit only changes the alt text, for exam
 ```bash
 cd a11y
 python3 apply_alt_text.py                       # offline dry run: checks and lists the 63 edits, no network
-python3 apply_alt_text.py --online              # read-only: fetches live raws (UA contains "bot"), reports which still apply
+python3 apply_alt_text.py --online              # read-only: fetches each post via GET /posts/<id>.json (no key), reports which still apply
 AA_BASE=https://<forum-host> AA_API_KEY=… AA_API_USER=system python3 apply_alt_text.py --apply
 ```
 `--apply` saves each post's current raw to `a11y/rollback/alt-text-raws/` (gitignored) before editing it, and skips posts whose
-old alt has gone. Edits are 1 per second and show as "edited by system" with reason "Accessibility: descriptive image alt text".
+old alt has gone. The script makes one call every 2 seconds (a GET and a PUT per post, so about 4 s a post) and edits show as
+"edited by system" with reason "Accessibility: descriptive image alt text". It only rewrites alt text outside code and quotes.
+Exit codes: `0` done; `2` stopped (a 404, a redirect, any other HTTP or network error, a non-JSON answer, or a 429 still
+there after 5 retries; it prints "edited N, skipped N, not done N" and the posts already edited keep their rollback raws);
+`3` nothing changed (every post skipped). Redirects are never followed, so the key can't be sent to another host. A 429 is
+retried honouring Retry-After (or 2, 4, 8 … s), at most 60 s per wait. If the key's user is redirected (for example to fill
+in a required user field), use a key for a user who isn't, such as `system`.
 Rollback: `AA_BASE=… AA_API_KEY=… python3 apply_alt_text.py --rollback`.
 
 ## 4b. A visible title (h1) on /tos, /privacy and /guidelines for no-JS visitors (post edits) — needs the owner's yes
