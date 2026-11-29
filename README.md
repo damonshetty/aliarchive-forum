@@ -45,7 +45,7 @@ Host details are not in git. Scripts read them from the environment; the values 
 | `SSH_HOST` | `tools/apply_launch_indexing.sh`, runbook step 5 | `user@server` for the launch scripts |
 | `SERVER_IP` | `tools/render_server_config.sh` | Server IPv4; the script turns it into the dashed sslip.io name (`SERVER_IP_DASHED`) |
 | `ALIARCHIVE_DEVELOPER_EMAILS` | `tools/render_server_config.sh` | Value for `DISCOURSE_DEVELOPER_EMAILS` in `server/app.yml.template` (comma-separated) |
-| `LETSENCRYPT_EMAIL` | `tools/render_server_config.sh` (optional) | Value for `LETSENCRYPT_ACCOUNT_EMAIL`; left as a placeholder if unset |
+| `LETSENCRYPT_EMAIL` | `tools/render_server_config.sh` (required) | Value for `LETSENCRYPT_ACCOUNT_EMAIL`; the script exits with an error if it is unset |
 
 Scripts that write to the forum, or use SSH, stop at once if their variable is unset. `tools/render_server_config.sh` writes `server/rendered/` (gitignored) and refuses to finish while `SERVER_IP_DASHED` or `[DEVELOPER_EMAILS]` is left; install server config only from there (runbook steps 3 and 5).
 
