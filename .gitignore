@@ -32,3 +32,7 @@ restore-drill-work/
 ops/speed-budget/work/
 ops/speed-budget/work.log
 ops/restore-drill/results/
+
+# Python bytecode; rendered server config (real values, never committed)
+*.pyc
+server/rendered/
