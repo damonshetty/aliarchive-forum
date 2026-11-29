@@ -9,16 +9,16 @@
  "stats": {
   "fights": 61,
   "by_status": {
-   "verified": 3,
-   "partial": 8,
+   "verified": 8,
+   "partial": 10,
    "disputed": 1,
-   "unverified": 49
+   "unverified": 42
   },
   "fields_by_status": {
-   "corrected": 6,
+   "corrected": 11,
    "disputed": 1,
-   "unverified": 596,
-   "verified": 68
+   "unverified": 527,
+   "verified": 132
   }
  },
  "sources": {
@@ -131,6 +131,103 @@
    "kind": "retrospective",
    "url": "https://apnews.com/article/sports-history-fd7f38e252321679f4fddac69b05ce2e",
    "access": "excerpt via search index"
+  },
+  "OSJ-1961-06-27": {
+   "publisher": "Oregon Statesman (Salem), AP report",
+   "title": "Cassius Clay Beats Sabedong",
+   "published": "1961-06-27",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1961-06-27/ed-1/seq-10/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "NYER-1962-02-24": {
+   "publisher": "The New Yorker",
+   "author": "A. J. Liebling",
+   "title": "Poet and Pedagogue",
+   "published": "1962-02-24",
+   "kind": "contemporary",
+   "url": "https://www.newyorker.com/magazine/1962/03/03/poet-and-pedagogue",
+   "access": "full text (newyorker.com)"
+  },
+  "OSJ-1962-02-11": {
+   "publisher": "Oregon Statesman (Salem), AP report",
+   "title": "Clay Stops Banks in 4th (AP report, 'Video Win')",
+   "published": "1962-02-11",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-02-11/ed-1/seq-11/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "ERG-1962-04-24": {
+   "publisher": "Eugene Register-Guard, United Press International report",
+   "title": "Clay, Machen Ring Victors (UPI report)",
+   "published": "1962-04-24",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-04-24/ed-1/seq-16/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "OSJ-1962-04-24": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Machen in Easy KO; Clay Wins",
+   "published": "1962-04-24",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-04-24/ed-1/seq-9/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "OSJ-1962-05-20": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Clay in TKO Win",
+   "published": "1962-05-20",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-05-20/ed-1/seq-8/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "ERG-1962-05-20": {
+   "publisher": "Eugene Register-Guard, Associated Press report",
+   "title": "Clay Stops Daniels In Seventh Round",
+   "published": "1962-05-20",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-05-20/ed-1/seq-13/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "OSJ-1962-07-21": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Clay KOs Lavorante In the Fifth",
+   "published": "1962-07-21",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-07-21/ed-1/seq-9/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "ERG-1962-07-21": {
+   "publisher": "Eugene Register-Guard, Associated Press report",
+   "title": "Clay KOs Lavorante In Fifth; Cassius' Win Was Expected",
+   "published": "1962-07-21",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-07-21/ed-1/seq-7/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "OSJ-1962-11-16-p1": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Archie Moore Is Finished in Fourth",
+   "published": "1962-11-16",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-11-16/ed-1/seq-1/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "OSJ-1962-11-16-p15": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Old Mongoose Kayoed in Fourth By Brash Young Louisville Lip",
+   "published": "1962-11-16",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-11-16/ed-1/seq-15/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+  },
+  "OSJ-1963-01-25": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "'Lip' Drops Powell In 'Predicted' 3rd",
+   "published": "1963-01-25",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1963-01-25/ed-1/seq-11/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
   }
  },
  "fights": [
@@ -643,43 +740,76 @@
   },
   {
    "no": 7,
-   "status": "unverified",
+   "status": "partial",
    "fields": {
     "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "decision Monday night over"
+      }
+     ],
+     "lead": "Jun 26, 1961",
      "value": "Jun 26, 1961",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Jun 26, 1961"
+     "derived": "Statesman issue of Tuesday 27 Jun 1961 reports the bout as 'Monday night'"
     },
     "opponent": {
      "value": "Duke Sabedong",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Duke Sabedong"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "Cassius Clay Beats Sabedong"
+      }
+     ],
+     "lead": "Duke Sabedong",
+     "derived": "a quote cited for this fight names him"
     },
     "result": {
-     "value": "W",
-     "status": "unverified",
-     "cites": [],
-     "lead": "W"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "Cassius Clay Beats Sabedong"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
     },
     "method": {
-     "value": "UD",
-     "status": "unverified",
-     "cites": [],
-     "lead": "UD"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "pounded out a unanimous 10"
+      }
+     ],
+     "lead": "UD",
+     "value": "UD"
     },
     "round": {
-     "value": "10",
-     "status": "unverified",
-     "cites": [],
-     "lead": "10"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "The bout was the first 10-round"
+      }
+     ],
+     "lead": "10",
+     "value": "10"
     },
     "city": {
-     "value": "Winchester, Nevada",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Winchester, Nevada"
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "LAS VEGAS"
+      }
+     ],
+     "lead": "Winchester, Nevada",
+     "value": "Las Vegas",
+     "note": "The AP dateline gives Las Vegas; the old record's 'Winchester, Nevada' is not in the report."
     },
     "time": {
      "value": null,
@@ -951,55 +1081,97 @@
   },
   {
    "no": 11,
-   "status": "unverified",
+   "status": "verified",
    "fields": {
     "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "lied Saturday and stopped Sonny"
+      }
+     ],
+     "lead": "Feb 10, 1962",
      "value": "Feb 10, 1962",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Feb 10, 1962"
+     "derived": "Statesman issue of Sunday 11 Feb 1962 reports the bout as 'Saturday'"
     },
     "opponent": {
      "value": "Sonny Banks",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Sonny Banks"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Saturday and stopped Sonny Banks of Detroit"
+      }
+     ],
+     "lead": "Sonny Banks",
+     "derived": "a quote cited for this fight names him"
     },
     "result": {
-     "value": "W",
-     "status": "unverified",
-     "cites": [],
-     "lead": "W"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Saturday and stopped Sonny Banks of Detroit"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
     },
     "method": {
-     "value": "TKO",
-     "status": "unverified",
-     "cites": [],
-     "lead": "TKO"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Referee Ruby Goldstein halted the scrap"
+      }
+     ],
+     "lead": "TKO",
+     "value": "TKO"
     },
     "round": {
-     "value": "4/10",
-     "status": "unverified",
-     "cites": [],
-     "lead": "4/10"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "in 26 seconds of the fourth round of a television"
+      }
+     ],
+     "lead": "4/10",
+     "value": "4/10"
     },
     "city": {
-     "value": "New York City, New York",
-     "status": "unverified",
-     "cites": [],
-     "lead": "New York City, New York"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "NEW YORK (AP)"
+      }
+     ],
+     "lead": "New York City, New York",
+     "value": "New York City, New York"
     },
     "time": {
-     "value": "0:26",
-     "status": "unverified",
-     "cites": [],
-     "lead": "0:26"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "stopped Sonny Banks of Detroit in 26 seconds of the fourth round"
+      }
+     ],
+     "lead": "0:26",
+     "value": "0:26"
     },
     "venue": {
-     "value": "Madison Square Garden",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Madison Square Garden"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Madison Square Garden"
+      }
+     ],
+     "lead": "Madison Square Garden",
+     "value": "Madison Square Garden"
     },
     "record_after": {
      "value": "11-0",
@@ -1008,16 +1180,26 @@
      "lead": "11-0"
     },
     "ali_lb": {
-     "value": 194,
-     "status": "unverified",
-     "cites": [],
-     "lead": 194
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "NYER-1962-02-24",
+       "quote": "The weights were announced: Clay, 194½; Banks, 191¼."
+      }
+     ],
+     "lead": 194,
+     "value": 194.5
     },
     "opponent_lb": {
-     "value": 191,
-     "status": "unverified",
-     "cites": [],
-     "lead": 191
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "NYER-1962-02-24",
+       "quote": "The weights were announced: Clay, 194½; Banks, 191¼."
+      }
+     ],
+     "lead": 191,
+     "value": 191.25
     }
    },
    "open": null,
@@ -1105,25 +1287,42 @@
   },
   {
    "no": 13,
-   "status": "unverified",
+   "status": "partial",
    "fields": {
     "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "initial card of 10-rounders Monday night at the Sports Arena"
+      }
+     ],
+     "lead": "Apr 23, 1962",
      "value": "Apr 23, 1962",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Apr 23, 1962"
+     "derived": "Register-Guard issue of Tuesday 24 Apr 1962 reports the card as 'Monday night'"
     },
     "opponent": {
      "value": "George Logan",
-     "status": "unverified",
-     "cites": [],
-     "lead": "George Logan"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": "George Logan",
+     "derived": "a quote cited for this fight names him"
     },
     "result": {
-     "value": "W",
-     "status": "unverified",
-     "cites": [],
-     "lead": "W"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
     },
     "method": {
      "value": "TKO",
@@ -1132,49 +1331,86 @@
      "lead": "TKO"
     },
     "round": {
-     "value": "4/10",
-     "status": "unverified",
-     "cites": [],
-     "lead": "4/10"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "in one minute, 34 seconds of the fourth"
+      }
+     ],
+     "lead": "4/10",
+     "value": "4/10"
     },
     "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "LOS ANGELES"
+      }
+     ],
+     "lead": "Los Angeles, California",
      "value": "Los Angeles, California",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Los Angeles, California"
+     "derived": "dateline"
     },
     "time": {
-     "value": "1:34",
-     "status": "unverified",
-     "cites": [],
-     "lead": "1:34"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "in one minute, 34 seconds of the fourth"
+      }
+     ],
+     "lead": "1:34",
+     "value": "1:34"
     },
     "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Monday night at the Sports Arena"
+      }
+     ],
+     "lead": "Memorial Sports Arena",
      "value": "Memorial Sports Arena",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Memorial Sports Arena"
+     "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name of the same Los Angeles venue, which this report does not give."
     },
     "record_after": {
-     "value": "13-0",
-     "status": "unverified",
-     "cites": [],
-     "lead": "13-0"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "for his 13th straight victory without defeat"
+      }
+     ],
+     "lead": "13-0",
+     "value": "13-0"
     },
     "ali_lb": {
-     "value": 196.5,
-     "status": "unverified",
-     "cites": [],
-     "lead": 196.5
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": 196.5,
+     "value": 196.5
     },
     "opponent_lb": {
-     "value": 205,
-     "status": "unverified",
-     "cites": [],
-     "lead": 205
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": 205,
+     "value": 205
     }
    },
-   "open": null,
+   "open": "Method not verified: the reports say 'knockout' (AP, UPI) without saying whether the referee stopped it.",
    "lead_only": {
     "fighting_as": "Cassius Clay",
     "famous": "no"
@@ -1182,73 +1418,131 @@
   },
   {
    "no": 14,
-   "status": "unverified",
+   "status": "verified",
    "fields": {
     "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "at St. Nicholas Arena Saturday night"
+      }
+     ],
+     "lead": "May 19, 1962",
      "value": "May 19, 1962",
-     "status": "unverified",
-     "cites": [],
-     "lead": "May 19, 1962"
+     "derived": "Register-Guard issue of Sunday 20 May 1962 reports the bout as 'Saturday night'"
     },
     "opponent": {
      "value": "Billy Daniels",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Billy Daniels"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay Stops Daniels"
+      }
+     ],
+     "lead": "Billy Daniels",
+     "derived": "a quote cited for this fight names him"
     },
     "result": {
-     "value": "W",
-     "status": "unverified",
-     "cites": [],
-     "lead": "W"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay Stops Daniels"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
     },
     "method": {
-     "value": "TKO",
-     "status": "unverified",
-     "cites": [],
-     "lead": "TKO"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Referee Mark Conn halted the contest at 2:21 of the seventh"
+      }
+     ],
+     "lead": "TKO",
+     "value": "TKO"
     },
     "round": {
-     "value": "7/10",
-     "status": "unverified",
-     "cites": [],
-     "lead": "7/10"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay Stops Daniels In Seventh Round"
+      }
+     ],
+     "lead": "7/10",
+     "value": "7/10"
     },
     "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "NEW YORK"
+      }
+     ],
+     "lead": "New York City, New York",
      "value": "New York City, New York",
-     "status": "unverified",
-     "cites": [],
-     "lead": "New York City, New York"
+     "derived": "dateline"
     },
     "time": {
-     "value": "2:21",
-     "status": "unverified",
-     "cites": [],
-     "lead": "2:21"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Referee Mark Conn halted the contest at 2:21 of the seventh"
+      }
+     ],
+     "lead": "2:21",
+     "value": "2:21"
     },
     "venue": {
-     "value": "St. Nicholas Arena",
-     "status": "unverified",
-     "cites": [],
-     "lead": "St. Nicholas Arena"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "at St. Nicholas Arena Saturday night"
+      }
+     ],
+     "lead": "St. Nicholas Arena",
+     "value": "St. Nicholas Arena"
     },
     "record_after": {
-     "value": "14-0",
-     "status": "unverified",
-     "cites": [],
-     "lead": "14-0"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "It was Clay's 14th victory in an all-winning pro career"
+      }
+     ],
+     "lead": "14-0",
+     "value": "14-0"
     },
     "ali_lb": {
-     "value": 196,
-     "status": "unverified",
-     "cites": [],
-     "lead": 196
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay weighed 196"
+      }
+     ],
+     "lead": 196,
+     "value": 196
     },
     "opponent_lb": {
-     "value": 189,
-     "status": "unverified",
-     "cites": [],
-     "lead": 189
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "6-foot-4 189 pound opponent"
+      }
+     ],
+     "lead": 189,
+     "value": 189
     }
    },
    "open": null,
@@ -1259,73 +1553,132 @@
   },
   {
    "no": 15,
-   "status": "unverified",
+   "status": "verified",
    "fields": {
     "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "round fight Friday, fulfilling"
+      }
+     ],
+     "lead": "Jul 20, 1962",
      "value": "Jul 20, 1962",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Jul 20, 1962"
+     "derived": "Statesman issue of Saturday 21 Jul 1962 reports the fight as 'Friday'"
     },
     "opponent": {
      "value": "Alejandro Lavorante",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Alejandro Lavorante"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "Lavorante weighed 208"
+      }
+     ],
+     "lead": "Alejandro Lavorante",
+     "derived": "a quote cited for this fight names him"
     },
     "result": {
-     "value": "W",
-     "status": "unverified",
-     "cites": [],
-     "lead": "W"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "knocked out Alejandro"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
     },
     "method": {
-     "value": "KO",
-     "status": "unverified",
-     "cites": [],
-     "lead": "KO"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "knocked out Alejandro"
+      }
+     ],
+     "lead": "KO",
+     "value": "KO"
     },
     "round": {
-     "value": "5/10",
-     "status": "unverified",
-     "cites": [],
-     "lead": "5/10"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "in the fifth round of their scheduled 10-round"
+      }
+     ],
+     "lead": "5/10",
+     "value": "5/10"
     },
     "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "LOS ANGELES (AP)"
+      }
+     ],
+     "lead": "Los Angeles, California",
      "value": "Los Angeles, California",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Los Angeles, California"
+     "derived": "dateline"
     },
     "time": {
-     "value": "1:48",
-     "status": "unverified",
-     "cites": [],
-     "lead": "1:48"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "ended the fiery match in 1:48 of the fifth"
+      }
+     ],
+     "lead": "1:48",
+     "value": "1:48"
     },
     "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-07-21",
+       "quote": "saw the prediction come true in the sports arena"
+      }
+     ],
+     "lead": "Memorial Sports Arena",
      "value": "Memorial Sports Arena",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Memorial Sports Arena"
+     "note": "The report says 'the sports arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."
     },
     "record_after": {
-     "value": "15-0",
-     "status": "unverified",
-     "cites": [],
-     "lead": "15-0"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "This was the 15th straight"
+      }
+     ],
+     "lead": "15-0",
+     "value": "15-0"
     },
     "ali_lb": {
-     "value": 199,
-     "status": "unverified",
-     "cites": [],
-     "lead": 199
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "The 20-year-old Clay, weighing 199"
+      }
+     ],
+     "lead": 199,
+     "value": 199
     },
     "opponent_lb": {
-     "value": 208,
-     "status": "unverified",
-     "cites": [],
-     "lead": 208
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "Lavorante weighed 208"
+      }
+     ],
+     "lead": 208,
+     "value": 208
     }
    },
    "open": null,
@@ -1336,55 +1689,101 @@
   },
   {
    "no": 16,
-   "status": "unverified",
+   "status": "verified",
    "fields": {
     "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "Clay lived up to his prediction Thursday night"
+      }
+     ],
+     "lead": "Nov 15, 1962",
      "value": "Nov 15, 1962",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Nov 15, 1962"
+     "derived": "Statesman issue of Friday 16 Nov 1962 reports the fight as 'Thursday night'"
     },
     "opponent": {
      "value": "Archie Moore",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Archie Moore"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "Clay lived up to his prediction Thursday night ... knock ing out an aging and pudgy Archie Moore"
+      }
+     ],
+     "lead": "Archie Moore",
+     "derived": "a quote cited for this fight names him"
     },
     "result": {
-     "value": "W",
-     "status": "unverified",
-     "cites": [],
-     "lead": "W"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "Clay lived up to his prediction Thursday night ... knock ing out an aging and pudgy Archie Moore"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
     },
     "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p15",
+       "quote": "Moore went down three times before the referee ended the"
+      }
+     ],
+     "lead": "TKO",
      "value": "TKO",
-     "status": "unverified",
-     "cites": [],
-     "lead": "TKO"
+     "note": "The AP report says Clay knocked Moore out; its photo caption says Moore went down three times before the referee ended the fight, i.e. a referee stoppage."
     },
     "round": {
-     "value": "4/10",
-     "status": "unverified",
-     "cites": [],
-     "lead": "4/10"
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "in the fourth round of their scheduled 12-round heavyweight"
+      }
+     ],
+     "lead": "4/10",
+     "value": "4/12",
+     "note": "The AP report gives a scheduled 12-round fight; the old record said 10."
     },
     "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "LOS ANGELES (AP)"
+      }
+     ],
+     "lead": "Los Angeles, California",
      "value": "Los Angeles, California",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Los Angeles, California"
+     "derived": "dateline"
     },
     "time": {
-     "value": "1:35",
-     "status": "unverified",
-     "cites": [],
-     "lead": "1:35"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "after one minute, 35 seconds of the fourth"
+      }
+     ],
+     "lead": "1:35",
+     "value": "1:35"
     },
     "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "fight in the Sports Arena"
+      }
+     ],
+     "lead": "Memorial Sports Arena",
      "value": "Memorial Sports Arena",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Memorial Sports Arena"
+     "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."
     },
     "record_after": {
      "value": "16-0",
@@ -1393,16 +1792,27 @@
      "lead": "16-0"
     },
     "ali_lb": {
-     "value": 204,
-     "status": "unverified",
-     "cites": [],
-     "lead": 204
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p15",
+       "quote": "Clay weighed 204, the heaviest of his relatively brief career"
+      }
+     ],
+     "lead": 204,
+     "value": 204
     },
     "opponent_lb": {
-     "value": 192,
-     "status": "unverified",
-     "cites": [],
-     "lead": 192
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p15",
+       "quote": "Moore, from San Diego, Calif., weighed 197 for this, his 220th ring appearance"
+      }
+     ],
+     "lead": 192,
+     "value": 197,
+     "note": "The AP report gives Moore at 197; the old weigh-in row had 192. Read from the page image because the OCR text of that column is garbled elsewhere."
     }
    },
    "open": null,
@@ -1415,73 +1825,131 @@
   },
   {
    "no": 17,
-   "status": "unverified",
+   "status": "verified",
    "fields": {
     "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "fight Thursday night at the Civic Arena"
+      }
+     ],
+     "lead": "Jan 24, 1963",
      "value": "Jan 24, 1963",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Jan 24, 1963"
+     "derived": "Statesman issue of Friday 25 Jan 1963 reports the fight as 'Thursday night'"
     },
     "opponent": {
      "value": "Charlie Powell",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Charlie Powell"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Cass i us Clay knocked out a rugged but outclassed Charley Powell"
+      }
+     ],
+     "lead": "Charlie Powell",
+     "derived": "a quote cited for this fight names him"
     },
     "result": {
-     "value": "W",
-     "status": "unverified",
-     "cites": [],
-     "lead": "W"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Cass i us Clay knocked out a rugged but outclassed Charley Powell"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
     },
     "method": {
-     "value": "KO",
-     "status": "unverified",
-     "cites": [],
-     "lead": "KO"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "floored the former professional football player for the full count"
+      }
+     ],
+     "lead": "KO",
+     "value": "KO"
     },
     "round": {
-     "value": "3/10",
-     "status": "unverified",
-     "cites": [],
-     "lead": "3/10"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "in the third round of a scheduled 10-round heavyweight fight"
+      }
+     ],
+     "lead": "3/10",
+     "value": "3/10"
     },
     "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "PITTSBURGH (AP)"
+      }
+     ],
+     "lead": "Pittsburgh, Pennsylvania",
      "value": "Pittsburgh, Pennsylvania",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Pittsburgh, Pennsylvania"
+     "derived": "dateline"
     },
     "time": {
-     "value": "2:04",
-     "status": "unverified",
-     "cites": [],
-     "lead": "2:04"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "The knockout came in 2:04 of the third round"
+      }
+     ],
+     "lead": "2:04",
+     "value": "2:04"
     },
     "venue": {
-     "value": "Civic Arena",
-     "status": "unverified",
-     "cites": [],
-     "lead": "Civic Arena"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Thursday night at the Civic Arena"
+      }
+     ],
+     "lead": "Civic Arena",
+     "value": "Civic Arena"
     },
     "record_after": {
-     "value": "17-0",
-     "status": "unverified",
-     "cites": [],
-     "lead": "17-0"
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "in winning his 17th straight professional fight without a defeat"
+      }
+     ],
+     "lead": "17-0",
+     "value": "17-0"
     },
     "ali_lb": {
-     "value": 205,
-     "status": "unverified",
-     "cites": [],
-     "lead": 205
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Clay weighed 205; Powell 214"
+      }
+     ],
+     "lead": 205,
+     "value": 205
     },
     "opponent_lb": {
-     "value": 214,
-     "status": "unverified",
-     "cites": [],
-     "lead": 214
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Clay weighed 205; Powell 214"
+      }
+     ],
+     "lead": 214,
+     "value": 214
     }
    },
    "open": null,
