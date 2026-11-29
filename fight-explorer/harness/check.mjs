@@ -9,6 +9,7 @@ const { chromium } = require("playwright");
 const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 let js = fs.readFileSync(path.join(ROOT, "theme/javascripts/discourse/api-initializers/aa-explorer.js"), "utf8")
   .replace(/^import .*$/m, "const apiInitializer = (fn) => fn;").replace("export default", "window.AAInit =");
+const stats = JSON.parse(fs.readFileSync(path.join(ROOT, "fight-explorer/data/fights.json"), "utf8")).stats.by_status; // expected counts come from the built data
 const data = fs.readFileSync(path.join(ROOT, "theme/assets/explorerdata.js"), "utf8");
 const css = fs.readFileSync(path.join(ROOT, "theme/common/common.scss"), "utf8").split("/* Fight explorer: source status */")[1] || "";
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Explorer harness</title><style>body{font:16px sans-serif;margin:8px;color:#111;background:#fff;--success:#1b6e20;--danger:#b00020}${css} .aa-ex-tablewrap{overflow-x:auto}</style></head>
@@ -31,13 +32,13 @@ for (const [w, h] of [[1280, 900], [320, 640]]) {
     scrollW: document.documentElement.scrollWidth,
   }));
   ok(r.rows === 61, `${w}px: 61 rows (got ${r.rows})`);
-  ok(/3 of 61 fights fully verified/.test(r.cover), `${w}px: coverage line: ${r.cover.slice(0, 80)}…`);
-  ok(r.badges.filter((t) => t === "Not yet verified").length === 49, `${w}px: 49 'Not yet verified' badges`);
+  ok(new RegExp(`${stats.verified} of 61 fights fully verified`).test(r.cover), `${w}px: coverage line: ${r.cover.slice(0, 80)}…`);
+  ok(r.badges.filter((t) => t === "Not yet verified").length === stats.unverified, `${w}px: ${stats.unverified} 'Not yet verified' badges`);
   ok(r.disputed.length === 1 && r.disputed[0].includes("1:00") && r.disputed[0].includes("1:54"), `${w}px: disputed time shows both readings`);
   ok(r.scrollW <= w, `${w}px: no page-level horizontal scroll (${r.scrollW})`);
   await p.selectOption('select[aria-label="Source check"]', "v");
   const nv = await p.evaluate(() => document.querySelectorAll(".aa-ex-table tbody tr").length);
-  ok(nv === 3, `${w}px: 'Verified' filter shows 3 fights (got ${nv})`);
+  ok(nv === stats.verified, `${w}px: 'Verified' filter shows ${stats.verified} fights (got ${nv})`);
   await p.selectOption('select[aria-label="Source check"]', "");
   await p.addScriptTag({ content: axeSrc });
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] } })).violations.map((x) => x.id + "(" + x.nodes.length + ")"));

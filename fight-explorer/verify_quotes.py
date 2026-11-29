@@ -24,9 +24,12 @@ for no, fields in ev.items():
         for sid, q in cites:
             t = texts.get(sid)
             if t is None: missing += 1; print(f"NO CACHE #{no} {field} {sid}"); continue
-            t = norm(t); pos = 0; good = True
-            for part in [norm(re.sub(r"\[(\w)\]", "", x)) for x in q.split("...")]:
-                i = t.find(part, pos)
+            # Newspaper columns break words at line ends ("Mon-" / "day") and the OCR drops the hyphen, so a quote is
+            # compared with all whitespace and hyphens ignored; the words and their order must still match exactly.
+            squash = lambda x: re.sub(r"[\s-]+", "", norm(x))
+            tt = squash(t); pos = 0; good = True
+            for part in [squash(re.sub(r"\[(\w)\]", "", x)) for x in q.split("...")]:
+                i = tt.find(part, pos)
                 if i < 0: good = False; break
                 pos = i + len(part)
             if good: ok += 1

@@ -10,6 +10,83 @@
       "city": {"value": "Louisville, Kentucky", "status": "verified", "cites": [["AP-TISH-1960", "in Louisville, Kentucky"]]},
       "_open": "Weights unverified. A Courier-Journal report (30 Oct 1960) as reproduced on an aggregator gives Clay 186 lb and Hunsaker 192 lb, the reverse of the old weigh-in row (192/186). The original page has not been seen, so neither figure is used."
     },
+    "7": {
+      "date": {"value": "Jun 26, 1961", "status": "verified", "cites": [["OSJ-1961-06-27", "decision Monday night over"]], "derived": "Statesman issue of Tuesday 27 Jun 1961 reports the bout as 'Monday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1961-06-27", "Cassius Clay Beats Sabedong"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["OSJ-1961-06-27", "pounded out a unanimous 10"]]},
+      "round": {"value": "10", "status": "verified", "cites": [["OSJ-1961-06-27", "The bout was the first 10-round"]]},
+      "city": {"value": "Las Vegas", "status": "corrected", "cites": [["OSJ-1961-06-27", "LAS VEGAS"]], "lead": "Winchester, Nevada", "note": "The AP dateline gives Las Vegas; the old record's 'Winchester, Nevada' is not in the report."}
+    },
+    "11": {
+      "date": {"value": "Feb 10, 1962", "status": "verified", "cites": [["OSJ-1962-02-11", "lied Saturday and stopped Sonny"]], "derived": "Statesman issue of Sunday 11 Feb 1962 reports the bout as 'Saturday'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1962-02-11", "Saturday and stopped Sonny Banks of Detroit"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["OSJ-1962-02-11", "Referee Ruby Goldstein halted the scrap"]]},
+      "round": {"value": "4/10", "status": "verified", "cites": [["OSJ-1962-02-11", "in 26 seconds of the fourth round of a television"]]},
+      "time": {"value": "0:26", "status": "verified", "cites": [["OSJ-1962-02-11", "stopped Sonny Banks of Detroit in 26 seconds of the fourth round"]]},
+      "venue": {"value": "Madison Square Garden", "status": "verified", "cites": [["OSJ-1962-02-11", "Madison Square Garden"]]},
+      "city": {"value": "New York City, New York", "status": "verified", "cites": [["OSJ-1962-02-11", "NEW YORK (AP)"]]},
+      "ali_lb": {"value": 194.5, "status": "corrected", "cites": [["NYER-1962-02-24", "The weights were announced: Clay, 194½; Banks, 191¼."]], "lead": 194},
+      "opponent_lb": {"value": 191.25, "status": "corrected", "cites": [["NYER-1962-02-24", "The weights were announced: Clay, 194½; Banks, 191¼."]], "lead": 191}
+    },
+    "13": {
+      "date": {"value": "Apr 23, 1962", "status": "verified", "cites": [["ERG-1962-04-24", "initial card of 10-rounders Monday night at the Sports Arena"]], "derived": "Register-Guard issue of Tuesday 24 Apr 1962 reports the card as 'Monday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["ERG-1962-04-24", "Clay, 196½, disposed of trial horse George Logan, 205"]]},
+      "round": {"value": "4/10", "status": "verified", "cites": [["ERG-1962-04-24", "in one minute, 34 seconds of the fourth"]]},
+      "time": {"value": "1:34", "status": "verified", "cites": [["ERG-1962-04-24", "in one minute, 34 seconds of the fourth"]]},
+      "venue": {"value": "Memorial Sports Arena", "status": "verified", "cites": [["ERG-1962-04-24", "Monday night at the Sports Arena"]], "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name of the same Los Angeles venue, which this report does not give."},
+      "city": {"value": "Los Angeles, California", "status": "verified", "cites": [["ERG-1962-04-24", "LOS ANGELES"]], "derived": "dateline"},
+      "record_after": {"value": "13-0", "status": "verified", "cites": [["ERG-1962-04-24", "for his 13th straight victory without defeat"]]},
+      "ali_lb": {"value": 196.5, "status": "verified", "cites": [["ERG-1962-04-24", "Clay, 196½, disposed of trial horse George Logan, 205"]]},
+      "opponent_lb": {"value": 205, "status": "verified", "cites": [["ERG-1962-04-24", "Clay, 196½, disposed of trial horse George Logan, 205"]]},
+      "_open": "Method not verified: the reports say 'knockout' (AP, UPI) without saying whether the referee stopped it."
+    },
+    "14": {
+      "date": {"value": "May 19, 1962", "status": "verified", "cites": [["ERG-1962-05-20", "at St. Nicholas Arena Saturday night"]], "derived": "Register-Guard issue of Sunday 20 May 1962 reports the bout as 'Saturday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["ERG-1962-05-20", "Clay Stops Daniels"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["ERG-1962-05-20", "Referee Mark Conn halted the contest at 2:21 of the seventh"]]},
+      "round": {"value": "7/10", "status": "verified", "cites": [["ERG-1962-05-20", "Clay Stops Daniels In Seventh Round"]]},
+      "time": {"value": "2:21", "status": "verified", "cites": [["ERG-1962-05-20", "Referee Mark Conn halted the contest at 2:21 of the seventh"]]},
+      "venue": {"value": "St. Nicholas Arena", "status": "verified", "cites": [["ERG-1962-05-20", "at St. Nicholas Arena Saturday night"]]},
+      "city": {"value": "New York City, New York", "status": "verified", "cites": [["ERG-1962-05-20", "NEW YORK"]], "derived": "dateline"},
+      "record_after": {"value": "14-0", "status": "verified", "cites": [["ERG-1962-05-20", "It was Clay's 14th victory in an all-winning pro career"]]},
+      "ali_lb": {"value": 196, "status": "verified", "cites": [["ERG-1962-05-20", "Clay weighed 196"]]},
+      "opponent_lb": {"value": 189, "status": "verified", "cites": [["ERG-1962-05-20", "6-foot-4 189 pound opponent"]]}
+    },
+    "15": {
+      "date": {"value": "Jul 20, 1962", "status": "verified", "cites": [["OSJ-1962-07-21", "round fight Friday, fulfilling"]], "derived": "Statesman issue of Saturday 21 Jul 1962 reports the fight as 'Friday'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1962-07-21", "knocked out Alejandro"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["OSJ-1962-07-21", "knocked out Alejandro"]]},
+      "round": {"value": "5/10", "status": "verified", "cites": [["OSJ-1962-07-21", "in the fifth round of their scheduled 10-round"]]},
+      "time": {"value": "1:48", "status": "verified", "cites": [["OSJ-1962-07-21", "ended the fiery match in 1:48 of the fifth"]]},
+      "venue": {"value": "Memorial Sports Arena", "status": "verified", "cites": [["ERG-1962-07-21", "saw the prediction come true in the sports arena"]], "note": "The report says 'the sports arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."},
+      "city": {"value": "Los Angeles, California", "status": "verified", "cites": [["OSJ-1962-07-21", "LOS ANGELES (AP)"]], "derived": "dateline"},
+      "record_after": {"value": "15-0", "status": "verified", "cites": [["OSJ-1962-07-21", "This was the 15th straight"]]},
+      "ali_lb": {"value": 199, "status": "verified", "cites": [["OSJ-1962-07-21", "The 20-year-old Clay, weighing 199"]]},
+      "opponent_lb": {"value": 208, "status": "verified", "cites": [["OSJ-1962-07-21", "Lavorante weighed 208"]]}
+    },
+    "16": {
+      "date": {"value": "Nov 15, 1962", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "Clay lived up to his prediction Thursday night"]], "derived": "Statesman issue of Friday 16 Nov 1962 reports the fight as 'Thursday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "Clay lived up to his prediction Thursday night ... knock ing out an aging and pudgy Archie Moore"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["OSJ-1962-11-16-p15", "Moore went down three times before the referee ended the"]], "note": "The AP report says Clay knocked Moore out; its photo caption says Moore went down three times before the referee ended the fight, i.e. a referee stoppage."},
+      "round": {"value": "4/12", "status": "corrected", "cites": [["OSJ-1962-11-16-p1", "in the fourth round of their scheduled 12-round heavyweight"]], "lead": "4/10", "note": "The AP report gives a scheduled 12-round fight; the old record said 10."},
+      "time": {"value": "1:35", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "after one minute, 35 seconds of the fourth"]]},
+      "venue": {"value": "Memorial Sports Arena", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "fight in the Sports Arena"]], "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."},
+      "city": {"value": "Los Angeles, California", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "LOS ANGELES (AP)"]], "derived": "dateline"},
+      "ali_lb": {"value": 204, "status": "verified", "cites": [["OSJ-1962-11-16-p15", "Clay weighed 204, the heaviest of his relatively brief career"]]},
+      "opponent_lb": {"value": 197, "status": "corrected", "cites": [["OSJ-1962-11-16-p15", "Moore, from San Diego, Calif., weighed 197 for this, his 220th ring appearance"]], "lead": 192, "note": "The AP report gives Moore at 197; the old weigh-in row had 192. Read from the page image because the OCR text of that column is garbled elsewhere."}
+    },
+    "17": {
+      "date": {"value": "Jan 24, 1963", "status": "verified", "cites": [["OSJ-1963-01-25", "fight Thursday night at the Civic Arena"]], "derived": "Statesman issue of Friday 25 Jan 1963 reports the fight as 'Thursday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1963-01-25", "Cass i us Clay knocked out a rugged but outclassed Charley Powell"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["OSJ-1963-01-25", "floored the former professional football player for the full count"]]},
+      "round": {"value": "3/10", "status": "verified", "cites": [["OSJ-1963-01-25", "in the third round of a scheduled 10-round heavyweight fight"]]},
+      "time": {"value": "2:04", "status": "verified", "cites": [["OSJ-1963-01-25", "The knockout came in 2:04 of the third round"]]},
+      "venue": {"value": "Civic Arena", "status": "verified", "cites": [["OSJ-1963-01-25", "Thursday night at the Civic Arena"]]},
+      "city": {"value": "Pittsburgh, Pennsylvania", "status": "verified", "cites": [["OSJ-1963-01-25", "PITTSBURGH (AP)"]], "derived": "dateline"},
+      "record_after": {"value": "17-0", "status": "verified", "cites": [["OSJ-1963-01-25", "in winning his 17th straight professional fight without a defeat"]]},
+      "ali_lb": {"value": 205, "status": "verified", "cites": [["OSJ-1963-01-25", "Clay weighed 205; Powell 214"]]},
+      "opponent_lb": {"value": 214, "status": "verified", "cites": [["OSJ-1963-01-25", "Clay weighed 205; Powell 214"]]}
+    },
     "19": {
       "date": {"value": "Jun 18, 1963", "status": "verified", "cites": [["TIMES-1963-06", "Cassius Clay v Henry Cooper I Wembley Stadium, June 18, 1963"]]},
       "result": {"value": "W", "status": "verified", "cites": [["TIMES-1963-06", "Clay won by technical knockout in round five"]]},
