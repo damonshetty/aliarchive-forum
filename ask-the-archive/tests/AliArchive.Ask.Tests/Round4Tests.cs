@@ -166,7 +166,7 @@ public class Round4Tests
         var link = Assert.Single(answer.Links);
         Assert.Equal(ForumView.PostLabel, link.Label);   // round 9: one generic label, no language, name or title
         Assert.DoesNotContain("cymro", link.Label);
-        Assert.Equal("https://forum.test/t/kinshasa/70/1", link.Url);
+        Assert.Equal("https://forum.test/t/70/1", link.Url);
         // No excerpt anywhere in the answer (round 9: "focsiwr" may be echoed, it is the visitor's own word).
         Assert.DoesNotContain("gorau", JsonSerializer.Serialize(answer));
         Assert.DoesNotContain("gwych", JsonSerializer.Serialize(answer));

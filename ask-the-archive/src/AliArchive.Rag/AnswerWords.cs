@@ -48,6 +48,8 @@ public static partial class AnswerWords
             if (Meta.Contains(token) || Coverage.IsLowValue(token) || !present.Contains(token) || !seen.Add(token))
                 continue;
             if (!WordOk(word)) continue;
+            // At most one year in the echo, so two "years" side by side can't carry a phone number.
+            if (Year().IsMatch(word) && words.Any(w => Year().IsMatch(w))) continue;
             var next = words.Append(word).ToList();
             if (!PhraseOk(Join(next))) continue;
             words.Add(word);
@@ -56,15 +58,23 @@ public static partial class AnswerWords
         return words;
     }
 
-    /// <summary>A single echoed word: plain letters (at most 20) or a short number (at most 4 digits, a year or a round).</summary>
+    /// <summary>
+    /// A single echoed word: plain letters (at most 20, never a number word such as "oh", "seven", "double" or "cinq"),
+    /// a lone year from 1900 to 2099, or a decade such as "1970s". Every other digit group is dropped, so phone
+    /// fragments ("0191", "498") are never echoed.
+    /// </summary>
     public static bool WordOk(string word)
     {
         if (word.Length == 0 || word.Length > 20) return false;
-        var digits = word.Count(char.IsDigit);
-        if (digits == word.Length) return digits <= 4;
-        if (digits > 0) return word.Length <= 6 && digits <= 4; // "1970s", "12th"
-        return word.All(char.IsLetter);
+        if (word.Any(char.IsDigit)) return Year().IsMatch(word) || Decade().IsMatch(word);
+        return word.All(char.IsLetter) && !PersonalData.IsNumberWord(word);
     }
+
+    [GeneratedRegex(@"^(?:19|20)\d\d$", RegexOptions.CultureInvariant)]
+    private static partial Regex Year();
+
+    [GeneratedRegex(@"^(?:19|20)\d0s$", RegexOptions.CultureInvariant)]
+    private static partial Regex Decade();
 
     /// <summary>The joined phrase passes the same checks as any other shown text.</summary>
     public static bool PhraseOk(string phrase) =>

@@ -21,7 +21,11 @@ public sealed record ForumPost
     /// <summary>Discourse's "staff" flag on the post (admin or moderator). Only used for the policy-topic allow-list.</summary>
     public bool Staff { get; init; }
 
-    public string Url(string baseUrl) => $"{baseUrl.TrimEnd('/')}/t/{TopicSlug}/{TopicId}/{PostNumber}";
+    /// <summary>
+    /// Round 9 review must-fix: the link never carries the slug, which Discourse builds from the member's topic title.
+    /// Discourse resolves /t/{id}/{post_number} to the post.
+    /// </summary>
+    public string Url(string baseUrl) => $"{baseUrl.TrimEnd('/')}/t/{TopicId}/{PostNumber}";
 }
 
 /// <summary>A removed post. Kept so a stale copy can never come back into the index.</summary>

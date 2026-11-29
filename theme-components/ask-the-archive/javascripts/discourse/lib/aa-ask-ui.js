@@ -11,10 +11,18 @@ function el(tag, attrs = {}, text) {
   return e;
 }
 
+// Topic links are /t/{id}/{post_number}. A slug (built from the member's topic title) is never shown, even if a
+// response carries one: "/t/some-title/7066/1" becomes "/t/7066/1".
+export function stripSlug(pathname) {
+  const m = /^\/t\/(?:[^/]+\/)?(\d+)\/(\d+)\/?$/.exec(pathname);
+  return m ? `/t/${m[1]}/${m[2]}` : pathname;
+}
+
 export function safeLink(url, origin) {
   try {
     const u = new URL(url, origin);
-    return u.origin === origin && (u.protocol === "https:" || u.protocol === "http:") ? u.href : null;
+    if (u.origin !== origin || !(u.protocol === "https:" || u.protocol === "http:")) return null;
+    return u.origin + stripSlug(u.pathname);
   } catch {
     return null;
   }

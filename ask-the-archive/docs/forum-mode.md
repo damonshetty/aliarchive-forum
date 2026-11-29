@@ -284,7 +284,7 @@ the reviewer), made stricter at 15:40 GMT (relayed by the owner's other assistan
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 1,318 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 1,328 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json

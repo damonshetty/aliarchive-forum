@@ -55,7 +55,11 @@ public sealed class ApiTests : IAsyncLifetime
         Assert.Equal("answered", a.GetProperty("outcome").GetString());
         Assert.Equal(0, a.GetProperty("citations").GetArrayLength());
         var l = a.GetProperty("links")[0];
-        Assert.StartsWith("https://forum.test/t/topic-10/10/", l.GetProperty("url").GetString());
+        Assert.StartsWith("https://forum.test/t/10/", l.GetProperty("url").GetString());
+        // Round 9 review must-fix: the synced topic has slug "topic-10" (built from its title); it is in no field.
+        Assert.Matches(@"^https://forum\.test/t/10/\d+$", l.GetProperty("url").GetString());
+        Assert.DoesNotContain("topic-10", a.GetRawText());
+        Assert.DoesNotContain("Rumble in the Jungle", a.GetRawText().Replace("Where was the Rumble in the Jungle held?", ""));
         Assert.Equal(ForumView.PostLabel, l.GetProperty("label").GetString());
         Assert.Equal(ForumView.HiddenUser, l.GetProperty("username").GetString());
         Assert.Equal(ForumView.HiddenTitle, l.GetProperty("title").GetString());

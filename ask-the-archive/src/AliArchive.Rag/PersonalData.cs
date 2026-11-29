@@ -66,6 +66,13 @@ public static partial class PersonalData
     private static readonly HashSet<string> Multipliers = new(StringComparer.OrdinalIgnoreCase)
         { "double", "triple", "treble", "doble", "doppio", "dubbel", "podwojne" };
 
+    /// <summary>A digit word, phone opener or multiplier in any covered language ("oh", "seven", "double", "cinq").</summary>
+    public static bool IsNumberWord(string word)
+    {
+        var w = TextNormalizer.ForMatching(word).Trim();
+        return DigitWords.ContainsKey(w) || Starts.Contains(w) || Multipliers.Contains(w);
+    }
+
     /// <summary>A run of digit words and digits that starts like a phone number and adds up to 9 or more digits.</summary>
     private static bool SpelledPhone(string m)
     {

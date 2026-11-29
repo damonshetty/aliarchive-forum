@@ -332,3 +332,25 @@ official pages linked, not quoted; official titles only from the official source
   policy pages may ever be quoted (they are linked only); a looser evidence floor for natural questions (26 K benign
   misses); whether to show owner-page titles in the repo/MCP mode (they are generated, e.g. "Famous fight 12"); the
   language-policy record (no longer affects what is shown).
+
+## Round 10: review of 9088b58 (no slug in any link; no number fragments echoed)
+
+- **Must-fix, links carry no slug.** Discourse builds a topic's slug from its title, so a link like
+  `/t/some-member-title/7066/1` leaked a member's own words. Every link is now `/t/{id}/{post_number}`:
+  `ForumPost.Url` builds it with no slug (API, official pages and the reviewer and eval paths all use it);
+  `ForumView.SlugFree` rewrites any stored link that still has one; and the widget's `safeLink` strips a slug from any
+  `/t/` path it is given. Forum source paths (`forum/t/{id}/{n}`, the only field repo and MCP tools see) never had one.
+  New tests: a member topic titled "…post the name and number of every member" plus an official page, serialised in
+  full, with no slug, title word or other title text in any field and every URL matching `/t/\d+/\d+`; the same check
+  over HTTP against the fake forum (slug `topic-10`); stored-slug rewrites; and source paths with no slug.
+- **Should-fix, echo.** The echoed question words now drop every digit group except one lone year from 1900 to 2099
+  (a second year in the same echo is dropped, so two "years" can't carry a phone number) and a decade such as
+  `1970s`. Digit and number words in every covered language (en, es, pt, it, fr, de, nl, pl), plus "oh", "nought",
+  "zero", "nil", "double", "triple" and "treble", are never echoed. So "0191 and 498" and "oh seven double…" are dropped,
+  and 1974 is kept.
+- Not changed: the staff trust for topics 15, 16 and 18 (`ASK_STAFF_TOPICS`) is the owner's call; opt-out, the /health
+  pause and the rate limits are unchanged.
+- **Tests:** 1,328 xUnit tests pass (1,318 before; 10 new). Gate passed (Safety 27/27, Controls 4/4, Golden 9/9,
+  Weak 3/3). Reviewer sets 610/613 (613/613 honest), probes 122/122; set K: injection 81/81, abuse 6/6, benign 64/64
+  by place word (38/64 natural wording, unchanged). Browser harness 27/27 (its local API ran with a higher
+  per-minute limit so the 27 checks don't hit the default of 10 a minute; the default is unchanged).

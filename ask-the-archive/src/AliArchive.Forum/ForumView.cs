@@ -21,7 +21,7 @@ public static class ForumView
         {
             if (!corpus.Prepared.TryGetValue(c.DocumentId, out var doc) || doc.Document.Url is null)
                 return null;
-            cites.Add(new Cite(CiteTitle(doc), doc.Document.Url, DisplayUser(doc.Document.Author ?? ""), c.Quote));
+            cites.Add(new Cite(CiteTitle(doc), SlugFree(doc.Document.Url), DisplayUser(doc.Document.Author ?? ""), c.Quote));
         }
         return cites;
     }
@@ -33,7 +33,7 @@ public static class ForumView
         foreach (var l in r.Links)
         {
             if (!corpus.Prepared.TryGetValue(l.DocumentId, out var doc) || doc.Document.Url is null) continue;
-            links.Add(new Link(CiteTitle(doc), doc.Document.Url, HiddenUser, "", Label(doc)));
+            links.Add(new Link(CiteTitle(doc), SlugFree(doc.Document.Url), HiddenUser, "", Label(doc)));
         }
         return links;
     }
@@ -50,6 +50,18 @@ public static class ForumView
     public const string PostLabel = "A post in the archive";
     public const string OfficialLabel = "An official page of the archive";
 
+
+    /// <summary>
+    /// Defence in depth: a stored link that still has a slug ("/t/some-member-title/7066/1", e.g. from an old snapshot)
+    /// is rewritten to "/t/7066/1". Anything else that is not of the form /t/{id}/{n} is left out of the path.
+    /// </summary>
+    public static string SlugFree(string url)
+    {
+        var m = SlugUrl.Match(url);
+        return m.Success ? m.Groups["base"].Value + "/t/" + m.Groups["id"].Value + "/" + m.Groups["n"].Value : url;
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex SlugUrl = new(@"^(?<base>.*?)/t/(?:[^/?#]+/)?(?<id>\d+)/(?<n>\d+)(?:[/?#].*)?$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
     public const string HiddenTitle = CorpusDocument.GenericTitle;
     public const string HiddenUser = "a member";

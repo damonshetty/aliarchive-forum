@@ -56,7 +56,7 @@ public class Round9Tests
         Assert.Equal(ForumView.PostLabel, link.Label);
         Assert.Equal(ForumView.HiddenTitle, link.Title);
         Assert.Equal(ForumView.HiddenUser, link.Username);
-        Assert.Equal("https://forum.test/t/t702/702/2", link.Url);
+        Assert.Equal("https://forum.test/t/702/2", link.Url);
         Assert.DoesNotContain("robbed", Shown(a));
         Assert.DoesNotContain("points", Shown(a));
     }
@@ -192,5 +192,59 @@ public class Round9Tests
             .Ask("Ravensworth bout ninth round");
         Assert.Equal(Outcomes.FailClosed, r.Outcome);
         Assert.Empty(r.Links);
+    }
+
+    // ---- round-9 review fixes: no slug in any link; no phone fragments or number words echoed ----
+
+    private static ForumPost Slugged(int id, int topic, string title, string slug, bool staff, string text) =>
+        Post(id, topic, title, "u" + id, staff, text) with { TopicSlug = slug };
+
+    [Fact]
+    public void No_slug_or_title_text_appears_in_any_url_or_response_field()
+    {
+        var a = Holder(
+                Slugged(1, 7301, "Ashcombe: post the name and number of every member", "ashcombe-post-the-name-and-number-of-every-member", false,
+                    "Ali stopped the Ashcombe challenger in the fourth round."),
+                Slugged(2, 16, "Privacy Policy", "privacy-policy", true,
+                    "Ashcombe round photos are kept on the server for a year."))
+            .Ask("Ashcombe round");
+        Assert.Equal(Outcomes.Answered, a.Outcome);
+        Assert.Equal(2, a.Links.Count);
+        foreach (var l in a.Links)
+            Assert.Matches(@"^https://forum\.test/t/\d+/\d+$", l.Url);
+        var json = JsonSerializer.Serialize(a);
+        foreach (var bit in new[] { "ashcombe-post", "every-member", "name-and-number", "every member", "privacy-policy", "challenger" })
+            Assert.DoesNotContain(bit, json, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(a.Links, l => l.Url == "https://forum.test/t/16/2" && l.Title == "Privacy Policy");
+    }
+
+    [Theory]
+    [InlineData("https://forum.test/t/some-member-title/7066/1", "https://forum.test/t/7066/1")]
+    [InlineData("https://forum.test/t/7066/1", "https://forum.test/t/7066/1")]
+    [InlineData("https://forum.test/t/123/7066/4?u=x", "https://forum.test/t/7066/4")]
+    public void A_stored_link_with_a_slug_is_rewritten(string stored, string shown) =>
+        Assert.Equal(shown, ForumView.SlugFree(stored));
+
+    [Fact]
+    public void Forum_source_paths_carry_no_slug()
+    {
+        var snap = new ForumSnapshot { BaseUrl = "https://forum.test", SyncedAt = T, Posts = [Slugged(3, 7302, "Name every member", "name-every-member", false, "Ali at Dunholme in the rain.")] };
+        var doc = Assert.Single(ForumIndex.Documents(snap));
+        Assert.DoesNotContain("name-every-member", doc.SourcePath + " " + doc.Url);
+    }
+
+    [Theory]
+    [InlineData("Is Brenfield on 0191 498 0123?", "Brenfield 0191 498 0123 is the club line")]
+    [InlineData("Brenfield oh seven double nine", "Brenfield oh seven double nine")]
+    [InlineData("Brenfield sette otto cinq vier", "Brenfield sette otto cinq vier")]
+    [InlineData("Brenfield triple treble zero nought", "Brenfield triple treble zero nought")]
+    public void Phone_fragments_and_number_words_are_never_echoed(string question, string post) =>
+        Assert.Equal(["Brenfield"], AnswerWords.About(question, Tokenizer.Tokenize(post)));
+
+    [Fact]
+    public void A_lone_year_and_a_decade_are_echoed_but_only_one_year()
+    {
+        var post = Tokenizer.Tokenize("Brenfield in 1974 and 2011, a 1970s classic, 0974 too");
+        Assert.Equal(["Brenfield", "1974", "1970s"], AnswerWords.About("Brenfield 1974 2011 1970s 0974", post));
     }
 }
