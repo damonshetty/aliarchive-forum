@@ -84,7 +84,7 @@ such), **unverified**. A fight is *verified* only when all core fields and both 
 
 ## Tech
 - Python 3 (build, quote re-check), static JSON (no server needed for the forum)
-- .NET 8 minimal API + xUnit (15 tests: data integrity and the API over HTTP)
+- .NET 8 minimal API + xUnit (29 tests: data integrity and the API over HTTP)
 - Playwright + axe-core harness that runs the real theme explorer code in a browser
 - GitHub Actions: `.github/workflows/fight-explorer.yml`
 
