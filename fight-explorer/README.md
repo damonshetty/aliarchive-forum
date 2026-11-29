@@ -15,27 +15,31 @@ every explorer line shows them, with the quote and a link.
 
 | Fights | Count | Which |
 |---|---:|---|
-| Verified | 8 | #11, #14, #15, #16, #17, #46, #47, #60: core fields and both weights from contemporary reports read in full |
+| Verified | 7 | #11, #14, #15, #16, #17, #46, #47: core fields and both weights from contemporary reports read in full |
 | Partly verified | 9 | #1, #7, #13, #20, #32, #43, #51, #58, #59 |
-| Disputed | 2 | #19 Cooper I stoppage time (single excerpt-only source vs the old record), #21 Liston II knockout time |
+| Disputed | 3 | #19 Cooper I stoppage time (single excerpt-only source vs the old record), #21 Liston II knockout time, #60 Holmes method and round (loss and stoppage verified) |
 | Not yet verified | 42 | no primary source checked yet; old values shown as leads |
 
-Fields: 102 verified, 11 corrected, 29 partial, 2 disputed, 527 not yet verified (11 fields × 61 fights).
+Fields: 102 verified, 9 corrected, 29 partial, 4 disputed, 527 not yet verified (11 fields × 61 fights).
 Under the stricter rule these dropped to partial: **#1** (2005 LA Times obituary and an undated AP "Today in Sports History",
 both excerpt-only), **#51, #58, #59** (a 1984 NYT retrospective), **#19** (the 2016 page's own heading and a reprint excerpt)
 and all of **#21** except its disputed time (NYT 1965 pages read only as excerpts).
-All 133 quotes (including the "differs" headlines) were re-checked verbatim against the source text as read (`verify_quotes.py`).
+All 135 quotes (including the "differs" headlines) were re-checked verbatim against the source text as read (`verify_quotes.py`).
 
 **Stoppages follow the official result as reported at the time.** Where a contemporary headline words it differently, the line
 says so. The old record writes corner stoppages as RTD in the last completed round; that is a recording convention for the same
 facts, so the line says "official result (old record: …)" rather than calling the old record wrong.
 - #20 Liston I: **TKO 7**, "scored as a technical knockout in the seventh round" (NYT 1964; AP the same). Old record RTD 6.
-- #60 Holmes: **KO 11**, "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout"
-  (NYT 1980). The Washington Post headline differs: "Holmes Stops Ali With TKO After Round 10" (headline excerpt). Old record RTD 10.
+- #60 Holmes: the loss and the stoppage are **verified** (Ali did not come out for the 11th round), but **method and round are
+  disputed**, because the contemporary sources write it three ways and the WBC's own record hasn't been seen: the NYT report,
+  "unable to answer the bell for the 11th round" (retired after 10 completed rounds); the NYT's forecast of the WBC record,
+  "the fight will go into the record book as an 11th-round knockout"; and the Washington Post headline, "Holmes Stops Ali With
+  TKO After Round 10" (headline excerpt). Old record RTD 10. #60 is therefore a disputed fight, not a verified one.
 - #51 Frazier III stays RTD 14 from the old record and is partial: its only source is the 1984 retrospective.
 
 **Credit.** Values marked "not yet verified", and the nickname and title notes, still come from the older record adapted from
-Wikipedia ("Boxing career of Muhammad Ali", professional record table, read 24 Oct 2026; CC BY-SA 4.0). The explorer shows that
+Wikipedia (the "Professional boxing record" table in "Boxing career of Muhammad Ali", revision 1376342853 of 23 Sep 2026,
+current when it was read on 24 Oct 2026, [https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record](https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record); CC BY-SA 4.0). The explorer shows that
 credit with links under the table, and each such row says "shown from the older Wikipedia-derived record". Values worked out
 from a source (dateline + "last night", "a quote names him") show that explanation in the line.
 
@@ -52,8 +56,7 @@ from a source (dateline + "last night", "a quote names him") show that explanati
 | #21 Liston II (1965) | knockout time | 2:12 | **Disputed**: 1:00 official timekeeper's figure vs 1:54 from the TV film (both NYT, 27 May 1965, excerpts); the old record's 2:12 is shown as the old-record reading |
 | #21 | venue | Civic Center | Central Maine Youth Center (NYT excerpt; partial) |
 | #19 Cooper I (1963) | stoppage time | 2:15 | **Disputed / single source**: 1:15, "sent to his corner after 1min 15sec of the 5th round" (The Times' 1963 report, reprinted 2016, excerpt only) vs the old record's 2:15 |
-| #60 Holmes (1980) | method / round | RTD 10 | **KO 11**, the official result under WBC rules (WP headline: TKO after round 10) |
-| #60 | city | Paradise, Nevada | **Las Vegas** (NYT dateline) |
+| #60 Holmes (1980) | city | Paradise, Nevada | **Las Vegas** (NYT dateline) |
 | #1 Hunsaker (1960) | weights | 192 / 186 | not used: a Courier-Journal text seen only via an aggregator gives them the other way round |
 
 ## Architecture
@@ -87,8 +90,9 @@ such), **unverified**. A fight is *verified* only when all core fields and both 
 - `python3 tools/check_record.py`: explorer still matches the old record except where a source corrected it; 61 fights, 56-5.
 - `dotnet test fight-explorer/AliArchive.Fights.sln`: 61 fights 1–61; 56-5; every checked field cites a known source with a
   short quote; no aggregator is ever cited; verified/corrected fields cite a contemporary full-text source and partial ones
-  don't; every source records how it was read and when; #1/#51/#58/#59 are partial and #19's time is disputed; #60 follows the
-  official result with the WP headline shown as differing; the CC BY-SA credit is present; disputes carry ≥ 2 readings each
+  don't; every source records how it was read and when; #1/#51/#58/#59 are partial and #19's time is disputed; #60's loss is
+  verified and its method and round are disputed with all three contemporary readings; no line has a double full stop; the New
+  Yorker piece is dated by its 3 March 1962 print issue; the CC BY-SA credit names the table and links the exact Wikipedia revision; disputes carry ≥ 2 readings each
   with its own source (the old-record reading excepted) and no single value;
   corrected fields keep the old value; fight status follows its fields; weights plausible; stats and the explorer asset
   agree with the data; the API filters, 404s and 400s. A seeded Wikipedia source makes the aggregator test fail.
@@ -113,6 +117,7 @@ The API is optional and is not deployed by this PR.
 - #1, #51, #58, #59 need a contemporary report read in full (1960 Courier-Journal; 1975 and 1978 fight reports).
 - #19 needs a 1963 report read in full (time 1:15 vs 2:15, and the date, result and method, which now rest on the 2016 heading).
 - #21's time needs an official commission record if one survives.
+- #60's method and round need the WBC's (or the Nevada commission's) own record of the result.
 - Stoppage convention: official result as reported at the time (above). The owner may prefer the RTD convention; it is one
   field per fight (`convention` in `evidence.json`).
 - The old record came from Wikipedia; BoxRec was used only as a lead and no BoxRec-copied value is cited. Whether any old-record

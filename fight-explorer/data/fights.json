@@ -1,8 +1,10 @@
 {
  "_about": "Ali's 61 professional fights. Each field carries a status and citations to primary or contemporary sources. verified/corrected need at least one contemporary source read in full text; a field resting only on later, editorial or excerpt-only sources is 'partial'. 'unverified' fields show the old Wikipedia-derived record value as a lead only.",
  "credit": {
-  "text": "Values marked “not yet verified”, and the nickname and title notes, come from an older record adapted from Wikipedia, “Boxing career of Muhammad Ali” (professional record table, read 24 Oct 2026), by Wikipedia contributors, licensed CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
-  "source_url": "https://en.wikipedia.org/wiki/Boxing_career_of_Muhammad_Ali",
+  "text": "Values marked “not yet verified”, and the nickname and title notes, come from an older record adapted from the “Professional boxing record” table in the Wikipedia article “Boxing career of Muhammad Ali” (revision 1376342853 of 23 Sep 2026, the version current when it was read on 24 Oct 2026), by Wikipedia contributors, licensed CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
+  "source_url": "https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record",
+  "revision": 1376342853,
+  "table": "Professional boxing record",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
  },
@@ -15,14 +17,14 @@
  "stats": {
   "fights": 61,
   "by_status": {
-   "verified": 8,
+   "verified": 7,
    "partial": 9,
-   "disputed": 2,
+   "disputed": 3,
    "unverified": 42
   },
   "fields_by_status": {
-   "corrected": 11,
-   "disputed": 2,
+   "corrected": 9,
+   "disputed": 4,
    "partial": 29,
    "unverified": 527,
    "verified": 102
@@ -185,11 +187,11 @@
    "read": "full text",
    "checked": "2026-11-29"
   },
-  "NYER-1962-02-24": {
+  "NYER-1962-03-03": {
    "publisher": "The New Yorker",
    "author": "A. J. Liebling",
    "title": "Poet and Pedagogue",
-   "published": "1962-02-24",
+   "published": "1962-03-03",
    "kind": "contemporary",
    "url": "https://www.newyorker.com/magazine/1962/03/03/poet-and-pedagogue",
    "access": "full text (newyorker.com)",
@@ -1264,7 +1266,7 @@
      "status": "corrected",
      "cites": [
       {
-       "source": "NYER-1962-02-24",
+       "source": "NYER-1962-03-03",
        "quote": "The weights were announced: Clay, 194½; Banks, 191¼."
       }
      ],
@@ -1275,7 +1277,7 @@
      "status": "corrected",
      "cites": [
       {
-       "source": "NYER-1962-02-24",
+       "source": "NYER-1962-03-03",
        "quote": "The weights were announced: Clay, 194½; Banks, 191¼."
       }
      ],
@@ -5737,7 +5739,7 @@
   },
   {
    "no": 60,
-   "status": "verified",
+   "status": "disputed",
    "fields": {
     "date": {
      "status": "verified",
@@ -5775,40 +5777,76 @@
      "value": "L"
     },
     "method": {
-     "status": "corrected",
-     "cites": [
+     "status": "disputed",
+     "cites": [],
+     "lead": "RTD",
+     "value": null,
+     "readings": [
       {
-       "source": "NYT-1980-10-03",
-       "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
+       "value": "RTD",
+       "label": "retired on his stool after 10 rounds, as the New York Times reported it",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "sitting tired and battered on a stool, unable to answer the bell for the 11th round"
+        }
+       ]
       },
       {
-       "source": "NYT-1980-10-03",
-       "quote": "sitting tired and battered on a stool, unable to answer the bell for the 11th round"
-      }
-     ],
-     "lead": "RTD",
-     "differs": [
+       "value": "KO",
+       "label": "how the New York Times said the WBC would record it (a forecast, not the record itself)",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
+        }
+       ]
+      },
       {
-       "source": "WP-1980-10-03",
-       "quote": "Holmes Stops Ali With TKO After Round 10"
+       "value": "TKO",
+       "label": "Washington Post headline",
+       "cites": [
+        {
+         "source": "WP-1980-10-03",
+         "quote": "Holmes Stops Ali With TKO After Round 10"
+        }
+       ]
       }
      ],
-     "convention": true,
-     "value": "KO",
-     "note": "Official result under WBC rules as reported at the time: an 11th-round knockout (Ali did not answer the bell for round 11). The Washington Post headline differs (TKO after round 10). The old record writes the same facts as RTD 10, another recording convention."
+     "note": "Verified: Ali lost, and the fight was stopped between rounds 10 and 11 because he did not come out for the 11th. Disputed: how that is written down. The three contemporary readings above differ, and the WBC's own record has not been seen."
     },
     "round": {
-     "status": "corrected",
-     "cites": [
+     "status": "disputed",
+     "cites": [],
+     "lead": "10/15",
+     "value": null,
+     "readings": [
       {
-       "source": "NYT-1980-10-03",
-       "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
+       "value": "10/15",
+       "label": "10 rounds completed: unable to answer the bell for the 11th (New York Times); TKO after round 10 (Washington Post headline)",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "sitting tired and battered on a stool, unable to answer the bell for the 11th round"
+        },
+        {
+         "source": "WP-1980-10-03",
+         "quote": "Holmes Stops Ali With TKO After Round 10"
+        }
+       ]
+      },
+      {
+       "value": "11/15",
+       "label": "an 11th-round knockout, as the New York Times said the WBC would record it",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
+        }
+       ]
       }
      ],
-     "lead": "10/15",
-     "convention": true,
-     "value": "11/15",
-     "note": "Official result counts round 11, which Ali did not answer the bell for; the old record counts the 10 rounds completed."
+     "note": "All sources agree Ali completed 10 rounds and did not answer the bell for the 11th. Whether the record says round 10 or round 11 depends on the convention, and the WBC's own record has not been seen."
     },
     "city": {
      "status": "corrected",
