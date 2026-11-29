@@ -48,4 +48,34 @@ public class GamesDataTests
             foreach (var (i, k) in cols)
                 if ((string)by[(int)r![0]!]["fields"]![k]!["status"]! == "unverified") Assert.Null(r[i]);
     }
+
+    [Fact]
+    public void Quiz_lines_follow_the_explorer_source_rule()
+    {
+        var bad = new System.Text.RegularExpressions.Regex(@"wikiquote\.org|wikipedia\.org|quoteinvestigator\.com/(tag|category)/", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var q = Games["q"]!.AsArray();
+        Assert.True(q.Count >= 10, "Who said it? needs 10 lines");
+        foreach (var line in q)
+        {
+            Assert.False(bad.IsMatch((string)line![4]!), $"aggregator or tag page cited: {line[0]}");
+            Assert.DoesNotContain("Wikiquote", (string)line[3]!);
+            Assert.Contains((int)line[1]!, new[] { 0, 1, 2 });
+        }
+        Assert.Contains(q, l => (int)l![1]! == 2); // the Viet Cong line is disputed, not a settled answer
+    }
+
+    [Fact]
+    public void Games_quotes_are_built_from_quotes_json()
+    {
+        var src = JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "fight-explorer/data/quotes.json")))!["q"]!.ToJsonString();
+        Assert.Equal(src, Games["q"]!.ToJsonString());
+    }
+
+    [Fact]
+    public void No_daily_streaks_in_the_games()
+    {
+        var js = File.ReadAllText(Path.Combine(Repo.Root, "theme/javascripts/discourse/api-initializers/aa-games.js"));
+        var code = string.Join("\n", js.Split('\n').Where(l => !l.TrimStart().StartsWith("//")));
+        Assert.DoesNotContain("streak", code, StringComparison.OrdinalIgnoreCase);
+    }
 }

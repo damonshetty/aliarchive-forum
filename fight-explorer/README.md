@@ -119,19 +119,35 @@ The API is optional and is not deployed by this PR.
   value was originally copied from BoxRec into Wikipedia can't be told from here; every such value is marked "not yet verified".
 
 ## Games on verified data only (`build_games.py`)
-`theme/assets/gamesdata.js` is now generated from `fights.json`: the fight games get **only verified fights**, with their
-verified values (unverified fields are `null`, never the old value), and the weigh-in games get **only fights whose two
-weights are verified and undisputed**. Today that is 3 fights (#46, #47, #60) and 3 weigh-ins
-(212/209, 216½/220, 217½/211½ lb), all from NYT reports of the time.
+`theme/assets/gamesdata.js` is generated from `fights.json` and `data/quotes.json`: the fight games get **only verified fights**
+(the stricter rule above: a contemporary source read in full), with their verified values (unverified fields are `null`, never
+the old value), and the weigh-in games get **only fights whose two weights are verified and undisputed**. Today that is
+8 fights (#11, #14, #15, #16, #17, #46, #47, #60) and 8 weigh-ins, so **all five games play**. #60 now carries the official
+result (KO 11).
 
 Each fight game has a minimum (Fight of the Day 8 fights, Higher or Lower 6, Weigh-In 5 weigh-ins, Who weighed more 5).
-Below it, the game shows "Coming back soon" with the current count and a link to the explorer, instead of falling back
-to unverified data. So **today the four fight games are paused**; "Who said it?" (quotes, sourced separately) still plays.
-They come back on their own as `evidence.json` grows and `build_games.py` is re-run.
+Below it, the game stays visible as "<game name>: coming back soon" with the current count and a link to the explorer,
+instead of falling back to unverified data. Each paused panel has its own heading.
 
-Tested: xUnit (3 more tests: only verified fights and values, weigh-ins verified + undisputed + equal to the cited
-figures, no old values in unverified fields); `harness/games.mjs` (real data: 4 games wait, quotes play; synthetic
-verified-shaped data with nulls: all 5 games start and play, no "null"/"undefined" on screen, no page errors, axe clean).
+Round 2 changes (reviewer):
+- **Quiz sources** follow the explorer's rule: lines that cite Wikiquote, or a Quote Investigator tag or category page, were
+  dropped (8 lines; listed in `data/quotes.json` `_note`). 11 lines remain. #2's label now names the 2007 BBC page it links;
+  the Hitler line cites Snopes directly (rated False, 31 Oct 2001).
+- **Disputed lines are disputed:** "I ain't got no quarrel with them Viet Cong" is shown as "a version of this; the exact
+  wording is disputed" and is not scored (the score is out of the scored lines).
+- **No daily streaks** anywhere (Fight of the Day and the daily Weigh-In keep only that day's answers and a best score).
+- **Focus** moves to the result after every answer and to the first choice on each new question (WCAG 2.4.3).
+- **Latent bugs fixed:** Higher or Lower lists valid pairs instead of looping (and says so if there are none; rounds mode
+  uses only fights with a verified round count); every display helper has a fallback for `null` fields; tied weigh-ins
+  are left out of "Who weighed more?"; Fight of the Day says "one of the N fights verified so far" and offers as many names
+  as there are distinct verified opponents (up to 8), not "61 bouts / eight names".
+- **Cookie notice:** a draft line saying scores are saved on the device only is in `drafts/games/cookie-notice-line.md`
+  (draft only; `legal/` is unchanged).
 
-Live apply: same theme deploy as the explorer; note that it pauses four games on the live forum until more fights are
-verified. Rollback: the saved theme export.
+Tested: xUnit (games use only verified fights and values; weigh-ins verified + undisputed; no old values in unverified
+fields; quiz lines cite no Wikiquote/Wikipedia/QI tag or category page; the disputed line is marked; quotes built from
+`quotes.json`; no streak text). `harness/games.mjs`: real data (all five play), a paused data set (four games wait, each
+under its own heading), synthetic data with nulls, a tie and equal round counts (every game plays; no "null"; Higher or
+Lower reports instead of hanging; focus after Play, answer and Next; disputed line not scored); no streak text; axe clean.
+
+Live apply: same theme deploy as the explorer. Rollback: the saved theme export.
