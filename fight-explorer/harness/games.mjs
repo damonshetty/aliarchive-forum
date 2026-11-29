@@ -14,6 +14,8 @@ const css = fs.readFileSync(path.join(ROOT, "theme/common/common.scss"), "utf8")
   // Stand-in for Discourse core .btn (dark scheme: --primary text on --primary-low), which the bare page lacks.
   + "\n.btn{display:inline-block;padding:8px 14px;background:#3a3834;color:#ede6d6;border:0;text-decoration:none}";
 const real = JSON.parse(fs.readFileSync(path.join(ROOT, "theme/assets/gamesdata.js"), "utf8"));
+// the minimums live in the theme code; a fight game must wait exactly when the real data is below its minimum
+const MIN = Object.fromEntries([...js.matchAll(/(\w+): \["([fw])", (\d+)\]/g)].map((m) => [m[1], [m[2], +m[3]]]));
 const fake = { q: real.q, f: [], w: [] };
 for (let i = 1; i <= 10; i++) { fake.f.push([i, `Jan ${i}, 197${i % 10}`, `Test Opponent ${i}`, i % 4 ? "W" : "L", "UD", 5 + i, "Test City", "U.S.", null, null, i % 2 ? "Test Venue" : null]); fake.w.push([i, 200 + i, 205 - i / 2]); }
 const ids = ["fotd", "hilo", "who", "weigh", "heavier"];
@@ -32,7 +34,7 @@ for (const [name, data] of [["real", real], ["synthetic", fake]]) {
   const heads = await p.evaluate(() => [...document.querySelectorAll('[data-wrap="aa-game"]')].map((n) => [n.dataset.id, n.querySelector("h3")?.textContent || ""]));
   for (const [id, h] of heads) {
     const waits = h === "Coming back soon";
-    if (name === "real") ok(id === "who" ? !waits : waits, `real data: ${id} ${id === "who" ? "plays" : "waits for verified fights"} (${h})`);
+    if (name === "real") { const want = id === "who" ? false : real[MIN[id][0]].length < MIN[id][1]; ok(waits === want, `real data: ${id} ${want ? "waits for verified fights" : "plays"} (${h})`); }
     else ok(!waits, `synthetic data: ${id} starts (${h})`);
   }
   if (name === "synthetic") {
