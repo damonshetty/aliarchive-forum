@@ -1,6 +1,6 @@
 # Round 13: Opponents A-Z, Ali around the world, Clay-to-Ali name explainer. Built from ali-fight-record.csv (Wikipedia).
 import csv,json,re,requests,collections,sys
-B='https://2-28-226-249.sslip.io';H={'User-Agent':'Mozilla/5.0 AliArchiveBuildBot'}
+B=__import__("os").environ["ALIARCHIVE_BASE"];H={'User-Agent':'Mozilla/5.0 AliArchiveBuildBot'}
 R=list(csv.DictReader(open('/workspace/aliarchive/content/ali-fight-record.csv')))
 # topic map: fight-topic titles mention opponent surname + year
 ts=[];p=0

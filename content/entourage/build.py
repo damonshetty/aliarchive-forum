@@ -18,7 +18,7 @@ def tile(name,sub,out):
     d.text((30,240),sub,font=font(40,'Medium'),fill=(240,240,240),anchor='ls')
     d.text((30,H-40),"ALI ARCHIVE · THE INNER CIRCLE",font=font(22,'Light'),fill=(150,150,150),anchor='ls')
     im.save(out,quality=82,optimize=True,progressive=True)
-UA={'User-Agent':'AliArchiveFanForum/1.0 (https://aliarchive.org; damon@aliarchive.org) python-requests'}
+UA={'User-Agent':'AliArchiveBot/1.0 (+https://aliarchive.org)'}
 os.makedirs('img',exist_ok=True)
 for p in P:
     k=p['k']

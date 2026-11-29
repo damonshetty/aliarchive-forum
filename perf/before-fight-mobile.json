@@ -1,14 +1,14 @@
 {
   "lighthouseVersion": "13.5.0",
-  "requestedUrl": "https://2-28-226-249.sslip.io/t/34",
-  "mainDocumentUrl": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
-  "finalDisplayedUrl": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
-  "finalUrl": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+  "requestedUrl": "https://preview-host.invalid/t/34",
+  "mainDocumentUrl": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+  "finalDisplayedUrl": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+  "finalUrl": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
   "fetchTime": "2026-10-25T00:54:22.864Z",
   "gatherMode": "navigation",
   "runWarnings": [
     "The page loaded too slowly to finish within the time limit. Results may be incomplete.",
-    "The page may not be loading as expected because your test URL (https://2-28-226-249.sslip.io/t/34) was redirected to https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34. Try testing the second URL directly."
+    "The page may not be loading as expected because your test URL (https://preview-host.invalid/t/34) was redirected to https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34. Try testing the second URL directly."
   ],
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
   "environment": {
@@ -261,7 +261,7 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+            "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
             "responseTime": 281
           }
         ],
@@ -367,11 +367,11 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/t/34",
+            "url": "https://preview-host.invalid/t/34",
             "wastedMs": 780
           },
           {
-            "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+            "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
             "wastedMs": 0
           }
         ],
@@ -607,7 +607,7 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "total": 1810.9239999999022,
             "scripting": 1487.8639999999023,
             "scriptParseCompile": 13.992
@@ -619,13 +619,13 @@
             "scriptParseCompile": 0
           },
           {
-            "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+            "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
             "total": 432.132,
             "scripting": 1.6240000000000003,
             "scriptParseCompile": 1.6320000000000001
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "total": 53.44,
             "scripting": 0,
             "scriptParseCompile": 0
@@ -734,7 +734,7 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/t/34",
+            "url": "https://preview-host.invalid/t/34",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -751,7 +751,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+            "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -769,7 +769,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -788,7 +788,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -807,7 +807,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/checklist_main.BehS7Y-lge3med4.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/checklist_main.BehS7Y-lge3med4.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -826,7 +826,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -845,7 +845,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -864,7 +864,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -883,7 +883,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -902,7 +902,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -921,7 +921,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -940,7 +940,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -959,7 +959,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -978,7 +978,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -997,7 +997,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1016,7 +1016,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1035,7 +1035,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/plugins/footnote_extra-95ffab71.js",
+            "url": "https://preview-host.invalid/assets/plugins/footnote_extra-95ffab71.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1053,7 +1053,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1072,7 +1072,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1091,7 +1091,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1110,7 +1110,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1129,7 +1129,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1148,7 +1148,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
+            "url": "https://preview-host.invalid/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1166,7 +1166,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/extra-locales/0ffe7a21317d2af4f704e60d5a6802a6b9fa84f4/en/mf.js?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/extra-locales/0ffe7a21317d2af4f704e60d5a6802a6b9fa84f4/en/mf.js?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1184,7 +1184,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/theme-javascripts/fcfa0b3cb1852280cd368f0856c6a9bf5f7c617f.js?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/theme-javascripts/fcfa0b3cb1852280cd368f0856c6a9bf5f7c617f.js?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1202,7 +1202,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/browser-update-91688f13.js",
+            "url": "https://preview-host.invalid/assets/js/browser-update-91688f13.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1221,7 +1221,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/browser-detect-47cf9e6d.js",
+            "url": "https://preview-host.invalid/assets/js/browser-detect-47cf9e6d.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1239,7 +1239,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1258,7 +1258,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-f96lzs6p.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-f96lzs6p.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1277,7 +1277,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-hq41ku7d.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-hq41ku7d.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1296,7 +1296,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1315,7 +1315,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-bwjt70tg.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-bwjt70tg.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1334,7 +1334,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-otih1b7z.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-otih1b7z.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1353,7 +1353,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-cr172qgk.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-cr172qgk.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1372,7 +1372,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-dbbsr7f5.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-dbbsr7f5.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1391,7 +1391,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1410,7 +1410,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-o3g8rb15.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-o3g8rb15.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1429,7 +1429,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-cnptdm5n.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-cnptdm5n.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1448,7 +1448,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fedd12xf.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-fedd12xf.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1467,7 +1467,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-eit0uw3d.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-eit0uw3d.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1486,7 +1486,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-bb9t2kqv.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-bb9t2kqv.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1505,7 +1505,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-ksb8d0va.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-ksb8d0va.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1524,7 +1524,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-idv4yw5q.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-idv4yw5q.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1543,7 +1543,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-hx0ev6is.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-hx0ev6is.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1562,7 +1562,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-i7j5a831.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-i7j5a831.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1581,7 +1581,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-lsixrhgn.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-lsixrhgn.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1600,7 +1600,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-juo2rsv9.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-juo2rsv9.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1619,7 +1619,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-jwtm71zq.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-jwtm71zq.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1638,7 +1638,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-mc609r7x.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-mc609r7x.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1657,7 +1657,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-blhg1o24.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-blhg1o24.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1676,7 +1676,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.js?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.js?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1695,7 +1695,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.js?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.js?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1714,7 +1714,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/color_definitions_ali-archive-dark_19_2_70f75a2ab695940ffa6afbebade2d7372bcc01b4.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/color_definitions_ali-archive-dark_19_2_70f75a2ab695940ffa6afbebade2d7372bcc01b4.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1732,7 +1732,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1750,7 +1750,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/boards_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/boards_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1768,7 +1768,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/chat_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/chat_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1786,7 +1786,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/checklist_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/checklist_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1804,7 +1804,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-details_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-details_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1822,7 +1822,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-lazy-videos_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-lazy-videos_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1840,7 +1840,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-local-dates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-local-dates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1858,7 +1858,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-narrative-bot_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-narrative-bot_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1876,7 +1876,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-presence_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-presence_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1894,7 +1894,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-reactions_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-reactions_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1912,7 +1912,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-solved_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-solved_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1930,7 +1930,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-templates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-templates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1948,7 +1948,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-topic-voting_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-topic-voting_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1966,7 +1966,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-workflows_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-workflows_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -1984,7 +1984,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/docker_manager_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/docker_manager_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2002,7 +2002,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/footnote_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/footnote_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2020,7 +2020,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/poll_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/poll_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2038,7 +2038,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/spoiler-alert_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/spoiler-alert_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2056,7 +2056,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/chat_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/chat_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2074,7 +2074,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-reactions_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-reactions_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2092,7 +2092,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/common_theme_3_7faa741e3daaf0c0e492c9279e9aadfe993a5c30.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/common_theme_3_7faa741e3daaf0c0e492c9279e9aadfe993a5c30.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2110,7 +2110,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2128,7 +2128,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/mobile_theme_3_2d8fd9f17f1a340ff81804cc19f2e16f63c12e05.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/mobile_theme_3_2d8fd9f17f1a340ff81804cc19f2e16f63c12e05.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2146,7 +2146,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/manifest.webmanifest",
+            "url": "https://preview-host.invalid/manifest.webmanifest",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2181,7 +2181,7 @@
             "experimentalFromMainFrame": true
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/chat_desktop_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/chat_desktop_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2199,7 +2199,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-reactions_desktop_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-reactions_desktop_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2217,7 +2217,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/poll_desktop_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/poll_desktop_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2235,7 +2235,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298.woff2",
+            "url": "https://preview-host.invalid/uploads/default/original/1X/f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298.woff2",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2270,7 +2270,7 @@
             "experimentalFromMainFrame": true
           },
           {
-            "url": "https://2-28-226-249.sslip.io/svg-sprite/2-28-226-249.sslip.io/svg-2-726f4a06065bafbc1d55eff6e18a78cdc7329851.js",
+            "url": "https://preview-host.invalid/svg-sprite/preview-host.invalid/svg-2-726f4a06065bafbc1d55eff6e18a78cdc7329851.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2288,7 +2288,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/chat/api/me/channels",
+            "url": "https://preview-host.invalid/chat/api/me/channels",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2306,7 +2306,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/srv/pv",
+            "url": "https://preview-host.invalid/srv/pv",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2324,7 +2324,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/photoswipe-lightbox-omiq7iv9.digested.js",
+            "url": "https://preview-host.invalid/assets/js/photoswipe-lightbox-omiq7iv9.digested.js",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2342,7 +2342,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2",
+            "url": "https://preview-host.invalid/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2360,7 +2360,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/531c283f922f3c252aebf1fdddba41d8f3f3bc00.png",
+            "url": "https://preview-host.invalid/uploads/default/original/1X/531c283f922f3c252aebf1fdddba41d8f3f3bc00.png",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2378,7 +2378,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/user_avatar/2-28-226-249.sslip.io/aliarchive/96/75_2.png",
+            "url": "https://preview-host.invalid/user_avatar/preview-host.invalid/aliarchive/96/75_2.png",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2396,7 +2396,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f9493bcac3a2fd5ddc8236b947df5130c9135292.jpeg",
+            "url": "https://preview-host.invalid/uploads/default/original/1X/f9493bcac3a2fd5ddc8236b947df5130c9135292.jpeg",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2414,7 +2414,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/optimized/1X/8ac4e6bfe601bde6e5483a743c2411d96c0b15a9_2_32x32.png",
+            "url": "https://preview-host.invalid/uploads/default/optimized/1X/8ac4e6bfe601bde6e5483a743c2411d96c0b15a9_2_32x32.png",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2432,7 +2432,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/optimized/1X/8ac4e6bfe601bde6e5483a743c2411d96c0b15a9_2_512x512.png",
+            "url": "https://preview-host.invalid/uploads/default/optimized/1X/8ac4e6bfe601bde6e5483a743c2411d96c0b15a9_2_512x512.png",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2450,7 +2450,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/message-bus/13ca7fefc4e240b3a247c6e333c2dca0/poll",
+            "url": "https://preview-host.invalid/message-bus/13ca7fefc4e240b3a247c6e333c2dca0/poll",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2468,7 +2468,7 @@
             "entity": "sslip.io"
           },
           {
-            "url": "https://2-28-226-249.sslip.io/message-bus/13ca7fefc4e240b3a247c6e333c2dca0/poll",
+            "url": "https://preview-host.invalid/message-bus/13ca7fefc4e240b3a247c6e333c2dca0/poll",
             "sessionTargetType": "page",
             "protocol": "h2",
             "cache": "none",
@@ -2492,491 +2492,491 @@
           "initiators": [
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 121,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 127,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 133,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 139,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 145,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 151,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 157,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 163,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 169,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 175,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 181,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 187,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 193,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 199,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 200,
               "columnNumber": 228
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 207,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 213,
               "columnNumber": 7
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 219,
               "columnNumber": 5
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 224,
               "columnNumber": 5
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 229,
               "columnNumber": 5
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 240,
               "columnNumber": 134
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 242,
               "columnNumber": 159
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 244,
               "columnNumber": 176
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 247,
               "columnNumber": 115
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 249,
               "columnNumber": 142
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 252,
               "columnNumber": 113
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 254,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 256,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 258,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 260,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 262,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 264,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 266,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 268,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 270,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 272,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 274,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 276,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 278,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 280,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 282,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 284,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 286,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 288,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 290,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 292,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 294,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 296,
               "columnNumber": 105
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 299,
               "columnNumber": 183
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 300,
               "columnNumber": 183
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 457,
               "columnNumber": 217
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 459,
               "columnNumber": 158
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 463,
               "columnNumber": 160
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 464,
               "columnNumber": 156
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 465,
               "columnNumber": 166
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 466,
               "columnNumber": 182
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 467,
               "columnNumber": 190
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 468,
               "columnNumber": 190
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 469,
               "columnNumber": 194
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 470,
               "columnNumber": 184
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 471,
               "columnNumber": 186
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 472,
               "columnNumber": 180
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 473,
               "columnNumber": 186
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 474,
               "columnNumber": 192
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 475,
               "columnNumber": 186
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 476,
               "columnNumber": 176
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 477,
               "columnNumber": 164
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 478,
               "columnNumber": 156
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 479,
               "columnNumber": 174
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 480,
               "columnNumber": 182
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 481,
               "columnNumber": 212
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 486,
               "columnNumber": 230
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 487,
               "columnNumber": 218
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 488,
               "columnNumber": 242
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 457,
               "columnNumber": 217
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 457,
               "columnNumber": 217
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 482,
               "columnNumber": 185
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 483,
               "columnNumber": 215
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "lineNumber": 484,
               "columnNumber": 185
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=2-28-226-249.sslip.io"
+              "url": "https://preview-host.invalid/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=preview-host.invalid"
             },
             {
               "type": "script",
-              "url": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
+              "url": "https://preview-host.invalid/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
               "lineNumber": 2,
               "columnNumber": 13
             },
             {
               "type": "parser",
-              "url": "https://2-28-226-249.sslip.io/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=2-28-226-249.sslip.io"
+              "url": "https://preview-host.invalid/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=preview-host.invalid"
             }
           ]
         }
@@ -3008,7 +3008,7 @@
         ],
         "items": [
           {
-            "origin": "https://2-28-226-249.sslip.io",
+            "origin": "https://preview-host.invalid",
             "rtt": 415.188
           }
         ],
@@ -3043,7 +3043,7 @@
         ],
         "items": [
           {
-            "origin": "https://2-28-226-249.sslip.io",
+            "origin": "https://preview-host.invalid",
             "serverResponseTime": 0
           }
         ],
@@ -3332,7 +3332,7 @@
                 {
                   "extra": {
                     "type": "url",
-                    "value": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2"
+                    "value": "https://preview-host.invalid/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2"
                   },
                   "cause": "Web font loaded"
                 }
@@ -3376,12 +3376,12 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "duration": 649,
             "startTime": 9930
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "duration": 427,
             "startTime": 8430
           },
@@ -3401,7 +3401,7 @@
             "startTime": 1349
           },
           {
-            "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+            "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
             "duration": 74,
             "startTime": 1429
           },
@@ -3411,7 +3411,7 @@
             "startTime": 1204
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "duration": 53,
             "startTime": 1980
           },
@@ -3430,10 +3430,10 @@
         "debugData": {
           "type": "debugdata",
           "urls": [
-            "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "Unattributable",
-            "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
-            "https://2-28-226-249.sslip.io/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io"
+            "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+            "https://preview-host.invalid/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid"
           ],
           "tasks": [
             {
@@ -3554,7 +3554,7 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/531c283f922f3c252aebf1fdddba41d8f3f3bc00.png",
+            "url": "https://preview-host.invalid/uploads/default/original/1X/531c283f922f3c252aebf1fdddba41d8f3f3bc00.png",
             "node": {
               "type": "node",
               "lhId": "1-72-IMG",
@@ -3568,7 +3568,7 @@
                 "width": 216,
                 "height": 38
               },
-              "snippet": "<img alt=\"Ali Archive\" class=\"logo-mobile\" id=\"site-logo\" src=\"https://2-28-226-249.sslip.io/uploads/default/original/1X/531c283f922f3c25…\">",
+              "snippet": "<img alt=\"Ali Archive\" class=\"logo-mobile\" id=\"site-logo\" src=\"https://preview-host.invalid/uploads/default/original/1X/531c283f922f3c25…\">",
               "nodeLabel": "Ali Archive"
             }
           }
@@ -3601,7 +3601,7 @@
         ],
         "items": [
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
+            "scriptUrl": "https://preview-host.invalid/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
             "subItems": {
               "type": "subitems",
               "items": [
@@ -3612,8 +3612,8 @@
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-hx0ev6is.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-hx0ev6is.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-hx0ev6is.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-hx0ev6is.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": [
@@ -3624,344 +3624,344 @@
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.js?__ws=2-28-226-249.sslip.io",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.map?__ws=2-28-226-249.sslip.io",
+            "scriptUrl": "https://preview-host.invalid/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.js?__ws=preview-host.invalid",
+            "sourceMapUrl": "https://preview-host.invalid/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.map?__ws=preview-host.invalid",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.js?__ws=2-28-226-249.sslip.io",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.map?__ws=2-28-226-249.sslip.io",
+            "scriptUrl": "https://preview-host.invalid/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.js?__ws=preview-host.invalid",
+            "sourceMapUrl": "https://preview-host.invalid/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.map?__ws=preview-host.invalid",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/checklist_main.BehS7Y-lge3med4.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/checklist_main.BehS7Y-lge3med4.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/checklist_main.BehS7Y-lge3med4.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/checklist_main.BehS7Y-lge3med4.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/chat_main.CtyigH-l9jeu69w.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/chat_main.CtyigH-l9jeu69w.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/photoswipe-lightbox-omiq7iv9.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/photoswipe-lightbox-omiq7iv9.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/photoswipe-lightbox-omiq7iv9.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/photoswipe-lightbox-omiq7iv9.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/discourse-cszc5ygs.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/discourse-cszc5ygs.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-otih1b7z.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-otih1b7z.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-otih1b7z.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-otih1b7z.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-obc8wfiv.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-obc8wfiv.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-o3g8rb15.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-o3g8rb15.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-o3g8rb15.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-o3g8rb15.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-mc609r7x.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-mc609r7x.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-mc609r7x.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-mc609r7x.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-lsixrhgn.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-lsixrhgn.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-lsixrhgn.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-lsixrhgn.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-ksb8d0va.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-ksb8d0va.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-ksb8d0va.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-ksb8d0va.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-jwtm71zq.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-jwtm71zq.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-jwtm71zq.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-jwtm71zq.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-juo2rsv9.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-juo2rsv9.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-juo2rsv9.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-juo2rsv9.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-idv4yw5q.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-idv4yw5q.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-idv4yw5q.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-idv4yw5q.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-i7j5a831.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-i7j5a831.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-i7j5a831.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-i7j5a831.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-hq41ku7d.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-hq41ku7d.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-hq41ku7d.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-hq41ku7d.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-fm3wmw5j.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-fm3wmw5j.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-fedd12xf.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-fedd12xf.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-fedd12xf.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-fedd12xf.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-eit0uw3d.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-eit0uw3d.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-eit0uw3d.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-eit0uw3d.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-dbbsr7f5.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-dbbsr7f5.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-dbbsr7f5.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-dbbsr7f5.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-cr172qgk.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-cr172qgk.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-cr172qgk.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-cr172qgk.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-cnptdm5n.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-cnptdm5n.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-cnptdm5n.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-cnptdm5n.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-bwjt70tg.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-bwjt70tg.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-bwjt70tg.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-bwjt70tg.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-blhg1o24.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-blhg1o24.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-blhg1o24.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-blhg1o24.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
             }
           },
           {
-            "scriptUrl": "https://2-28-226-249.sslip.io/assets/js/chunk-bb9t2kqv.digested.js",
-            "sourceMapUrl": "https://2-28-226-249.sslip.io/assets/map/chunk-bb9t2kqv.digested.js.map",
+            "scriptUrl": "https://preview-host.invalid/assets/js/chunk-bb9t2kqv.digested.js",
+            "sourceMapUrl": "https://preview-host.invalid/assets/map/chunk-bb9t2kqv.digested.js.map",
             "subItems": {
               "type": "subitems",
               "items": []
@@ -4176,7 +4176,7 @@
         "type": "treemap-data",
         "nodes": [
           {
-            "name": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+            "name": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
             "resourceBytes": 447,
             "encodedBytes": 85,
             "children": [
@@ -4198,37 +4198,37 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/extra-locales/0ffe7a21317d2af4f704e60d5a6802a6b9fa84f4/en/mf.js?__ws=2-28-226-249.sslip.io",
+            "name": "https://preview-host.invalid/extra-locales/0ffe7a21317d2af4f704e60d5a6802a6b9fa84f4/en/mf.js?__ws=preview-host.invalid",
             "resourceBytes": 15024,
             "encodedBytes": 2044,
             "unusedBytes": 13798
           },
           {
-            "name": "https://2-28-226-249.sslip.io/theme-javascripts/fcfa0b3cb1852280cd368f0856c6a9bf5f7c617f.js?__ws=2-28-226-249.sslip.io",
+            "name": "https://preview-host.invalid/theme-javascripts/fcfa0b3cb1852280cd368f0856c6a9bf5f7c617f.js?__ws=preview-host.invalid",
             "resourceBytes": 154,
             "encodedBytes": 163,
             "unusedBytes": 0
           },
           {
-            "name": "https://2-28-226-249.sslip.io/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
+            "name": "https://preview-host.invalid/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
             "resourceBytes": 615440,
             "encodedBytes": 159822,
             "unusedBytes": 239
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/plugins/footnote_extra-95ffab71.js",
+            "name": "https://preview-host.invalid/assets/plugins/footnote_extra-95ffab71.js",
             "resourceBytes": 12997,
             "encodedBytes": 3198,
             "unusedBytes": 11843
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/browser-detect-47cf9e6d.js",
+            "name": "https://preview-host.invalid/assets/js/browser-detect-47cf9e6d.js",
             "resourceBytes": 1546,
             "encodedBytes": 673,
             "unusedBytes": 0
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "name": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "resourceBytes": 3765948,
             "encodedBytes": 628336,
             "unusedBytes": 1536905,
@@ -14244,13 +14244,13 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-f96lzs6p.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-f96lzs6p.digested.js",
             "resourceBytes": 1291,
             "encodedBytes": 631,
             "unusedBytes": 91
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-hq41ku7d.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-hq41ku7d.digested.js",
             "resourceBytes": 62572,
             "encodedBytes": 18405,
             "unusedBytes": 41488,
@@ -14267,7 +14267,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
             "resourceBytes": 622104,
             "encodedBytes": 158566,
             "unusedBytes": 322337,
@@ -15086,7 +15086,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-bwjt70tg.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-bwjt70tg.digested.js",
             "resourceBytes": 146732,
             "encodedBytes": 41542,
             "unusedBytes": 41006,
@@ -15671,7 +15671,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-otih1b7z.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-otih1b7z.digested.js",
             "resourceBytes": 167147,
             "encodedBytes": 45655,
             "unusedBytes": 63119,
@@ -16172,7 +16172,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-cr172qgk.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-cr172qgk.digested.js",
             "resourceBytes": 53011,
             "encodedBytes": 13201,
             "unusedBytes": 30917,
@@ -16357,7 +16357,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-dbbsr7f5.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-dbbsr7f5.digested.js",
             "resourceBytes": 908,
             "encodedBytes": 469,
             "unusedBytes": 309,
@@ -16398,7 +16398,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
             "resourceBytes": 406509,
             "encodedBytes": 93020,
             "children": [
@@ -17541,7 +17541,7 @@
             "unusedBytes": 212182
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-o3g8rb15.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-o3g8rb15.digested.js",
             "resourceBytes": 6584,
             "encodedBytes": 2402,
             "unusedBytes": 2848,
@@ -17618,7 +17618,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-cnptdm5n.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-cnptdm5n.digested.js",
             "resourceBytes": 83379,
             "encodedBytes": 22256,
             "children": [
@@ -17888,7 +17888,7 @@
             "unusedBytes": 58475
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-fedd12xf.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-fedd12xf.digested.js",
             "resourceBytes": 1231,
             "encodedBytes": 572,
             "unusedBytes": 529,
@@ -17917,7 +17917,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-eit0uw3d.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-eit0uw3d.digested.js",
             "resourceBytes": 267,
             "encodedBytes": 188,
             "children": [
@@ -17932,7 +17932,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-bb9t2kqv.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-bb9t2kqv.digested.js",
             "resourceBytes": 508,
             "encodedBytes": 264,
             "unusedBytes": 30,
@@ -17949,7 +17949,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-ksb8d0va.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-ksb8d0va.digested.js",
             "resourceBytes": 720,
             "encodedBytes": 322,
             "unusedBytes": 126,
@@ -17978,7 +17978,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-idv4yw5q.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-idv4yw5q.digested.js",
             "resourceBytes": 633,
             "encodedBytes": 361,
             "unusedBytes": 352,
@@ -17995,7 +17995,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-hx0ev6is.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-hx0ev6is.digested.js",
             "resourceBytes": 134310,
             "encodedBytes": 36412,
             "unusedBytes": 113802,
@@ -18566,7 +18566,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-i7j5a831.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-i7j5a831.digested.js",
             "resourceBytes": 13270,
             "encodedBytes": 4149,
             "unusedBytes": 4301,
@@ -18653,7 +18653,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-lsixrhgn.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-lsixrhgn.digested.js",
             "resourceBytes": 1489,
             "encodedBytes": 666,
             "unusedBytes": 993,
@@ -18682,7 +18682,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-juo2rsv9.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-juo2rsv9.digested.js",
             "resourceBytes": 179487,
             "encodedBytes": 43861,
             "unusedBytes": 113344,
@@ -19705,7 +19705,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-jwtm71zq.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-jwtm71zq.digested.js",
             "resourceBytes": 3942,
             "encodedBytes": 1243,
             "unusedBytes": 1087,
@@ -19746,7 +19746,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-mc609r7x.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-mc609r7x.digested.js",
             "resourceBytes": 4515,
             "encodedBytes": 1365,
             "unusedBytes": 1082,
@@ -19775,7 +19775,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/chunk-blhg1o24.digested.js",
+            "name": "https://preview-host.invalid/assets/js/chunk-blhg1o24.digested.js",
             "resourceBytes": 2170,
             "encodedBytes": 882,
             "unusedBytes": 1327,
@@ -19861,13 +19861,13 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/browser-update-91688f13.js",
+            "name": "https://preview-host.invalid/assets/js/browser-update-91688f13.js",
             "resourceBytes": 3389,
             "encodedBytes": 1254,
             "unusedBytes": 0
           },
           {
-            "name": "https://2-28-226-249.sslip.io/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.js?__ws=2-28-226-249.sslip.io",
+            "name": "https://preview-host.invalid/theme-javascripts/2ac55e97abbfddbfd5b5432475770e8b025ff7d8.js?__ws=preview-host.invalid",
             "resourceBytes": 44964,
             "encodedBytes": 11098,
             "children": [
@@ -19916,7 +19916,7 @@
             "unusedBytes": 5460
           },
           {
-            "name": "https://2-28-226-249.sslip.io/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.js?__ws=2-28-226-249.sslip.io",
+            "name": "https://preview-host.invalid/theme-javascripts/fbca0e1e551292d4362bfd19d57cac8795c3ba7d.js?__ws=preview-host.invalid",
             "resourceBytes": 14040,
             "encodedBytes": 3573,
             "children": [
@@ -19974,7 +19974,7 @@
             "unusedBytes": 3279
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/checklist_main.BehS7Y-lge3med4.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/checklist_main.BehS7Y-lge3med4.digested.js",
             "resourceBytes": 20571,
             "encodedBytes": 6902,
             "unusedBytes": 18420,
@@ -20019,7 +20019,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-details_main.efw4kb-3vrvi5ma.digested.js",
             "resourceBytes": 2504,
             "encodedBytes": 1111,
             "unusedBytes": 1259,
@@ -20064,7 +20064,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-lazy-videos_main.CKBcYx-aigg2v7a.digested.js",
             "resourceBytes": 6592,
             "encodedBytes": 2163,
             "unusedBytes": 2085,
@@ -20126,7 +20126,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-local-dates_main.DYZuSF-f8z5yvai.digested.js",
             "resourceBytes": 39484,
             "encodedBytes": 9956,
             "unusedBytes": 23899,
@@ -20218,7 +20218,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-narrative-bot_main.CQ9-Is-jmgz4aem.digested.js",
             "resourceBytes": 745,
             "encodedBytes": 377,
             "unusedBytes": 109,
@@ -20246,7 +20246,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-presence_main.D728s2-snr6ie1v.digested.js",
             "resourceBytes": 10514,
             "encodedBytes": 2165,
             "unusedBytes": 4164,
@@ -20320,7 +20320,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-reactions_main.D4TDtl-oikl8gfy.digested.js",
             "resourceBytes": 46249,
             "encodedBytes": 9863,
             "unusedBytes": 20971,
@@ -20506,7 +20506,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-templates_main.C_-B4P-o9skd7cj.digested.js",
             "resourceBytes": 21248,
             "encodedBytes": 5325,
             "unusedBytes": 10229,
@@ -20650,7 +20650,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-topic-voting_main.GRW2Xg-4rio7c73.digested.js",
             "resourceBytes": 19262,
             "encodedBytes": 4656,
             "unusedBytes": 5224,
@@ -20770,7 +20770,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-workflows_main.CAhIng-je7k0v4j.digested.js",
             "resourceBytes": 24677,
             "encodedBytes": 6460,
             "children": [
@@ -20873,7 +20873,7 @@
             "unusedBytes": 13500
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/footnote_main.DE1qtG-gxyoz2l5.digested.js",
             "resourceBytes": 7348,
             "encodedBytes": 2718,
             "unusedBytes": 4402,
@@ -20928,7 +20928,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/spoiler-alert_main.ZQrGaG-37jlmmlz.digested.js",
             "resourceBytes": 6022,
             "encodedBytes": 2230,
             "unusedBytes": 4185,
@@ -20978,7 +20978,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/boards_main.C8XoPn-1hzzx0b9.digested.js",
             "resourceBytes": 149597,
             "encodedBytes": 27375,
             "children": [
@@ -21276,7 +21276,7 @@
             "unusedBytes": 64099
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/boards_chunk.DWqQPb-1hzzx0b9.digested.js",
             "resourceBytes": 1363,
             "encodedBytes": 555,
             "unusedBytes": 747,
@@ -21293,7 +21293,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
             "resourceBytes": 734320,
             "encodedBytes": 112341,
             "unusedBytes": 352690,
@@ -23387,7 +23387,7 @@
             "unusedBytes": 13
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/chat_chunk.B4lzNz-l9jeu69w.digested.js",
             "resourceBytes": 42111,
             "encodedBytes": 9275,
             "unusedBytes": 17353,
@@ -23540,7 +23540,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-solved_main.DAJt7s-48vf3v4s.digested.js",
             "resourceBytes": 39962,
             "encodedBytes": 7895,
             "unusedBytes": 11504,
@@ -23728,7 +23728,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/discourse-solved_chunk.DL-z0A-48vf3v4s.digested.js",
             "resourceBytes": 405,
             "encodedBytes": 256,
             "children": [
@@ -23739,7 +23739,7 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js",
+            "name": "https://preview-host.invalid/assets/js/plugins/poll_main.Z0UqTG-t9vwgzhf.digested.js",
             "resourceBytes": 99555,
             "encodedBytes": 21350,
             "unusedBytes": 47410,
@@ -23949,13 +23949,13 @@
             ]
           },
           {
-            "name": "https://2-28-226-249.sslip.io/svg-sprite/2-28-226-249.sslip.io/svg-2-726f4a06065bafbc1d55eff6e18a78cdc7329851.js",
+            "name": "https://preview-host.invalid/svg-sprite/preview-host.invalid/svg-2-726f4a06065bafbc1d55eff6e18a78cdc7329851.js",
             "resourceBytes": 230617,
             "encodedBytes": 61533,
             "unusedBytes": 0
           },
           {
-            "name": "https://2-28-226-249.sslip.io/assets/js/photoswipe-lightbox-omiq7iv9.digested.js",
+            "name": "https://preview-host.invalid/assets/js/photoswipe-lightbox-omiq7iv9.digested.js",
             "resourceBytes": 14490,
             "encodedBytes": 4041,
             "unusedBytes": 13262,
@@ -25418,43 +25418,43 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "totalBytes": 628556
           },
           {
-            "url": "https://2-28-226-249.sslip.io/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
+            "url": "https://preview-host.invalid/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
             "totalBytes": 160237
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
             "totalBytes": 158786
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "totalBytes": 150018
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
             "totalBytes": 112561
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
             "totalBytes": 93239
           },
           {
-            "url": "https://2-28-226-249.sslip.io/svg-sprite/2-28-226-249.sslip.io/svg-2-726f4a06065bafbc1d55eff6e18a78cdc7329851.js",
+            "url": "https://preview-host.invalid/svg-sprite/preview-host.invalid/svg-2-726f4a06065bafbc1d55eff6e18a78cdc7329851.js",
             "totalBytes": 61990
           },
           {
-            "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298.woff2",
+            "url": "https://preview-host.invalid/uploads/default/original/1X/f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298.woff2",
             "totalBytes": 48508
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-otih1b7z.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-otih1b7z.digested.js",
             "totalBytes": 45874
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-juo2rsv9.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-juo2rsv9.digested.js",
             "totalBytes": 44080
           }
         ],
@@ -25563,19 +25563,19 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "wastedBytes": 143642,
             "wastedPercent": 96.11616535584278,
             "totalBytes": 149446
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/chat_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/chat_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "wastedBytes": 19002,
             "wastedPercent": 99.4486219304242,
             "totalBytes": 19107
           },
           {
-            "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-workflows_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+            "url": "https://preview-host.invalid/stylesheets/discourse-workflows_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
             "wastedBytes": 13964,
             "wastedPercent": 92.63730672714573,
             "totalBytes": 15074
@@ -25640,7 +25640,7 @@
         ],
         "items": [
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+            "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
             "totalBytes": 628317,
             "wastedBytes": 256579,
             "wastedPercent": 40.835932944374164,
@@ -25676,7 +25676,7 @@
             }
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
             "totalBytes": 154219,
             "wastedBytes": 79922,
             "wastedPercent": 51.82365006494091,
@@ -25712,7 +25712,7 @@
             }
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
+            "url": "https://preview-host.invalid/assets/js/plugins/chat_main.CtyigH-l9jeu69w.digested.js",
             "totalBytes": 112340,
             "wastedBytes": 54470,
             "wastedPercent": 48.48635472273668,
@@ -25748,7 +25748,7 @@
             }
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
             "totalBytes": 93004,
             "wastedBytes": 48558,
             "wastedPercent": 52.21089815969634,
@@ -25784,7 +25784,7 @@
             }
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-hx0ev6is.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-hx0ev6is.digested.js",
             "totalBytes": 36411,
             "wastedBytes": 30853,
             "wastedPercent": 84.7353138262229,
@@ -25820,7 +25820,7 @@
             }
           },
           {
-            "url": "https://2-28-226-249.sslip.io/assets/js/chunk-juo2rsv9.digested.js",
+            "url": "https://preview-host.invalid/assets/js/chunk-juo2rsv9.digested.js",
             "totalBytes": 43861,
             "wastedBytes": 27740,
             "wastedPercent": 63.24580610294896,
@@ -26059,7 +26059,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26078,7 +26078,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26097,7 +26097,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26116,7 +26116,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26135,7 +26135,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+              "url": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
               "urlProvider": "network",
               "line": 29,
               "column": 72032
@@ -26154,7 +26154,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+              "url": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
               "urlProvider": "network",
               "line": 29,
               "column": 72502
@@ -26173,7 +26173,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 83,
               "column": 101077
@@ -26192,7 +26192,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26211,7 +26211,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26230,7 +26230,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26249,7 +26249,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26268,7 +26268,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26287,7 +26287,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26306,7 +26306,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26325,7 +26325,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26344,7 +26344,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26363,7 +26363,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26382,7 +26382,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26401,7 +26401,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26420,7 +26420,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 177,
               "column": 86
@@ -26439,7 +26439,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26458,7 +26458,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26477,7 +26477,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 26,
               "column": 179553
@@ -26496,7 +26496,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26515,7 +26515,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26534,7 +26534,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26553,7 +26553,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26572,7 +26572,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 26,
               "column": 154051
@@ -26591,7 +26591,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26610,7 +26610,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26629,7 +26629,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26648,7 +26648,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26667,7 +26667,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26686,7 +26686,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26705,7 +26705,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26724,7 +26724,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26755,7 +26755,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/browser-detect-47cf9e6d.js",
+              "url": "https://preview-host.invalid/assets/js/browser-detect-47cf9e6d.js",
               "urlProvider": "network",
               "line": 16,
               "column": 30
@@ -26774,7 +26774,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 26,
               "column": 154051
@@ -26793,7 +26793,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+              "url": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
               "urlProvider": "network",
               "line": 20,
               "column": 114864
@@ -26812,7 +26812,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26831,7 +26831,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26850,7 +26850,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26869,7 +26869,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 26,
               "column": 154051
@@ -26888,7 +26888,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": 0,
               "column": 0
@@ -26907,7 +26907,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": 459,
               "column": 158
@@ -26926,7 +26926,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/chunk-cr172qgk.digested.js",
+              "url": "https://preview-host.invalid/assets/js/chunk-cr172qgk.digested.js",
               "urlProvider": "network",
               "line": 0,
               "column": 46208
@@ -26945,7 +26945,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26964,7 +26964,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -26983,7 +26983,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -27002,7 +27002,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
+              "url": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
               "urlProvider": "network",
               "line": 35,
               "column": 20634
@@ -27021,7 +27021,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
+              "url": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
               "urlProvider": "network",
               "line": 35,
               "column": 22905
@@ -27040,7 +27040,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -27059,7 +27059,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -27078,7 +27078,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 26,
               "column": 154051
@@ -27097,7 +27097,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 26,
               "column": 154051
@@ -27116,7 +27116,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+              "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
               "urlProvider": "network",
               "line": 24,
               "column": 116148
@@ -27135,7 +27135,7 @@
             },
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+              "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
               "urlProvider": "network",
               "line": -2,
               "column": -2
@@ -27222,7 +27222,7 @@
           {
             "source": {
               "type": "source-location",
-              "url": "https://2-28-226-249.sslip.io/robots.txt",
+              "url": "https://preview-host.invalid/robots.txt",
               "urlProvider": "network",
               "line": 5,
               "column": 0
@@ -27328,7 +27328,7 @@
               "type": "subitems",
               "items": [
                 {
-                  "frameUrl": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34"
+                  "frameUrl": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34"
                 }
               ]
             },
@@ -27341,7 +27341,7 @@
               "type": "subitems",
               "items": [
                 {
-                  "frameUrl": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34"
+                  "frameUrl": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34"
                 }
               ]
             },
@@ -27457,7 +27457,7 @@
                     {
                       "extra": {
                         "type": "url",
-                        "value": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2"
+                        "value": "https://preview-host.invalid/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2"
                       },
                       "cause": "Web font"
                     }
@@ -27672,7 +27672,7 @@
               {
                 "source": {
                   "type": "source-location",
-                  "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+                  "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
                   "urlProvider": "network",
                   "line": 102,
                   "column": 28867
@@ -27682,7 +27682,7 @@
               {
                 "source": {
                   "type": "source-location",
-                  "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+                  "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
                   "urlProvider": "network",
                   "line": 26,
                   "column": 154051
@@ -27692,7 +27692,7 @@
               {
                 "source": {
                   "type": "source-location",
-                  "url": "https://2-28-226-249.sslip.io/assets/js/discourse-cszc5ygs.digested.js",
+                  "url": "https://preview-host.invalid/assets/js/discourse-cszc5ygs.digested.js",
                   "urlProvider": "network",
                   "line": 83,
                   "column": 79509
@@ -27702,7 +27702,7 @@
               {
                 "source": {
                   "type": "source-location",
-                  "url": "https://2-28-226-249.sslip.io/assets/js/chunk-obc8wfiv.digested.js",
+                  "url": "https://preview-host.invalid/assets/js/chunk-obc8wfiv.digested.js",
                   "urlProvider": "network",
                   "line": 34,
                   "column": 68780
@@ -27712,7 +27712,7 @@
               {
                 "source": {
                   "type": "source-location",
-                  "url": "https://2-28-226-249.sslip.io/assets/js/chunk-fm3wmw5j.digested.js",
+                  "url": "https://preview-host.invalid/assets/js/chunk-fm3wmw5j.digested.js",
                   "urlProvider": "network",
                   "line": 20,
                   "column": 86486
@@ -27783,10 +27783,10 @@
                 "width": 216,
                 "height": 38
               },
-              "snippet": "<img alt=\"Ali Archive\" class=\"logo-mobile\" id=\"site-logo\" src=\"https://2-28-226-249.sslip.io/uploads/default/original/1X/531c283f922f3c25…\">",
+              "snippet": "<img alt=\"Ali Archive\" class=\"logo-mobile\" id=\"site-logo\" src=\"https://preview-host.invalid/uploads/default/original/1X/531c283f922f3c25…\">",
               "nodeLabel": "Ali Archive"
             },
-            "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/531c283f922f3c252aebf1fdddba41d8f3f3bc00.png",
+            "url": "https://preview-host.invalid/uploads/default/original/1X/531c283f922f3c252aebf1fdddba41d8f3f3bc00.png",
             "totalBytes": 9139,
             "wastedBytes": 6622,
             "subItems": {
@@ -27938,32 +27938,32 @@
               "type": "network-tree",
               "chains": {
                 "EABDEABDBB962FB80A2A01DB945D1C5C": {
-                  "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+                  "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
                   "navStartToEndTime": 912,
                   "transferSize": 26380,
                   "isLongest": true,
                   "children": {
                     "EABDEABDBB962FB80A2A01DB945D1C5C": {
-                      "url": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
+                      "url": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34",
                       "navStartToEndTime": 912,
                       "transferSize": 26380,
                       "isLongest": true,
                       "children": {
                         "335732.74": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/common_theme_2_7f0343e25774615d22a55af54fc902a125fe1791.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1212,
                           "transferSize": 3323,
                           "isLongest": true,
                           "children": {
                             "335732.162": {
-                              "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2",
+                              "url": "https://preview-host.invalid/uploads/default/original/1X/f691ee17ef07ec6870a74ffe8da9bf97cc7effbb.woff2",
                               "navStartToEndTime": 2225,
                               "transferSize": 12888,
                               "isLongest": true,
                               "children": {}
                             },
                             "335732.163": {
-                              "url": "https://2-28-226-249.sslip.io/uploads/default/original/1X/f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298.woff2",
+                              "url": "https://preview-host.invalid/uploads/default/original/1X/f11d729bb0a4d8350d2ea3d0fc062cf6ef2d5298.woff2",
                               "navStartToEndTime": 1459,
                               "transferSize": 48508,
                               "children": {}
@@ -27971,163 +27971,163 @@
                           }
                         },
                         "335732.129": {
-                          "url": "https://2-28-226-249.sslip.io/manifest.webmanifest",
+                          "url": "https://preview-host.invalid/manifest.webmanifest",
                           "navStartToEndTime": 1420,
                           "transferSize": 1535,
                           "children": {}
                         },
                         "335732.22": {
-                          "url": "https://2-28-226-249.sslip.io/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
+                          "url": "https://preview-host.invalid/extra-locales/b428cbfa2c4e2b52b88209a4df1710af4c20dd44/en/main.js",
                           "navStartToEndTime": 1339,
                           "transferSize": 160237,
                           "children": {}
                         },
                         "335732.24": {
-                          "url": "https://2-28-226-249.sslip.io/theme-javascripts/fcfa0b3cb1852280cd368f0856c6a9bf5f7c617f.js?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/theme-javascripts/fcfa0b3cb1852280cd368f0856c6a9bf5f7c617f.js?__ws=preview-host.invalid",
                           "navStartToEndTime": 1333,
                           "transferSize": 710,
                           "children": {}
                         },
                         "335732.23": {
-                          "url": "https://2-28-226-249.sslip.io/extra-locales/0ffe7a21317d2af4f704e60d5a6802a6b9fa84f4/en/mf.js?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/extra-locales/0ffe7a21317d2af4f704e60d5a6802a6b9fa84f4/en/mf.js?__ws=preview-host.invalid",
                           "navStartToEndTime": 1332,
                           "transferSize": 2458,
                           "children": {}
                         },
                         "335732.53": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/common_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1251,
                           "transferSize": 150018,
                           "children": {}
                         },
                         "335732.75": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/mobile_theme_3_2d8fd9f17f1a340ff81804cc19f2e16f63c12e05.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/mobile_theme_3_2d8fd9f17f1a340ff81804cc19f2e16f63c12e05.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1212,
                           "transferSize": 1037,
                           "children": {}
                         },
                         "335732.73": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/common_theme_3_7faa741e3daaf0c0e492c9279e9aadfe993a5c30.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/common_theme_3_7faa741e3daaf0c0e492c9279e9aadfe993a5c30.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1212,
                           "transferSize": 2822,
                           "children": {}
                         },
                         "335732.72": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-reactions_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-reactions_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1211,
                           "transferSize": 893,
                           "children": {}
                         },
                         "335732.71": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/chat_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/chat_mobile_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1211,
                           "transferSize": 3801,
                           "children": {}
                         },
                         "335732.70": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/spoiler-alert_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/spoiler-alert_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1211,
                           "transferSize": 1061,
                           "children": {}
                         },
                         "335732.69": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/poll_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/poll_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1211,
                           "transferSize": 4116,
                           "children": {}
                         },
                         "335732.68": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/footnote_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/footnote_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1205,
                           "transferSize": 1163,
                           "children": {}
                         },
                         "335732.67": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/docker_manager_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/docker_manager_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1205,
                           "transferSize": 1456,
                           "children": {}
                         },
                         "335732.66": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-workflows_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-workflows_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1205,
                           "transferSize": 15665,
                           "children": {}
                         },
                         "335732.65": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-topic-voting_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-topic-voting_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 1527,
                           "children": {}
                         },
                         "335732.64": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-templates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-templates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 1303,
                           "children": {}
                         },
                         "335732.63": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-solved_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-solved_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 2333,
                           "children": {}
                         },
                         "335732.62": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-reactions_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-reactions_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 1848,
                           "children": {}
                         },
                         "335732.61": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-presence_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-presence_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 1131,
                           "children": {}
                         },
                         "335732.60": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-narrative-bot_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-narrative-bot_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 759,
                           "children": {}
                         },
                         "335732.59": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-local-dates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-local-dates_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 1083,
                           "children": {}
                         },
                         "335732.58": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-lazy-videos_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-lazy-videos_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1204,
                           "transferSize": 3428,
                           "children": {}
                         },
                         "335732.57": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/discourse-details_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/discourse-details_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1203,
                           "transferSize": 1407,
                           "children": {}
                         },
                         "335732.56": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/checklist_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/checklist_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1203,
                           "transferSize": 1637,
                           "children": {}
                         },
                         "335732.55": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/chat_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/chat_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1203,
                           "transferSize": 19676,
                           "children": {}
                         },
                         "335732.54": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/boards_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/boards_2a5aeeb4a8f674d7537995ff6675ca175139ff2c.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1193,
                           "transferSize": 5812,
                           "children": {}
                         },
                         "335732.52": {
-                          "url": "https://2-28-226-249.sslip.io/stylesheets/color_definitions_ali-archive-dark_19_2_70f75a2ab695940ffa6afbebade2d7372bcc01b4.css?__ws=2-28-226-249.sslip.io",
+                          "url": "https://preview-host.invalid/stylesheets/color_definitions_ali-archive-dark_19_2_70f75a2ab695940ffa6afbebade2d7372bcc01b4.css?__ws=preview-host.invalid",
                           "navStartToEndTime": 1032,
                           "transferSize": 3605,
                           "children": {}
@@ -29228,7 +29228,7 @@
     {
       "name": "sslip.io",
       "origins": [
-        "https://2-28-226-249.sslip.io"
+        "https://preview-host.invalid"
       ],
       "isFirstParty": true,
       "isUnrecognized": true
@@ -33320,8 +33320,8 @@
       "core/gather/driver/navigation.js | warningRedirected": [
         {
           "values": {
-            "requested": "https://2-28-226-249.sslip.io/t/34",
-            "final": "https://2-28-226-249.sslip.io/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34"
+            "requested": "https://preview-host.invalid/t/34",
+            "final": "https://preview-host.invalid/t/rumble-in-the-jungle-ali-vs-george-foreman-1974/34"
           },
           "path": "runWarnings[1]"
         }

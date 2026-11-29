@@ -125,7 +125,7 @@ other secrets below are still waiting.
 | Discourse `content-import` (id 1) | **Done 17 Nov 2026 — revoked** | Replaced by `aa-content` and `aa-theme` |
 | Discourse key `aa-content` (id 2) | **Done 17 Nov 2026 — live** | User `aa_admin`. Granular scopes: `topics` (read, read_lists, write, update, change_owner), `posts` (edit, list), `revisions` (read, modify), `uploads` (create), `categories` (list, show), `search` (show, query). Stored in `.apikey`. |
 | Discourse key `aa-theme` (id 3) | **Done 17 Nov 2026 — live** | Unrestricted (still no `themes` scope in `2026.11.0-latest.1`). Stored in gitignored `.apikey-theme`. Used only in `deploy_theme.sh`. Recreate immediately if it leaks. |
-| SSH `aliarchive-box` | Yes, for box tooling | Keep this comment and a current private key only on the box. Add a **new, separate** personal key for Damon. Because `for-damon/` currently holds a copy of the box key, rotate `aliarchive-box` once Damon's personal key is installed and a new box key is tested. |
+| SSH `aliarchive-box` | Yes, for box tooling | Keep this comment and a current private key only on the box. Add a **new, separate** personal key for the owner. Because `for-damon/` currently holds a copy of the box key, rotate `aliarchive-box` once the owner's personal key is installed and a new box key is tested. |
 | `GITHUB_TOKEN` | Replace the classic PAT | Fine-grained token limited to `damonshetty/aliarchive-forum`, permissions: Contents (read/write) and Metadata (read). Do not store it in git. The repo stays private. |
 | Hetzner Cloud token | Replace | New token on the Ali Archive project only, Read & Write (snapshots need write). Do not grant it on other Hetzner projects. |
 | `aa_admin` / `AliArchive` passwords | Keep the accounts, change the passwords | After the site is stable on aliarchive.org. Update the gitignored credential files only. |
@@ -140,21 +140,21 @@ Steps 2–4 (Discourse API keys) were completed on 17 Nov 2026, after a fresh Di
 2. **Discourse `aa-content`:** **Done 17 Nov 2026.** Created as `aa_admin` with the granular scopes above, stored in `.apikey`. Read, write, hide-revision and change-owner tests succeeded (staff PM topic 116).
 3. **Discourse `aa-theme`:** **Done 17 Nov 2026.** Created as an unrestricted `aa_admin` key, stored in `.apikey-theme`. `deploy_theme.sh` now reads that file. Export and re-import of theme id 2 succeeded with no visual change.
 4. **Revoke `content-import` (id 1):** **Done 17 Nov 2026.** A request with the old key is rejected with 403. If a new scoped key ever fails, un-revoke or recreate **before** deleting the replacement (id 1 can be un-revoked in the admin UI only if Discourse still holds the raw secret; assume it does not, and create a new key instead).
-5. **SSH:** generate a new Ed25519 key for Damon and add its public
+5. **SSH:** generate a new Ed25519 key for the owner and add its public
    half to `~damon/.ssh/authorized_keys` (and root only if he needs
-   it). Confirm Damon can log in with the new key. Then generate a
-   new `aliarchive-box` key, install its public half next to Damon's,
+   it). Confirm the owner can log in with the new key. Then generate a
+   new `aliarchive-box` key, install its public half next to the owner's,
    update the gitignored `ssh/id_ed25519` on the box, and test a
    login from the box. Only then remove the old public key from
    `authorized_keys`. Delete or shred the old private copies,
-   including `for-damon/aliarchive-server-key` once Damon has his
+   including `for-damon/aliarchive-server-key` once the owner has his
    own key. Do not commit private keys.
 6. **GitHub:** create the fine-grained token, switch the box
    environment / `gh auth` over to it, `git ls-remote` and a no-op
    fetch against `damonshetty/aliarchive-forum`, then revoke the old
    classic PAT in GitHub → Settings → Developer settings.
 7. **Hetzner:** create a new project token, replace `.hcloud_token`
-   and Damon's copy, run a read-only `hcloud server list` (or the
+   and the owner's copy, run a read-only `hcloud server list` (or the
    equivalent in the console), then revoke the old token in the
    Hetzner Cloud console.
 8. **Passwords:** after the site has been up on aliarchive.org and

@@ -8,11 +8,11 @@ Unique prose added above the existing stats block on five Improve-first threads.
 
 | Topic | Words | Wikipedia article used |
 | --- | ---: | --- |
-| [/t/34](https://2-28-226-249.sslip.io/t/34) | 298 | [The Rumble in the Jungle](https://en.wikipedia.org/wiki/The_Rumble_in_the_Jungle) |
-| [/t/35](https://2-28-226-249.sslip.io/t/35) | 287 | [Thrilla in Manila](https://en.wikipedia.org/wiki/Thrilla_in_Manila) |
-| [/t/31](https://2-28-226-249.sslip.io/t/31) | 266 | [Fight of the Century](https://en.wikipedia.org/wiki/Fight_of_the_Century) |
-| [/t/25](https://2-28-226-249.sslip.io/t/25) | 294 | [Sonny Liston vs. Cassius Clay](https://en.wikipedia.org/wiki/Sonny_Liston_vs._Cassius_Clay) (added to the sources line; the thread already cited the combined Liston article) |
-| [/t/26](https://2-28-226-249.sslip.io/t/26) | 300 | [Muhammad Ali vs. Sonny Liston](https://en.wikipedia.org/wiki/Muhammad_Ali_vs._Sonny_Liston) |
+| [/t/34](https://SERVER_IP_DASHED.sslip.io/t/34) | 298 | [The Rumble in the Jungle](https://en.wikipedia.org/wiki/The_Rumble_in_the_Jungle) |
+| [/t/35](https://SERVER_IP_DASHED.sslip.io/t/35) | 287 | [Thrilla in Manila](https://en.wikipedia.org/wiki/Thrilla_in_Manila) |
+| [/t/31](https://SERVER_IP_DASHED.sslip.io/t/31) | 266 | [Fight of the Century](https://en.wikipedia.org/wiki/Fight_of_the_Century) |
+| [/t/25](https://SERVER_IP_DASHED.sslip.io/t/25) | 294 | [Sonny Liston vs. Cassius Clay](https://en.wikipedia.org/wiki/Sonny_Liston_vs._Cassius_Clay) (added to the sources line; the thread already cited the combined Liston article) |
+| [/t/26](https://SERVER_IP_DASHED.sslip.io/t/26) | 300 | [Muhammad Ali vs. Sonny Liston](https://en.wikipedia.org/wiki/Muhammad_Ali_vs._Sonny_Liston) |
 
 Facts only from those articles and the sources already cited on the thread. Where Wikipedia records a disagreement (Liston I shoulder / eye irritation; Liston II punch and count), the write-up says so and does not pick a side. Before-text is in `tNN-before.md` and `before-text.json`. Drafts are in `story-NN.md`. `tools/brand_lint.py --files` was clean on the new text.
 
@@ -20,4 +20,4 @@ Posts were edited through the admin API, then the new revisions were hidden. Own
 
 ## Trust page
 
-[/t/115 How we check our facts](https://2-28-226-249.sslip.io/t/how-we-check-our-facts/115) in General. Draft: `trust-page.md`. Linked from the site footer and from a "Spotted an error? Suggest a correction with a source" line at the end of the five fight threads. Photo rules were not changed.
+[/t/115 How we check our facts](https://SERVER_IP_DASHED.sslip.io/t/how-we-check-our-facts/115) in General. Draft: `trust-page.md`. Linked from the site footer and from a "Spotted an error? Suggest a correction with a source" line at the end of the five fight threads. Photo rules were not changed.
