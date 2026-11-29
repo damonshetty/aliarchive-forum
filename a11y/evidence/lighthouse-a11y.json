@@ -1,0 +1,148 @@
+{
+ "home/mobile/before": {
+  "score": 100,
+  "failing": []
+ },
+ "home/mobile/after": {
+  "score": 100,
+  "failing": []
+ },
+ "categories/mobile/before": {
+  "score": 95,
+  "failing": [
+   "color-contrast",
+   "heading-order"
+  ]
+ },
+ "categories/mobile/after": {
+  "score": 98,
+  "failing": [
+   "heading-order"
+  ]
+ },
+ "topic104/mobile/before": {
+  "score": 97,
+  "failing": [
+   "target-size"
+  ]
+ },
+ "topic104/mobile/after": {
+  "score": 100,
+  "failing": []
+ },
+ "about/mobile/before": {
+  "score": 96,
+  "failing": [
+   "link-in-text-block"
+  ]
+ },
+ "about/mobile/after": {
+  "score": 100,
+  "failing": []
+ },
+ "guidelines/mobile/before": {
+  "score": 93,
+  "failing": [
+   "link-in-text-block",
+   "listitem"
+  ]
+ },
+ "guidelines/mobile/after": {
+  "score": 100,
+  "failing": []
+ },
+ "tos/mobile/before": {
+  "score": 93,
+  "failing": [
+   "link-in-text-block",
+   "listitem"
+  ]
+ },
+ "tos/mobile/after": {
+  "score": 100,
+  "failing": []
+ },
+ "privacy/mobile/before": {
+  "score": 93,
+  "failing": [
+   "link-in-text-block",
+   "listitem"
+  ]
+ },
+ "privacy/mobile/after": {
+  "score": 100,
+  "failing": []
+ },
+ "home/desktop/before": {
+  "score": 100,
+  "failing": []
+ },
+ "home/desktop/after": {
+  "score": 100,
+  "failing": []
+ },
+ "categories/desktop/before": {
+  "score": 93,
+  "failing": [
+   "color-contrast",
+   "target-size"
+  ]
+ },
+ "categories/desktop/after": {
+  "score": 100,
+  "failing": []
+ },
+ "topic104/desktop/before": {
+  "score": 97,
+  "failing": [
+   "target-size"
+  ]
+ },
+ "topic104/desktop/after": {
+  "score": 100,
+  "failing": []
+ },
+ "about/desktop/before": {
+  "score": 96,
+  "failing": [
+   "link-in-text-block"
+  ]
+ },
+ "about/desktop/after": {
+  "score": 100,
+  "failing": []
+ },
+ "guidelines/desktop/before": {
+  "score": 93,
+  "failing": [
+   "link-in-text-block",
+   "listitem"
+  ]
+ },
+ "guidelines/desktop/after": {
+  "score": 100,
+  "failing": []
+ },
+ "tos/desktop/before": {
+  "score": 93,
+  "failing": [
+   "link-in-text-block",
+   "listitem"
+  ]
+ },
+ "tos/desktop/after": {
+  "score": 100,
+  "failing": []
+ },
+ "privacy/desktop/before": {
+  "score": 93,
+  "failing": [
+   "link-in-text-block",
+   "listitem"
+  ]
+ },
+ "privacy/desktop/after": {
+  "score": 100,
+  "failing": []
+ }
+}

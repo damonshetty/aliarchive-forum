@@ -1,0 +1,42 @@
+name: Restore drill (fixture)
+
+# Real backups are never in git or CI. This job restores a SYNTHETIC
+# Discourse-style backup into a throwaway Postgres service and runs the same
+# parser and count comparison as the box drill (ops/restore-drill/restore_drill.sh).
+on:
+  pull_request:
+    paths:
+      - "ops/restore-drill/**"
+      - ".github/workflows/restore-drill.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ops/restore-drill/**"
+  schedule:
+    - cron: "41 5 * * 1"   # Mondays 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-restore:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: drill-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: drill-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n ops/restore-drill/restore_drill.sh
+      - name: Post-restore gate fails closed
+        run: ops/restore-drill/test_post_restore_gate.sh
+      - run: ops/restore-drill/restore_fixture_ci.sh

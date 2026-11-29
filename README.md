@@ -4,7 +4,7 @@ Ali Archive is an unofficial, non-commercial fan forum about Muhammad Ali’s li
 
 It is a passion project, not a business. It is not affiliated with the Ali family, Muhammad Ali Enterprises or Authentic Brands Group.
 
-The forum runs on a self-hosted [Discourse](https://www.discourse.org/) instance. A public preview is up at [https://<server-ip-dashed>.sslip.io](https://<server-ip-dashed>.sslip.io). The intended production host is `aliarchive.org`. DNS has not been cut over yet, and every ordinary page still sends `X-Robots-Tag: noindex, nofollow`. New accounts are approval-only. The site is not open to search engines, and it is not launched.
+The forum runs on a self-hosted [Discourse](https://www.discourse.org/) instance. A public preview is up at [https://SERVER_IP_DASHED.sslip.io](https://SERVER_IP_DASHED.sslip.io). The intended production host is `aliarchive.org`. DNS has not been cut over yet, and every ordinary page still sends `X-Robots-Tag: noindex, nofollow`. New accounts are approval-only. The site is not open to search engines, and it is not launched.
 
 This repository holds the custom theme, content data, legal drafts, operational notes and the small Python tools used to check the site. It is the source of truth for configuration and theme code. Forum posts themselves live in Discourse and in dated backups, not as a full mirror in git.
 
@@ -27,12 +27,27 @@ Operational pieces in this repository:
 - `theme/` — the custom theme (SCSS, JavaScript, fonts, data).
 - `content/` — fight record and related CSVs, photo-source notes, and one-off posting helpers used during the build.
 - `legal/` — drafts of the terms, privacy policy, cookie notice, community guidelines, copyright and takedown policy, Online Safety risk assessment, and disclaimer.
-- `server/app.yml.template` — Discourse container template with secrets left as placeholders.
+- `server/app.yml.template` — Discourse container template with secrets and host values left as placeholders (fill with `tools/render_server_config.sh`).
 - `tools/` — checks run by hand (see below).
 - `notes/` — dated research, reviews and checklists, including the [pre-launch topic audit](notes/prelaunch-topic-audit-2026-11-14.md).
 - `launch-checklist.md` — launch blockers and items that stay off until launch day.
 
 Secrets, SSH keys, API tokens and backup tarballs are gitignored and are not in this repository.
+
+### Environment variables
+
+Host details are not in git. Scripts read them from the environment; the values are in the local private notes.
+
+| Variable | Used by | What it is |
+|---|---|---|
+| `ALIARCHIVE_BASE` | `deploy_theme.sh`, `post_content.py`, `content/*.py`, `thumbnails/post.py` (required); `shoot.py`, `notes/jscheck.py`, `perf/lh.sh`, `tools/brand_lint.py`, `tools/link_sitemap_check.py` (read-only, default `https://aliarchive.org`) | Site base URL, no trailing slash |
+| `ALIARCHIVE_SSH` | `content/aa_post.py` | `user@server` for the one helper that runs a Rails snippet over SSH |
+| `SSH_HOST` | `tools/apply_launch_indexing.sh`, runbook step 5 | `user@server` for the launch scripts |
+| `SERVER_IP` | `tools/render_server_config.sh` | Server IPv4; the script turns it into the dashed sslip.io name (`SERVER_IP_DASHED`) |
+| `ALIARCHIVE_DEVELOPER_EMAILS` | `tools/render_server_config.sh` | Value for `DISCOURSE_DEVELOPER_EMAILS` in `server/app.yml.template` (comma-separated) |
+| `LETSENCRYPT_EMAIL` | `tools/render_server_config.sh` (optional) | Value for `LETSENCRYPT_ACCOUNT_EMAIL`; left as a placeholder if unset |
+
+Scripts that write to the forum, or use SSH, stop at once if their variable is unset. `tools/render_server_config.sh` writes `server/rendered/` (gitignored) and refuses to finish while `SERVER_IP_DASHED` or `[DEVELOPER_EMAILS]` is left; install server config only from there (runbook steps 3 and 5).
 
 ## How content is managed
 
