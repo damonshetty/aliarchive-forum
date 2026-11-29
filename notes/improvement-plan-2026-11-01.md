@@ -1,6 +1,6 @@
 # Ali Archive – improvement plan and test findings (1 Nov 2026, 01:30–03:10 UK)
 
-Everything here was read-only against the preview site (https://2-28-226-249.sslip.io).
+Everything here was read-only against the preview site (https://SERVER_IP_DASHED.sslip.io).
 **Nothing live was changed. Every item marked [NEEDS DAMON'S YES] is a live change and must wait for Damon.**
 
 ## 1. Test results

@@ -34,12 +34,12 @@ after install rather than editing the code.
 1. On the live host:
 
    ```bash
-   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes damon@2.28.226.249 \
+   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes SSH_USER@SERVER_IP \
      'sudo docker exec app discourse backup'
    ```
 
 2. Copy the new `ali-archive-*.tar.gz` to the box (`/workspace/aliarchive/backups/`)
-   and to Damon's PC (`C:\Users\damon\Documents\Ali-Archive`).
+   and to the owner's PC (backup folder in the local private notes).
 3. Record the SHA-256. Confirm `tar -tzf` lists `dump.sql.gz` and `uploads/`.
 4. Keep this tarball until the checks in step 8 have passed.
 

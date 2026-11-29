@@ -4,7 +4,7 @@ Ali Archive is an unofficial, non-commercial fan forum about Muhammad Ali’s li
 
 It is a passion project, not a business. It is not affiliated with the Ali family, Muhammad Ali Enterprises or Authentic Brands Group.
 
-The forum runs on a self-hosted [Discourse](https://www.discourse.org/) instance. A public preview is up at [https://2-28-226-249.sslip.io](https://2-28-226-249.sslip.io). The intended production host is `aliarchive.org`. DNS has not been cut over yet, and every ordinary page still sends `X-Robots-Tag: noindex, nofollow`. New accounts are approval-only. The site is not open to search engines, and it is not launched.
+The forum runs on a self-hosted [Discourse](https://www.discourse.org/) instance. A public preview is up at [https://SERVER_IP_DASHED.sslip.io](https://SERVER_IP_DASHED.sslip.io). The intended production host is `aliarchive.org`. DNS has not been cut over yet, and every ordinary page still sends `X-Robots-Tag: noindex, nofollow`. New accounts are approval-only. The site is not open to search engines, and it is not launched.
 
 This repository holds the custom theme, content data, legal drafts, operational notes and the small Python tools used to check the site. It is the source of truth for configuration and theme code. Forum posts themselves live in Discourse and in dated backups, not as a full mirror in git.
 

@@ -3,7 +3,7 @@
 Damon's 16 Nov default: lift noindex later, and only on the 54 wave-1
 topics plus the legal pages, after his review. This document is the
 ready-to-run launch step. It must not be executed while the preview
-hostname is still `2-28-226-249.sslip.io`, and it must not be executed
+hostname is still `SERVER_IP_DASHED.sslip.io`, and it must not be executed
 before that review.
 
 Unlisting topics is not used. Unlisting would hide them from the

@@ -1,7 +1,7 @@
 # Ali Archive launch runbook
 
 Do only these steps on launch day. Until then the preview stays on
-`https://2-28-226-249.sslip.io`, stays `noindex`, and no DNS is
+`https://SERVER_IP_DASHED.sslip.io`, stays `noindex`, and no DNS is
 changed. There is no spend in this document except the hosting
 already in place and the domain already at 123 Reg.
 
@@ -31,8 +31,8 @@ Damon still needs to have, or decide:
 Current server addresses, taken from the live host (already visible
 on the preview hostname):
 
-- IPv4: `2.28.226.249`
-- IPv6: `2a01:4f8:1c19:6f62::1`
+- IPv4: `SERVER_IP`
+- IPv6: `SERVER_IPV6`
 
 ## 1. Snapshot plus backup
 
@@ -43,7 +43,7 @@ Do this immediately before any hostname or DNS change.
 2. Official Discourse backup:
 
    ```bash
-   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes damon@2.28.226.249 \
+   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes SSH_USER@SERVER_IP \
      'sudo docker exec app discourse backup'
    ```
 
@@ -62,10 +62,10 @@ Add or update:
 
 | Type | Host | Value | Notes |
 |---|---|---|---|
-| A | `@` (apex) | `2.28.226.249` | Required |
-| A | `www` | `2.28.226.249` | Required |
-| AAAA | `@` | `2a01:4f8:1c19:6f62::1` | Recommended; the server has this address |
-| AAAA | `www` | `2a01:4f8:1c19:6f62::1` | Recommended |
+| A | `@` (apex) | `SERVER_IP` | Required |
+| A | `www` | `SERVER_IP` | Required |
+| AAAA | `@` | `SERVER_IPV6` | Recommended; the server has this address |
+| AAAA | `www` | `SERVER_IPV6` | Recommended |
 | TXT | `@` | `v=spf1 include:spf.brevo.com -all` | **Placeholder.** Replace the `include:` with whatever Brevo's dashboard shows if it differs. |
 | TXT | `[BREVO_DKIM_HOST]` | `[BREVO_DKIM_VALUE]` | **Placeholder.** Copy both the host (often a `mail._domainkey` or Brevo-specific selector) and the value from Brevo after the domain is added there. |
 | TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:legal@aliarchive.org` | **Placeholder.** Confirm the policy (`p=`) and the rua address with Damon. Start with `p=none` if we want to watch first. |
@@ -77,7 +77,7 @@ unless we have chosen Brevo for inbound as well. Brevo is used here
 for outbound SMTP only (`noreply@aliarchive.org`).
 
 Wait until the A record for `aliarchive.org` resolves to
-`2.28.226.249` from somewhere other than the server itself before
+`SERVER_IP` from somewhere other than the server itself before
 continuing (`dig +short aliarchive.org A`).
 
 ## 3. `app.yml` hostname change and rebuild
@@ -86,7 +86,7 @@ On the server, edit `/var/discourse/containers/app.yml` only:
 
 - Set `DISCOURSE_HOSTNAME: aliarchive.org` (the committed
   `server/app.yml.template` already uses this value; the live file
-  still has the preview `2-28-226-249.sslip.io`).
+  still has the preview `SERVER_IP_DASHED.sslip.io`).
 - Confirm `LETSENCRYPT_ACCOUNT_EMAIL` is an address Damon can read
   (`damon@aliarchive.org` once forwarding works; otherwise a working
   mailbox for the ACME account).
@@ -147,7 +147,7 @@ sudo docker cp 20-sslip-redirect.conf app:/etc/nginx/conf.d/outlets/server/20-ss
 sudo docker exec app nginx -t && sudo docker exec app nginx -s reload
 ```
 
-Check `curl -sI http://2-28-226-249.sslip.io/` is a 301 to
+Check `curl -sI http://SERVER_IP_DASHED.sslip.io/` is a 301 to
 `https://aliarchive.org/`. HTTPS to the old name may show a
 certificate warning, because the new cert is for `aliarchive.org`
 only. That is expected.
@@ -263,7 +263,7 @@ been tested.
 If the cutover fails before indexing is flipped, the site is still
 noindex and the risk is mainly downtime or a bad certificate.
 
-1. Point `DISCOURSE_HOSTNAME` back to `2-28-226-249.sslip.io` in
+1. Point `DISCOURSE_HOSTNAME` back to `SERVER_IP_DASHED.sslip.io` in
    `app.yml` and `launcher rebuild app` (Let's Encrypt will re-issue
    for the preview name).
 2. Remove `20-sslip-redirect.conf` if it was installed.
@@ -290,7 +290,7 @@ browser user agent, full GET requests, after steps 1–11:
   pages load.
 - `/signup` still shows approval required and email-only sign-in.
 - `http://` apex redirects to `https://`.
-- `http://2-28-226-249.sslip.io/` is a 301 to `https://aliarchive.org/`.
+- `http://SERVER_IP_DASHED.sslip.io/` is a 301 to `https://aliarchive.org/`.
 - Test mail from `/admin/email` arrives.
 - A message to `legal@aliarchive.org` arrives at Damon's chosen
   mailbox.

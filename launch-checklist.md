@@ -1,5 +1,5 @@
 # Ali Archive: launch checklist
-Preview: https://2-28-226-249.sslip.io · Updated 25 Oct 2026 · Status: **not launched**. The site is still noindex and new accounts need approval.
+Preview: https://SERVER_IP_DASHED.sslip.io · Updated 25 Oct 2026 · Status: **not launched**. The site is still noindex and new accounts need approval.
 
 ## Done
 - [x] Full Discourse backups with uploads (latest: ali-archive-2026-10-25-005151), stored in /workspace/aliarchive/backups/. The theme is exported before every deploy. All changes are committed to git.
