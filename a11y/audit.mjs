@@ -1,5 +1,6 @@
 // Ali Archive accessibility audit (WCAG 2.2 AA via axe-core + DOM checks + screenshots).
-// Usage: node audit.mjs <baseUrl> <outDir> [--inject-css file.css] [--inject-js file.js]
+// Usage: node audit.mjs <baseUrl> <outDir> [--inject-css file.css] [--inject-js file.js] [--after] [--offline] [--pages a,b] [--viewports desktop,m375,m320]
+// CI runs it with --after --offline against a saved local copy served by serve-snapshots.mjs (see snapshot.mjs); no live site.
 // Uses a NORMAL browser user agent so the real Ember app renders (not the crawler view).
 // Read-only: page loads only. Nothing is clicked except nothing; the cookie banner is left alone.
 import { chromium } from "playwright";
@@ -20,6 +21,7 @@ const afterCss = after ? scss.slice(scss.indexOf("/* Round 18")) : null;
 const afterFooter = after ? fs.readFileSync(path.join(repo, "theme-components/legal-footer/common/footer.html"), "utf8") : null;
 const afterJs = after ? fs.readFileSync(path.join(repo, "theme/javascripts/discourse/lib/aa-a11y-fixes.js"), "utf8").replace(/^export /gm, "") + "\napplyStaticPageFixes(document);" : null;
 const altDrafts = after ? JSON.parse(fs.readFileSync(path.join(repo, "a11y/drafts/alt-text.json"), "utf8")) : {};
+const h1Drafts = after ? JSON.parse(fs.readFileSync(path.join(repo, "a11y/drafts/static-page-h1.json"), "utf8")) : {};
 const pagesArg = opt("--pages");
 const allPages = {
   home: "/", latest: "/latest", categories: "/categories",
@@ -27,7 +29,9 @@ const allPages = {
   about: "/about", guidelines: "/guidelines", tos: "/tos", privacy: "/privacy",
 };
 const pages = pagesArg ? Object.fromEntries(pagesArg.split(",").map((k) => [k, allPages[k]])) : allPages;
-const vps = { desktop: [1280, 800], m375: [375, 812], m320: [320, 568] };
+const allVps = { desktop: [1280, 800], m375: [375, 812], m320: [320, 568] };
+const vpArg = opt("--viewports");
+const vps = vpArg ? Object.fromEntries(vpArg.split(",").map((k) => [k, allVps[k]])) : allVps;
 fs.mkdirSync(outDir, { recursive: true });
 const chrome = process.env.CHROME || `${process.env.HOME}/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome`;
 const browser = await chromium.launch({ executablePath: fs.existsSync(chrome) ? chrome : undefined });
@@ -37,6 +41,8 @@ for (const [vn, [w, h]] of Object.entries(vps)) {
   const ctx = await browser.newContext({ ...(ua ? { userAgent: ua } : {}), viewport: { width: w, height: h }, locale: "en-GB", colorScheme: "dark" });
   // Block analytics hosts outright so nothing can be sent even by accident.
   await ctx.route(/google-analytics\.com|googletagmanager\.com|analytics\.google\.com/, (r) => r.abort());
+  // --offline (CI): the pages are a saved local copy, so NOTHING may leave 127.0.0.1. Fonts and anything else external are refused.
+  if (rest.includes("--offline")) await ctx.route((u) => !["127.0.0.1", "localhost"].includes(u.hostname) && u.protocol.startsWith("http"), (r) => r.abort());
   const p = await ctx.newPage();
   for (const [pn, pth] of Object.entries(pages)) {
     const key = `${pn}@${vn}`;
@@ -63,6 +69,11 @@ for (const [vn, [w, h]] of Object.entries(vps)) {
         // Theme JS only runs in the app view; crawler view gets CSS and footer HTML only.
         const isCrawler = await p.evaluate(() => document.body.classList.contains("crawler"));
         if (!isCrawler) await p.addScriptTag({ content: afterJs });
+        // Simulates the drafted first-line '# Title' edit of the static pages (drafts/static-page-h1.json) in the crawler view.
+        if (isCrawler && h1Drafts[pn]) await p.evaluate((text) => {
+          const c = document.querySelector("[itemprop=mainContentOfPage]") || document.querySelector("main, #main-outlet, body");
+          if (c && !c.querySelector("h1")) { const h = document.createElement("h1"); h.textContent = text; c.prepend(h); }
+        }, h1Drafts[pn].h1);
       }
       if (injectJs) { await p.addScriptTag({ content: injectJs }); await p.waitForTimeout(300); }
       // Hide the consent banner for screenshots/axe only if it covers content? No: keep it, it is part of the page.

@@ -75,6 +75,15 @@ AA_BASE=https://<forum-host> AA_API_KEY=… AA_API_USER=system python3 apply_alt
 old alt has gone. Edits are 1 per second and show as "edited by system" with reason "Accessibility: descriptive image alt text".
 Rollback: `AA_BASE=… AA_API_KEY=… python3 apply_alt_text.py --rollback`.
 
+## 4b. A visible title (h1) on /tos, /privacy and /guidelines for no-JS visitors (post edits) — needs the owner's yes
+Why: the theme JS adds the h1 for members (step 1), but search engines and no-JS visitors get core Discourse's crawler page,
+which has no h1 (axe `page-has-heading-one`, review S3). A theme can't reach that template; a first line `# Title` in the post can.
+What: `drafts/static-page-h1.json`: post 16 (topic 15) `# Terms of Service`, post 17 (topic 16) `# Privacy Policy`,
+post 19 (topic 18) `# Community Guidelines` (do topic 18 only together with step 2). The audit simulates exactly this edit.
+Apply: edit each post, add the line at the very top, save. In the app view the theme then shows that h1 instead of adding one.
+Check: `curl -s -A "AliArchiveReviewBot/1.0 (+read-only review)" https://<forum-host>/tos | grep -c '<h1'` prints at least `1`.
+Rollback: remove the line (or restore the previous revision from the post's edit history).
+
 ## 5. Online Safety risk assessment (topic 20) — needs the owner first
 Draft: `a11y/drafts/topic-20-online-safety.md`; diff against live: `a11y/drafts/topic-20.diff`.
 **Do not apply until** the three `[TO ASSESS]` rows (CSAM URLs; encouraging or assisting suicide and serious self-harm;
@@ -92,3 +101,5 @@ node audit.mjs https://aliarchive.org work/live-after-crawler --ua "AliArchiveRe
 node lh-a11y.mjs work/live-lh.json      # the "before" columns are now the live site
 ```
 Expected: the same results as `evidence/after-app` and `evidence/after-crawler`; anything else means a step didn't apply.
+After the live pages change, refresh CI's local copy (read-only GETs) and re-record the crawler baseline in the same PR:
+`node snapshot.mjs snapshots && node local-axe.mjs work/ci` (CI itself never contacts the live site).

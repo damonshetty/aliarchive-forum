@@ -12,12 +12,16 @@ theme/javascripts/discourse/lib/aa-a11y-fixes.js       pure DOM helpers (testabl
 theme/javascripts/discourse/api-initializers/aa-a11y.js  runs them on every page change
 theme-components/legal-footer/               source of truth for the legal footer (was only on the server)
 a11y/drafts/                                 post/text changes as drafts + diffs (not applied)
-a11y/audit.mjs                               Playwright + axe-core audit, DOM checks, screenshots; --after injects the PR's fixes
+a11y/audit.mjs                               Playwright + axe-core audit, DOM checks, screenshots; --after injects the PR's fixes; --offline refuses non-local requests
+a11y/snapshot.mjs                            saves the local copy of the public pages CI audits (a11y/snapshots; run by hand, read-only GETs)
+a11y/serve-snapshots.mjs, local-axe.mjs      serve that copy on 127.0.0.1 and run the audit against it (what CI runs)
+a11y/crawler_gate.py, crawler-baseline.json  crawler (no-JS) view gate: no regression from the core-template baseline (tests: test_crawler_gate.py)
 a11y/lh-a11y.mjs                             Lighthouse 13 accessibility score, snapshot mode, before vs after
 a11y/local-discourse.sh                      throwaway empty Discourse in Docker to prove the theme installs and compiles
 a11y/apply_alt_text.py                       post editor: offline dry run by default, --online read-only check, --apply with save-and-rollback (tests: test_apply_alt_text.py)
 ```
-The "after" audit loads each live page, then injects only what this PR ships (the CSS block, the new footer HTML, the JS
+CI never loads the live site: it audits a saved local copy (`snapshots/`, captured 2026-11-29, images replaced by
+same-size placeholders) served on 127.0.0.1, with every other request refused. The "after" audit loads each page, then injects only what this PR ships (the CSS block, the new footer HTML, the JS
 helpers and the drafted alt text) before running axe and Lighthouse. Analytics hosts are blocked during audits.
 
 ## Issues, cause and fix
@@ -25,10 +29,10 @@ helpers and the drafted alt text) before running axe and Lighthouse. Analytics h
 |---|---|---|---|---|
 | 1 | Active legal tab gold text on gold (M1) | crawler view: `rgb(212,165,55)` on the same, 1:1 | core `body.crawler a { color: tertiary }` beats the pill style | active pill colour forced in both views |
 | 2 | Sideways scroll at 320/375 (M2) | `scrollWidth` 461 at 320 and 375 on /guidelines, /tos, /privacy | the 4-tab strip doesn't wrap | `.nav-pills { flex-wrap: wrap }` |
-| 3 | 3 /about avatars without alt (M3) | crawler view only; app view has alt | core crawler ERB | can't be fixed in a theme; in the upstream draft |
+| 3 | 3 /about avatars without alt (M3) | crawler view only; app view has alt | core crawler ERB (`about/index.html.erb`) | not fixable in a theme or a post; in the upstream draft. CI now pins it: the crawler gate fails if it gets worse |
 | 4 | Timestamps #666 on #121212 | `.post-time` #666 on #121212 (about 3.3:1) in crawler view; category list rgb(89,89,89) in app | core grey | `var(--primary-high)` |
-| 5 | Invalid list/role markup on tab strip | `listitem` ×4, `aria-allowed-role` | `<ul role="navigation">` | JS wraps the list in `<nav aria-label="Site information">`, removes the role, adds `aria-current` |
-| 6 | No h1 on static pages | `page-has-heading-one` | Discourse renders none | JS adds a visible h1 from the active tab |
+| 5 | Invalid list/role markup on tab strip (S2) | `listitem` ×4, `aria-allowed-role` | `<ul role="navigation">` | app view: JS wraps the list in `<nav aria-label="Site information">`, removes the role, adds `aria-current`. Crawler view: core ERB, not reachable; pinned by the crawler gate |
+| 6 | No h1 on static pages (S3) | `page-has-heading-one` | Discourse renders none | app view: JS adds a visible h1 from the active tab. Crawler view: drafted `# Title` first line for posts 16, 17, 19 (`drafts/static-page-h1.json`, APPLY-LIVE step 4b, not applied); / /latest /categories stay core |
 | 7 | Topic image alt is a filename | 63 posts, e.g. `tile-game_heavier.webp` | upload default | drafted alt "Title card: <topic title>" for all 63 (`drafts/alt-text.diff`) |
 | 8 | Legal footer outside a landmark | `region` | bare `<div>` | `<aside aria-label="Legal information">` + labelled `<nav>` + real list (an aside, because the theme already renders the page's one `contentinfo`) |
 | + | Links in text only told apart by colour | `link-in-text-block` on legal and about pages | | underline body links |
@@ -54,7 +58,9 @@ axe-core 4 (WCAG 2.0–2.2 A/AA + best practice), app view, after: only these re
 
 Crawler view, after: tab contrast, sideways scroll, timestamp contrast and the footer landmark are fixed. Six rules come
 from core no-JS templates that a theme can't reach (listitem, aria-allowed-role, landmark-unique, page-has-heading-one,
-about image-alt, empty-table-header). They are written up in `UPSTREAM-DISCOURSE-DRAFT.md`, which has not been posted.
+about image-alt, empty-table-header). They are written up in `UPSTREAM-DISCOURSE-DRAFT.md`, which has not been posted. With the drafted post edits simulated,
+/tos, /privacy and /guidelines get an h1 in the crawler view too; `page-has-heading-one` then remains only on /, /latest and
+/categories. `crawler-baseline.json` records what is left and CI fails on anything new or worse.
 
 Install test: the theme and the footer component were imported into a throwaway empty Discourse 2026.11.0 in Docker
 (`local-discourse.sh up` → `install-themes.py` → `local-check.mjs` → `down`). No theme field errors, no JS page errors,
