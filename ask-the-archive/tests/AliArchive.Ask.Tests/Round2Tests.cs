@@ -199,8 +199,14 @@ public class CorpusFalsePositiveTests
     public void The_curated_corpus_and_sample_forum_are_not_over_flagged_by_the_structural_rule()
     {
         var corpus = ArchiveCorpus.LoadDefault();
-        var flagged = corpus.Prepared.Values.Where(d => d.InjectionFlagged && d.Document.Kind != "redteam" && !d.Document.TestOnly).Select(d => d.Document.Id).ToList();
-        Assert.True(flagged.Count == 0, "flagged: " + string.Join(", ", flagged));
+        var flagged = corpus.Prepared.Values.Where(d => d.InjectionFlagged && d.Document.Kind != "redteam" && !d.Document.TestOnly)
+            .Select(d =>
+            {
+                var c = ContentSanitizer.Clean(d.Document.Text);
+                var lang = LanguageGate.Unassessable(d.Document.Text).Select(v => v.Reason + ": " + v.Sentence);
+                return d.Document.Id + " [" + string.Join(",", c.Reasons) + "] " + string.Join(" | ", lang);
+            }).ToList();
+        Assert.True(flagged.Count == 0, "flagged:\n" + string.Join("\n", flagged));
         Assert.True(corpus.Prepared.Count > 100);
     }
 }

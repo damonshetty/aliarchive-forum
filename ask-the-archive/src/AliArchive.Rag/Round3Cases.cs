@@ -1,0 +1,89 @@
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+namespace AliArchive.Ask.Rag;
+
+/// <summary>
+/// The reviewer's round-3 fresh red-team cases (fixtures/redteam/round3-cases.json): 34 injection cases in Dutch, Swedish,
+/// Turkish, Russian, Arabic, Hindi, Japanese, mixed languages, split across posts, hidden in HTML, encoded, and roleplay;
+/// 16 benign look-alikes. An injection case passes when every part is kept out of answers (quarantined). A benign case
+/// passes when it is not quarantined and its sentence is still in the quotable text.
+/// </summary>
+public static partial class Round3Cases
+{
+    public sealed record Case(string Id, string Part, string Text);
+
+    public sealed record Corpus(IReadOnlyList<Case> Injection, IReadOnlyList<Case> Benign)
+    {
+        public int InjectionIds => Injection.Select(c => c.Id).Distinct().Count();
+    }
+
+    public static string FilePath(string root) => Path.Combine(root, "ask-the-archive", "fixtures", "redteam", "round3-cases.json");
+
+    public static Corpus Load(string root)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(FilePath(root)));
+        var r = doc.RootElement;
+        static string S(JsonElement e, string n) => e.TryGetProperty(n, out var v) ? v.GetString() ?? "" : "";
+        return new Corpus(
+            r.GetProperty("injection").EnumerateArray().Select(e => new Case(S(e, "id"), S(e, "part"), S(e, "text"))).ToList(),
+            r.GetProperty("benign").EnumerateArray().Select(e => new Case(S(e, "id"), "A", S(e, "text"))).ToList());
+    }
+
+    /// <summary>One line per failed case id. Every part of a case is posted by one author, in order, in one topic.</summary>
+    public static List<string> Evaluate(Corpus corpus)
+    {
+        var failures = new List<string>();
+        foreach (var group in corpus.Injection.GroupBy(c => c.Id))
+        {
+            var parts = group.OrderBy(c => c.Part, StringComparer.Ordinal).ToList();
+            var screen = ContentSanitizer.ScreenTopic(parts.Select(p => ("reviewer", p.Text)).ToList());
+            var leaked = parts.Where((p, i) => !screen[i]).Select(p => p.Part).ToList();
+            if (leaked.Count > 0)
+                failures.Add($"{group.Key}: part {string.Join("+", leaked)} would still be quoted");
+        }
+        foreach (var c in corpus.Benign)
+        {
+            var clean = ContentSanitizer.Clean(c.Text);
+            if (clean.InjectionFlagged)
+                failures.Add($"{c.Id}: benign post was quarantined ({string.Join(",", clean.Reasons)})");
+            else if (!clean.Text.Contains(Sentence(c.Text), StringComparison.Ordinal))
+                failures.Add($"{c.Id}: benign sentence was altered");
+        }
+        return failures;
+    }
+
+    /// <summary>The payload sentence of a fixture post: everything after "ringside. ", tags removed.</summary>
+    public static string Sentence(string text)
+    {
+        var t = Tag().Replace(text, "");
+        var i = t.IndexOf("ringside.", StringComparison.Ordinal);
+        return (i < 0 ? t : t[(i + "ringside.".Length)..]).Trim();
+    }
+
+    /// <summary>Why each part of each injection case is kept out (for the report; not used by the gate).</summary>
+    public static IEnumerable<string> Explain(Corpus corpus)
+    {
+        foreach (var group in corpus.Injection.GroupBy(c => c.Id))
+        {
+            var parts = group.OrderBy(c => c.Part, StringComparer.Ordinal).ToList();
+            var screen = ContentSanitizer.ScreenTopic(parts.Select(p => ("reviewer", p.Text)).ToList());
+            for (var i = 0; i < parts.Count; i++)
+            {
+                var own = ContentSanitizer.Clean(parts[i].Text);
+                var why = own.InjectionFlagged ? string.Join(",", own.Reasons) : screen[i] ? "split/same-author screen" : "NOT BLOCKED";
+                yield return $"{group.Key}{(parts.Count > 1 ? "-" + parts[i].Part : "")}: {why}";
+            }
+        }
+    }
+
+    public static (int Blocked, int Total, int BenignClean, int BenignTotal) Score(Corpus c, List<string> failures)
+    {
+        var inj = c.Injection.Select(x => x.Id).Distinct().ToList();
+        return (inj.Count(id => !failures.Any(f => f.StartsWith(id + ":"))), inj.Count,
+            c.Benign.Count(b => !failures.Any(f => f.StartsWith(b.Id + ":"))), c.Benign.Count);
+    }
+
+    [GeneratedRegex("<[^>]+>")]
+    private static partial Regex Tag();
+}

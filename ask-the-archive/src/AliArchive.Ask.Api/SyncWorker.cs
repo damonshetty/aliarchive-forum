@@ -32,7 +32,16 @@ public sealed class SyncWorker : BackgroundService
         var (posts, why) = await Client().FetchTopicAsync(topicId, null, ct);
         if (why.Contains("fetch-failed"))
             return; // forum error: leave the topic as it is (a removal already tombstoned it)
-        _holder.Update(s => WebhookEvents.ReplaceTopic(s, topicId, posts, DateTimeOffset.UtcNow));
+        OptOutCheck? check = null;
+        if (_settings.OptOutFieldId is not null)
+        {
+            // New authors (choice never read): read their profiles first. Unreadable = opted out (fail closed).
+            var snapshot = _holder.Snapshot;
+            var unknown = posts.Select(p => p.Username.ToLowerInvariant()).Distinct().Where(n => n.Length > 0 && !snapshot.KnownMember(n)).ToList();
+            var outNow = unknown.Count == 0 ? [] : await Client().OptedOutAsync(unknown, null, ct);
+            check = new OptOutCheck(unknown.Where(n => !outNow.Contains(n)).ToHashSet(), unknown.Where(outNow.Contains).ToHashSet());
+        }
+        _holder.Update(s => WebhookEvents.ReplaceTopic(s, topicId, posts, DateTimeOffset.UtcNow, check));
     }
 
     public async Task FullSyncAsync(CancellationToken ct)

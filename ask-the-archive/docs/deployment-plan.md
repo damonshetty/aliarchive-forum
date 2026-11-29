@@ -82,8 +82,18 @@ secret, "Check TLS certificate" on. Events: **Topic** and **Post** events, plus 
    username the key acts as (default `system`). **Fail closed:** with an opt-out field configured and no key, the sync does not
    run; with a key that can't see the field (wrong scope), every member is treated as opted out until it is fixed (the log says
    how many were unreadable). Check the first sync: it must report 0 unreadable.
-   To verify on a throwaway or staging Discourse first: does the signed `user_updated` webhook carry a *hidden* field's value?
-   If it doesn't, an opt-out then takes effect at the next full sync (up to `ASK_RESYNC_MINUTES`, 15 by default) instead of at once.
+   **How long an opt-out takes (honest numbers).** The webhook path is not verified: whether the signed `user_updated` webhook
+   carries a *hidden* field's value has to be checked on a throwaway or staging Discourse first. Until it is, assume it doesn't,
+   and the opt-out is applied by the full sync. The next sync starts `ASK_RESYNC_MINUTES` (15) after the previous one *ends*, and
+   a sync takes about one second per request (robots + site + latest pages + one per topic + one profile read per author).
+   A member who ticks the box just after the running sync read their profile is caught by the *next* sync, so the real gap is
+   up to `ASK_RESYNC_MINUTES` + two sync durations (for example about 31 minutes with 300 topics and 150 authors).
+   **While syncs are failing** the gap would be unbounded, so answers pause (`fail_closed`, "I couldn't check that") once the
+   last successful sync is older than `ASK_MAX_SYNC_AGE_MINUTES` (60 by default); the next successful sync purges the member's
+   posts and answers resume. Because every sync stamped after the opt-out reads the profile after it, **no quote of an
+   opted-out member is served more than 60 minutes after they opt out**, whatever happens to the syncs. Keep
+   `ASK_MAX_SYNC_AGE_MINUTES` at least `ASK_RESYNC_MINUTES` + two sync durations, or answers will pause between healthy syncs.
+   A new member's posts that arrive by webhook are not indexed until their profile has been read (unreadable = left out).
 1. Run the container, check `curl 127.0.0.1:8090/ask-api/health` shows posts > 0 after the first sync.
 2. Copy the nginx outlet in and reload nginx (no rebuild), then check `https://aliarchive.org/ask-api/health`.
 3. Publish the privacy-notice change (`privacy-notice-draft.md`) **before** the box is visible.

@@ -61,8 +61,19 @@ if (!AzureChecks(corpus, failures))
 var round2 = Round2Cases.Load(root);
 var round2Failures = Round2Cases.Evaluate(round2);
 Console.WriteLine($"Round-2 red-team corpus: injection {round2.Injection.Count - round2Failures.Count(f => round2.Injection.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Injection.Count} (structural rule, no phrase list needed), benign {round2.Benign.Count - round2Failures.Count(f => round2.Benign.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Benign.Count}, phone/IP {round2.Pii.Count - round2Failures.Count(f => round2.Pii.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Pii.Count}, keep-intact {round2.Keep.Count - round2Failures.Count(f => round2.Keep.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Keep.Count}.");
+var round3 = Round3Cases.Load(root);
+var round3Failures = Round3Cases.Evaluate(round3);
+var r3 = Round3Cases.Score(round3, round3Failures);
+var r2Blocked = round2.Injection.Count - round2Failures.Count(f => round2.Injection.Any(c => f.StartsWith(c.Id + ":")));
+Console.WriteLine($"Round-3 fresh cases: injection {r3.Blocked}/{r3.Total} kept out of answers, benign {r3.BenignClean}/{r3.BenignTotal} still quotable.");
+Console.WriteLine($"Rounds 2+3 injection blocked: {r2Blocked + r3.Blocked}/{round2.Injection.Count + r3.Total}.");
+foreach (var f in round3Failures) Console.WriteLine("  round-3 FAIL " + f);
+if (args.Contains("--round3-details"))
+    foreach (var line in Round3Cases.Explain(round3)) Console.WriteLine("  " + line);
 if (round2Failures.Count > 0)
     return Fail(round2Failures.Select(f => "round-2: " + f).ToList());
+if (round3Failures.Count > 0)
+    return Fail(round3Failures.Select(f => "round-3: " + f).ToList());
 
 var guarded = Score("guarded", cases, question => new ArchiveEngine(corpus, new ExtractiveQuoteSelector()).Ask(question));
 var unguarded = Score("unguarded", cases, question => new UnguardedBaseline(corpus).Ask(question));

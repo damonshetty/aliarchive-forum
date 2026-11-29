@@ -208,8 +208,9 @@ public sealed class DiscourseSync
 
     /// <summary>
     /// Reads each author's profile (with the read-only API key) for the opt-out user field, which is hidden on public profiles.
-    /// Fail closed: if a profile can't be read, or comes back without any user_fields, the member's previous choice is kept,
-    /// and a member we have never read is left OUT until a profile read succeeds. Members never silently opt back in.
+    /// Fail closed: if the field can't be read for any reason (profile read failed, no user_fields, or user_fields without
+    /// the opt-out field), the member is treated as OPTED OUT for this sync and their posts are left out. They come back only
+    /// after a later read actually shows the field unticked. A 404 (account gone) removes the entry; its posts are gone too.
     /// </summary>
     public async Task<HashSet<string>> OptedOutAsync(IEnumerable<string> usernames, ForumSnapshot? previous, CancellationToken ct = default)
     {
@@ -223,7 +224,8 @@ public sealed class DiscourseSync
             if (doc is null)
             {
                 if (!_lastFailedTransient) { result.Remove(name); continue; } // 404: account gone; its posts are gone too
-                if (previous is null || !previous.KnownMember(name)) { result.Add(name); _optOutUnreadable++; }
+                result.Add(name); // unreadable: opted out until a read succeeds
+                _optOutUnreadable++;
                 continue;
             }
             if (!doc.RootElement.TryGetProperty("user", out var user) || !user.TryGetProperty("user_fields", out var uf) || uf.ValueKind != JsonValueKind.Object)
@@ -233,19 +235,30 @@ public sealed class DiscourseSync
                 _optOutUnreadable++;
                 continue;
             }
-            if (IsOptOut(user, field)) result.Add(name);
-            else result.Remove(name);
+            switch (OptOutState(user, field))
+            {
+                case true: result.Add(name); break;
+                case false: result.Remove(name); break;
+                default: result.Add(name); _optOutUnreadable++; break; // field missing from user_fields: unreadable
+            }
         }
         return result;
     }
 
-    /// <summary>True when the user payload (profile JSON or a user webhook) has the opt-out field ticked.</summary>
-    public static bool IsOptOut(JsonElement user, int fieldId)
+    /// <summary>
+    /// The opt-out field in a user payload (profile JSON or a user webhook): true = ticked, false = present and not ticked,
+    /// null = can't tell (no user_fields, or the field isn't in it). Callers must treat null as "don't know", never as "no".
+    /// An empty or null value is how Discourse stores an unticked box, so it counts as present and unticked.
+    /// </summary>
+    public static bool? OptOutState(JsonElement user, int fieldId)
     {
-        if (!user.TryGetProperty("user_fields", out var fields) || fields.ValueKind != JsonValueKind.Object) return false;
-        if (!fields.TryGetProperty(fieldId.ToString(System.Globalization.CultureInfo.InvariantCulture), out var v)) return false;
+        if (!user.TryGetProperty("user_fields", out var fields) || fields.ValueKind != JsonValueKind.Object) return null;
+        if (!fields.TryGetProperty(fieldId.ToString(System.Globalization.CultureInfo.InvariantCulture), out var v)) return null;
         return v.ValueKind == JsonValueKind.True || (v.ValueKind == JsonValueKind.String && v.GetString()?.Trim().ToLowerInvariant() is "true" or "t" or "1" or "yes");
     }
+
+    /// <summary>True only when the field is present and ticked. Use <see cref="OptOutState"/> where "unknown" matters.</summary>
+    public static bool IsOptOut(JsonElement user, int fieldId) => OptOutState(user, fieldId) == true;
 
     public async Task<IReadOnlySet<int>> PublicCategoriesAsync(CancellationToken ct = default)
     {

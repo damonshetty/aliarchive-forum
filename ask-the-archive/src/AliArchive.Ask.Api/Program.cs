@@ -43,6 +43,8 @@ public sealed record AskSettings
     public string DataPath { get; init; } = "data/forum-snapshot.json";
     public string? WebhookSecret { get; init; }
     public int ResyncMinutes { get; init; } = 15;
+    /// <summary>Answers pause when the last successful sync is older than this (fail closed while syncs fail). 0 = no limit.</summary>
+    public int MaxSyncAgeMinutes { get; init; } = 60;
     public int AsksPerMinute { get; init; } = 10;
     public string PathBase { get; init; } = "/ask-api";
     public int? OptOutFieldId { get; init; }
@@ -57,6 +59,7 @@ public sealed record AskSettings
         DataPath = Env("ASK_DATA_PATH") ?? "data/forum-snapshot.json",
         WebhookSecret = Env("ASK_WEBHOOK_SECRET_FILE") is { } sf && File.Exists(sf) ? File.ReadAllText(sf).Trim() : Env("ASK_WEBHOOK_SECRET"),
         ResyncMinutes = int.TryParse(Env("ASK_RESYNC_MINUTES"), out var m) ? m : 15,
+        MaxSyncAgeMinutes = int.TryParse(Env("ASK_MAX_SYNC_AGE_MINUTES"), out var a) ? a : 60,
         AsksPerMinute = int.TryParse(Env("ASK_PER_MINUTE"), out var r) ? r : 10,
         OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var o) ? o : null,
         ForumApiKey = Env("ASK_FORUM_API_KEY_FILE") is { } kf && File.Exists(kf) ? File.ReadAllText(kf).Trim() : null,
@@ -77,10 +80,15 @@ public static class AskApi
         var builder = WebApplication.CreateBuilder(args);
         builder.Logging.ClearProviders();
         builder.Logging.AddSimpleConsole(o => o.SingleLine = true);
+        // Framework request/HTTP-client logs (paths, ids, timings) stay out of the console: only warnings and errors.
+        // Our own log lines carry counts only.
+        builder.Logging.AddFilter("Microsoft", LogLevel.Warning);
+        builder.Logging.AddFilter("System", LogLevel.Warning);
         builder.WebHost.ConfigureKestrel(k => k.Limits.MaxRequestBodySize = 64 * 1024);
 
         var snapshot = seed ?? SnapshotStore.Load(settings.DataPath) ?? ForumSnapshot.Empty(settings.ForumBase);
-        var holder = new IndexHolder(snapshot, seed is null ? settings.DataPath : null);
+        var maxAge = settings.ResyncMinutes > 0 && settings.MaxSyncAgeMinutes > 0 ? TimeSpan.FromMinutes(settings.MaxSyncAgeMinutes) : (TimeSpan?)null;
+        var holder = new IndexHolder(snapshot, seed is null ? settings.DataPath : null, maxAge);
         builder.Services.AddSingleton(holder);
         builder.Services.AddSingleton(settings);
         // No redirects: the opt-out API key must never follow a redirect to another host.

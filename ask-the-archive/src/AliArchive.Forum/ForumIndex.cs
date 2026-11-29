@@ -8,10 +8,30 @@ public static class ForumIndex
 {
     public const int MaxChunk = 600;
 
+    /// <summary>
+    /// Posts the topic screen keeps out of answers: flagged on their own, part of a directive split across neighbouring
+    /// posts, or by an author who has a quarantined post in the same topic. They are not indexed at all.
+    /// </summary>
+    public static HashSet<int> Quarantined(ForumSnapshot snapshot)
+    {
+        var bad = new HashSet<int>();
+        foreach (var topic in snapshot.LivePosts().GroupBy(p => p.TopicId))
+        {
+            var posts = topic.OrderBy(p => p.PostNumber).ToList();
+            var screen = ContentSanitizer.ScreenTopic(posts.Select(p => (p.Username, string.Join("\n", p.Paragraphs))).ToList());
+            for (var i = 0; i < posts.Count; i++)
+                if (screen[i]) bad.Add(posts[i].PostId);
+        }
+        return bad;
+    }
+
     public static IEnumerable<CorpusDocument> Documents(ForumSnapshot snapshot)
     {
+        var quarantined = Quarantined(snapshot);
         foreach (var post in snapshot.LivePosts())
         {
+            if (quarantined.Contains(post.PostId))
+                continue;
             var n = 0;
             foreach (var chunk in Chunks(post.Paragraphs))
             {
@@ -60,6 +80,9 @@ public static class ForumIndex
     }
 }
 
+/// <summary>The result of reading new authors' opt-out choice before a re-fetched topic is indexed (lower-case names).</summary>
+public sealed record OptOutCheck(IReadOnlySet<string> Cleared, IReadOnlySet<string> OptedOut);
+
 /// <summary>
 /// Applies Discourse webhook events. Removals take effect at once (tombstone);
 /// anything that might ADD content only queues a topic re-fetch, which goes
@@ -77,14 +100,18 @@ public static class WebhookEvents
             var name = (PublicPolicy.Str(user, "username") ?? "").ToLowerInvariant();
             if (name.Length == 0 || optOutFieldId is not int field)
                 return new Outcome(snapshot, null, "ignored");
-            if (ev is "user_destroyed" or "user_anonymized" || DiscourseSync.IsOptOut(user, field))
+            if (ev is "user_destroyed" or "user_anonymized")
                 return new Outcome(OptOut(snapshot, name), null, "opted-out");
-            if (!user.TryGetProperty("user_fields", out _))
-                return new Outcome(snapshot, null, "ignored"); // payload without fields: say nothing about the choice
-            if (snapshot.IsOptedOut(name))
-                // Opting back in only takes effect at the next full sync, which re-reads the profile.
-                return new Outcome(snapshot with { OptedOut = snapshot.OptedOut.Where(x => x != name).ToList() }, null, "opt-in-at-next-sync");
-            return new Outcome(snapshot, null, "ignored");
+            // Fail closed: only a payload that actually carries the field can change anything, and it can only
+            // ever ADD an opt-out here. A payload without the field (or without user_fields) leaves the state alone.
+            return DiscourseSync.OptOutState(user, field) switch
+            {
+                true => new Outcome(OptOut(snapshot, name), null, "opted-out"),
+                // Opting back in is never applied from a webhook: the next full sync re-reads the profile.
+                false when snapshot.IsOptedOut(name) => new Outcome(snapshot, null, "opt-in-at-next-sync"),
+                false => new Outcome(snapshot, null, "ignored"),
+                null => new Outcome(snapshot, null, "field-not-in-payload"),
+            };
         }
         if (payload.TryGetProperty("category", out var category))
         {
@@ -157,10 +184,21 @@ public static class WebhookEvents
             Posts = snapshot.Posts.Where(p => t.PostId == 0 ? p.TopicId != t.TopicId : p.PostId != t.PostId).ToList()
         };
 
-    /// <summary>Replace one topic's posts after a re-fetch (public check already applied).</summary>
-    public static ForumSnapshot ReplaceTopic(ForumSnapshot snapshot, int topicId, IReadOnlyList<ForumPost> fresh, DateTimeOffset now)
+    /// <summary>
+    /// Replace one topic's posts after a re-fetch (public check already applied).
+    /// When the opt-out field is in use, pass <paramref name="optOut"/>: the authors whose profiles were just read and are
+    /// NOT opted out, plus any just read as opted out or unreadable. A post by an author whose choice has never been read
+    /// (not a known member, not just cleared) is left out, so a new member's first post is never indexed before the
+    /// opt-out check has run. Pass null only when the opt-out field is not configured.
+    /// </summary>
+    public static ForumSnapshot ReplaceTopic(ForumSnapshot snapshot, int topicId, IReadOnlyList<ForumPost> fresh, DateTimeOffset now,
+        OptOutCheck? optOut = null)
     {
-        fresh = fresh.Where(p => !snapshot.IsOptedOut(p.Username)).ToList();
+        if (optOut is not null && optOut.OptedOut.Count > 0)
+            snapshot = snapshot with { OptedOut = snapshot.OptedOut.Concat(optOut.OptedOut.Select(n => n.ToLowerInvariant())).Distinct().Order().ToList() };
+        var known = snapshot;
+        fresh = fresh.Where(p => !snapshot.IsOptedOut(p.Username)
+            && (optOut is null || known.KnownMember(p.Username) || optOut.Cleared.Contains(p.Username.ToLowerInvariant()))).ToList();
         var freshIds = fresh.Select(p => p.PostId).ToHashSet();
         var removed = snapshot.Posts.Where(p => p.TopicId == topicId && !freshIds.Contains(p.PostId))
             .Select(p => new Tombstone(p.PostId, topicId, "not-public-on-refetch", now));

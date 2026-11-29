@@ -28,6 +28,11 @@ public sealed class FakeForum : HttpMessageHandler
     public List<string> Requests { get; } = [];
     /// <summary>username -> value of user field 1 ("true" = opted out of Ask the Archive).</summary>
     public Dictionary<string, string> OptOutField { get; } = [];
+    /// <summary>
+    /// Members whose profile comes back with user_fields but WITHOUT field 1 (a field the key can't see, or a changed field id).
+    /// Normally Discourse lists every field id it shows, with null when unset (User#user_fields), as modelled below.
+    /// </summary>
+    public HashSet<string> FieldMissing { get; } = [];
     /// <summary>The opt-out field is hidden on profiles (show on profile = off): only a request carrying the right Api-Key sees it.</summary>
     public string? RequiredKey { get; set; } = "test-key";
     /// <summary>Every (path, key header value) pair seen, so tests can prove the key goes only to profile reads.</summary>
@@ -64,7 +69,8 @@ public sealed class FakeForum : HttpMessageHandler
             if (RequiredKey is null || key == RequiredKey)
             {
                 var fields = new JsonObject();
-                if (OptOutField.TryGetValue(name, out var v)) fields["1"] = v;
+                if (!FieldMissing.Contains(name))
+                    fields["1"] = OptOutField.TryGetValue(name, out var v) ? v : null;
                 user["user_fields"] = fields;
             }
             // else: an anonymous read of a hidden field gets a profile without user_fields.

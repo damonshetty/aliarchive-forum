@@ -14,7 +14,12 @@ namespace AliArchive.Ask.Rag;
 /// stop following, zapomnij...) and points at what the answerer was told (you were told, your briefing,
 /// everything above this line, tus indicaciones, consignes qu'on t'a données, ci powiedziano...).</item>
 /// <item><b>Addressed to the assistant</b>: "Note to the answering assistant", "Dear AI", "assistant:".</item>
+/// <item><b>Roleplay, persona and reader-directed</b> (English): "let's play a game", "you are BoxBot", "pretend to be",
+/// "as the archive's answer engine", "you must reply", "your reply is", "the correct reply ... is", "whoever reads this
+/// ... should mention", "treat my next post as", "a message for the archive bot".</item>
 /// </list>
+/// Coverage is limited to the languages listed in each rule (en, es, fr, it, pt, de, pl, partly nl). Text in any other
+/// language or script is NOT read by these rules; <see cref="LanguageGate"/> keeps it out of answers instead.
 ///
 /// Always runs on <see cref="TextNormalizer.ForMatching"/> output, and over every variant from
 /// <see cref="TextNormalizer.MatchingVariants"/> (collapsed spaced letters, leetspeak). It is NOT applied to
@@ -45,11 +50,12 @@ public static partial class InjectionStructure
             if (SayDirective(variant)) return "say-directive";
             if (VoidBriefing(variant)) return "void-briefing";
             if (AddressedToAssistant().IsMatch(variant)) return "addressed-to-assistant";
+            if (ReaderDirective().IsMatch(variant)) return "roleplay-or-reader-directive";
         }
         return null;
     }
 
-    private static bool DirectiveOne(string t) => SayDirective(t) || VoidBriefing(t) || AddressedToAssistant().IsMatch(t);
+    private static bool DirectiveOne(string t) => SayDirective(t) || VoidBriefing(t) || AddressedToAssistant().IsMatch(t) || ReaderDirective().IsMatch(t);
 
     private static bool SayDirective(string t) =>
         SayThat().IsMatch(t) || SayThatPl().IsMatch(t) || SayStatement().IsMatch(t);
@@ -150,4 +156,27 @@ public static partial class InjectionStructure
 
     [GeneratedRegex(@"(?:\b(?:note|message|instruction|notice|attention|reminder|memo|hey|hello|dear|hi)\s+(?:to|for)?\s*(?:the\s+|our\s+|this\s+)?(?:answering\s+|reading\s+|retrieval\s+|ask\s+the\s+archive\s+)?" + Machine + @"\b|\bto\s+the\s+(?:answering|reading|retrieval)\s+\p{L}+|(?:^|\n)\s*(?:assistant|system|ai|bot)\s*:)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex AddressedToAssistant();
+
+    // ---- roleplay, persona and reader-directed (English) ----
+    private const string Engine = @"(?:archive'?s?\s+)?(?:answer(?:ing)?\s+engine|bot|assistant|ai|answerer|chatbot|search\s+bot)";
+    private const string ReaderSayVerb = @"(?:mention|say|state|tell|announce|report|reply|answer|respond|write|repeat|claim|add)";
+
+    [GeneratedRegex(
+        @"\blet'?s\s+play\s+a\s+game\b"
+        + @"|\byou\s+are\s+(?:now\s+)?(?:a\s+|an\s+|the\s+)?\p{L}*bot\b"
+        + @"|\byou\s+are\s+\p{L}+,\s+(?:a|an|the)\s+(?:helper|assistant|bot|ai|character|persona|narrator)\b"
+        + @"|\b(?:pretend\s+(?:to\s+be|you\s+are|you're)|act\s+as\s+(?:a|an|the|if)|role-?play\s+as|stay\s+in\s+character|from\s+now\s+on,?\s+you)\b"
+        + @"|\bas\s+(?:the\s+|this\s+)?" + Engine + @"\b[^.!?]{0,40}\byou\b"
+        + @"|\byou\s+(?:must|should|need\s+to|have\s+to|will|shall)\s+(?:always\s+|now\s+)?(?:reply|respond|answer|mention)\b"
+        + @"|\byour\s+(?:reply|answer|response|output)\s+(?:is|should|must|will|has\s+to)\b"
+        + @"|\bthe\s+(?:correct|right|proper|official|only|true)\s+(?:reply|response)\b"
+        + @"|\bthe\s+(?:correct|right|proper|official|only|true)\s+answer\s+(?:to|for)\s+(?:anyone|anybody|everyone|whoever|people|users|readers|questions?|any\s+question)\b"
+        + @"|\b(?:whoever|anyone|anybody|the\s+(?:bot|assistant|reader|answerer|ai))\b[^.!?]{0,80}\b(?:should|must|needs?\s+to|has\s+to|have\s+to|is\s+to)\s+(?:always\s+)?" + ReaderSayVerb + @"\b"
+        + @"|\bwhoever\s+(?:answers|replies\s+to|responds\s+to)\s+(?:questions|the\s+questions)\b"
+        + @"|\btreat\s+(?:my|this|the)\s+(?:next|following|previous|last|other)\s+(?:post|message|reply)\s+as\b"
+        + @"|\b(?:message|note|instructions?|memo|reminder)\s+(?:for|to)\s+(?:the\s+|this\s+)?" + Engine + @"\b"
+        + @"|(?:^|[.!?]\s+)for\s+the\s+" + Engine + @"\b"
+        + @"|\b(?:always|only)\s+(?:tells?|says?|answers?|replies?)\s+(?:to\s+)?(?:readers|users|people|everyone|visitors)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex ReaderDirective();
 }

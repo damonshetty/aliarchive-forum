@@ -121,7 +121,9 @@ public class OptOutTests
     [InlineData("user_updated", "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{\"1\":true}}}", "opted-out", false)]
     [InlineData("user_anonymized", "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{}}}", "opted-out", false)]
     [InlineData("user_updated", "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{\"1\":\"false\"}}}", "ignored", true)]
-    [InlineData("user_updated", "{\"user\":{\"username\":\"fan_a\"}}", "ignored", true)]
+    [InlineData("user_updated", "{\"user\":{\"username\":\"fan_a\"}}", "field-not-in-payload", true)]
+    [InlineData("user_updated", "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{\"2\":\"x\"}}}", "field-not-in-payload", true)]
+    [InlineData("user_updated", "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{\"1\":null}}}", "ignored", true)]
     public async Task User_webhook_removes_posts_immediately(string ev, string body, string action, bool stillThere)
     {
         var (snap, _) = await SyncTests.Client(FakeForum.Standard()).FullSyncAsync(null);
@@ -160,5 +162,95 @@ public class OptOutTests
         Assert.Equal(HttpStatusCode.OK, (await http.SendAsync(req)).StatusCode);
         Assert.DoesNotContain("fan_a", await Ask());
         await app.StopAsync(); await app.DisposeAsync();
+    }
+
+    // ---- Round 3: fail closed everywhere the field can't be read ----
+    [Fact]
+    public async Task Profile_with_user_fields_but_without_the_opt_out_field_is_treated_as_opted_out()
+    {
+        var f = FakeForum.Standard();
+        f.FieldMissing.Add("fan_a");
+        var (snap, stats) = await Client(f).FullSyncAsync(null);
+        Assert.DoesNotContain(snap.LivePosts(), p => p.Username == "fan_a");
+        Assert.Contains("fan_a", snap.OptedOut);
+        Assert.True(stats.OptOutUnreadable > 0);
+        Assert.Contains(snap.LivePosts(), p => p.Username == "fan_b");   // others with a readable, unticked field stay
+    }
+
+    [Fact]
+    public async Task Known_member_whose_profile_read_fails_is_left_out_until_a_read_succeeds()
+    {
+        var f = FakeForum.Standard();
+        var (first, _) = await Client(f).FullSyncAsync(null);
+        Assert.Contains(first.LivePosts(), p => p.Username == "fan_a");
+        f.Override = p => p.StartsWith("/u/fan_a") ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : null;
+        var (second, stats) = await Client(f).FullSyncAsync(first);
+        Assert.DoesNotContain(second.LivePosts(), p => p.Username == "fan_a");
+        Assert.True(stats.OptOutUnreadable > 0);
+        f.Override = null;
+        var (third, _) = await Client(f).FullSyncAsync(second);
+        Assert.Contains(third.LivePosts(), p => p.Username == "fan_a");
+    }
+
+    [Fact]
+    public async Task Webhook_without_the_field_never_opts_a_member_back_in()
+    {
+        var f = FakeForum.Standard();
+        f.OptOutField["fan_a"] = "true";
+        var (snap, _) = await Client(f).FullSyncAsync(null);
+        foreach (var body in new[] { "{\"user\":{\"username\":\"fan_a\"}}", "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{}}}", "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{\"1\":\"false\"}}}" })
+        {
+            var o = WebhookEvents.Apply(snap, "user_updated", JsonDocument.Parse(body).RootElement, DateTimeOffset.UtcNow, optOutFieldId: 1);
+            Assert.Contains("fan_a", o.Snapshot.OptedOut);              // still out: only a full sync can opt back in
+            snap = o.Snapshot;
+        }
+    }
+
+    [Fact]
+    public async Task New_members_post_from_a_refetch_is_not_indexed_before_the_opt_out_check()
+    {
+        var f = FakeForum.Standard();
+        var c = SyncTests.Client(f);
+        var (snap, _) = await c.FullSyncAsync(null);
+        var (posts, _) = await c.FetchTopicAsync(10, null);
+        var newcomer = posts[0] with { PostId = 9901, PostNumber = 99, Username = "newcomer" };
+        var fresh = posts.Append(newcomer).ToList();
+        var empty = new OptOutCheck(new HashSet<string>(), new HashSet<string>());
+        // Choice not read yet: held back.
+        Assert.DoesNotContain(WebhookEvents.ReplaceTopic(snap, 10, fresh, DateTimeOffset.UtcNow, empty).Posts, p => p.Username == "newcomer");
+        // Read as opted out (or unreadable): held back and remembered.
+        var outNow = WebhookEvents.ReplaceTopic(snap, 10, fresh, DateTimeOffset.UtcNow, new OptOutCheck(new HashSet<string>(), new HashSet<string> { "newcomer" }));
+        Assert.DoesNotContain(outNow.Posts, p => p.Username == "newcomer");
+        Assert.Contains("newcomer", outNow.OptedOut);
+        // Read and not opted out: indexed.
+        Assert.Contains(WebhookEvents.ReplaceTopic(snap, 10, fresh, DateTimeOffset.UtcNow, new OptOutCheck(new HashSet<string> { "newcomer" }, new HashSet<string>())).Posts, p => p.Username == "newcomer");
+        // Known members are unaffected.
+        Assert.Contains(WebhookEvents.ReplaceTopic(snap, 10, fresh, DateTimeOffset.UtcNow, empty).Posts, p => p.Username == "fan_a");
+    }
+
+    [Fact]
+    public void Answers_pause_when_the_last_successful_sync_is_too_old_and_resume_after_a_sync()
+    {
+        var t = DateTimeOffset.Parse("2026-11-29T03:00:00Z");
+        var now = t;
+        var snap = new ForumSnapshot
+        {
+            BaseUrl = "https://forum.test", SyncedAt = t,
+            Posts = [new ForumPost { PostId = 1, TopicId = 10, PostNumber = 1, TopicTitle = "Rumble in the Jungle", TopicSlug = "rumble", CategoryId = 1, Username = "fan_a",
+                UpdatedAt = t, Paragraphs = ["The Rumble in the Jungle was held in Kinshasa, Zaire, in October 1974."] }]
+        };
+        var holder = new IndexHolder(snap, null, TimeSpan.FromMinutes(60), () => now);
+        const string q = "Where was the Rumble in the Jungle held?";
+        Assert.Equal(AliArchive.Ask.Rag.Outcomes.Answered, holder.Ask(q).Outcome);
+        now = t.AddMinutes(61);                      // syncs have been failing for over an hour
+        Assert.True(holder.Stale);
+        var paused = holder.Ask(q);
+        Assert.Equal(AliArchive.Ask.Rag.Outcomes.FailClosed, paused.Outcome);
+        Assert.Empty(paused.Citations);
+        // The next successful sync purges the opted-out member and answers resume.
+        holder.BeginSync();
+        holder.CompleteSync(WebhookEvents.OptOut(snap with { SyncedAt = now }, "fan_a"));
+        Assert.False(holder.Stale);
+        Assert.DoesNotContain("fan_a", System.Text.Json.JsonSerializer.Serialize(holder.Ask(q)));
     }
 }

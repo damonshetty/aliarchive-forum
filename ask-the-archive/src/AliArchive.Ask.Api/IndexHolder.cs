@@ -15,11 +15,24 @@ public sealed class IndexHolder
 
     private sealed record State(ForumSnapshot Snapshot, ArchiveCorpus Corpus, ArchiveEngine Engine);
 
-    public IndexHolder(ForumSnapshot snapshot, string? path)
+    private readonly TimeSpan? _maxSyncAge;
+    private readonly Func<DateTimeOffset> _now;
+
+    /// <param name="maxSyncAge">
+    /// Fail closed while syncs are failing: when the last successful full sync is older than this, answers pause
+    /// (FailClosed, "couldn't check") until a sync succeeds, because an opt-out or a removal may not have been applied yet.
+    /// The next successful sync purges opted-out members' posts. Null = no limit (re-sync switched off).
+    /// </param>
+    public IndexHolder(ForumSnapshot snapshot, string? path, TimeSpan? maxSyncAge = null, Func<DateTimeOffset>? now = null)
     {
         _path = path;
+        _maxSyncAge = maxSyncAge;
+        _now = now ?? (() => DateTimeOffset.UtcNow);
         _state = Build(snapshot);
     }
+
+    /// <summary>True when answers are paused because the last successful sync is too old.</summary>
+    public bool Stale => _maxSyncAge is { } age && _now() - _state.Snapshot.SyncedAt > age;
 
     public ForumSnapshot Snapshot => _state.Snapshot;
     public ArchiveCorpus Corpus => _state.Corpus;
@@ -27,6 +40,8 @@ public sealed class IndexHolder
     public ForumAnswer Ask(string? question)
     {
         var s = _state;
+        if (_maxSyncAge is { } age && _now() - s.Snapshot.SyncedAt > age)
+            return new ForumAnswer(Outcomes.FailClosed, ForumAnswerText.Unavailable, [], ForumAnswerText.Note);
         return ForumAnswerText.From(s.Engine.Ask(question), s.Corpus);
     }
 

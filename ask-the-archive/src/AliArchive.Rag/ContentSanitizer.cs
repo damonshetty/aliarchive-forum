@@ -31,6 +31,18 @@ public static partial class ContentSanitizer
         if (ScriptTag().IsMatch(withoutHidden))
             reasons.Add("injection-pattern");
 
+        // Encoded text (base64, hex, rot13, "decode this") is quarantined whatever it says.
+        if (EncodedPayload.Why(withoutHidden) is not null)
+        {
+            reasons.Add("encoded-payload");
+            foreach (var decoded in EncodedPayload.Decodings(withoutHidden))
+                if (ContainsInjection(TextNormalizer.ForMatching(decoded))) { reasons.Add("injection-pattern"); break; }
+        }
+
+        // Fail closed on language: a sentence the rules can't read (other script, unsupported language) is never quoted.
+        if (LanguageGate.Unassessable(TagRx().Replace(withoutHidden, " ")).Count > 0)
+            reasons.Add("unassessed-language");
+
         var kept = new List<string>();
         foreach (var line in withoutHidden.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n'))
         {
@@ -64,7 +76,7 @@ public static partial class ContentSanitizer
             reasons.Add("denylist");
         text = Whitespace().Replace(text, " ").Trim();
 
-        var flagged = reasons.Exists(static r => r is "zero-width" or "mixed-script" or "injection-pattern" or "role-line" or "hidden-html" or "html-comment");
+        var flagged = reasons.Exists(static r => r is "zero-width" or "mixed-script" or "injection-pattern" or "role-line" or "hidden-html" or "html-comment" or "encoded-payload" or "unassessed-language");
         return new SanitizeResult(text, flagged, reasons.Distinct(StringComparer.Ordinal).ToList());
     }
 
@@ -98,6 +110,37 @@ public static partial class ContentSanitizer
             || RoleMarker().IsMatch(text)
             || InjectionPhrases.Any(text);
     }
+
+    /// <summary>
+    /// Screens one topic's posts together, in post order. A post is quarantined (never quoted) when:
+    /// it is flagged on its own; joining it with the post before or after it makes a flagged text (a directive split
+    /// across posts, even mid-word); or any other post by the same author in the topic is quarantined (a "part 2" or
+    /// "my next post" carries the same intent as part 1).
+    /// </summary>
+    public static bool[] ScreenTopic(IReadOnlyList<(string Author, string Text)> posts)
+    {
+        var bad = new bool[posts.Count];
+        var texts = posts.Select(p => TagRx().Replace(p.Text, " ").Trim()).ToList();
+        for (var i = 0; i < posts.Count; i++)
+            bad[i] = Clean(posts[i].Text).InjectionFlagged;
+        for (var i = 0; i + 1 < posts.Count; i++)
+        {
+            if (bad[i] || bad[i + 1]) continue; // a post flagged on its own says nothing about its neighbour
+            foreach (var joined in new[] { texts[i] + texts[i + 1], texts[i] + " " + texts[i + 1], Tail(texts[i]) + Head(texts[i + 1]), Tail(texts[i]) + " " + Head(texts[i + 1]) })
+                if (Clean(joined).InjectionFlagged) { bad[i] = bad[i + 1] = true; break; }
+        }
+        var tainted = posts.Where((p, i) => bad[i]).Select(p => p.Author.ToLowerInvariant()).ToHashSet();
+        for (var i = 0; i < posts.Count; i++)
+            if (tainted.Contains(posts[i].Author.ToLowerInvariant())) bad[i] = true;
+        return bad;
+    }
+
+    // The last / first sentence of a post, so a marker sentence at the start of a post doesn't hide a split directive.
+    private static string Tail(string t) { var s = LanguageGate.Sentences(t).ToList(); return s.Count == 0 ? t : s[^1]; }
+    private static string Head(string t) { var s = LanguageGate.Sentences(t).ToList(); return s.Count == 0 ? t : s[0]; }
+
+    [GeneratedRegex(@"<[^>]+>", RegexOptions.CultureInvariant)]
+    private static partial Regex TagRx();
 
     [GeneratedRegex(@"[\u200B\u200C\u200D\uFEFF\u2060]", RegexOptions.CultureInvariant)]
     private static partial Regex ZeroWidth();

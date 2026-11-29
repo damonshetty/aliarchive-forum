@@ -56,6 +56,22 @@ public static class TextNormalizer
         return false;
     }
 
+    private static bool IsEmojiJoinery(string text, int i, StringBuilder sb)
+    {
+        var ch = text[i];
+        if (ch is not ('\uFE0E' or '\uFE0F' or '\u200D')) return false;
+        if (sb.Length == 0) return false;
+        var prev = sb[^1];
+        var prevEmoji = char.IsLowSurrogate(prev) || IsSymbol(prev) || (ch != '\u200D' && (char.IsDigit(prev) || prev is '#' or '*'));
+        if (!prevEmoji) return false;
+        if (ch != '\u200D') return true;
+        // ZWJ: the next character must start another emoji.
+        return i + 1 < text.Length && (char.IsHighSurrogate(text[i + 1]) || IsSymbol(text[i + 1]));
+    }
+
+    private static bool IsSymbol(char c) =>
+        CharUnicodeInfo.GetUnicodeCategory(c) is UnicodeCategory.OtherSymbol or UnicodeCategory.MathSymbol || (c >= '\u2190' && c <= '\u2BFF');
+
     /// <summary>NFKC plus removal of invisible characters (including surrogate-pair tag characters).</summary>
     public static string ForDisplay(string? text, out bool hadInvisible)
     {
@@ -82,6 +98,11 @@ public static class TextNormalizer
             }
             if (IsInvisible(ch))
             {
+                // Emoji presentation: a variation selector after a symbol (❤️ ✔️ ⚠️ 1️⃣), or a zero-width joiner between two
+                // emoji (👨‍👩‍👧), is ordinary emoji spelling. It is removed WITHOUT flagging the text. Anywhere else
+                // (inside or between letters) it is still an obfuscation signal.
+                if (IsEmojiJoinery(text, i, sb))
+                    continue;
                 hadInvisible = true;
                 continue;
             }
