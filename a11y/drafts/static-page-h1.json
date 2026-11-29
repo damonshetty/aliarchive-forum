@@ -1,0 +1,6 @@
+{
+  "_note": "DRAFT, not applied to the live site. Core Discourse renders /tos, /privacy and /guidelines in the crawler view with no <h1>. The only supported fix without editing core is to start the first post of each topic with a Markdown '# Title' line. Topic and post ids were read from the public JSON (GET /t/<id>.json) on 2026-11-29. /guidelines points at topic 4 today (a private topic); APPLY-LIVE step 2 re-points it to topic 18, so the guidelines edit belongs to that step.",
+  "tos":        { "topic": 15, "post": 16, "h1": "Terms of Service" },
+  "privacy":    { "topic": 16, "post": 17, "h1": "Privacy Policy" },
+  "guidelines": { "topic": 18, "post": 19, "h1": "Community Guidelines" }
+}

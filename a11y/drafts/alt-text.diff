@@ -1,0 +1,441 @@
+--- a/t/72/1
++++ b/t/72/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-72.jpg|600x400](upload://uTVzATt5L3l6MWcbhqn1rO2py19.jpeg)
++![Title card: Start here: welcome to Ali Archive|600x400](upload://uTVzATt5L3l6MWcbhqn1rO2py19.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/40/1
++++ b/t/40/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-40.jpg|600x400](upload://AfEVi3brudCrH0FskGpZYfolIrp.jpeg)
++![Title card: The Big Fights: Ali's most famous bouts|600x400](upload://AfEVi3brudCrH0FskGpZYfolIrp.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/105/1
++++ b/t/105/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-weighstories.webp|600x400](upload://lNPPBk1hxIg59NFJaRuH2ezyaHf.webp)
++![Title card: Weigh-In Stories: Ali at the scales (sourced trivia)|600x400](upload://lNPPBk1hxIg59NFJaRuH2ezyaHf.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/104/1
++++ b/t/104/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-game_heavier.webp|600x400](upload://8Vmz3DqflZ69BUkgUzqOkUZ7iXS.webp)
++![Title card: Who weighed more? Ali vs his opponents at the weigh-in|600x400](upload://8Vmz3DqflZ69BUkgUzqOkUZ7iXS.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/103/1
++++ b/t/103/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-game_weigh.webp|600x400](upload://4JabSCD9IdQCMHAQg9yOnZrMLt.webp)
++![Title card: Weigh-In: guess Ali's weight on fight day|600x400](upload://4JabSCD9IdQCMHAQg9yOnZrMLt.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/102/1
++++ b/t/102/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-gameshub.webp|600x400](upload://jN1MWqm6YSqbSyfxTRDTNm9ceTv.webp)
++![Title card: Games: daily Ali puzzle, Higher or Lower and Who said it?|600x400](upload://jN1MWqm6YSqbSyfxTRDTNm9ceTv.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/101/1
++++ b/t/101/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-game_who.webp|600x400](upload://zE4WBBdgfFHnLfynG0dR4sHanSL.webp)
++![Title card: Who said it? Real Ali quotes vs misattributed lines|600x400](upload://zE4WBBdgfFHnLfynG0dR4sHanSL.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/100/1
++++ b/t/100/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-game_hilo.webp|600x400](upload://sT9PnXSEClg5PykrHPfUtfGbl7I.webp)
++![Title card: Higher or Lower: which Ali fight came first?|600x400](upload://sT9PnXSEClg5PykrHPfUtfGbl7I.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/99/1
++++ b/t/99/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-game_fotd.webp|600x400](upload://bVnZByFPBdx1tpep0AsicklyhGp.webp)
++![Title card: Ali Fight of the Day: a daily guess-the-opponent puzzle|600x400](upload://bVnZByFPBdx1tpep0AsicklyhGp.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/98/1
++++ b/t/98/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-life.webp|600x400](upload://5kqT5htxsDDXc0ZHOoqjHW69m6T.webp)
++![Title card: Muhammad Ali outside the ring: a life timeline, 1942–2016|600x400](upload://5kqT5htxsDDXc0ZHOoqjHW69m6T.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/97/1
++++ b/t/97/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f56.webp|600x400](upload://of9uRMJYMCrc9lvVG5l8MmTAZC6.webp)
++![Title card: Ali vs Alfredo Evangelista (1977): 15 hard rounds|600x400](upload://of9uRMJYMCrc9lvVG5l8MmTAZC6.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/96/1
++++ b/t/96/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f54.webp|600x400](upload://nAsc8yCxHwu9Ao9XsgNxloXRnh1.webp)
++![Title card: Ali vs Richard Dunn (1976): Ali's last stoppage win|600x400](upload://nAsc8yCxHwu9Ao9XsgNxloXRnh1.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/95/1
++++ b/t/95/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f53.webp|600x400](upload://vPsSb6T5XjHveSzIaL3TjxIzRJU.webp)
++![Title card: Ali vs Jimmy Young (1976): the decision the crowd booed|600x400](upload://vPsSb6T5XjHveSzIaL3TjxIzRJU.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/94/1
++++ b/t/94/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f52.webp|600x400](upload://chLvw2QVcvUvopc27HnLqy2R3zk.webp)
++![Title card: Ali vs Coopman (1976): the title fight in Puerto Rico|600x400](upload://chLvw2QVcvUvopc27HnLqy2R3zk.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/93/1
++++ b/t/93/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f41.webp|600x400](upload://tov4nmCzpRb6NncXpfeOcysGtw1.webp)
++![Title card: Ali vs Foster (1972): light-heavyweight champion steps up|600x400](upload://tov4nmCzpRb6NncXpfeOcysGtw1.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/92/1
++++ b/t/92/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f40.webp|600x400](upload://zbxxVD3ZntyMwvcenxYmNxPDD4S.webp)
++![Title card: Ali vs Floyd Patterson II (1972): Patterson's last fight|600x400](upload://zbxxVD3ZntyMwvcenxYmNxPDD4S.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/91/1
++++ b/t/91/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f34.webp|600x400](upload://mnNsnPrW3Iiy0xF32YPWPky1uhk.webp)
++![Title card: Ali vs Buster Mathis (1971): the points win in Houston|600x400](upload://mnNsnPrW3Iiy0xF32YPWPky1uhk.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/90/1
++++ b/t/90/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f33.webp|600x400](upload://taLl9MRAAIxNyxFbLtlWKaUtAeY.webp)
++![Title card: Ali vs Ellis (1971): when Dundee worked the other corner|600x400](upload://taLl9MRAAIxNyxFbLtlWKaUtAeY.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/89/1
++++ b/t/89/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f26.webp|600x400](upload://gphSuCkSDQHXREUqhztrBAFAoJv.webp)
++![Title card: Ali vs Mildenberger (1966): the first southpaw challenger|600x400](upload://gphSuCkSDQHXREUqhztrBAFAoJv.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/88/1
++++ b/t/88/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-f25.webp|600x400](upload://Aw0gcflXQn7eEjAQ7en3NQBkTpc.webp)
++![Title card: Ali vs Brian London (1966): three rounds at Earls Court|600x400](upload://Aw0gcflXQn7eEjAQ7en3NQBkTpc.webp)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/87/1
++++ b/t/87/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-87.jpg|600x400](upload://glDNbFPSKDD3qZAYYNxgcUKf0az.jpeg)
++![Title card: Quizzes: test your Ali knowledge (10, 20 and 30 questions)|600x400](upload://glDNbFPSKDD3qZAYYNxgcUKf0az.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/86/1
++++ b/t/86/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-86.jpg|600x400](upload://5gHjUaaoNAfstlz0i6MSERYKnux.jpeg)
++![Title card: Quiz: Ultimate Expert — 30 questions for the real fans|600x400](upload://5gHjUaaoNAfstlz0i6MSERYKnux.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/85/1
++++ b/t/85/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-85.jpg|600x400](upload://jXL1EyEi0bifAKYgzbXKmZ5GJXQ.jpeg)
++![Title card: Quiz: Rivals & Rematches — 20 questions|600x400](upload://jXL1EyEi0bifAKYgzbXKmZ5GJXQ.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/84/1
++++ b/t/84/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-84.jpg|600x400](upload://s1cENn6VQ8Wxv2cSGsxVukwk3jV.jpeg)
++![Title card: Quiz: The 1970s — 20 questions on Ali's comeback decade|600x400](upload://s1cENn6VQ8Wxv2cSGsxVukwk3jV.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/83/1
++++ b/t/83/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-83.jpg|600x400](upload://pCIOUnf4GjZvJ1AGLuAiGGaUgz1.jpeg)
++![Title card: Quiz: The Clay Years — 10 questions on 1960–1964|600x400](upload://pCIOUnf4GjZvJ1AGLuAiGGaUgz1.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/82/1
++++ b/t/82/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-82.jpg|600x400](upload://u34psGZyvJ47afYwFIBeLRv6eGS.jpeg)
++![Title card: Quiz: Beginner — 10 questions on Muhammad Ali|600x400](upload://u34psGZyvJ47afYwFIBeLRv6eGS.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/81/1
++++ b/t/81/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-81.jpg|600x400](upload://p2Rz2FnbU3igYabF5am0F4e97eY.jpeg)
++![Title card: Quiz: how well do you know Ali's record? (10 questions)|600x400](upload://p2Rz2FnbU3igYabF5am0F4e97eY.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/80/1
++++ b/t/80/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-80.jpg|600x400](upload://8KcuvCiElB9Hep3dX6qkTng2D6C.jpeg)
++![Title card: Ali Archive badges: how to earn them|600x400](upload://8KcuvCiElB9Hep3dX6qkTng2D6C.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/79/1
++++ b/t/79/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-79.jpg|600x400](upload://wOkTuPoGHXP8RbCy8me1X7fKir3.jpeg)
++![Title card: Ali vs Shavers (1977): survival and a last-round rally|600x400](upload://wOkTuPoGHXP8RbCy8me1X7fKir3.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/78/1
++++ b/t/78/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-78.jpg|600x400](upload://4komVJvoCZrNemhGdpXsDpnOn8S.jpeg)
++![Title card: Ali vs Ron Lyle (1975): behind on the cards, then round 11|600x400](upload://4komVJvoCZrNemhGdpXsDpnOn8S.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/77/1
++++ b/t/77/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-77.jpg|600x400](upload://ihtzm7fDGyqWNg2HfYVj2IcW2BY.jpeg)
++![Title card: Ali vs Wepner (1975): widely credited with inspiring Rocky|600x400](upload://ihtzm7fDGyqWNg2HfYVj2IcW2BY.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/76/1
++++ b/t/76/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-76.jpg|600x400](upload://yCFvzAspfJNyY16YZYiSuqVcQOx.jpeg)
++![Title card: Ali vs Bugner (1973, 1975): Las Vegas and Kuala Lumpur|600x400](upload://yCFvzAspfJNyY16YZYiSuqVcQOx.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/75/1
++++ b/t/75/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-75.jpg|600x400](upload://ymqjG1o9lvrYkRAAMuJChWVoE36.jpeg)
++![Title card: Ali vs Zora Folley (1967): the last fight before exile|600x400](upload://ymqjG1o9lvrYkRAAMuJChWVoE36.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/74/1
++++ b/t/74/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-74.jpg|600x400](upload://yk7TtE9he0oBRLL5Anbb5j1aww9.jpeg)
++![Title card: Ali vs George Chuvalo I (1966): 15 rounds in Toronto|600x400](upload://yk7TtE9he0oBRLL5Anbb5j1aww9.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/73/1
++++ b/t/73/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-73.jpg|600x400](upload://NSi8PCPcasgKUj5pKIrfeSFNd7.jpeg)
++![Title card: Clay vs Doug Jones (1963): the close call at the Garden|600x400](upload://NSi8PCPcasgKUj5pKIrfeSFNd7.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/71/1
++++ b/t/71/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-71.jpg|600x400](upload://v9FS7qpgSQkepSJCmdcQ0ti7SF9.jpeg)
++![Title card: Boxing glossary for Ali fans: KO, RTD, rope-a-dope and more|600x400](upload://v9FS7qpgSQkepSJCmdcQ0ti7SF9.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/70/1
++++ b/t/70/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-70.jpg|600x400](upload://10ZWBbNWPWCZoxWH2Ws5XndhR67.jpeg)
++![Title card: Poll: what was Ali's greatest win?|600x400](upload://10ZWBbNWPWCZoxWH2Ws5XndhR67.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/69/1
++++ b/t/69/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-69.jpg|600x400](upload://uoFK412q5dLcBaRvGWatJAlHLLh.jpeg)
++![Title card: Rivals: Frazier, Norton and every man Ali fought twice|600x400](upload://uoFK412q5dLcBaRvGWatJAlHLLh.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/68/1
++++ b/t/68/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-68.jpg|600x400](upload://4it8sfbSXTOyoUpB7Y0XrQrRpnR.jpeg)
++![Title card: Fight Record Explorer: filter all 61 fights|600x400](upload://4it8sfbSXTOyoUpB7Y0XrQrRpnR.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/67/1
++++ b/t/67/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-67.jpg|600x400](upload://bgyERRFhvLOuQPsC9tN9QqtHGry.jpeg)
++![Title card: Ali in Numbers: the career by the stats|600x400](upload://bgyERRFhvLOuQPsC9tN9QqtHGry.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/66/1
++++ b/t/66/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-66.jpg|600x400](upload://1C82DMJuUc9NjaL0MnQsEZGA6J5.jpeg)
++![Title card: On This Day: Muhammad Ali Calendar of Key Dates|600x400](upload://1C82DMJuUc9NjaL0MnQsEZGA6J5.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/65/1
++++ b/t/65/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-65.jpg|600x400](upload://sp1iVqTZSh8I4u3WrX7bq6QiR2e.jpeg)
++![Title card: The Exile: the draft, the stripped title and Clay v. US|600x400](upload://sp1iVqTZSh8I4u3WrX7bq6QiR2e.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/64/1
++++ b/t/64/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-64.jpg|600x400](upload://mTyt6dZANeJPGprxIEX7VO2Koe0.jpeg)
++![Title card: Rome 1960: Cassius Clay's Olympic Gold (Light Heavyweight)|600x400](upload://mTyt6dZANeJPGprxIEX7VO2Koe0.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/49/1
++++ b/t/49/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-49.jpg|600x400](upload://ezSkmlt1PwqgPGtGe1VZBdoDutO.jpeg)
++![Title card: Ali vs Oscar Bonavena – the comeback (1970)|600x400](upload://ezSkmlt1PwqgPGtGe1VZBdoDutO.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/48/1
++++ b/t/48/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-48.jpg|600x400](upload://15h5OsnhqCWSWOW57FsocfdCGoB.jpeg)
++![Title card: Ali vs Cleveland Williams (1966)|600x400](upload://15h5OsnhqCWSWOW57FsocfdCGoB.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/39/1
++++ b/t/39/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-39.jpg|600x400](upload://7MqXUghL0LBBRegqv1fQaYmBdb6.jpeg)
++![Title card: Drama in Bahama: Ali vs Trevor Berbick (1981)|600x400](upload://7MqXUghL0LBBRegqv1fQaYmBdb6.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/38/1
++++ b/t/38/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-38.jpg|600x400](upload://o1fRYxoN6NgIqzya3E3l4P89eYO.jpeg)
++![Title card: Ali vs Larry Holmes – The Last Hurrah (1980)|600x400](upload://o1fRYxoN6NgIqzya3E3l4P89eYO.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/37/1
++++ b/t/37/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-37.jpg|600x400](upload://5Nb4MsKk5orJmWEgE29lNHt6k8A.jpeg)
++![Title card: Ali vs Leon Spinks I & II (1978)|600x400](upload://5Nb4MsKk5orJmWEgE29lNHt6k8A.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/36/1
++++ b/t/36/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-36.jpg|600x400](upload://9qpdfB22d7c9TP0mWGWinBwjDHF.jpeg)
++![Title card: Ali vs Ken Norton III (1976)|600x400](upload://9qpdfB22d7c9TP0mWGWinBwjDHF.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/35/1
++++ b/t/35/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![photo-35.jpg|600x400](upload://rMotfh7N6g6E7JxFTjUBRsUrE9y.jpeg)
++![Title card: Thrilla in Manila: Ali vs Frazier III (1975)|600x400](upload://rMotfh7N6g6E7JxFTjUBRsUrE9y.jpeg)
+ <small>Photo: Bernard Gotfryd, c. 1975 (Library of Congress) — via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammad_Ali_1975_(cropped).jpg). Cropped. Public domain ([no known restrictions](https://www.loc.gov/pictures/collection/gtfy/)). Not taken at this fight; shows Ali in the same period.</small>
+--- a/t/34/1
++++ b/t/34/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-34.jpg|600x400](upload://zzhN7HwO5yCFfrzNOjyJVIgrSym.jpeg)
++![Title card: Rumble in the Jungle: Ali vs George Foreman (1974)|600x400](upload://zzhN7HwO5yCFfrzNOjyJVIgrSym.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/33/1
++++ b/t/33/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-33.jpg|600x400](upload://1XFiKnjsO7cfjWC5H7j2UprGJX4.jpeg)
++![Title card: Ali vs Joe Frazier II (1974)|600x400](upload://1XFiKnjsO7cfjWC5H7j2UprGJX4.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/32/1
++++ b/t/32/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-32.jpg|600x400](upload://zpuS02R8F4swlZ1iwKoRWtCDFst.jpeg)
++![Title card: Ali vs Ken Norton I & II (1973)|600x400](upload://zpuS02R8F4swlZ1iwKoRWtCDFst.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/31/1
++++ b/t/31/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-31.jpg|600x400](upload://yIAKKiwoZ0rQqFdO5afPRZs9rnm.jpeg)
++![Title card: Fight of the Century: Ali vs Joe Frazier I (1971)|600x400](upload://yIAKKiwoZ0rQqFdO5afPRZs9rnm.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/30/1
++++ b/t/30/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-30.jpg|600x400](upload://6HCY7p6kVcaYYsxxSx5JPoceed2.jpeg)
++![Title card: Ali vs Jerry Quarry I – the comeback (1970)|600x400](upload://6HCY7p6kVcaYYsxxSx5JPoceed2.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/29/1
++++ b/t/29/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![photo-29.jpg|600x400](upload://ejDrU7Ez6kAz6TzItuCPDOM4aSR.jpeg)
++![Title card: Ali vs Ernie Terrell – "What's my name?" (1967)|600x400](upload://ejDrU7Ez6kAz6TzItuCPDOM4aSR.jpeg)
+ <small>Photo: Ira Rosenberg, World Journal Tribune, 1967 (Library of Congress, NYWT&S collection) — via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg). Cropped. Public domain ([no known restrictions](https://www.loc.gov/rr/print/res/076_nyw.html)). Not taken at this fight; shows Ali in the same year.</small>
+--- a/t/28/1
++++ b/t/28/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![photo-28.jpg|600x400](upload://r9yt0JokF0qwUMNkpdMdxBaX2VB.jpeg)
++![Title card: Ali vs Henry Cooper II (1966)|600x400](upload://r9yt0JokF0qwUMNkpdMdxBaX2VB.jpeg)
+ <small>Photo: Muhammad Ali, 1966 (Dutch National Archives / Anefo) — via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammad_Ali_1966.jpg). Cropped, [CC BY-SA 3.0 NL](https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en). Not taken at this fight; shows Ali in the same year.</small>
+--- a/t/27/1
++++ b/t/27/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-27.jpg|600x400](upload://2oIOxL7jjh3sVmZNApivlFiSGwI.jpeg)
++![Title card: Ali vs Floyd Patterson I (1965)|600x400](upload://2oIOxL7jjh3sVmZNApivlFiSGwI.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/26/1
++++ b/t/26/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-26.jpg|600x400](upload://aiK0UAuxoDOJyZndYuHZp0DBJPI.jpeg)
++![Title card: Ali vs Liston II – the Phantom Punch (1965)|600x400](upload://aiK0UAuxoDOJyZndYuHZp0DBJPI.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/25/1
++++ b/t/25/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-25.jpg|600x400](upload://auBTC3TQQQGYwSPvhmDDgNcAKIk.jpeg)
++![Title card: Clay vs Sonny Liston I (1964)|600x400](upload://auBTC3TQQQGYwSPvhmDDgNcAKIk.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/24/1
++++ b/t/24/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-24.jpg|600x400](upload://tCwdTlJw1v8OGsueGoFdjjmFma5.jpeg)
++![Title card: Clay vs Henry Cooper I (1963)|600x400](upload://tCwdTlJw1v8OGsueGoFdjjmFma5.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/23/1
++++ b/t/23/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-23.jpg|600x400](upload://gtQBjlOfWjRUqozvXhhzgnKnV6w.jpeg)
++![Title card: Clay vs Archie Moore (1962)|600x400](upload://gtQBjlOfWjRUqozvXhhzgnKnV6w.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>
+--- a/t/22/1
++++ b/t/22/1
+@@ -1,3 +1,3 @@
+ <!-- thumb -->
+-![tile-22.jpg|600x400](upload://4tGF9ROANQ2ls0HSWJsJpsAVJNB.jpeg)
++![Title card: Complete Professional Record (61 fights)|600x400](upload://4tGF9ROANQ2ls0HSWJsJpsAVJNB.jpeg)
+ <small>*Graphic: Ali Archive original design (text only). No photo used.*</small>

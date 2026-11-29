@@ -1,0 +1,50 @@
+name: Accessibility (axe)
+
+# Runs axe-core (WCAG 2.2 AA + best practice) against a SAVED LOCAL COPY of the public pages
+# (a11y/snapshots, served on 127.0.0.1 by serve-snapshots.mjs; the live site is never contacted and
+# every non-local request is refused with --offline). This PR's theme CSS, JS, footer, alt-text and
+# static-page h1 drafts are injected (audit.mjs --after) at 1280/375/320 px. Gates:
+#   a11y/axe_gate.py on the member (app) view: no serious/critical violation, nothing outside the known
+#     upstream list, no horizontal scroll, an h1 on every page, no image without alt;
+#   a11y/crawler_gate.py on the no-JS crawler view: no regression from crawler-baseline.json (core templates).
+# Refresh the copy by hand with `node snapshot.mjs snapshots` when the live pages change.
+on:
+  pull_request:
+    paths:
+      - "theme/**"
+      - "theme-components/legal-footer/**"
+      - "a11y/**"
+      - ".github/workflows/a11y.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: a11y tool tests (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd a11y && python3 -m unittest test_axe_gate test_apply_alt_text test_crawler_gate -v
+  axe:
+    name: axe gate (PR changes injected into a local copy of the public pages)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cd a11y && npm ci && npx playwright install --with-deps chromium
+      - run: cd a11y && node local-axe.mjs work/ci
+      - run: cd a11y && python3 axe_gate.py work/ci/results-app.json
+      - run: cd a11y && python3 crawler_gate.py work/ci/results-crawler.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axe-results
+          path: |
+            a11y/work/ci/results-app.json
+            a11y/work/ci/results-crawler.json
+          retention-days: 14

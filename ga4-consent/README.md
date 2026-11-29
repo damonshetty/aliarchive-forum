@@ -3,7 +3,7 @@
 A small Discourse theme component, kept in this repo, that shows a UK-style cookie
 banner and loads Google Analytics 4 (`G-6GDQ93SPC9`) only after the visitor presses
 Accept. Nothing here has been applied to the live forum. The exact live steps are
-in `APPLY-LIVE.md` and need Damon's yes first.
+in `APPLY-LIVE.md` and need the owner's yes first.
 
 ## Why a theme component, not Discourse's built-in GA setting
 
@@ -125,7 +125,7 @@ downloaded until Accept.
 ## Re-running the tests
 
 The throwaway instance used for the passing run has been removed. To rebuild it
-on the box only (never on Damon's PC, never on the live server):
+on the box only (never on the owner's PC, never on the live server):
 
 1. Clone `discourse_docker` at `c89cce35`, pin Discourse to
    `452a0dadea56cb3092a2fb25b2db422adf6e45d5`.

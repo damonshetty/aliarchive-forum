@@ -1,5 +1,5 @@
 import json,time,requests
-B="https://2-28-226-249.sslip.io"
+B=__import__("os").environ["ALIARCHIVE_BASE"]
 S=requests.Session();S.headers.update({"Api-Key":open("../.apikey").read().strip(),"Api-Username":"aa_admin"})
 log=json.load(open("post_log.json"))
 U=lambda k:log[k]["url"]
