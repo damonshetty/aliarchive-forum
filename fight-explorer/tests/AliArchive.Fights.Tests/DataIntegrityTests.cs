@@ -59,6 +59,17 @@ public class DataIntegrityTests
         }
     }
 
+    [Theory]
+    [InlineData(7, "Winchester, Nevada")]
+    [InlineData(60, "Paradise, Nevada")]
+    public void Las_Vegas_datelines_keep_the_towns_name_and_are_not_corrections(int no, string town)
+    {
+        var city = Repo.Fields().Single(x => x.No == no && x.Field == "city").F;
+        Assert.Equal("verified", (string)city["status"]!);
+        Assert.Equal(town, (string)city["value"]!);
+        Assert.Equal("dateline: Las Vegas", (string)city["derived"]!);
+    }
+
     [Fact]
     public void Aggregators_are_never_cited()
     {

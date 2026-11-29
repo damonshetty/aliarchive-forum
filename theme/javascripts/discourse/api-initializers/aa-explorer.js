@@ -11,7 +11,7 @@ function el(t, a = {}, txt) { const e = document.createElement(t); for (const k 
 // CC BY-SA 4.0 credit for the values still shown from the older Wikipedia-derived record (same text as build.py WIKI_CREDIT).
 const CREDIT = ["Values marked “not yet verified”, and the nickname and title notes, come from an older record adapted from the ",
   ["“Professional boxing record” table in the Wikipedia article “Boxing career of Muhammad Ali” (revision 1376342853)", "https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record"],
-  " (the version of 23 Sep 2026, current when it was read on 24 Oct 2026), by Wikipedia contributors, licensed ", ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  " (the version of 23 Sep 2026, current when it was read on 24 Oct 2026), by Wikipedia contributors. That Wikipedia text is licensed under ", ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
   ". Changes: reformatted into this table; every checked field is replaced by the value from a cited source."];
 
 function provItem(p) {
