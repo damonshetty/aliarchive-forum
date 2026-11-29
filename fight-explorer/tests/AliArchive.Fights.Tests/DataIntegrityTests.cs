@@ -138,18 +138,44 @@ public class DataIntegrityTests
     }
 
     [Fact]
-    public void Stoppages_follow_the_official_result_and_differing_headlines_are_shown()
+    public void Holmes_loss_and_stoppage_are_verified_but_method_and_round_are_disputed_with_all_three_readings()
     {
         var sources = Repo.Fights["sources"]!.AsObject();
-        var holmes = Repo.Fights["fights"]!.AsArray().Single(x => (int)x!["no"]! == 60)!["fields"]!;
-        Assert.Equal("KO", (string)holmes["method"]!["value"]!);
-        Assert.Equal("11/15", (string)holmes["round"]!["value"]!);
-        Assert.DoesNotContain(holmes["method"]!["cites"]!.AsArray(), c => (string)c!["source"]! == "WP-1980-10-03");
-        Assert.Contains(holmes["method"]!["differs"]!.AsArray(), c => (string)c!["source"]! == "WP-1980-10-03");
+        var fight = Repo.Fights["fights"]!.AsArray().Single(x => (int)x!["no"]! == 60)!;
+        var holmes = fight["fields"]!;
+        Assert.Equal("disputed", (string)fight["status"]!);
+        Assert.Equal("verified", (string)holmes["result"]!["status"]!);
+        Assert.Equal("L", (string)holmes["result"]!["value"]!);
+        Assert.Equal("disputed", (string)holmes["method"]!["status"]!);
+        Assert.Equal("disputed", (string)holmes["round"]!["status"]!);
+        var quotes = holmes["method"]!["readings"]!.AsArray().SelectMany(r => r!["cites"]!.AsArray()).Select(c => (string)c!["quote"]!).ToList();
+        Assert.Contains(quotes, q => q.Contains("unable to answer the bell for the 11th"));
+        Assert.Contains(quotes, q => q.Contains("11th-round knockout"));
+        Assert.Contains(quotes, q => q.Contains("TKO After Round 10"));
+        Assert.Equal(new[] { "10/15", "11/15" }, holmes["round"]!["readings"]!.AsArray().Select(r => (string)r!["value"]!).Order().ToArray());
+        Assert.Contains(holmes["round"]!["readings"]!.AsArray(), r => (string)r!["value"]! == "10/15"
+            && r["cites"]!.AsArray().Any(c => (string)c!["source"]! == "WP-1980-10-03"));
         foreach (var (no, field, f) in Repo.Fields().Where(x => x.F["convention"] is not null))
             Assert.False(string.IsNullOrWhiteSpace((string?)f["note"]), $"#{no} {field}: convention without a note");
         foreach (var (no, field, f) in Repo.Fields().Where(x => x.F["differs"] is not null))
             Assert.All(f["differs"]!.AsArray(), c => Assert.True(sources.ContainsKey((string)c!["source"]!)));
+    }
+
+    [Fact]
+    public void Provenance_lines_have_no_double_full_stops()
+    {
+        var rows = JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "theme/assets/explorerdata.js")))!.AsArray();
+        foreach (var r in rows)
+            foreach (var p in r![12]!.AsArray())
+                Assert.DoesNotContain("..", (string)p!["line"]!);
+    }
+
+    [Fact]
+    public void New_Yorker_piece_is_dated_by_its_3_March_1962_print_issue()
+    {
+        var s = Repo.Fights["sources"]!["NYER-1962-03-03"]!;
+        Assert.Equal("1962-03-03", (string)s["published"]!);
+        Assert.Contains("/magazine/1962/03/03/", (string)s["url"]!);
     }
 
     [Fact]
@@ -173,7 +199,10 @@ public class DataIntegrityTests
         var js = File.ReadAllText(Path.Combine(Repo.Root, "theme/javascripts/discourse/api-initializers/aa-explorer.js"));
         Assert.Contains("CC BY-SA 4.0", js);
         Assert.Contains("https://creativecommons.org/licenses/by-sa/4.0/", js);
-        Assert.Contains("https://en.wikipedia.org/wiki/Boxing_career_of_Muhammad_Ali", js);
+        const string rev = "https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record";
+        Assert.Contains(rev, js);                                  // the exact revision, not the live article
+        Assert.Contains("Professional boxing record", js);         // names the table
+        Assert.Equal(rev, (string)Repo.Fights["credit"]!["source_url"]!);
         Assert.Equal("CC BY-SA 4.0", (string)Repo.Fights["credit"]!["licence"]!);
     }
 
