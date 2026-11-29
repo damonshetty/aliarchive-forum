@@ -1,0 +1,552 @@
+{
+ "theme": {
+  "profile": {
+   "url": "/u/local_admin/summary",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "activity": {
+   "url": "/u/local_admin/activity",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [],
+   "axe": [
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 2,
+     "sel": [
+      "a[href$=\"top\"]",
+      "a[href$=\"categories\"]"
+     ]
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-account": {
+   "url": "/u/local_admin/preferences/account",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [],
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 1,
+     "sel": [
+      "#edit-avatar"
+     ]
+    },
+    {
+     "id": "label",
+     "impact": "critical",
+     "nodes": 1,
+     "sel": [
+      "#ember25"
+     ]
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-profile": {
+   "url": "/u/local_admin/preferences/profile",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "button.btn.no-text",
+    "svg",
+    "use",
+    "button.btn.no-text",
+    "svg"
+   ],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-interface": {
+   "url": "/u/local_admin/preferences/interface",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-notifications": {
+   "url": "/u/local_admin/preferences/notifications",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "admin-dashboard": {
+   "url": "/admin",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 485,
+   "clientW": 320,
+   "wide": [
+    "div.db-site-advice__message",
+    "a",
+    "button.btn.btn-default",
+    "span.d-button-label",
+    "span.db-link-arrow"
+   ],
+   "axe": [
+    {
+     "id": "aria-command-name",
+     "impact": "serious",
+     "nodes": 12,
+     "sel": [
+      "#ember31",
+      "#ember32",
+      "#ember33"
+     ]
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 1,
+     "sel": [
+      ".db-site-advice__item:nth-child(2) > .db-site-advice__message > a"
+     ]
+    }
+   ]
+  },
+  "admin-users": {
+   "url": "/admin/users/list/active",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [],
+   "axe": [
+    {
+     "id": "aria-required-children",
+     "impact": "critical",
+     "nodes": 1,
+     "sel": [
+      ".directory-table"
+     ]
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 1,
+     "sel": [
+      "a[target=\"_blank\"]"
+     ]
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 3,
+     "sel": [
+      "a[data-user-card=\"local_admin\"]",
+      "a[data-user-card=\"discobot\"]",
+      "a[data-user-card=\"system\"]"
+     ]
+    }
+   ]
+  },
+  "admin-themes": {
+   "url": "/admin/config/customize/themes",
+   "themed": true,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "g",
+    "path",
+    "path",
+    "path",
+    "path"
+   ],
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 4,
+     "sel": [
+      "#ember9",
+      "#ember10",
+      "#ember11"
+     ]
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 1,
+     "sel": [
+      "a[target=\"_blank\"]"
+     ]
+    }
+   ]
+  }
+ },
+ "core": {
+  "profile": {
+   "url": "/u/local_admin/summary",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li.user-nav__preferences",
+    "a.ember-view",
+    "svg",
+    "use",
+    "li.user-nav__admin"
+   ],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "activity": {
+   "url": "/u/local_admin/activity",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li.user-nav__preferences",
+    "a.ember-view",
+    "svg",
+    "use",
+    "li.user-nav__admin"
+   ],
+   "axe": [
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 2,
+     "sel": [
+      "a[href$=\"top\"]",
+      "a[href$=\"categories\"]"
+     ]
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-account": {
+   "url": "/u/local_admin/preferences/account",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li.user-nav__preferences-emails",
+    "a.ember-view",
+    "span",
+    "li.user-nav__preferences-notifications",
+    "a.ember-view"
+   ],
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 1,
+     "sel": [
+      "#edit-avatar"
+     ]
+    },
+    {
+     "id": "label",
+     "impact": "critical",
+     "nodes": 1,
+     "sel": [
+      "#ember25"
+     ]
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-profile": {
+   "url": "/u/local_admin/preferences/profile",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li.user-nav__preferences-notifications",
+    "a.ember-view",
+    "span",
+    "li.user-nav__preferences-tracking",
+    "a.ember-view"
+   ],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-interface": {
+   "url": "/u/local_admin/preferences/interface",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li.user-nav__preferences-navigation-menu",
+    "a.ember-view",
+    "span",
+    "li.user-nav__preferences-calendar-subscriptions",
+    "a.ember-view"
+   ],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "prefs-notifications": {
+   "url": "/u/local_admin/preferences/notifications",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li.user-nav__preferences-tracking",
+    "a.ember-view",
+    "li.user-nav__preferences-users",
+    "a.ember-view",
+    "svg"
+   ],
+   "axe": [
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 8,
+     "sel": [
+      "#ember4",
+      "#ember5",
+      "#ember6"
+     ]
+    }
+   ]
+  },
+  "admin-dashboard": {
+   "url": "/admin",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 485,
+   "clientW": 320,
+   "wide": [
+    "div.db-site-advice__message",
+    "a",
+    "button.btn.btn-default",
+    "span.d-button-label",
+    "span.db-link-arrow"
+   ],
+   "axe": [
+    {
+     "id": "aria-command-name",
+     "impact": "serious",
+     "nodes": 12,
+     "sel": [
+      "#ember31",
+      "#ember32",
+      "#ember33"
+     ]
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 1,
+     "sel": [
+      ".db-site-advice__item:nth-child(2) > .db-site-advice__message > a"
+     ]
+    }
+   ]
+  },
+  "admin-users": {
+   "url": "/admin/users/list/active",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li.admin-users-tabs__suspended",
+    "a.ember-view",
+    "li.admin-users-tabs__silenced",
+    "a.ember-view",
+    "li.admin-users-tabs__staged"
+   ],
+   "axe": [
+    {
+     "id": "aria-required-children",
+     "impact": "critical",
+     "nodes": 1,
+     "sel": [
+      ".directory-table"
+     ]
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 1,
+     "sel": [
+      "a[target=\"_blank\"]"
+     ]
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "nodes": 3,
+     "sel": [
+      "a[data-user-card=\"local_admin\"]",
+      "a[data-user-card=\"discobot\"]",
+      "a[data-user-card=\"system\"]"
+     ]
+    }
+   ]
+  },
+  "admin-themes": {
+   "url": "/admin/config/customize/themes",
+   "themed": false,
+   "signedIn": true,
+   "scrollW": 320,
+   "clientW": 320,
+   "wide": [
+    "li",
+    "a.ember-view",
+    "rect",
+    "g",
+    "g"
+   ],
+   "axe": [
+    {
+     "id": "button-name",
+     "impact": "critical",
+     "nodes": 3,
+     "sel": [
+      "#ember9",
+      "#ember10",
+      "#ember11"
+     ]
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "nodes": 1,
+     "sel": [
+      "a[target=\"_blank\"]"
+     ]
+    }
+   ]
+  }
+ }
+}
