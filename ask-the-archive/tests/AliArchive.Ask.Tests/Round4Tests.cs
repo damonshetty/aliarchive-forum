@@ -164,10 +164,12 @@ public class Round4Tests
         var answer = new IndexHolder(snap, null).Ask("Kinshasa Ali focsiwr");
         Assert.Empty(answer.Citations);
         var link = Assert.Single(answer.Links);
-        Assert.Equal("A post in Welsh in this topic, not quoted", link.Label);   // round 6: no member name in labels
+        Assert.Equal(ForumView.PostLabel, link.Label);   // round 9: one generic label, no language, name or title
         Assert.DoesNotContain("cymro", link.Label);
         Assert.Equal("https://forum.test/t/kinshasa/70/1", link.Url);
-        Assert.DoesNotContain("focsiwr", JsonSerializer.Serialize(answer));   // no excerpt anywhere in the answer
+        // No excerpt anywhere in the answer (round 9: "focsiwr" may be echoed, it is the visitor's own word).
+        Assert.DoesNotContain("gorau", JsonSerializer.Serialize(answer));
+        Assert.DoesNotContain("gwych", JsonSerializer.Serialize(answer));
     }
 
     [Fact]
@@ -254,11 +256,17 @@ public class Round4Tests
     }
 
     [Fact]
-    public void Staff_posts_in_the_policy_topics_are_quotable()
+    // Round 9 (the owner's 15:40 decision): was Staff_posts_in_the_policy_topics_are_quotable. Official pages are linked
+    // under their official title, never quoted.
+    public void Staff_posts_in_the_policy_topics_are_linked_under_the_official_title_not_quoted()
     {
         var answer = new IndexHolder(PolicySnap(15, staff: true), null).Ask("Are you responsible for anything done through your account?");
         Assert.Equal(Outcomes.Answered, answer.Outcome);
-        Assert.Contains("responsible for anything done through your account", answer.Citations[0].Quote);
+        Assert.Empty(answer.Citations);
+        var link = Assert.Single(answer.Links);
+        Assert.Equal("Terms of Service", link.Title);
+        Assert.Equal(ForumView.OfficialLabel, link.Label);
+        Assert.DoesNotContain("done through your account", answer.Message);
     }
 
     // Round 6: there is no allow-list bypass any more. The policy wording passes the ordinary check for anyone, and the

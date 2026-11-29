@@ -1,5 +1,40 @@
 # Language policy: options for the owner to confirm
 
+> **Superseded for answers by round 9 (the owner's own decision, 29 Nov 2026, 15:35 and 15:40 GMT).** Nothing is quoted
+> any more, in any language: every post is linked with a generic label. The language options below now only matter for
+> which sentences pass the sentence check (which decides whether an official page keeps its title). See "Link design
+> (round 9)" just below; the older record is kept for history.
+
+## Link design (round 9, the owner's decision)
+
+- **What was decided:** "Switch to linking member posts instead of quoting them" (15:35 GMT, relayed via the reviewer),
+  made stricter at 15:40 GMT (relayed by the owner's other assistant): never quote member posts; summarise in the
+  assistant's own template words only where safe, otherwise just list links; links use generic labels only, with no
+  member usernames and no post titles; staff and official pages may be linked but not quoted; official titles such as
+  "Privacy Policy" or "Community Guidelines" apply only to links from the official source paths.
+- **Who decided, and how:** the owner's own choice, relayed to the builder on 29 Nov 2026 at 15:35 and 15:40 GMT. It is
+  not a deferral.
+- **What the branch does (not live; #4 stays off):**
+  - An answer is fixed wording: "I found 2 posts in the archive that mention Foreman and Kinshasa. Members' posts are
+    not quoted; follow the links to read them." The only words not fixed are the visitor's own question words that the
+    linked posts contain, and only when they pass the personal-data, encoded-text, denylist and output checks
+    (`AnswerWords`); words about the archive, its assistant or staff, and parts of email addresses are never echoed. If
+    no word is safe, the message just says "about your question".
+  - Each post is a link labelled "A post in the archive", titled "A topic in the archive", with "a member" for the name.
+    A staff post in an official policy topic (15, 16, 18 by default) is labelled "An official page of the archive" and
+    keeps its title only if it is not held and nothing in it failed the rules except ordinary policy wording about the
+    site or its staff. A member post, or a staff post elsewhere, with a matching title never shows it.
+  - Nothing is quoted: not member posts, not staff posts, not owner pages under `content/` (whether those stay trusted
+    is still the owner's call; they are link-only for now). The answer verifier (`AnswerVerifier`) rebuilds the template
+    and rejects anything else.
+  - Held posts (the injection screen, the split and same-author holds) are never linked. Opt-out, the `/health`
+    degraded pause and the rate limits are unchanged.
+  - The covered-language quoting, synonym and "tell / let people know" work is dropped: with nothing quoted it is not
+    needed. The existing word lists stay in the code (removing them is riskier than leaving them) but no longer decide
+    what a reader sees.
+- **Earlier records below** (round 6 language policy, round 7 quoting policy, round 8 additions) describe the quoting
+  design this replaces.
+
 Status: **decided, by deferral.** The owner did not pick an option directly; the owner deferred to the reviewer's recommendation
 (round 5 review of PR #4). The reviewer recommended option (b): posts and sentences in languages the rules don't cover are
 linked, never quoted. That is what the branch does and it is the default. Nothing is live. If the owner wants a different

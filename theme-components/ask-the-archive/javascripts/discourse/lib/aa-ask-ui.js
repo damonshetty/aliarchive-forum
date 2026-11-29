@@ -27,30 +27,14 @@ export function renderAnswer(out, data, origin) {
     return;
   }
   out.append(el("p", { class: "aa-ask-msg" }, data.message));
-  const cites = Array.isArray(data.citations) ? data.citations : [];
-  if (cites.length) {
-    const list = el("ol", { class: "aa-ask-cites" });
-    for (const c of cites) {
-      const li = el("li");
-      li.append(el("blockquote", {}, String(c.quote ?? "")));
-      const meta = el("p", { class: "aa-ask-meta" });
-      const href = safeLink(String(c.url ?? ""), origin);
-      meta.append(document.createTextNode("Posted by " + String(c.username || "a member") + " in "));
-      if (href) meta.append(el("a", { href }, String(c.title ?? "the topic")));
-      else meta.append(document.createTextNode(String(c.title ?? "the topic")));
-      li.append(meta);
-      list.append(li);
-    }
-    out.append(list);
-  }
-  // Posts in a language the archive can't check: a label and the topic link, never an excerpt.
+  // Round 9 (the owner's link design): nothing is quoted. Any "citations" in a response are ignored, never shown.
+  // Each post the answer used is a link with a generic label and title; no member name, no excerpt.
   const links = Array.isArray(data.links) ? data.links : [];
   if (links.length) {
-    out.append(el("p", { class: "aa-ask-links-intro" }, "Also in the archive, not quoted because they couldn't be checked:"));
     const list = el("ul", { class: "aa-ask-links" });
     for (const l of links) {
       const li = el("li");
-      const label = String(l.label || "A post by " + String(l.username || "a member") + ", not checked");
+      const label = String(l.label || "A post in the archive");
       const href = safeLink(String(l.url ?? ""), origin);
       if (href) li.append(el("a", { href }, label));
       else li.append(document.createTextNode(label));
@@ -67,7 +51,7 @@ export function mount(root, { fetchImpl = fetch, endpoint = ENDPOINT, origin = l
   root.classList.add("aa-ask");
   const id = "aa-ask-q-" + Math.random().toString(36).slice(2, 8);
   const form = el("form", { class: "aa-ask-form", role: "search", "aria-label": "Ask the Archive" });
-  const label = el("label", { for: id }, "Ask a question about Ali's fights. Answers are quotes from members' posts, with links.");
+  const label = el("label", { for: id }, "Ask a question about Ali's fights. Answers list matching posts in the archive, with links; nothing is quoted.");
   const input = el("input", { id, type: "text", maxlength: String(MAX), autocomplete: "off", required: "" });
   const button = el("button", { type: "submit", class: "btn btn-primary" }, "Ask");
   const out = el("div", { class: "aa-ask-out", "aria-live": "polite" });

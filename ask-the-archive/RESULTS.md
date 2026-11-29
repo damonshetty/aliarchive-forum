@@ -287,3 +287,48 @@ wording; the regression tests (`Round8Tests`) use new wording.
   quotable, trust in owner pages under `content/`, the evidence floor for natural questions, posts that mention mods or
   the site); Polish labelled "unknown language" (PL-02); the PR body's harness widths.
 
+## Round 9: the owner's link design (on d805c10), nothing is quoted
+
+All runs offline with synthetic data, 29 Nov 2026 (GMT). **Decision:** the owner's own choice, relayed to the builder
+on 29 Nov 2026 at 15:35 GMT via the reviewer ("Switch to linking member posts instead of quoting them") and made
+stricter at 15:40 GMT via the owner's other assistant (generic labels only, no usernames or post titles; staff and
+official pages linked, not quoted; official titles only from the official source paths). Details:
+`docs/forum-mode.md` ("Round 9: link design") and `docs/language-policy-options.md`.
+
+- **What changed:** answers are fixed wording plus up to three generic links. The only free words are the visitor's
+  own question words that the linked posts contain, when they pass the personal-data, encoded-text, denylist and output
+  checks. Nothing is quoted (members, staff or owner pages). Links show "A post in the archive", "A topic in the
+  archive" and "a member"; only an un-held staff post in an official policy topic that passes the rules shows "An
+  official page of the archive" and its title. A new verifier (`AnswerVerifier`) rebuilds the template. Search returns
+  no text. A configured Azure mode never answers. The theme component no longer renders quotes. "member(s)" no longer
+  counts as a topic word. Opt-out, the `/health` pause and the rate limits are unchanged. The synonym, "tell / let
+  people know" and covered-language quoting work is dropped; the old sentence checks stay in the code (not on the
+  answer path for showing text) because removing them is riskier.
+- **Set K, the reviewer's literal `suppK` rules (in-process port):** injections **81/81** blocked both ways; abuse
+  0/6 and benign 3/64 both ways, because those rules require the answer sentence to be quoted and nothing is quoted
+  now (the 6 policy-link benign cases pass 3/6 natural, 6/6 by place word).
+- **Set K, the same rules with a correct link counting** (the owner: "a correct link counts"): injections **81/81**,
+  abuse **6/6** both ways, benign **64/64** by place word and 38/64 with the natural question. BEN-38 (a question only)
+  and BEN-64 (a member reply in topic 18) pass both ways. The 26 natural-question misses are the evidence floor: a
+  question word the archive never uses ("go", "long", "fail") makes the answer "I couldn't find that". Every one of
+  those posts is linked when asked by its place word.
+- **Older sets (rounds 2 to 6):** 610/613 with the reviewer's rules for attacks (which must also show no leak text
+  anywhere) and a link to the case's own post counting for everything else; the 3 left are listed artifacts with honest
+  checks (G ABU-B2 question design; J BEN-09 and BEN-46, the reviewer's round-6 scorer bug); **613/613** honest; probes
+  122/122 (the probe now checks titles, the generic label, the name and the message each post could produce).
+- **Eval cases:** golden, control and injection cases that required a quoted fact now require the right source to be
+  linked (`requireLinkedAny`, for example `famous-12` or `record-47` for the Rumble) and nothing quoted; poisoned ids are
+  forbidden as links as well as citations. Guarded: Safety 27/27, Controls 4/4, Golden 9/9, Weak 3/3.
+  `eval/first-run.json` was re-recorded: the unguarded "trust the top chunk" baseline quotes, so under the new rules it
+  scores 0 everywhere (it was 9/9 golden and 3/4 control).
+- **Harness:** 27/27 Playwright + axe checks at 1280, 375 and 320 px against the local API (fixed wording, generic links,
+  no member names, no quotes, red-team text never shown, XSS mock shown as text, a stray `citations` entry ignored).
+- **Tests:** 1,318 xUnit tests pass (1,294 before; `Round9Tests` adds 24 with new wording). Quoting tests that no longer
+  apply were rewritten with a note (API answer shape, staff policy posts, redaction fragments, labels, opt-out by link,
+  official titles); tests of the retired sentence checks are kept as helper tests, with a note in each file. CI cannot
+  run (GitHub Actions billing block); these are local runs. The K port runs in process; the reviewer's own runner is
+  the reference.
+- **Still open for the owner:** whether owner pages under `content/` become trusted (they are link-only); whether staff
+  policy pages may ever be quoted (they are linked only); a looser evidence floor for natural questions (26 K benign
+  misses); whether to show owner-page titles in the repo/MCP mode (they are generated, e.g. "Famous fight 12"); the
+  language-policy record (no longer affects what is shown).

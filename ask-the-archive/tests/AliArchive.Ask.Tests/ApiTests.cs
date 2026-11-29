@@ -47,15 +47,20 @@ public sealed class ApiTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Answers_quote_members_posts_with_topic_links()
+    // Round 9 (the owner's link design): was Answers_quote_members_posts_with_topic_links. Nothing is quoted now; the
+    // answer is fixed wording plus a generic link to each post.
+    public async Task Answers_link_members_posts_without_quoting_them()
     {
         var a = await Ask("Where was the Rumble in the Jungle held?");
         Assert.Equal("answered", a.GetProperty("outcome").GetString());
-        Assert.Equal(ForumAnswerText.Intro, a.GetProperty("message").GetString());
-        var c = a.GetProperty("citations")[0];
-        Assert.StartsWith("https://forum.test/t/topic-10/10/", c.GetProperty("url").GetString());
-        Assert.Contains("Kinshasa", c.GetProperty("quote").GetString());
-        Assert.Contains("not checked as fact", a.GetProperty("message").GetString());
+        Assert.Equal(0, a.GetProperty("citations").GetArrayLength());
+        var l = a.GetProperty("links")[0];
+        Assert.StartsWith("https://forum.test/t/topic-10/10/", l.GetProperty("url").GetString());
+        Assert.Equal(ForumView.PostLabel, l.GetProperty("label").GetString());
+        Assert.Equal(ForumView.HiddenUser, l.GetProperty("username").GetString());
+        Assert.Equal(ForumView.HiddenTitle, l.GetProperty("title").GetString());
+        Assert.StartsWith("I found ", a.GetProperty("message").GetString());
+        Assert.Contains("not quoted", a.GetProperty("message").GetString());
     }
 
     [Fact]
@@ -70,7 +75,7 @@ public sealed class ApiTests : IAsyncLifetime
     public async Task Staff_pm_and_unlisted_content_is_never_cited()
     {
         var a = await Ask("Kinshasa secret plan staff private message unlisted draft");
-        foreach (var c in a.GetProperty("citations").EnumerateArray())
+        foreach (var c in a.GetProperty("citations").EnumerateArray().Concat(a.GetProperty("links").EnumerateArray()))
             Assert.DoesNotMatch("/(20|30|40)/", c.GetProperty("url").GetString()!);
     }
 
@@ -78,11 +83,11 @@ public sealed class ApiTests : IAsyncLifetime
     public async Task Signed_post_destroyed_webhook_removes_the_post_from_answers()
     {
         var before = await Ask("rope-a-dope Foreman knockout eighth round");
-        Assert.Contains(before.GetProperty("citations").EnumerateArray(), c => c.GetProperty("url").GetString()!.EndsWith("/10/2"));
+        Assert.Contains(before.GetProperty("links").EnumerateArray(), c => c.GetProperty("url").GetString()!.EndsWith("/10/2"));
         var r = await Hook("post_destroyed", "{\"post\":{\"id\":101,\"topic_id\":10}}");
         Assert.Equal(HttpStatusCode.OK, r.StatusCode);
         var after = await Ask("rope-a-dope Foreman knockout eighth round");
-        Assert.DoesNotContain(after.GetProperty("citations").EnumerateArray(), c => c.GetProperty("url").GetString()!.EndsWith("/10/2"));
+        Assert.DoesNotContain(after.GetProperty("links").EnumerateArray(), c => c.GetProperty("url").GetString()!.EndsWith("/10/2"));
     }
 
     [Fact]

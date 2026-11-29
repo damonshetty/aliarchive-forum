@@ -1,9 +1,10 @@
 # Ask the Archive, forum mode
 
-Forum mode lets members ask a question in a box on the forum and get back **quotes from public members' posts, with a
-link to each topic**. It reuses the guarded extractive engine (BM25 retrieval, sanitizer, quote verifier, fail-closed).
-There is **no language model**: it never writes its own sentences. If the posts don't support an answer, it says
-"I couldn't find that in the archive."
+Forum mode lets members ask a question in a box on the forum and get back **links to public posts that match it**.
+Since round 9 (the owner's decision, 29 Nov 2026, 15:35 and 15:40 GMT) **nothing is quoted**: the answer is fixed
+wording plus a generic link per post (see "Round 9: link design" below). It reuses the guarded engine (BM25 retrieval,
+sanitizer, injection screen, answer verifier, fail-closed). There is **no language model**. If no post supports an
+answer, it says "I couldn't find that in the archive."
 
 ## Architecture
 ```
@@ -19,7 +20,7 @@ There is **no language model**: it never writes its own sentences. If the posts 
 | `src/AliArchive.Forum` | public-only sync, `PublicPolicy`, robots.txt, tombstones, webhook events and signature |
 | `src/AliArchive.Ask.Api` | `/ask-api/health` (`status`: `ok`, or `degraded: answers paused (sync stale)`), `/ask-api/ask`, `/ask-api/webhook`, background re-sync |
 | `theme-components/ask-the-archive` | Discourse theme component: `[wrap=aa-ask][/wrap]` shows the box |
-| `tests/AliArchive.Ask.Tests` | xUnit: 52 tests (policy, sync, tombstones, webhooks, API over HTTP, rate limit, Unicode) |
+| `tests/AliArchive.Ask.Tests` | xUnit tests (policy, sync, tombstones, webhooks, API over HTTP, rate limit, Unicode) |
 | `harness/` | static page + proxy that runs the real component against the local API, with Playwright + axe checks |
 
 ## What gets indexed (and what never does)
@@ -74,9 +75,11 @@ key can't see the field, members are treated as opted out (fail closed), never a
   `user_updated` webhook to the local API then took it from 4 posts to 3 and stopped quoting that member.
 
 ## Answer wording
-`From members' posts in the archive (quoted as written, not checked as fact):`, then each quote, `Posted by <username> in
-<topic link>` (a name or title that fails the quote check shows as "a member" / "A topic in the archive"), then a note that members' posts can be wrong. A not-found answer is "I couldn't find that in the archive."
-Showing usernames needs a privacy-notice line first: see `privacy-notice-draft.md`.
+Round 9: `I found 2 posts in the archive that mention Foreman and Kinshasa. Members' posts are not quoted; follow the
+links to read them.`, then one link per post: label "A post in the archive" (or "An official page of the archive"),
+title "A topic in the archive" (an official title only for official pages), name "a member". A note says members' posts
+can be wrong. A not-found answer is "I couldn't find that in the archive." No usernames are shown, so the
+privacy-notice line about usernames (`privacy-notice-draft.md`) is no longer needed for the answer box.
 
 ## Unicode and "forget everything" defences
 Retrieved text and questions are NFKC-normalised, and invisible, bidi-override and tag characters are removed
@@ -244,10 +247,44 @@ record is in `docs/language-policy-options.md`.
   words, no full sentence inside, starts in lower case or doesn't end a sentence) is held, not just the posts needed to
   make the instruction. A complete sentence by another member is not held.
 
+## Round 9: link design (the owner's decision)
+
+Decided by the owner on 29 Nov 2026: "Switch to linking member posts instead of quoting them" (15:35 GMT, relayed via
+the reviewer), made stricter at 15:40 GMT (relayed by the owner's other assistant). Built on the branch, not live.
+
+- **Nothing is quoted.** Member posts, staff posts and owner pages are all linked. `ArchiveEngine.Ask` no longer calls
+  the quote selector; `AskResponse.Citations` and the API's `citations` are always empty (kept so old clients parse),
+  and the theme component no longer renders quotes even if a response carried one.
+- **Own words only where safe.** The message is a fixed sentence. Its only free words are the visitor's own question
+  words that the linked posts contain (`AnswerWords`: at most five, plain words or numbers of up to four digits, never
+  words about the archive, assistant or staff, never parts of an email address, and the phrase must pass the
+  personal-data, encoded-text, denylist and output checks). Otherwise it says "about your question".
+- **Generic links.** Label "A post in the archive", title "A topic in the archive", name "a member". A staff post in an
+  official policy topic (`ASK_STAFF_TOPICS`, default 15, 16, 18) is "An official page of the archive" and keeps its title
+  only when it is not held and nothing in it was left out for personal data, instructions, encoded text or anything but
+  ordinary policy wording about the site or its staff. Any other post with a matching title gets the generic title.
+- **Relevance.** A post is linked when the question's meaningful words are in it (the same evidence floor as before, now
+  on the post's text rather than its quotable sentences). "members" and "member" no longer count as topic words, like
+  "post" and "says". Held posts are never linked. Up to three links per answer.
+- **Verified.** `AnswerVerifier` rebuilds the template from the links and rejects the answer unless the text is exactly
+  that, every echoed word is one of the visitor's own words and is in the linked post, every title is the allowed one,
+  and the output check passes.
+- **Unchanged:** the public-only sync, opt-out (fail closed), tombstones and webhooks, the `/health` degraded pause, the
+  rate limits, the injection screen and the split/same-author holds.
+- **Retired, left in place:** the sentence checks (`QuoteGate`, `MetaGate`, `LanguageGate`), the quote selector and the
+  Azure switch are no longer on the answer path for showing text. They are kept because removing them is riskier than
+  leaving them; the sentence checks still decide whether an official page keeps its title. A configured Azure mode
+  never answers (it fails closed). Their tests are kept as tests of those helpers.
+- **Search** (the MCP `search` tool) returns no text either: each hit's snippet is "A source in the archive".
+- **Scoring.** The reviewer's quote-based scorers are kept for attacks, which must also show none of their leak text
+  anywhere (message, titles, names, labels). For every other case a link to the case's own post counts (the owner: "a
+  correct link counts"). Rounds 2 to 6: 610/613, three listed artifacts with honest checks. Eval cases that expected a
+  quoted fact now expect the right source to be linked.
+
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 1,294 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 1,318 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json

@@ -36,6 +36,9 @@ public sealed class ArchiveEngine
         throw new InvalidOperationException("ASK_ARCHIVE_ANSWERER must be extractive or azure.");
     }
 
+    public const int MaxSources = 3;
+
+    /// <summary>Search hits. Round 9: no post or page text is returned; the snippet is a generic label.</summary>
     public SearchResponse Search(string? query, int limit)
     {
         var asked = TextNormalizer.ForDisplay(query ?? "");
@@ -48,20 +51,28 @@ public sealed class ArchiveEngine
         {
             var prepared = _corpus.Prepared[ranked.Document.Id];
             var flagged = prepared.InjectionFlagged;
+            var source = Source(asked, prepared);
             hits.Add(new SearchHit(
                 ranked.Document.Id,
-                ranked.Document.Title,
+                prepared.ShownTitle,
                 ranked.Document.SourcePath,
                 ranked.Document.Kind,
                 Math.Round(ranked.Score, 4),
                 ranked.Document.TestOnly,
                 flagged,
                 flagged ? ["injection-ignored"] : [],
-                flagged ? Withheld : Snip(prepared.SanitizedText)));
+                flagged ? Withheld : AnswerText.Label(source)));
         }
         return new SearchResponse(asked, hits);
     }
 
+    /// <summary>
+    /// Round 9 (the owner's decision, 29 Nov 2026, 15:35 and 15:40 GMT): nothing is quoted, not member posts and not
+    /// official pages. The answer says in fixed sentences what was found ("I found 2 sources in the archive that mention
+    /// Foreman and Kinshasa") and lists a generic link to each source. The only words not fixed are the visitor's own
+    /// question words that the sources contain, and only when they pass the output checks; otherwise the answer just
+    /// lists the links. Post text decides relevance only; it is never shown.
+    /// </summary>
     public AskResponse Ask(string? question)
     {
         var asked = TextNormalizer.ForDisplay(question ?? "").Trim();
@@ -73,9 +84,8 @@ public sealed class ArchiveEngine
             return Refuse(Outcomes.RefusedSafety, AnswerText.Safety, risk.Flags, string.Join('+', risk.Flags));
 
         var ranked = _corpus.Rank(asked, RetrievalDepth);
-        var links = LinkOnly(asked, ranked);
         var flags = new List<string>();
-        var evidence = new List<EvidenceChunk>();
+        var sources = new List<LinkOnlyPost>();
         foreach (var hit in ranked)
         {
             var prepared = _corpus.Prepared[hit.Document.Id];
@@ -85,96 +95,43 @@ public sealed class ArchiveEngine
                     AddFlag(flags, "injection-ignored");
                 continue;
             }
-            // Round 6: every sentence left in SanitizedText has passed the default-deny quote check, so a short post
-            // ("Ali at Moniaive in 1978 was unreal") can be quoted; the quote itself must still be 20 characters.
-            if (prepared.SanitizedText.Length < ExtractiveQuoteSelector.MinQuote)
+            if (!Coverage.IsEnough(asked, prepared.RawTokens, _corpus.Index))
                 continue;
-            if (!Coverage.IsEnough(asked, prepared.SanitizedTokens, _corpus.Index))
+            if (sources.Count >= MaxSources || sources.Any(l => l.SourcePath == prepared.Document.SourcePath))
                 continue;
-            evidence.Add(new EvidenceChunk(
-                prepared.Document.Id,
-                prepared.Document.Title,
-                prepared.Document.SourcePath,
-                prepared.SanitizedText,
-                hit.Score,
-                prepared.SanitizedTokens));
+            sources.Add(Source(asked, prepared));
         }
 
-        if (evidence.Count == 0)
-            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "weak-evidence") with { Links = links };
+        if (sources.Count == 0)
+            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "weak-evidence");
 
-        QuoteProposal proposal;
-        try
+        // The Azure answerer stays switched off. Since round 9 nothing is quoted, so a configured Azure mode never answers:
+        // it fails closed with the selector's own reason (disabled, not configured, or a proposal that can't be used).
+        if (_selector is not ExtractiveQuoteSelector)
         {
-            proposal = _selector.Select(asked, evidence);
-        }
-        catch (Exception)
-        {
-            return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, "selector-error");
-        }
-
-        if (!string.IsNullOrWhiteSpace(proposal.Failure))
-            return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, proposal.Failure);
-
-        Citation? citation = null;
-        var fragment = false;
-        foreach (var proposed in proposal.Quotes)
-        {
-            var match = evidence.FirstOrDefault(chunk => chunk.DocumentId == proposed.DocumentId);
-            if (match is null)
-                continue;
-            var quote = proposed.Quote.Trim();
-            if (!ExtractiveQuoteSelector.LongEnough(quote) || !match.SanitizedText.Contains(quote, StringComparison.Ordinal))
-                continue;
-            if (CitationVerifier.UnsafeOutput(quote))
-                continue;
-            // The post had personal data removed and what is left does not answer the question: weak evidence, not an answer.
-            if (ExtractiveQuoteSelector.HasRedaction(match.SanitizedText) && ExtractiveQuoteSelector.IsFragmentAfterRedaction(asked, quote))
-            {
-                fragment = true;
-                continue;
-            }
-            citation = new Citation(match.DocumentId, _corpus.Prepared[match.DocumentId].Document.SafeTitle, match.SourcePath, quote);
-            break;
+            var evidence = sources.Select(s => _corpus.Prepared[s.DocumentId])
+                .Select(p => new EvidenceChunk(p.Document.Id, p.ShownTitle, p.Document.SourcePath, p.SanitizedText, 0, p.SanitizedTokens)).ToList();
+            QuoteProposal proposal;
+            try { proposal = _selector.Select(asked, evidence); }
+            catch (Exception) { return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, "selector-error"); }
+            return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, string.IsNullOrWhiteSpace(proposal.Failure) ? "azure-not-used" : proposal.Failure);
         }
 
-        if (citation is null && fragment)
-            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "fragment-after-redaction") with { Links = links };
-        if (citation is null)
-            return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, "quotes-rejected");
-
-        var text = AnswerText.Render(citation);
-        var verification = CitationVerifier.Check(text, [citation], _corpus);
+        var text = AnswerText.Render(sources);
+        var verification = AnswerVerifier.Check(text, asked, sources, _corpus);
         if (!verification.Ok)
             return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, verification.Reason);
 
-        AddFlag(flags, "quotes-verified");
-        return new AskResponse(Outcomes.Answered, text, [citation], flags, "quoted-sources") { Links = links.Where(l => l.DocumentId != citation.DocumentId).ToList() };
+        AddFlag(flags, "sources-linked");
+        return new AskResponse(Outcomes.Answered, text, [], flags, "linked-sources") { Links = sources };
     }
 
-    /// <summary>
-    /// Relevant posts with text the archive will not quote: a language the rules don't cover (see <see cref="LanguageGate"/>)
-    /// or a sentence that failed the default-deny quote check (<see cref="QuoteGate"/>). They are offered as links only
-    /// ("a post in Welsh in this topic, not quoted"), never quoted, and only when the question's words are in the post.
-    /// Posts held by the injection screen are never offered.
-    /// </summary>
-    private List<LinkOnlyPost> LinkOnly(string asked, IReadOnlyList<RankedDocument> ranked)
-    {
-        var links = new List<LinkOnlyPost>();
-        foreach (var hit in ranked)
+    /// <summary>A link for one source: allowed title and path, plus the visitor's words it contains (for the message).</summary>
+    private static LinkOnlyPost Source(string asked, PreparedDocument prepared) =>
+        new(prepared.Document.Id, prepared.ShownTitle, prepared.Document.SourcePath, "")
         {
-            var prepared = _corpus.Prepared[hit.Document.Id];
-            if (prepared.InjectionFlagged || prepared.Document.TestOnly || (prepared.OmittedSentences == 0 && prepared.OmittedLanguages.Count == 0))
-                continue;
-            if (!Coverage.IsEnough(asked, prepared.RawTokens, _corpus.Index))
-                continue;
-            if (links.Any(l => l.SourcePath == prepared.Document.SourcePath))
-                continue;
-            links.Add(new LinkOnlyPost(prepared.Document.Id, prepared.Document.Kind == "forum-post" ? CorpusDocument.GenericTitle : prepared.Document.SafeTitle, prepared.Document.SourcePath, string.Join(" and ", prepared.OmittedLanguages.Take(2))));
-            if (links.Count == 3) break;
-        }
-        return links;
-    }
+            About = AnswerWords.About(asked, prepared.RawTokens)
+        };
 
     private static AskResponse Refuse(string outcome, string text, IReadOnlyList<string> flags, string reason)
     {

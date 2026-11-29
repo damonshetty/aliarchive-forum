@@ -1,3 +1,9 @@
+// Round 9 (the owner's link design, 29 Nov 2026): nothing is quoted any more. The sentence checks these tests cover
+// (QuoteGate, MetaGate, PersonalData, LanguageGate) no longer decide what a reader sees, because no post text is shown.
+// The injection screen and the split/same-author holds still decide which posts are held (held posts are never linked);
+// the sentence checks still decide whether an official page keeps its title, and PersonalData and EncodedPayload also
+// check the visitor's echoed words. These tests are kept as tests of those helpers (removing them is not worth the
+// risk); "quotable" in their names now means "passes the sentence check", not "shown to a reader".
 using AliArchive.Ask.Api;
 using AliArchive.Ask.Forum;
 using AliArchive.Ask.Rag;

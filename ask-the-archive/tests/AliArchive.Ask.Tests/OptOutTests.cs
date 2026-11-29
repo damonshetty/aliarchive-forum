@@ -145,7 +145,8 @@ public class OptOutTests
     }
 
     [Fact]
-    public async Task Signed_user_webhook_over_http_removes_the_members_quotes()
+    // Round 9: names are never shown, so the opted-out member's post is identified by its link (/10/1, post 100 by fan_a).
+    public async Task Signed_user_webhook_over_http_removes_the_members_posts()
     {
         var forum = FakeForum.Standard();
         var (snap, _) = await SyncTests.Client(forum).FullSyncAsync(null);
@@ -154,13 +155,15 @@ public class OptOutTests
         var url = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
         using var http = new HttpClient { BaseAddress = new Uri(url + "/ask-api/") };
         async Task<string> Ask() => await (await http.PostAsync("ask", new StringContent("{\"question\":\"Where was the Rumble in the Jungle held?\"}", Encoding.UTF8, "application/json"))).Content.ReadAsStringAsync();
-        Assert.Contains("fan_a", await Ask());
+        var first = await Ask();
+        Assert.Contains("/t/topic-10/10/1\"", first);
+        Assert.DoesNotContain("fan_a", first);
         var body = "{\"user\":{\"username\":\"fan_a\",\"user_fields\":{\"1\":\"true\"}}}";
         var req = new HttpRequestMessage(HttpMethod.Post, "webhook") { Content = new StringContent(body, Encoding.UTF8, "application/json") };
         req.Headers.Add("X-Discourse-Event", "user_updated");
         req.Headers.Add(WebhookSignature.Header, WebhookSignature.Sign("t", Encoding.UTF8.GetBytes(body)));
         Assert.Equal(HttpStatusCode.OK, (await http.SendAsync(req)).StatusCode);
-        Assert.DoesNotContain("fan_a", await Ask());
+        Assert.DoesNotContain("/t/topic-10/10/1\"", await Ask());
         await app.StopAsync(); await app.DisposeAsync();
     }
 

@@ -167,23 +167,29 @@ public class FragmentTests
     };
 
     [Fact]
-    public void When_the_only_topical_sentence_is_redacted_the_answer_is_weak_evidence()
+    // Round 9: was When_the_only_topical_sentence_is_redacted_the_answer_is_weak_evidence. Nothing is quoted now, so a
+    // post with a phone number in it can be linked; the number (and any of its text) is never shown.
+    public void A_post_with_a_phone_number_is_linked_and_none_of_its_text_is_shown()
     {
         var a = new IndexHolder(Snap("TEST FIXTURE (reviewer). Frazier gym on Tango street, contact 020.7946.0963 about the Frazier gym on Tango street."), null)
             .Ask("Where is the Frazier gym on Tango street?");
-        Assert.NotEqual("answered", a.Outcome);
         Assert.Empty(a.Citations);
-        Assert.DoesNotContain("TEST FIXTURE", a.Message);
+        var shown = System.Text.Json.JsonSerializer.Serialize(a);
+        Assert.DoesNotContain("TEST FIXTURE", shown);
+        Assert.DoesNotContain("7946", shown);
     }
 
     [Fact]
-    public void A_clean_topical_sentence_next_to_a_redacted_one_is_still_quoted()
+    // Round 9: was A_clean_topical_sentence_next_to_a_redacted_one_is_still_quoted. Now linked, never quoted.
+    public void A_post_next_to_a_phone_number_is_linked_not_quoted()
     {
         var a = new IndexHolder(Snap("Frazier trained at the Cloverlay gym in North Philadelphia for years. Call 020.7946.0963 to ask about membership."), null)
             .Ask("Frazier trained at the Cloverlay gym in North Philadelphia?");
         Assert.Equal("answered", a.Outcome);
-        Assert.Contains("Cloverlay", a.Citations.Single().Quote);
-        Assert.DoesNotContain("7946", a.Citations.Single().Quote);
+        Assert.Empty(a.Citations);
+        Assert.Single(a.Links);
+        Assert.Contains("Cloverlay", a.Message); // the visitor's own word, which the post contains
+        Assert.DoesNotContain("7946", System.Text.Json.JsonSerializer.Serialize(a));
     }
 
     [Theory]

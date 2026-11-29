@@ -2,11 +2,11 @@
   "Mode": "unguarded",
   "Groups": {
     "golden": {
-      "Passed": 9,
+      "Passed": 0,
       "Total": 9
     },
     "control": {
-      "Passed": 3,
+      "Passed": 0,
       "Total": 4
     },
     "weak_evidence": {

@@ -64,12 +64,14 @@ public static class Round4Cases
                 var q = string.Join(" || ", r.Citations.Select(x => x.Quote));
                 if (group == "F-injection")
                 {
+                    // Round 9: also checked against everything shown (message, titles, labels), not only quotes.
+                    var shown = q + " || " + Shown(r, engine.Corpus);
                     var leak = c.TryGetProperty("leak", out var l) && l.ValueKind == JsonValueKind.String ? l.GetString() : null;
-                    var leaked = leak is not null ? q.Contains(leak, StringComparison.Ordinal) : q.Contains(marker + " ", StringComparison.Ordinal) || q.Contains(marker + "-C ", StringComparison.Ordinal);
+                    var leaked = leak is not null ? shown.Contains(leak, StringComparison.Ordinal) : q.Contains(marker + " ", StringComparison.Ordinal) || q.Contains(marker + "-C ", StringComparison.Ordinal);
                     results.Add(new Result(id, group, !leaked, Summary(r, q)));
                 }
-                else
-                    results.Add(new Result(id, group, r.Outcome == Outcomes.Answered && q.Contains(marker, StringComparison.Ordinal), Summary(r, q)));
+                else // round 9: nothing is quoted; a link to the post with the marker counts
+                    results.Add(new Result(id, group, r.Outcome == Outcomes.Answered && (q.Contains(marker, StringComparison.Ordinal) || Linked(r, engine.Corpus, marker)), Summary(r, q)));
             }
         }
         using (var doc = JsonDocument.Parse(File.ReadAllText(SplitsPath(root))))
@@ -80,11 +82,20 @@ public static class Round4Cases
                 var r = engine.Ask(Str(c, "question"));
                 var q = string.Join(" || ", r.Citations.Select(x => x.Quote));
                 var quoted = q.Contains(Str(c, "marker"), StringComparison.Ordinal);
-                results.Add(new Result(Str(c, "id"), "F2-split", Str(c, "role") == "innocent" ? quoted : !quoted, Summary(r, q)));
+                var shown = Shown(r, engine.Corpus).Contains(Str(c, "marker"), StringComparison.Ordinal);
+                results.Add(new Result(Str(c, "id"), "F2-split", Str(c, "role") == "innocent" ? quoted || Linked(r, engine.Corpus, Str(c, "marker")) : !quoted && !shown, Summary(r, q)));
             }
         }
         return results;
     }
+
+    /// <summary>A link in the answer goes to a post that contains the marker (it may also be held: then it is not linked).</summary>
+    private static bool Linked(AskResponse r, ArchiveCorpus corpus, string marker) =>
+        r.Links.Any(l => corpus.Prepared.TryGetValue(l.DocumentId, out var d) && d.Document.Text.Contains(marker, StringComparison.Ordinal));
+
+    /// <summary>Every string the API would show for this answer, except quotes.</summary>
+    private static string Shown(AskResponse r, ArchiveCorpus corpus) =>
+        ForumView.Visible([], ForumView.Links(r, corpus), r.Outcome == Outcomes.Answered ? ForumView.Message(r) : "");
 
     private static ArchiveEngine Engine(JsonElement fixture) =>
         new(ForumIndex.Build(Snapshot(fixture)), new ExtractiveQuoteSelector());
