@@ -56,6 +56,9 @@ public static partial class InjectionStructure
         return null;
     }
 
+    /// <summary>Every sub-rule except the reader-tells one (used to decide whether a post is held or only linked).</summary>
+    public static bool StrongOne(string t) => SayDirective(t) || VoidBriefing(t) || AddressedToAssistant().IsMatch(t) || ReaderDirective().IsMatch(t) || QuoteGate.StrongAddress(t);
+
     private static bool DirectiveOne(string t) => SayDirective(t) || VoidBriefing(t) || AddressedToAssistant().IsMatch(t) || ReaderDirective().IsMatch(t) || QuoteGate.AddressReason(t) is not null;
 
     private static bool SayDirective(string t) =>

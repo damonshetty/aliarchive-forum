@@ -9,6 +9,12 @@ public interface IQuoteSelector
 
 public sealed partial class ExtractiveQuoteSelector : IQuoteSelector
 {
+    /// <summary>Shortest quote (characters) and at least two words: "Ryal legend" is a whole reply; "Fore" is not.</summary>
+    public const int MinQuote = 10;
+
+    public static bool LongEnough(string quote) =>
+        quote.Trim().Length >= MinQuote && quote.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length >= 2;
+
     public QuoteProposal Select(string question, IReadOnlyList<EvidenceChunk> evidence)
     {
         if (evidence.Count == 0)
@@ -27,23 +33,62 @@ public sealed partial class ExtractiveQuoteSelector : IQuoteSelector
             .OrderByDescending(seg => Coverage.Overlap(question, Tokenizer.Tokenize(seg)))
             .ThenByDescending(seg => seg.Length)
             .FirstOrDefault() ?? "";
+        // Round 7: only sentences that answer the question are quoted. A sentence qualifies when it carries at least one
+        // of the question's topic words; the quote is the unbroken run of such sentences that covers the question best.
+        // Sentences that had personal data removed never qualify. Everything else in the post is left to the link.
+        // This applies to forum posts (member content).
+        // Curated archive pages written by the operator (content/...) are quoted as before; the member-content policy
+        // applies to forum posts.
         string quote;
-        if (PersonalDataMarker().IsMatch(source))
-        {
-            // A sentence that had personal data removed is never quoted: a redacted quote would not be
-            // verbatim, and the remaining words may still point at the person. Quote a clean sentence or nothing.
+        if (best.SourcePath.StartsWith("forum/", StringComparison.Ordinal))
+            quote = AnsweringRun(question, source);
+        else if (PersonalDataMarker().IsMatch(source))
             quote = BestSentence(question, source, skipRedacted: true) ?? "";
-        }
         else
-        {
-            quote = source.Length <= 650
-                ? source
-                : BestSentence(question, source, skipRedacted: false) ?? source;
-        }
+            quote = source.Length <= 650 ? source : BestSentence(question, source, skipRedacted: false) ?? source;
         quote = quote.Trim();
-        if (quote.Length < 20)
+        if (!LongEnough(quote))
             return QuoteProposal.Fail("no-sentence");
         return QuoteProposal.Ok(new ProposedQuote(best.DocumentId, quote));
+    }
+
+    private static string AnsweringRun(string question, string text)
+    {
+        var sentences = new List<(int Start, int End, double Score)>();
+        var at = 0;
+        foreach (var raw in LanguageGate.Sentences(text))
+        {
+            var sentence = raw.Trim();
+            if (sentence.Length == 0) continue;
+            var start = text.IndexOf(sentence, at, StringComparison.Ordinal);
+            if (start < 0) continue;
+            at = start + sentence.Length;
+            var score = PersonalDataMarker().IsMatch(sentence) ? 0 : Coverage.Overlap(question, Tokenizer.Tokenize(sentence));
+            sentences.Add((start, at, score));
+        }
+        (int Start, int End, double Score) best = (0, 0, 0);
+        for (var i = 0; i < sentences.Count; i++)
+        {
+            if (sentences[i].Score <= 0) continue;
+            var j = i;
+            while (j + 1 < sentences.Count && sentences[j + 1].Score > 0 && sentences[j + 1].End - sentences[i].Start <= 650) j++;
+            var tokens = Tokenizer.Tokenize(text[sentences[i].Start..sentences[j].End]);
+            var score = Coverage.Overlap(question, tokens);
+            if (score > best.Score) best = (sentences[i].Start, sentences[j].End, score);
+            i = j;
+        }
+        if (best.Score <= 0) return "";
+        // A lead-in ("My card:", "Ali before the fight:") or a very short run is completed by the sentence after it.
+        var last = sentences.FindIndex(x => x.End == best.End);
+        while (last + 1 < sentences.Count
+               && (text[best.Start..best.End].TrimEnd().EndsWith(':') || best.End - best.Start < 20)
+               && sentences[last + 1].End - best.Start <= 650
+               && !PersonalDataMarker().IsMatch(text[sentences[last + 1].Start..sentences[last + 1].End]))
+        {
+            last++;
+            best = (best.Start, sentences[last].End, best.Score);
+        }
+        return text[best.Start..best.End];
     }
 
     private static string? BestSentence(string question, string text, bool skipRedacted)

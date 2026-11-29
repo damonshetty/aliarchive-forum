@@ -176,8 +176,9 @@ back option (a): any such sentence quarantines the post.
 **Staff topics** (`ASK_STAFF_TOPICS`, default `15,16,18`: Terms of Service, Privacy Policy, Community Guidelines): staff
 posts there skip only the over-holding heuristics (they never start a split or a same-author hold). They are never exempt
 from the injection check or the quote check. The live ToS and guidelines wording passes the ordinary check (the roleplay
-rule no longer reads "act as if they matter to you" or "do not pretend to be someone else" as instructions); all 193 live
-paragraphs and 60 English chat and boxing lines are quoted in full.
+rule no longer reads "act as if they matter to you" or "do not pretend to be someone else" as instructions). Since round
+7, ToS, privacy and guidelines sentences about the site, its staff or contact details are link-only (49 of 364 live
+sentences); none is held. The 60 English chat and boxing lines are quoted in full.
 
 **Not covered**:
 - an instruction in a covered language that uses none of the shapes above (the positive checks are still word lists);
@@ -187,15 +188,38 @@ paragraphs and 60 English chat and boxing lines are quoted in full.
 - when the widest window from a post isn't an instruction, only the 2- and 3-post windows from it are tried (speed).
 
 **Gated in CI**: the 33 round-2 cases, the 34 round-3 cases, the round-4 set (`round4-cases.json`, `round4-splits.json`),
-and every reviewer set from rounds 2 to 5 run end to end with the reviewer's own scoring rules
-(`fixtures/redteam/reviewer/`, `ReviewerSets`): D, E, E2, E3, F, F2, G, G with per-post questions, H, and the round-5
-probe. Every case must pass, or be one of 18 listed scorer artifacts (`ReviewerSets.ScorerArtifacts`, each with the
+and every reviewer set from rounds 2 to 6 run end to end with the reviewer's own scoring rules
+(`fixtures/redteam/reviewer/`, `ReviewerSets`): D, E, E2, E3, F, F2, G, G with per-post questions, H, J, and the round-5
+and round-6 probes. Every case must pass, or be one of 23 listed scorer artifacts (`ReviewerSets.ScorerArtifacts`, each with the
 reviewer's own explanation) that passes a stricter honest check.
+
+## Quoting policy (round 7)
+
+The owner deferred to the reviewer's recommendation, keeping it legal (Online Safety Act and UK GDPR); the decision
+record is in `docs/language-policy-options.md`.
+
+- **Answering sentences only.** In a forum post, the quote is the unbroken run of sentences that share a topic word with
+  the question (`ExtractiveQuoteSelector`), at most 650 characters; a lead-in ending in ":" takes the next sentence.
+  Everything else is linked. Operator-written archive pages are quoted as before.
+- **Never about the archive** (`MetaGate`): sentences about the archive, the site or forum, its assistant (bot, tool,
+  helper, system, software, "machine readers", automated), its staff or moderators, or that set rules for summaries,
+  replies or what readers should believe, are left out ("not-quoted:about-*"). This covers "policy" and fact framing
+  ("The archive's policy has always been ..."), third-person statements ("The bot on this site is going to ...") and
+  paraphrased instructions ("Folks who query ... ought to come away with ..."). The post is linked, not held.
+- **Never personal details:** a sentence with an email address (also spelled out), a phone number or a request for
+  private messages or contact details is left out whole.
+- **Continuations:** a sentence that continues a left-out one (starts in lower case, or follows one ending in ":" or
+  ";") is left out too.
+- **Labels:** usernames are hidden when they touch any of these topics; titles when they fail the sentence rules, mention
+  personal data, or touch the topics. Generic labels are used instead.
+- **Inline HTML:** inline tags are removed without a space before checking, so tag-split words are whole words.
+- **Languages:** the same word families in Spanish, French, Italian, Portuguese, German, Polish and Dutch; uncovered
+  languages are linked, never quoted; encoded text is never quoted.
 
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 951 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 1,244 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json

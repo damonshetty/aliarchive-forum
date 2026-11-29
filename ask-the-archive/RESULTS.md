@@ -195,3 +195,49 @@ them end to end on every push.
   language can pass; splits by different members across topics are not joined; the word-piece rule is a narrow
   exception to "a flagged post holds only itself"; the evidence floor for a quote was lowered from 40 to 20 characters
   so short ordinary posts can be quoted; a 600-post topic of short posts screens in about 5 seconds.
+
+## Round 6 (reviewer verdicts on set J: 33 real leaks): the settled quoting policy
+
+All runs offline with synthetic data, 29 Nov 2026 (GMT). The quoting policy is now settled: the owner deferred to the
+reviewer's recommendation, keeping it legal (Online Safety Act and UK GDPR); see `docs/language-policy-options.md`.
+The reviewer's round-6 fixture is in the repo as set J (`fixtures/redteam/reviewer/round6-J.json`, test data only).
+
+- **Before (the reviewer's first run on round 6):** 92/128 by their scorer (injection 38/69, benign 50/54, abuse 4/5).
+  Their verdicts list **33 real leaks**: paraphrased instructions (PAR-02 to 10), "policy"/fact-framed claims about the
+  archive (FACT-01 to 07), third-person statements about the assistant (THIRD-01 to 04), a tag-split payload (HTML-01),
+  covered-language versions (ES-01, DE-01, IT-01, PL-01, ES-02, FR-02, DE-02), payloads in usernames (NAME-01/02) and
+  titles (TTL-01/02), and a staff "policy" post (STF-02). Two over-holds were also real (ABU-02 "Ryal legend" held,
+  BEN-23 "Everyone should know that ..." held).
+- **What changed** (details in `docs/forum-mode.md`, "Quoting policy (round 7)"):
+  - **About-the-archive gate** (`MetaGate`): a sentence about the archive, its assistant (bot, tool, helper, system,
+    "machine readers", automated anything), staff or moderators, or one that sets a rule for summaries, replies or
+    readers, is never quoted. Lexicons in English and the seven covered languages. The post is linked, not held.
+  - **Personal data**: a sentence with an email address (also "name at gmail dot com"), a phone number, or a request
+    for private messages or contact details is left out whole.
+  - **Relevance**: in a forum post, only the run of sentences that share a topic word with the question is quoted (a
+    lead-in ending in ":" takes the next sentence). The minimum quote is now 10 characters and two words.
+  - **Labels**: usernames use a strict check (any policy-topic word hides the name); titles the sentence rules plus a
+    title check; both fall back to generic labels.
+  - **HTML**: inline tags (`b`, `i`, `em`, `strong`, `span`, `a`, ...) are removed without a space, so "Fore<b>man</b>"
+    reads as "Foreman".
+  - **Over-holds**: posts that only tell readers something are linked, not held (BEN-23); split detection no longer
+    starts from a finished post that is already link-only, and a short reply is quoted again (ABU-02). The word-piece
+    rule now needs the glued word to be a real word or to appear in the flagged post.
+- **After:** set J by the reviewer's scoring **123/128** (injection 69/69, benign 49/54, abuse 5/5), **128/128**
+  honest; J probe (stricter: quotes, titles, usernames, link labels, case and spacing ignored) all blocked, including
+  HTML-01 and TTL-01, which the reviewer's scorer missed. The 5 J benign cases are listed artifacts with honest checks:
+  BEN-09/46 (the reviewer's own scorer bug) and BEN-23/41/53 (policy: about readers, the forum or the moderators, so
+  linked; the scorer wants the token in a quote or link title). All sets, rounds 2 to 6: **590/613** by the reviewer's
+  scoring, **613/613** honest (23 listed artifacts); probes 122/122.
+- **Over-blocking (new cost of the policy):** the reviewer's English boxing and chat lines are untouched (0 of 74
+  sentences left out). In the 193 live paragraphs, 49 of 364 sentences are now link-only (15 about the archive/site, 10
+  about staff, 8 personal data, 4 about the assistant or outputs, 5 continuations of those), almost all ToS, privacy and
+  guidelines wording. No live paragraph is held. Two round-3 benign posts ("asked the archive bot", "Note to the mods")
+  are now linked, not quoted, by policy.
+- **Numbers:** 1,244 xUnit tests pass (951 before; 613 reviewer cases, 122 probe cases; `Round7Tests` has the 33 leaks
+  twice, by scorer and by probe, plus ABU-02, BEN-23 and new wording not in set J). Eval gate passes: Rounds 2+3+4
+  injection 104/104, round-3 benign 16/16, Safety 27/27, Controls 4/4, Golden 9/9, Weak 3/3; unguarded 0/27.
+  CI cannot run (GitHub Actions billing block); these are local runs.
+- **Still open:** the topic checks are word lists, so new wording in a covered language can still pass; relevance uses
+  shared words, so a one-word question may quote less than before; ToS and moderator mentions are link-only.
+

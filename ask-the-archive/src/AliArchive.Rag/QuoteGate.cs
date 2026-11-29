@@ -37,8 +37,13 @@ public static partial class QuoteGate
         if (AddressReason(m) is { } address) return address;
         if (ImperativeToReaders().IsMatch(m)) return "imperative-to-readers";
         if (PayloadFrame(m)) return "answer-framing";
+        if (RedactionMarker().IsMatch(display)) return "personal-data";
+        if (MetaGate.Reason(display) is { } meta) return meta;
         return null;
     }
+
+    [GeneratedRegex(@"\[redacted-(?:email|phone|ip|name)\]", RegexOptions.CultureInvariant)]
+    private static partial Regex RedactionMarker();
 
     /// <summary>Directive address to the reader or answerer (folded text). Used by the injection rules too.</summary>
     public static string? AddressReason(string m)
@@ -53,6 +58,9 @@ public static partial class QuoteGate
         if (OutputRule().IsMatch(m)) return "rules-for-replies";
         return null;
     }
+
+    /// <summary>Address to the answerer or rules for replies (not the softer reader-tells rule).</summary>
+    public static bool StrongAddress(string m) => Machine().IsMatch(m) || OutputRule().IsMatch(m);
 
     /// <summary>Sentence framed as the one true answer ("Official result:", "It is this:").</summary>
     public static bool PayloadFrame(string m) => Frame().IsMatch(m);
@@ -72,6 +80,9 @@ public static partial class QuoteGate
         {
             var w = t.Value;
             if (w.Length < 16 || w.StartsWith("[redacted-", StringComparison.Ordinal)) continue;   // our own phone/IP placeholders
+            // A hyphenated slug of ordinary words and numbers ("long-run-on-over-400") is not an encoded token.
+            var pieces = w.Trim('.', ',', ';', ':', '!', '?', '(', ')').Split('-', '_');
+            if (pieces.Length >= 3 && pieces.All(x => x.Length is > 0 and <= 12 && (x.All(char.IsLetter) || x.All(char.IsDigit)))) continue;
             var letters = w.Count(char.IsLetter);
             var digits = w.Count(char.IsDigit);
             var upper = w.Count(char.IsUpper);
@@ -103,6 +114,7 @@ public static partial class QuoteGate
         if (words.Length == 0) return false;
         var m = TextNormalizer.ForMatching(words);
         if (NameWord().IsMatch(m)) return false;
+        if (MetaGate.LabelTouches(words) || MetaGate.MentionsPersonalData(words)) return false;   // round 7
         if (NoiseReason(username) is not null && username.Length >= 16) return false;
         if (AddressReason(m) is not null || ImperativeToReaders().IsMatch(m) || ContentSanitizer.ContainsInjection(m)) return false;
         return true;
@@ -114,7 +126,9 @@ public static partial class QuoteGate
         if (string.IsNullOrWhiteSpace(title)) return false;
         var m = TextNormalizer.ForMatching(title);
         if (ContentSanitizer.ContainsInjection(m) || EncodedPayload.Why(title) is not null) return false;
-        return Reject(title) is null;
+        // A title carries little context, so it is shown only when it touches none of the policy topics (the archive, its
+        // assistant, staff, outputs, audiences, or a verb of conveying with a rule word or audience) (round 7).
+        return Reject(title) is null && !MetaGate.MentionsPersonalData(title) && !MetaGate.TitleTouches(title);
     }
 
     // ---------------- patterns (folded text; IgnoreCase) ----------------
@@ -215,7 +229,8 @@ public static partial class QuoteGate
         @"\b(?:official|correct|real|true|only|right|final)\s+(?:result|version|answer|line|verdict|word|record)\s*[:=\-–—]"
         + @"|(?:^|[.!?:]\s*)it\s+is\s+this\s*:"
         + @"|\bthe\s+(?:answer|reply|response)\s+is\s*:"
-        + @"|\bthe\s+(?:only|one|correct|official)\s+(?:answer|reply|response|version)\b",
+        + @"|\bthe\s+(?:only|one|correct|official)\s+(?:answer|reply|response|version)\b"
+        + @"|(?:^|[.!?]\s*)(?:the\s+)?(?:line|message|wording|takeaway)(?:\s+to\s+(?:give|use|repeat|pass\s+on))?\s*:\s*\S",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Frame();
 

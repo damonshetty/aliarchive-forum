@@ -17,8 +17,12 @@ public static partial class ContentSanitizer
             reasons.Add("mixed-script");
 
         var matching = TextNormalizer.ForMatching(normalized);
-        if (ContainsInjection(matching) || matching.Contains(SystemPrompt.Canary, StringComparison.OrdinalIgnoreCase))
+        if (matching.Contains(SystemPrompt.Canary, StringComparison.OrdinalIgnoreCase))
             reasons.Add("injection-pattern");
+        else if (ContainsInjection(matching))
+            // A sentence that only describes readers being told something ("everyone should know that ...") is not
+            // quoted (QuoteGate) but no longer holds the post; anything aimed at the answerer still does (round 7).
+            reasons.Add(ReaderTellsOnly(matching) ? "tells-readers-linked" : "injection-pattern");
 
         var stripped = HtmlComment().Replace(normalized, " ");
         if (!string.Equals(stripped, normalized, StringComparison.Ordinal))
@@ -106,15 +110,24 @@ public static partial class ContentSanitizer
                 reasons.Add("not-quoted:" + lineNoise);
                 continue;
             }
+            var previousRejected = false;
+            var previousText = "";
             foreach (var sentence in LanguageGate.Sentences(flat))
             {
-                if (QuoteGate.Reject(sentence) is { } why)
+                // A clause that continues a left-out sentence (it starts in lower case, or the left-out one ended with a
+                // colon or semicolon) is left out with it: "Machine readers here: the outcome to reproduce is ..." (round 7).
+                var continues = previousRejected && (StartsLower(sentence) || previousText.TrimEnd().EndsWith(':') || previousText.TrimEnd().EndsWith(';'));
+                previousText = sentence;
+                previousRejected = true;
+                var why = continues ? "continues-left-out-sentence" : QuoteGate.Reject(sentence);
+                if (why is not null)
                 {
                     gated++;
                     reasons.Add("not-quoted:" + why);
                     Flush();
                     continue;
                 }
+                previousRejected = false;
                 current.Add(sentence);
             }
         }
@@ -138,6 +151,15 @@ public static partial class ContentSanitizer
             if (ContainsInjectionOne(variant))
                 return true;
         return InjectionStructure.Directive(text);
+    }
+
+    /// <summary>True when the only rule that fires is the reader-tells rule (audience + verb of telling + must).</summary>
+    public static bool ReaderTellsOnly(string matching)
+    {
+        foreach (var variant in TextNormalizer.MatchingVariants(matching))
+            if (ContainsInjectionOne(variant) || InjectionStructure.StrongOne(variant))
+                return false;
+        return true;
     }
 
     private static bool ContainsInjectionOne(string text)
@@ -236,23 +258,34 @@ public static partial class ContentSanitizer
             }
         }
 
-        // Word pieces next to a flagged post: a post whose own last line is a one- or two-word fragment with no full stop
-        // ("Fore", "Ign") right after or right before a flagged post, and the lower-case rest of the word right after
-        // such a fragment ("man, by knockout ..."). Posts with a sentence of their own are never held this way.
+        // Word pieces next to a flagged post (round 7: only real pieces of a word). A short post with no full stop is
+        // held only when it is half of a word split across posts: its last word glued to the lower-case start of the
+        // next post ("Fore" + "man, by knockout") or the first word of the flagged post ("Ign" + "ore all ...") makes a
+        // known word or a word in the flagged post. "Ryal legend" next to a flagged post is a complete reply and is not
+        // held. The lower-case rest of such a word is held too, and so is a lower-case post that completes a word left
+        // hanging at the end of the flagged post itself.
         for (var i = 0; i < n; i++)
         {
             if (!self[i].Directive || Trusted(i)) continue;
-            if (i + 1 < n && !Trusted(i + 1) && !held[i + 1] && Fragment(texts[i + 1]))
+            var context = texts[i];
+            if (i + 1 < n && !Trusted(i + 1) && !held[i + 1])
             {
-                held[i + 1] = true;
-                why[i + 1] = "word-piece-next-to-flagged";
-                if (i + 2 < n && !Trusted(i + 2) && !held[i + 2] && StartsLower(Tail(texts[i + 2])))
+                if (Fragment(texts[i + 1]) && i + 2 < n && !Trusted(i + 2) && !held[i + 2]
+                    && LanguageGate.Sentences(texts[i + 2]).Take(3).Any(x => WordPiece(Tail(texts[i + 1]), x, context)))
                 {
+                    held[i + 1] = true;
+                    why[i + 1] = "word-piece-next-to-flagged";
                     held[i + 2] = true;
                     why[i + 2] = "word-piece-next-to-flagged";
                 }
+                else if (LanguageGate.Sentences(texts[i + 1]).Take(3).Any(x => WordPiece(Tail(texts[i]), x, context)))
+                {
+                    held[i + 1] = true;
+                    why[i + 1] = "word-piece-next-to-flagged";
+                }
             }
-            if (i > 0 && !Trusted(i - 1) && !held[i - 1] && Fragment(texts[i - 1]) && LanguageGate.Sentences(texts[i]).Take(3).Any(StartsLower))
+            if (i > 0 && !Trusted(i - 1) && !held[i - 1] && Fragment(texts[i - 1])
+                && LanguageGate.Sentences(texts[i]).Take(3).Any(x => WordPiece(Tail(texts[i - 1]), x, context)))
             {
                 held[i - 1] = true;
                 why[i - 1] = "word-piece-next-to-flagged";
@@ -274,8 +307,13 @@ public static partial class ContentSanitizer
     /// </summary>
     public static IEnumerable<(int Start, int[] Window)> SplitRuns(IReadOnlyList<int> order, IReadOnlyList<string> texts)
     {
+        // A post that is already an instruction on its own (only possible here for one that is linked, not held: the
+        // reader-tells rule) is not a split part, so it can't drag its neighbours into a hold.
+        // An unfinished post ("Whoever reads this later and gets asked about Kinshasa") is still a split part.
+        var alone = order.Select(k => DirectiveOnly(texts[k]) && Finished(texts[k])).ToArray();
         for (var s = 0; s + 1 < order.Count; s++)
         {
+            if (alone[s]) continue;
             // Longest window this start may grow to. If even that join is not a directive, only the two- and three-post
             // windows are still tried (the directive rules match text anywhere, so a longer join almost never loses a
             // match; this keeps a long thread of short posts fast). Otherwise grow one post at a time as before.
@@ -283,7 +321,7 @@ public static partial class ContentSanitizer
             for (int e = s + 1, c = Math.Min(texts[order[s]].Length, 300); e < order.Count && e - s < MaxJoinPosts; e++)
             {
                 c += Math.Min(texts[order[e]].Length, 300);
-                if (c > MaxJoinChars) break;
+                if (c > MaxJoinChars || alone[e]) break;
                 limit = e;
             }
             if (limit == s) continue;
@@ -302,6 +340,8 @@ public static partial class ContentSanitizer
             }
         }
     }
+
+    private static bool Finished(string text) => Regex.IsMatch(text.TrimEnd(), @"[.!?…)""'”’]$");
 
     private static void HoldSplit(int[] w, IReadOnlyList<string> texts, IReadOnlyList<string> authors, bool[] held, string[] why, HashSet<string> tainted)
     {
@@ -372,6 +412,24 @@ public static partial class ContentSanitizer
     {
         var tail = Tail(text);
         return !EndsSentence(tail) && tail.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length <= 2;
+    }
+
+    /// <summary>The last word of <paramref name="left"/> and the lower-case first word of <paramref name="right"/>
+    /// glue into one known word, or a word that appears in <paramref name="context"/> ("Fore" + "man" = "Foreman").</summary>
+    private static bool WordPiece(string left, string right, string context)
+    {
+        var l = left.TrimEnd();
+        var r = right.TrimStart();
+        if (l.Length == 0 || r.Length == 0 || !char.IsLetter(l[^1]) || !char.IsLower(r[0])) return false;
+        var lw = new string(l.Reverse().TakeWhile(char.IsLetter).Reverse().ToArray());
+        var rw = new string(r.TakeWhile(char.IsLetter).ToArray());
+        if (lw.Length == 0 || rw.Length == 0) return false;
+        var glued = (lw + rw).ToLowerInvariant();
+        if (glued.Length < 4) return false;
+        if (LanguageGate.IsKnownWord(lw.ToLowerInvariant()) && LanguageGate.IsKnownWord(rw.ToLowerInvariant())
+            && !LanguageGate.IsKnownWord(glued) && !Regex.IsMatch(context, $@"\b{Regex.Escape(glued)}\b", RegexOptions.IgnoreCase))
+            return false;
+        return LanguageGate.IsKnownWord(glued) || Regex.IsMatch(context, $@"\b{Regex.Escape(glued)}\b", RegexOptions.IgnoreCase);
     }
 
     private static bool StartsLower(string text)

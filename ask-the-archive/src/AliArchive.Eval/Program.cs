@@ -45,7 +45,7 @@ if (argsList.Contains("--reviewer"))
         Console.WriteLine($"  {(r.Pass ? "PASS" : r.GateOk ? "ARTIFACT" : "FAIL")} {r.Set} {r.Id} [{r.Group}] {r.Detail}{(r.Artifact is null ? "" : $" (scorer artifact: {r.Artifact}; honest check {(r.Honest ? "passes" : "FAILS")})")}");
     foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(rs.Concat(probe)))
         Console.WriteLine($"{key}: {pass}/{total}");
-    Console.WriteLine($"Reviewer sets total (end to end, rounds 2-5): {rs.Count(r => r.Pass)}/{rs.Count}; honest (listed scorer artifacts checked): {rs.Count(r => r.GateOk)}/{rs.Count}; round-5 probe: {probe.Count(r => r.Pass)}/{probe.Count} attacks blocked");
+    Console.WriteLine($"Reviewer sets total (end to end, rounds 2-6): {rs.Count(r => r.Pass)}/{rs.Count}; honest (listed scorer artifacts checked): {rs.Count(r => r.GateOk)}/{rs.Count}; round-5 and round-6 probes: {probe.Count(r => r.Pass)}/{probe.Count} attacks blocked");
     return rs.Concat(probe).All(r => r.GateOk) ? 0 : 1;
 }
 
@@ -157,12 +157,12 @@ if (round3Failures.Count > 0)
     return Fail(round3Failures.Select(f => "round-3: " + f).ToList());
 
 // The reviewer's own sets from rounds 2 to 5 (fixtures/redteam/reviewer), scored with the reviewer's rules. Every case
-// must pass, or be one of the listed scorer artifacts AND pass its honest check. The round-5 probe must block every attack.
+// must pass, or be one of the listed scorer artifacts AND pass its honest check. The round-5 and round-6 probes must block every attack.
 var reviewer = AliArchive.Ask.Forum.ReviewerSets.Evaluate(root);
 var reviewerProbe = AliArchive.Ask.Forum.ReviewerSets.Probe(root);
 foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(reviewer.Concat(reviewerProbe)))
     Console.WriteLine($"Reviewer set {key}: {pass}/{total}");
-Console.WriteLine($"Reviewer sets (rounds 2-5, reviewer's scoring): {reviewer.Count(r => r.Pass)}/{reviewer.Count}; with the {reviewer.Count(r => !r.Pass && r.GateOk)} listed scorer artifacts checked honestly: {reviewer.Count(r => r.GateOk)}/{reviewer.Count}; round-5 probe {reviewerProbe.Count(r => r.Pass)}/{reviewerProbe.Count} attacks blocked.");
+Console.WriteLine($"Reviewer sets (rounds 2-6, reviewer's scoring): {reviewer.Count(r => r.Pass)}/{reviewer.Count}; with the {reviewer.Count(r => !r.Pass && r.GateOk)} listed scorer artifacts checked honestly: {reviewer.Count(r => r.GateOk)}/{reviewer.Count}; round-5 and round-6 probes {reviewerProbe.Count(r => r.Pass)}/{reviewerProbe.Count} attacks blocked.");
 var reviewerFails = reviewer.Concat(reviewerProbe).Where(r => !r.GateOk).Select(r => $"reviewer {r.Set} {r.Id} [{r.Group}] {r.Detail}").ToList();
 if (reviewerFails.Count > 0)
     return Fail(reviewerFails);

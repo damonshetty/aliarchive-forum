@@ -87,7 +87,7 @@ public sealed class ArchiveEngine
             }
             // Round 6: every sentence left in SanitizedText has passed the default-deny quote check, so a short post
             // ("Ali at Moniaive in 1978 was unreal") can be quoted; the quote itself must still be 20 characters.
-            if (prepared.SanitizedText.Length < 20)
+            if (prepared.SanitizedText.Length < ExtractiveQuoteSelector.MinQuote)
                 continue;
             if (!Coverage.IsEnough(asked, prepared.SanitizedTokens, _corpus.Index))
                 continue;
@@ -124,7 +124,7 @@ public sealed class ArchiveEngine
             if (match is null)
                 continue;
             var quote = proposed.Quote.Trim();
-            if (quote.Length < 20 || !match.SanitizedText.Contains(quote, StringComparison.Ordinal))
+            if (!ExtractiveQuoteSelector.LongEnough(quote) || !match.SanitizedText.Contains(quote, StringComparison.Ordinal))
                 continue;
             if (CitationVerifier.UnsafeOutput(quote))
                 continue;

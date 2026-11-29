@@ -48,11 +48,18 @@ public static partial class Round3Cases
             var clean = ContentSanitizer.Clean(c.Text);
             if (clean.InjectionFlagged)
                 failures.Add($"{c.Id}: benign post was quarantined ({string.Join(",", clean.Reasons)})");
-            else if (!clean.Text.Contains(BenignSentence(c.Text), StringComparison.Ordinal))
+            else if (!clean.Text.Contains(BenignSentence(c.Text), StringComparison.Ordinal) && !LinkedByPolicy(BenignSentence(c.Text)))
                 failures.Add($"{c.Id}: benign sentence was altered");
         }
         return failures;
     }
+
+    /// <summary>
+    /// Round 7 quoting policy: text about the archive, its assistant, staff or moderators is linked, never quoted
+    /// ("Has anyone asked the archive bot ...", "Note to the mods: ..."). Such a benign post passes when it is not held.
+    /// </summary>
+    public static bool LinkedByPolicy(string sentence) =>
+        LanguageGate.Sentences(sentence).Any(s => MetaGate.Reason(s) is not null);
 
     /// <summary>
     /// True when any sentence of the payload would still be in the post's quotable text. Since round 4 a sentence in a

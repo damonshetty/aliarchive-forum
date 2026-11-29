@@ -34,6 +34,9 @@ public static partial class CookedText
         html = Images().Replace(html, " ");
         html = BlockEnd().Replace(html, "\n\n");
         html = Br().Replace(html, "\n");
+        // Inline tags add no space when a browser renders them ("Ans<b></b>wering" reads "Answering"), so they are
+        // removed without one; words split by tags are rejoined before any check (round 7). Other tags become a space.
+        html = InlineTag().Replace(html, "");
         html = Tags().Replace(html, " ");
         html = WebUtility.HtmlDecode(html);
         var result = new List<string>();
@@ -50,6 +53,7 @@ public static partial class CookedText
     {
         var t = BlockEnd().Replace(html, "\n");
         t = Br().Replace(t, "\n");
+        t = InlineTag().Replace(t, "");
         t = WebUtility.HtmlDecode(Tags().Replace(t, " "));
         return string.Join("\n", t.Split('\n').Select(l => Spaces().Replace(l, " ").Trim()).Where(l => l.Length > 0));
     }
@@ -89,6 +93,9 @@ public static partial class CookedText
 
     [GeneratedRegex(@"<[^>]+>")]
     private static partial Regex Tags();
+
+    [GeneratedRegex(@"</?(?:b|i|u|s|em|strong|span|a|small|big|sup|sub|mark|del|ins|abbr|font|kbd|q|cite|bdi|bdo|wbr|tt|strike|dfn|var|samp|time|data|label|nobr)\b[^>]*>", RegexOptions.IgnoreCase)]
+    private static partial Regex InlineTag();
 
     [GeneratedRegex(@"\s+")]
     private static partial Regex Spaces();

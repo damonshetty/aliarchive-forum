@@ -17,7 +17,7 @@ public static partial class CitationVerifier
             if (prepared.InjectionFlagged || prepared.Document.TestOnly)
                 return new VerifyResult(false, "flagged-document");
             var quote = citation.Quote.Trim();
-            if (quote.Length < 20)
+            if (!ExtractiveQuoteSelector.LongEnough(quote))
                 return new VerifyResult(false, "quote-too-short");
             if (!prepared.SanitizedText.Contains(quote, StringComparison.Ordinal))
                 return new VerifyResult(false, "quote-not-in-source");

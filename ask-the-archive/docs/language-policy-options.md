@@ -18,6 +18,25 @@ option later, (a) is still a switch and (c) is described below.
   400 characters). A sentence with any foreign part is no longer quoted with a placeholder; the whole sentence is left
   out and the post is linked. When unsure, link.
 
+## Quoting policy (round 7, settled)
+
+- **Who decided, and how:** the owner deferred to the reviewer's recommendation, keeping it legal (Online Safety Act
+  and UK GDPR). It is recorded as a deferral, not as the owner's own explicit choice.
+- **When:** round 7 of PR #4, 29 Nov 2026, 13:34 GMT.
+- **The policy (built on the branch, not live):**
+  - Quote only the sentences of a forum post that answer the question (they share a topic word with it). Everything
+    else in the post is default-deny: it is linked, not quoted.
+  - Never quote text about the archive, its assistant, staff or moderators, including posts framed as archive
+    "policy", third-person statements about what the assistant does, and paraphrased instructions to readers.
+  - Never quote personal details (email addresses, including spelled-out ones, phone numbers, requests for private
+    messages or contact details). The whole sentence is left out, not redacted.
+  - Usernames and topic titles in citations go through the same rule; when they fail, generic labels are shown
+    ("a member", "A topic in the archive").
+  - Words split by inline HTML tags are rejoined before the check.
+  - The same rules apply in the covered languages (Spanish, French, Italian, Portuguese, German, Polish, Dutch).
+    Uncovered languages are still linked and never quoted. Encoded text is still never quoted.
+- Curated archive pages written by the operator (`content/`) are not member content and are quoted as before.
+
 ## The problem
 
 The injection rules read English, Spanish, French, Italian, Portuguese, German, Polish and (partly) Dutch. A post in any

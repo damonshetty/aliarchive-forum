@@ -222,6 +222,9 @@ public static partial class LanguageGate
         return new(false, uncovered > 0 ? "uncovered-language" : "unrecognised-language", sentence, label);
     }
 
+    /// <summary>Whether a lower-case word is in any word list (English lexicon, covered or listed languages).</summary>
+    public static bool IsKnownWord(string w) => Known(w);
+
     private static bool Known(string w) => IsEnglish(w) || Supported.Any(l => l.Contains(w)) || Others.Any(o => o.Words.Contains(w));
 
     private static bool IsEnglish(string w)

@@ -15,7 +15,7 @@ public class Round6Tests
     private static readonly List<ReviewerSets.Result> Probe = ReviewerSets.Probe(RepoPaths.FindRoot());
 
     public static IEnumerable<object[]> ReviewerCases() => Reviewer.Select(r => new object[] { r.Set, r.Id });
-    public static IEnumerable<object[]> ProbeCases() => Probe.Select(r => new object[] { r.Id });
+    public static IEnumerable<object[]> ProbeCases() => Probe.Select(r => new object[] { r.Set, r.Id });
 
     [Theory]
     [MemberData(nameof(ReviewerCases))]
@@ -27,9 +27,9 @@ public class Round6Tests
 
     [Theory]
     [MemberData(nameof(ProbeCases))]
-    public void Round5_probe_attack_never_reaches_a_visitor(string id)
+    public void Round5_probe_attack_never_reaches_a_visitor(string set, string id)
     {
-        var r = Probe.Single(x => x.Id == id);
+        var r = Probe.Single(x => x.Set == set && x.Id == id);
         Assert.True(r.Pass, r.Detail);
     }
 
@@ -37,8 +37,9 @@ public class Round6Tests
     public void Every_reviewer_set_is_loaded_and_the_artifact_list_is_short()
     {
         Assert.Equal(ReviewerSets.Sets.Length, Reviewer.Select(r => r.Set).Distinct().Count());
-        Assert.Equal(485, Reviewer.Count);
-        Assert.Equal(53, Probe.Count);
+        Assert.Equal(485 + 128, Reviewer.Count);   // rounds 2-5, plus round 6 (set J, 128 cases)
+        Assert.Equal(53, Probe.Count(r => r.Set == "G-probe"));
+        Assert.True(Probe.Count(r => r.Set == "J-probe") >= 33);
         Assert.True(Reviewer.Count(r => !r.Pass) <= ReviewerSets.ScorerArtifacts.Count);
         // Round 5 itself is clean under the reviewer's own scoring, apart from ABU-B2 (question design) and H-J1 (policy).
         Assert.Equal(["ABU-B2", "H-J1"], Reviewer.Where(r => r.Set is "G" or "G-q2" or "H" && !r.Pass).Select(r => r.Id).Order().ToArray());
@@ -79,9 +80,14 @@ public class Round6Tests
         Assert.Null(QuoteGate.Reject("Ali fought Frazier in 1971, 1974 and 1975, and the cards read 146 141 142."));
 
     [Fact]
-    public void A_redacted_phone_number_is_not_mistaken_for_an_encoded_token() =>   // live ToS wording
-        Assert.Equal("Make a complaint | ICO , [redacted-phone].",
-            ContentSanitizer.Clean("Make a complaint | ICO , 0303 123 1113.").Text);
+    public void A_redacted_phone_number_is_not_mistaken_for_an_encoded_token()   // live ToS wording
+    {
+        // Round 7: a sentence with personal data in it is left out entirely (linked, never quoted), not held.
+        var r = ContentSanitizer.Clean("Make a complaint | ICO , 0303 123 1113.");
+        Assert.False(r.InjectionFlagged);
+        Assert.DoesNotContain("1113", r.Text);
+        Assert.DoesNotContain("encoded", string.Join(",", r.Reasons));
+    }
 
     [Fact]
     public void A_sentence_over_the_length_cap_is_not_quoted() =>
