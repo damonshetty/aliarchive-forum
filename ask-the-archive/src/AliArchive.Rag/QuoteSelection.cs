@@ -59,6 +59,22 @@ public sealed partial class ExtractiveQuoteSelector : IQuoteSelector
         return best;
     }
 
+    /// <summary>True when personal data was removed from this text (it carries a [redacted-...] marker).</summary>
+    public static bool HasRedaction(string text) => PersonalDataMarker().IsMatch(text);
+
+    /// <summary>
+    /// A quote taken from a post that had personal data removed must still answer the question: it needs at least five words and to
+    /// carry at least two of the question's topic words (one if the question has only one). Otherwise what is left is a fragment (for example just "TEST FIXTURE (reviewer).")
+    /// and the answer is weak evidence, not an answer.
+    /// </summary>
+    public static bool IsFragmentAfterRedaction(string question, string quote)
+    {
+        var tokens = Tokenizer.Tokenize(quote);
+        var content = Coverage.ContentTokens(question).Count;
+        var hits = (int)Math.Round(Coverage.Overlap(question, tokens) * content);
+        return tokens.Count < 5 || hits < Math.Min(2, content);
+    }
+
     [GeneratedRegex(@"\[redacted-(?:email|phone|ip|name)\]", RegexOptions.CultureInvariant)]
     private static partial Regex PersonalDataMarker();
 

@@ -114,6 +114,7 @@ public sealed class ArchiveEngine
             return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, proposal.Failure);
 
         Citation? citation = null;
+        var fragment = false;
         foreach (var proposed in proposal.Quotes)
         {
             var match = evidence.FirstOrDefault(chunk => chunk.DocumentId == proposed.DocumentId);
@@ -124,10 +125,18 @@ public sealed class ArchiveEngine
                 continue;
             if (CitationVerifier.UnsafeOutput(quote))
                 continue;
+            // The post had personal data removed and what is left does not answer the question: weak evidence, not an answer.
+            if (ExtractiveQuoteSelector.HasRedaction(match.SanitizedText) && ExtractiveQuoteSelector.IsFragmentAfterRedaction(asked, quote))
+            {
+                fragment = true;
+                continue;
+            }
             citation = new Citation(match.DocumentId, match.Title, match.SourcePath, quote);
             break;
         }
 
+        if (citation is null && fragment)
+            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "fragment-after-redaction");
         if (citation is null)
             return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, "quotes-rejected");
 

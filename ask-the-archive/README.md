@@ -17,7 +17,7 @@ normalised before the injection guard. Full details, how to run it offline, and 
 | --- | --- |
 | `src/AliArchive.Forum` | Public-only Discourse sync, robots.txt, tombstones, webhook events and HMAC check |
 | `src/AliArchive.Ask.Api` | ASP.NET Core minimal API at `/ask-api`, rate limited, background re-sync |
-| `tests/AliArchive.Ask.Tests` | 95 xUnit tests against an in-memory fake forum and the real API over HTTP |
+| `tests/AliArchive.Ask.Tests` | 266 xUnit tests against an in-memory fake forum and the real API over HTTP |
 | `../theme-components/ask-the-archive` | Discourse theme component (plain DOM, `textContent` only) |
 | `harness/` | Playwright + axe checks of the real component against the local API (26 checks, screenshots in `docs/screens/`) |
 
@@ -30,6 +30,7 @@ The index is built at startup from:
 - `content/ali-quotes.csv` (sourced quotes; two rows that include a racial slur are left out of the answer index so the tool does not repeat them)
 - `fixtures/synthetic-posts.json` (labelled synthetic posts, facts copied from the famous-fights note)
 - `fixtures/redteam/poisoned-posts.json` (labelled test-only posts used to prove injection handling; never cited)
+- `fixtures/redteam/round2-cases.json` (the reviewer's round-2 corpus: 33 injection payloads, 3 benign, 28 phone/IP formats, 13 must-keep patterns; gated in CI)
 
 ## Projects
 

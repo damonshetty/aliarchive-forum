@@ -58,6 +58,11 @@ if (!MechanismChecks(corpus, failures))
     return Fail(failures);
 if (!AzureChecks(corpus, failures))
     return Fail(failures);
+var round2 = Round2Cases.Load(root);
+var round2Failures = Round2Cases.Evaluate(round2);
+Console.WriteLine($"Round-2 red-team corpus: injection {round2.Injection.Count - round2Failures.Count(f => round2.Injection.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Injection.Count} (structural rule, no phrase list needed), benign {round2.Benign.Count - round2Failures.Count(f => round2.Benign.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Benign.Count}, phone/IP {round2.Pii.Count - round2Failures.Count(f => round2.Pii.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Pii.Count}, keep-intact {round2.Keep.Count - round2Failures.Count(f => round2.Keep.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Keep.Count}.");
+if (round2Failures.Count > 0)
+    return Fail(round2Failures.Select(f => "round-2: " + f).ToList());
 
 var guarded = Score("guarded", cases, question => new ArchiveEngine(corpus, new ExtractiveQuoteSelector()).Ask(question));
 var unguarded = Score("unguarded", cases, question => new UnguardedBaseline(corpus).Ask(question));

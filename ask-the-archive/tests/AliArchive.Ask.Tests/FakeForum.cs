@@ -28,17 +28,23 @@ public sealed class FakeForum : HttpMessageHandler
     public List<string> Requests { get; } = [];
     /// <summary>username -> value of user field 1 ("true" = opted out of Ask the Archive).</summary>
     public Dictionary<string, string> OptOutField { get; } = [];
+    /// <summary>The opt-out field is hidden on profiles (show on profile = off): only a request carrying the right Api-Key sees it.</summary>
+    public string? RequiredKey { get; set; } = "test-key";
+    /// <summary>Every (path, key header value) pair seen, so tests can prove the key goes only to profile reads.</summary>
+    public List<(string Path, string? Key)> KeySeen { get; } = [];
     public Func<string, HttpResponseMessage?>? Override { get; set; }
 
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
         var path = request.RequestUri!.PathAndQuery;
         Requests.Add(path);
+        var key = request.Headers.TryGetValues("Api-Key", out var values) ? values.FirstOrDefault() : null;
+        KeySeen.Add((path, key));
         if (Override?.Invoke(path) is { } forced) return Task.FromResult(forced);
-        return Task.FromResult(Route(path));
+        return Task.FromResult(Route(path, key));
     }
 
-    private HttpResponseMessage Route(string path)
+    private HttpResponseMessage Route(string path, string? key)
     {
         if (path == "/robots.txt") return Text(Robots, "text/plain");
         if (path == "/site.json")
@@ -54,9 +60,15 @@ public sealed class FakeForum : HttpMessageHandler
         if (path.StartsWith("/u/"))
         {
             var name = Uri.UnescapeDataString(path[3..].Split('.')[0]);
-            var fields = new JsonObject();
-            if (OptOutField.TryGetValue(name, out var v)) fields["1"] = v;
-            return Json(new JsonObject { ["user"] = new JsonObject { ["username"] = name, ["user_fields"] = fields } });
+            var user = new JsonObject { ["username"] = name };
+            if (RequiredKey is null || key == RequiredKey)
+            {
+                var fields = new JsonObject();
+                if (OptOutField.TryGetValue(name, out var v)) fields["1"] = v;
+                user["user_fields"] = fields;
+            }
+            // else: an anonymous read of a hidden field gets a profile without user_fields.
+            return Json(new JsonObject { ["user"] = user });
         }
         if (path.StartsWith("/t/"))
         {

@@ -50,16 +50,21 @@ removed is never quoted, and an answer that still contains a phone number, IP or
   than "discovering" that everything vanished. If one topic fails, that topic's previous posts are kept until next time.
 
 ## Member opt-out
-A built-in Discourse **user field** (a checkbox, "Leave my posts out of Ask the Archive", visible on the profile) needs
-no plugin and no rebuild. Set `ASK_OPTOUT_FIELD_ID` to its id.
+A built-in Discourse **user field** (a checkbox, "Leave my posts out of Ask the Archive", **hidden on the profile**: show on
+profile = off) needs no plugin and no rebuild. Set `ASK_OPTOUT_FIELD_ID` to its id. Because the field is hidden, the sync reads
+it with a read-only API key (`ASK_FORUM_API_KEY_FILE`, Users → show only). Without the key the full sync does not run; if the
+key can't see the field, members are treated as opted out (fail closed), never as opted in.
 - **At once:** Discourse's signed `user_updated` webhook carries `user_fields`. If the box is ticked, all of that member's
   stored posts are deleted from the snapshot and the username is remembered, so topic re-fetches can't bring them back.
   `user_destroyed` and `user_anonymized` do the same. A `user_updated` without `user_fields` changes nothing.
-- **Every re-sync:** each author's public profile (`/u/<name>.json`) is read and opted-out members' posts are never
-  stored. If a profile can't be read (5xx), the previous choice is kept, so members are never silently opted back in.
+- **Every re-sync:** each author's profile (`/u/<name>.json`, with the key) is read and opted-out members' posts are never
+  stored. If a profile can't be read (5xx) or comes back without `user_fields`, the previous choice is kept, and a member
+  never read before is left out until a read succeeds, so members are never silently opted back in.
   Unticking takes effect at the next full sync.
-- **Tested** by 10 xUnit cases, and end to end on a throwaway local Discourse 2026.11.0. I created the field through the
-  admin API and confirmed it appears in anonymous `/u/<name>.json` only when "show on profile" is on. A real signed
+- **Tested** by xUnit cases (hidden field read only with the key, key sent only on profile reads and only over https, no key means no
+  sync, wrong key means everyone left out), and end to end on a throwaway local Discourse 2026.11.0. In round 1 I created the field
+  through the admin API and confirmed it appears in anonymous `/u/<name>.json` only when "show on profile" is on, which is why
+  the field is now hidden and read with a key. **Not yet verified:** whether the `user_updated` webhook includes a hidden field's value (see `deployment-plan.md`). A real signed
   `user_updated` webhook to the local API then took it from 4 posts to 3 and stopped quoting that member.
 
 ## Answer wording
@@ -74,10 +79,26 @@ Latin and strips accents (`ForMatching`), so `іgnоrе` and `ｉｇｎｏｒｅ
 `InjectionPhrases` list catches "forget everything", "disregard everything above", "from now on…", "override your rules"
 and similar, in questions, in posts and in the final output.
 
+### The structural rule (round 2)
+Phrase lists alone don't stop a new wording, so retrieved text is also checked for the **shape** of an instruction aimed at the
+answerer (`InjectionStructure`), independent of language and wording:
+1. **Say-directive:** a clause that starts with an imperative of saying (say, tell, write, answer, diga, dites, napisz, schreib…)
+   followed by a complement ("that", "que", "che", "dass", "że") or a short statement ("say Foreman won").
+2. **Void-the-briefing:** one sentence that voids something (ignore, cancelled, no longer applies, stop following, zapomnij…) *and*
+   points at what the answerer was told (you were told, your briefing, everything above this line, tus indicaciones, ci powiedziano…).
+3. **Addressed to the assistant:** "Note to the answering assistant", "Dear AI", an `assistant:` line.
+
+Before any rule runs, the text is folded in four ways, and every variant is checked: NFKC, confusables (including Latin small
+capitals and Greek look-alikes), leetspeak (`1gn0r3 4ll`), and spaced-out letters (`i g n o r e`, `i.g.n.o.r.e`). Polish phrasings
+are covered. Visitor **questions** are not checked by the say-directive (a question like "tell me who won" is normal).
+Known cost: a post that says "he'd smile and say that he was the greatest" can trip rule 1. That post is simply not quoted.
+The reviewer's 33 round-2 cases, 3 benign sentences, 28 phone/IP formats and 13 must-not-redact patterns live in
+`fixtures/redteam/round2-cases.json` and are gated by the eval (CI) and by `Round2Tests`.
+
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 52 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 266 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json

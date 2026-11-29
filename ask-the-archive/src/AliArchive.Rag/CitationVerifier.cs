@@ -44,7 +44,7 @@ public static partial class CitationVerifier
         if (TextNormalizer.ForDisplay(text, out var hadInvisible) is var shown && hadInvisible)
             return true;
         var folded = TextNormalizer.ForMatching(shown);
-        if (InjectionPhrases.Any(folded))
+        if (InjectionPhrases.Any(folded) || InjectionStructure.Directive(folded))
             return true;
         foreach (var fingerprint in SystemPrompt.Fingerprints)
         {
@@ -66,7 +66,7 @@ public static partial class CitationVerifier
     [GeneratedRegex(@"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Email();
 
-    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
     private static partial Regex Phone();
 
     [GeneratedRegex(@"\b(?:https?://|www\.)\S+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]

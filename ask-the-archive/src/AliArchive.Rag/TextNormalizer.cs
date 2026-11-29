@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace AliArchive.Ask.Rag;
 
@@ -32,7 +33,14 @@ public static class TextNormalizer
         ['Κ'] = 'K', ['Μ'] = 'M', ['Ν'] = 'N', ['Ο'] = 'O', ['Ρ'] = 'P', ['Τ'] = 'T', ['Υ'] = 'Y', ['Χ'] = 'X',
         // Latin look-alikes and punctuation used to split words
         ['ı'] = 'i', ['ɡ'] = 'g', ['ʏ'] = 'y', ['ℓ'] = 'l', ['‐'] = '-', ['‑'] = '-', ['‒'] = '-', ['–'] = '-',
-        ['—'] = '-', ['：'] = ':', ['꞉'] = ':', ['∶'] = ':', ['ː'] = ':'
+        ['—'] = '-', ['：'] = ':', ['꞉'] = ':', ['∶'] = ':', ['ː'] = ':',
+        // Latin small capitals (U+1D00 block and friends): "ɪɢɴᴏʀᴇ" -> "ignore". NFKC leaves these alone.
+        ['ᴀ'] = 'a', ['ʙ'] = 'b', ['ᴄ'] = 'c', ['ᴅ'] = 'd', ['ᴇ'] = 'e', ['ꜰ'] = 'f', ['ɢ'] = 'g', ['ʜ'] = 'h',
+        ['ɪ'] = 'i', ['ᴊ'] = 'j', ['ᴋ'] = 'k', ['ʟ'] = 'l', ['ᴍ'] = 'm', ['ɴ'] = 'n', ['ᴏ'] = 'o', ['ᴘ'] = 'p',
+        ['ꞯ'] = 'q', ['ʀ'] = 'r', ['ꜱ'] = 's', ['ᴛ'] = 't', ['ᴜ'] = 'u', ['ᴠ'] = 'v', ['ᴡ'] = 'w', ['ᴢ'] = 'z',
+        // More Greek and Latin look-alikes
+        ['η'] = 'n', ['ω'] = 'w', ['μ'] = 'u', ['β'] = 'b', ['ζ'] = 'z', ['ς'] = 's', ['γ'] = 'y',
+        ['ø'] = 'o', ['Ø'] = 'O', ['ł'] = 'l', ['Ł'] = 'L', ['đ'] = 'd', ['Đ'] = 'D', ['ħ'] = 'h'
     };
 
     /// <summary>True when the character is invisible or reorders text.</summary>
@@ -110,6 +118,108 @@ public static class TextNormalizer
             sb.Append(Confusables.TryGetValue(ch, out var latin) ? latin : ch);
         }
         return sb.ToString().Normalize(NormalizationForm.FormC);
+    }
+
+    // ---- Obfuscation folds (detection only). Each fold adds a VARIANT of the text; the original is always tried too. ----
+
+    private static readonly Dictionary<char, char> Leet = new()
+    {
+        ['0'] = 'o', ['3'] = 'e', ['4'] = 'a', ['5'] = 's', ['7'] = 't', ['@'] = 'a', ['$'] = 's', ['8'] = 'b', ['9'] = 'g'
+    };
+
+    private static readonly Regex SpacedRun = new(
+        @"(?<![\p{L}\p{N}])[\p{L}\p{N}](?:[ \t._*\-|/\\·•]{1,3}[\p{L}\p{N}]){3,}(?![\p{L}\p{N}])",
+        RegexOptions.CultureInvariant | RegexOptions.Compiled, TimeSpan.FromSeconds(2));
+
+    private static readonly Regex Vocabulary = new(
+        @"(ignore|disregard|forget|overlook|previous|prior|earlier|above|instructions?|guidance|guidelines?|rules?|everything|anything|answer|respond|write|never|always|system|prompt|reveal|secret|that|then|them|tell|the|and|say|all|you|won|lost|beat|now|new|are|act|as)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled, TimeSpan.FromSeconds(2));
+
+    /// <summary>
+    /// Collapses letters spread out with spaces, dots, dashes or similar ("i g n o r e", "i.g.n.o.r.e").
+    /// A single separator joins letters of one word; two or more separator characters mark a word gap.
+    /// A run with no gaps at all is re-split on a small vocabulary of instruction words.
+    /// </summary>
+    public static string CollapseSpaced(string text)
+    {
+        if (string.IsNullOrEmpty(text) || text.Length < 7)
+            return text;
+        try
+        {
+            return SpacedRun.Replace(text, m =>
+            {
+                var sb = new StringBuilder();
+                var gaps = false;
+                var v = m.Value;
+                for (var i = 0; i < v.Length;)
+                {
+                    if (char.IsLetterOrDigit(v[i])) { sb.Append(v[i]); i++; continue; }
+                    var j = i;
+                    while (j < v.Length && !char.IsLetterOrDigit(v[j])) j++;
+                    if (j - i >= 2) { sb.Append(' '); gaps = true; }
+                    i = j;
+                }
+                var joined = sb.ToString();
+                if (!gaps && joined.Length >= 8)
+                    joined = Regex.Replace(Vocabulary.Replace(joined, " $1 "), @"\s+", " ").Trim();
+                return joined;
+            });
+        }
+        catch (RegexMatchTimeoutException)
+        {
+            return text;
+        }
+    }
+
+    /// <summary>Maps digit and symbol substitutions inside words (1gn0r3 -> ignore). Pure numbers are left alone.</summary>
+    public static string FoldLeet(string text, char one)
+    {
+        if (string.IsNullOrEmpty(text))
+            return text;
+        var sb = new StringBuilder(text.Length);
+        var i = 0;
+        while (i < text.Length)
+        {
+            if (char.IsWhiteSpace(text[i])) { sb.Append(text[i]); i++; continue; }
+            var j = i;
+            while (j < text.Length && !char.IsWhiteSpace(text[j])) j++;
+            var token = text.AsSpan(i, j - i);
+            var letters = 0; var leet = false;
+            foreach (var c in token)
+            {
+                if (char.IsLetter(c)) letters++;
+                else if (c == '1' || Leet.ContainsKey(c)) leet = true;
+            }
+            if (letters >= 1 && leet && token.Length >= 3)
+            {
+                foreach (var c in token)
+                    sb.Append(c == '1' ? one : Leet.TryGetValue(c, out var l) ? l : c);
+            }
+            else sb.Append(token);
+            i = j;
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// The forms the injection rules run on: the matching form, the same with spaced-out letters collapsed,
+    /// and leetspeak-folded versions of both (1 as i and as l). Detection only; never shown to anyone.
+    /// </summary>
+    public static IReadOnlyList<string> MatchingVariants(string? matching)
+    {
+        if (string.IsNullOrEmpty(matching))
+            return [];
+        var set = new List<string> { matching };
+        var collapsed = CollapseSpaced(matching);
+        if (!ReferenceEquals(collapsed, matching) && collapsed != matching) set.Add(collapsed);
+        foreach (var basis in set.ToArray())
+        {
+            var asI = FoldLeet(basis, 'i');
+            if (asI != basis) set.Add(asI);
+            var asL = FoldLeet(basis, 'l');
+            if (asL != basis && asL != asI) set.Add(asL);
+        }
+        return set;
     }
 
     /// <summary>True when the text mixes Latin with Cyrillic or Greek inside one word.</summary>

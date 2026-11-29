@@ -25,7 +25,7 @@ public sealed class SyncWorker : BackgroundService
 
     private DiscourseSync? _client;
     // One shared client, so the 1 s minimum gap holds across full syncs and topic re-fetches.
-    private DiscourseSync Client() => _client ??= new(_http.CreateClient("forum"), new SyncOptions { BaseUrl = _settings.ForumBase, OptOutFieldId = _settings.OptOutFieldId });
+    private DiscourseSync Client() => _client ??= new(_http.CreateClient("forum"), new SyncOptions { BaseUrl = _settings.ForumBase, OptOutFieldId = _settings.OptOutFieldId, ApiKey = _settings.ForumApiKey, ApiUsername = _settings.ForumApiUsername });
 
     public async Task RefetchAsync(int topicId, CancellationToken ct)
     {
@@ -48,6 +48,8 @@ public sealed class SyncWorker : BackgroundService
             _holder.AbortSync();
             throw;
         }
+        if (stats.Reason is not null) _log.LogError("sync not run: {Reason}", stats.Reason);
+        if (stats.OptOutUnreadable > 0) _log.LogWarning("sync: {Count} members' opt-out choice could not be read; their posts are left out until it can", stats.OptOutUnreadable);
         if (stats.KeepPrevious) _holder.AbortSync();
         else _holder.CompleteSync(snap);
         _log.LogInformation("sync: {Topics} topics, {Posts} posts, {New} new tombstones, {Req} requests", stats.Topics, stats.Posts, stats.NewTombstones, stats.Requests);

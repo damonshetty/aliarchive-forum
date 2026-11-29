@@ -18,4 +18,5 @@ Diff against the live policy: one new paragraph; nothing else changes. Check bef
   usual log retention period). Mention them or shorten their retention.
 - The opt-out is built: a built-in Discourse user field (no plugin, no rebuild), honoured by the signed `user_updated`
   webhook at once and by every re-sync. It was tested end to end on a local Discourse 2026.11 (see `forum-mode.md`).
-  The field is visible on the member's profile; say so (as above) or decide against it.
+  The field is hidden on the member's profile (only the member and staff can see it); the sync reads it with a read-only API key.
+  Nothing about who opted out is public.

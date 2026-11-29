@@ -12,7 +12,7 @@ namespace AliArchive.Ask.Tests;
 public class OptOutTests
 {
     private static DiscourseSync Client(FakeForum f) =>
-        new(new HttpClient(f), new SyncOptions { BaseUrl = "https://forum.test", OptOutFieldId = 1 }, (_, _) => Task.CompletedTask);
+        new(new HttpClient(f), new SyncOptions { BaseUrl = "https://forum.test", OptOutFieldId = 1, ApiKey = "test-key" }, (_, _) => Task.CompletedTask);
 
     [Fact]
     public async Task Full_sync_leaves_out_opted_out_members_entirely()
@@ -48,6 +48,62 @@ public class OptOutTests
         f.Override = p => p.StartsWith("/u/fan_a") ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : null;
         var (second, _) = await Client(f).FullSyncAsync(first);
         Assert.DoesNotContain(second.LivePosts(), p => p.Username == "fan_a");
+    }
+
+    // ---- Round 2: the field is hidden on public profiles, so it is read with a read-only key ----
+    [Fact]
+    public async Task Hidden_field_is_read_with_the_key_and_the_key_goes_only_to_profile_reads()
+    {
+        var f = FakeForum.Standard();
+        f.OptOutField["fan_b"] = "true";
+        var (snap, _) = await Client(f).FullSyncAsync(null);
+        Assert.Equal(["fan_b"], snap.OptedOut);
+        Assert.All(f.KeySeen.Where(k => k.Key is not null), k => Assert.StartsWith("/u/", k.Path));
+        Assert.Contains(f.KeySeen, k => k.Path.StartsWith("/u/") && k.Key == "test-key");
+        Assert.DoesNotContain(f.KeySeen, k => !k.Path.StartsWith("/u/") && k.Key is not null);
+    }
+
+    [Fact]
+    public async Task Without_a_key_the_sync_does_not_run_when_an_opt_out_field_is_configured()
+    {
+        var f = FakeForum.Standard();
+        var sync = new DiscourseSync(new HttpClient(f), new SyncOptions { BaseUrl = "https://forum.test", OptOutFieldId = 1 }, (_, _) => Task.CompletedTask);
+        var (snap, stats) = await sync.FullSyncAsync(null);
+        Assert.True(stats.KeepPrevious);
+        Assert.NotNull(stats.Reason);
+        Assert.Empty(snap.Posts);
+        Assert.Empty(f.Requests);          // nothing was even fetched
+    }
+
+    [Fact]
+    public async Task A_wrong_key_leaves_everyone_out_not_in()
+    {
+        var f = FakeForum.Standard();
+        f.RequiredKey = "the-real-key";
+        var (snap, stats) = await Client(f).FullSyncAsync(null);   // client sends "test-key": the forum hides the field
+        Assert.Empty(snap.LivePosts());
+        Assert.True(stats.OptOutUnreadable > 0);
+        Assert.NotEmpty(snap.OptedOut);
+    }
+
+    [Fact]
+    public async Task The_key_is_not_sent_over_plain_http()
+    {
+        var f = FakeForum.Standard();
+        var sync = new DiscourseSync(new HttpClient(f), new SyncOptions { BaseUrl = "http://forum.test", OptOutFieldId = 1, ApiKey = "test-key" }, (_, _) => Task.CompletedTask);
+        var (snap, _) = await sync.FullSyncAsync(null);
+        Assert.DoesNotContain(f.KeySeen, k => k.Key is not null);
+        Assert.Empty(snap.LivePosts());     // field unreadable, so fail closed
+    }
+
+    [Fact]
+    public async Task Never_read_member_is_left_out_when_the_profile_read_fails()
+    {
+        var f = FakeForum.Standard();
+        f.Override = p => p.StartsWith("/u/") ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : null;
+        var (snap, stats) = await Client(f).FullSyncAsync(null);
+        Assert.Empty(snap.LivePosts());
+        Assert.True(stats.OptOutUnreadable > 0);
     }
 
     [Fact]

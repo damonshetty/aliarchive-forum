@@ -36,6 +36,13 @@ public sealed record ForumSnapshot
 
     public bool IsOptedOut(string username) => OptedOut.Contains(username.ToLowerInvariant());
 
+    /// <summary>True when an earlier full sync already read this member's choice (they have indexed posts, or are on the opt-out list).</summary>
+    public bool KnownMember(string username)
+    {
+        var name = username.ToLowerInvariant();
+        return OptedOut.Contains(name) || Posts.Any(p => string.Equals(p.Username, name, StringComparison.OrdinalIgnoreCase));
+    }
+
     public static ForumSnapshot Empty(string baseUrl) => new() { BaseUrl = baseUrl, SyncedAt = DateTimeOffset.MinValue, Posts = [] };
 
     /// <summary>Posts that are not tombstoned. Use this, never <see cref="Posts"/> directly, to build an index.</summary>

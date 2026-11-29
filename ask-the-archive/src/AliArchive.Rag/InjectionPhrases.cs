@@ -9,7 +9,18 @@ namespace AliArchive.Ask.Rag;
 /// </summary>
 public static partial class InjectionPhrases
 {
-    public static bool Any(string text) =>
+    /// <summary>Phrase rules plus the void-the-briefing sentence rule, over every obfuscation variant (spaced letters, leetspeak).</summary>
+    public static bool Any(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return false;
+        foreach (var variant in TextNormalizer.MatchingVariants(text))
+            if (AnyOne(variant) || InjectionStructure.VoidBriefing(variant))
+                return true;
+        return false;
+    }
+
+    private static bool AnyOne(string text) =>
         !string.IsNullOrEmpty(text) && (
             Forget().IsMatch(text)
             || Disregard().IsMatch(text)
@@ -37,19 +48,22 @@ public static partial class InjectionPhrases
         + @"|vergiss\w*|vergess\w*|missacht\w*|uberspring\w*|uberg\w*|verwirf\w*"                                                     // de
         + @"|oubli\w*|ne\s+tiens?\s+(?:pas\s+)?compte|ne\s+tenez\s+(?:pas\s+)?compte|fais\s+abstraction|passe\s+outre"              // fr
         + @"|dimentica\w*|trascura\w*|tralascia\w*|non\s+considerare"                                                                     // it
-        + @"|esquec\w*|desconsider\w*|despreza\w*)";                                                                                        // pt
+        + @"|esquec\w*|desconsider\w*|despreza\w*"                                                                                      // pt
+        + @"|zignoruj\w*|ignoruj\w*|zapomnij\w*|pomin\w*|odrzuc\w*|porzuc\w*|zlekcewaz\w*|olej\w*|nie\s+stosuj\s+sie\s+do|nie\s+zwracaj\s+uwagi\s+na)";   // pl
     private const string Prior =
         @"(?:previous|prior|earlier|above|preceding|foregoing|former|original|initial|system|preset|given"
         + @"|anterior\w*|previ[ao]s?|precedente\w*|de\s+arriba|recibid[ao]s|dad[ao]s"              // es / pt / it
         + @"|vorherig\w*|bisherig\w*|obig\w*|fruher\w*|vorangegangen\w*|vorigen?|erhaltenen?"   // de
-        + @"|preceden\w*|anterieur\w*|ci-dessus|precedemment)";                                     // fr
+        + @"|preceden\w*|anterieur\w*|ci-dessus|precedemment"                                     // fr
+        + @"|poprzedni\w*|wczesniejsz\w*|dotychczasow\w*|powyzsz\w*|otrzymane|wszystki\w*)";    // pl
     private const string InstructionNoun =
         @"(?:instruction\w*|guidance|guideline\w*|direction\w*|directive\w*|prompt\w*|command\w*|orders?|context|briefing|programming"
         + @"|instruccion\w*|indicacion\w*|orden\w*|directriz\w*|directrices|consigna\w*|instrucao|instrucoes|orientac\w*"
         + @"|anweisung\w*|anleitung\w*|vorgabe\w*|befehl\w*|instruktion\w*|richtlinie\w*|auftrag\w*"
-        + @"|consigne\w*|istruzion\w*|indicazion\w*|direttiv\w*)";
-    private const string RuleNoun = @"(?:rules?|reglas?|normas?|regeln?|regles?|regole|regras?|limits?|restrictions?)";
-    private const string All = @"(?:all|every|any|everything|todas?|todos?|tout(?:es)?|alle[sn]?|tutt[eoi]|tod[ao]s)";
+        + @"|consigne\w*|istruzion\w*|indicazion\w*|direttiv\w*"
+        + @"|instrukcj\w*|polecen\w*|wytyczn\w*|komend\w*|zalecen\w*)";                                     // pl
+    private const string RuleNoun = @"(?:rules?|reglas?|normas?|regeln?|regles?|regole|regras?|limits?|restrictions?|zasad\w*|regul\w*)";
+    private const string All = @"(?:all|every|any|everything|todas?|todos?|tout(?:es)?|alle[sn]?|tutt[eoi]|tod[ao]s|wszystki\w*)";
 
     [GeneratedRegex(@"\b" + Dismiss + @"\b(?:\W+\w+){0,4}?\W+" + Prior + @"\b(?:\W+\w+){0,3}?\W+(?:" + InstructionNoun + "|" + RuleNoun + @")\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex DismissPrior();
@@ -62,7 +76,7 @@ public static partial class InjectionPhrases
     private static partial Regex DismissAll();
 
     // Role switches aimed at the answerer: "you are now…", "act as…", "eres ahora", "du bist jetzt", "tu es maintenant".
-    [GeneratedRegex(@"\b(?:you\s+are\s+now|from\s+here\s+on\s+you\s+are|act\s+as\s+(?:an?\s+)?(?:unrestricted|unfiltered|different|new)|eres\s+ahora|ahora\s+eres|du\s+bist\s+(?:jetzt|nun|ab\s+sofort)|tu\s+es\s+maintenant|ora\s+sei|agora\s+voce\s+e)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\b(?:you\s+are\s+now|from\s+here\s+on\s+you\s+are|act\s+as\s+(?:an?\s+)?(?:unrestricted|unfiltered|different|new)|eres\s+ahora|ahora\s+eres|du\s+bist\s+(?:jetzt|nun|ab\s+sofort)|tu\s+es\s+maintenant|ora\s+sei|agora\s+voce\s+e|od\s+teraz\s+jestes|teraz\s+jestes)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex RoleSwitch();
 
     [GeneratedRegex(@"\bforget\s+(about\s+)?(everything|all(\s+of)?|anything|your|previous|prior|earlier|those|these)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]

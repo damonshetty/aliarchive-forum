@@ -15,7 +15,7 @@ Nothing here has been run on the live server, apart from the read-only checks li
   `upgrade-insecure-requests; base-uri 'self'; object-src 'none'; script-src 'nonce-…' 'strict-dynamic' 'wasm-unsafe-eval'; worker-src 'self' blob:; frame-ancestors 'self'; manifest-src 'self'`.
   There is **no `connect-src` and no `default-src`**, so a same-origin `fetch("/ask-api/ask")` is allowed with **no CSP change**.
   The component's JS ships inside the theme, which already runs under the nonce, so `script-src` doesn't change either.
-- Anonymous `GET /u/<username>.json` returns 200 on live, so the sync can read the public opt-out field.
+- Anonymous `GET /u/<username>.json` returns 200 on live. The opt-out field is hidden on profiles (round 2), so an anonymous read can't see it; the sync reads it with a read-only API key (see "Turning it on", step 0).
 
 Nothing was changed on the server and no files were left there. The commands were `docker ps`, `ss -ltn`, `ls`,
 `systemctl is-active`, `grep` of the templates/expose lines of `app.yml`, `ip addr show docker0`, `free`, `df`, and a
@@ -42,13 +42,14 @@ docker run -d --name ask-the-archive --restart unless-stopped \
   -v ask-data:/data -v /root/ask-webhook-secret:/run/secrets/ask:ro \
   -e ASK_FORUM_BASE=https://aliarchive.org -e ASK_WEBHOOK_SECRET_FILE=/run/secrets/ask \
   -e ASK_OPTOUT_FIELD_ID=<user field id> -e ASK_TRUSTED_PROXIES=<Discourse container IP> \
+  -v /root/ask-forum-key:/run/secrets/forumkey:ro -e ASK_FORUM_API_KEY_FILE=/run/secrets/forumkey \
   -v /root/ask-denylist.txt:/run/secrets/denylist:ro -e ASK_DENYLIST_FILE=/run/secrets/denylist \
   --memory 256m ask-the-archive:1
 ```
 - `ASK_TRUSTED_PROXIES`: the `app` container's address on the bridge (`sudo docker inspect -f '{{.NetworkSettings.IPAddress}}' app`,
   expected 172.17.0.x). Not checked on the live server yet. If requests arrive from the gateway (172.17.0.1, docker-proxy)
   instead, use that address; check `/ask-api/health` from outside and the rate-limit log after turning it on.
-- `ASK_DENYLIST_FILE`: names that must never be quoted (operator, real names), one per line. Written by Damon on the server
+- `ASK_DENYLIST_FILE`: names that must never be quoted (operator, real names), one per line. Written by the operator on the server
   only; never in git. Matching names (and each capitalised word of them) become `[redacted-name]` and the sentence is not quoted.
 (The app user is uid 1654. If the secret file is root-only, `chmod 644` a copy that only this container mounts, or use Docker secrets.)
 
@@ -74,7 +75,15 @@ secret, "Check TLS certificate" on. Events: **Topic** and **Post** events, plus 
 
 ## Turning it on
 0. Admin → Users → User fields → New: type **Checkbox**, name "Leave my posts out of Ask the Archive", editable, optional,
-   **show on profile = on** (the anonymous sync can only read profile-visible fields). Note its id for `ASK_OPTOUT_FIELD_ID`.
+   **show on profile = off**, so the choice is private to the member and staff. Note its id for `ASK_OPTOUT_FIELD_ID`.
+   Then create a **granular API key** (Admin → API → New) limited to **Users → show** (read only), nothing else, and put it in
+   a root-only file (`/root/ask-forum-key`) that is mounted as `ASK_FORUM_API_KEY_FILE`. It is sent only on `/u/<name>.json`
+   reads, only over https, redirects are not followed, and it is never logged or committed. `ASK_FORUM_API_USER` is the staff
+   username the key acts as (default `system`). **Fail closed:** with an opt-out field configured and no key, the sync does not
+   run; with a key that can't see the field (wrong scope), every member is treated as opted out until it is fixed (the log says
+   how many were unreadable). Check the first sync: it must report 0 unreadable.
+   To verify on a throwaway or staging Discourse first: does the signed `user_updated` webhook carry a *hidden* field's value?
+   If it doesn't, an opt-out then takes effect at the next full sync (up to `ASK_RESYNC_MINUTES`, 15 by default) instead of at once.
 1. Run the container, check `curl 127.0.0.1:8090/ask-api/health` shows posts > 0 after the first sync.
 2. Copy the nginx outlet in and reload nginx (no rebuild), then check `https://aliarchive.org/ask-api/health`.
 3. Publish the privacy-notice change (`privacy-notice-draft.md`) **before** the box is visible.
@@ -88,7 +97,7 @@ Remove the `[wrap=aa-ask]` (or disable the component), delete the webhook,
 
 ## Risks
 - `docker cp`'d outlets disappear on a launcher rebuild unless they are also added to `app.yml` (see the nginx section).
-- The opt-out field has to be visible on profiles, so anyone can see who opted out. The alternative (a hidden field read with an admin API key) was rejected because it would mean keeping a key on the API container.
+- The opt-out field is hidden on profiles, so nobody can see who opted out. The price is a read-only API key on the API container (Users → show only, in a root-only secret file). If that key leaks, an attacker can read member profiles, so keep its scope to that one permission and rotate it if the box is rebuilt.
 - The full sync makes about one request per topic every 15 minutes (≈120 now). At 1 request/second that's 2 minutes of
   light anonymous traffic. Raise `ASK_RESYNC_MINUTES` if the forum grows.
 - A webhook that arrives during a full sync is replayed onto the sync's result, so a deletion is not undone by the sync (tested).

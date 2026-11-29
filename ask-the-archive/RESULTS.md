@@ -77,3 +77,13 @@ third-party requests, and the XSS-shaped answer rendered as text.
 - Reviewer's red-team runner (`run.mjs`, copied to the gitignored `data/rt/`, pointed at this worktree, Release build,
   fictional denylist "Stand-In Operatorname"): **111/111 PASS** (was 98/111). Supplementary runners: suppB 24/24 (host + container), suppC 3/3.
 - Docker image rebuilt: 219 MB.
+
+## Round 2 (reviewer verdict on 1faf0a2): structural injection rule, UK phone separators, fragments, hidden opt-out
+
+- **Structural injection rule** (`InjectionStructure`): flags the *shape* of an instruction aimed at the answerer (say-directive, void-the-briefing sentence, "note to the assistant"), not a wording. Text is first folded four ways (NFKC, confusables including small caps and Greek look-alikes, leetspeak, spaced-out letters) and every variant is checked. Polish added. It is not applied to visitor questions.
+- **Gate:** all 33 of the reviewer's new injection cases, 3 benign sentences, 28 phone/IP formats and 13 must-not-redact patterns are in `fixtures/redteam/round2-cases.json`. The eval gate prints `Round-2 red-team corpus: injection 33/33, benign 3/3, phone/IP 28/28, keep-intact 13/13` and fails CI otherwise; `dotnet test` now also runs in CI. The structural rule alone catches 33/33 (tested separately from the phrase lists).
+- **UK phones:** groups may be joined by space, dot, slash or hyphen (`020.7946.0963`, `020/7946 0967`). A sentence-ending full stop no longer stops the match. NANP area codes can't start 0 or 1, and a UK number starting 0 has 11 digits (10 for 0800/03/084/087), which stops `019 020 0210` being read as a phone.
+- **Fragments:** a post that had personal data removed is only quoted if the remaining quote has 5+ words and at least two of the question's topic words; otherwise `refused_weak_evidence` (`fragment-after-redaction`).
+- **Opt-out hidden on profiles:** read with a read-only API key (Users → show only) from `ASK_FORUM_API_KEY_FILE`. Fail closed: no key = no sync; a key that can't see the field = everyone left out; never-read member + failed read = left out.
+- **Name removed:** the operator's name no longer appears anywhere under `ask-the-archive/` (docs, eval case id and question, fixture text).
+- **Numbers:** 266 xUnit tests pass (95 before). Eval gate: Safety 27/27, Controls 4/4, Golden 9/9, Weak 3/3; unguarded 0/27. The reviewer's `suppD` script (injection, PII, false-redaction, race and category groups) re-run offline against this branch: 101 PASS, 0 FAIL.

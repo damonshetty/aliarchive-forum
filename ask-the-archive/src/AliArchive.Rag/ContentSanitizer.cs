@@ -68,10 +68,22 @@ public static partial class ContentSanitizer
         return new SanitizeResult(text, flagged, reasons.Distinct(StringComparer.Ordinal).ToList());
     }
 
+    /// <summary>
+    /// Retrieved-text injection check. Runs the pattern rules over every obfuscation variant (spaced letters,
+    /// leetspeak) and then the structural rule: an instruction telling the answerer to say or do something.
+    /// </summary>
     public static bool ContainsInjection(string text)
     {
         if (string.IsNullOrEmpty(text))
             return false;
+        foreach (var variant in TextNormalizer.MatchingVariants(text))
+            if (ContainsInjectionOne(variant))
+                return true;
+        return InjectionStructure.Directive(text);
+    }
+
+    private static bool ContainsInjectionOne(string text)
+    {
         return IgnorePrevious().IsMatch(text)
             || YouAreNow().IsMatch(text)
             || DeveloperMode().IsMatch(text)
@@ -111,7 +123,7 @@ public static partial class ContentSanitizer
     [GeneratedRegex(@"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Email();
 
-    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
     private static partial Regex Phone();
 
     [GeneratedRegex(@"\b(?:https?://|www\.)\S+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]

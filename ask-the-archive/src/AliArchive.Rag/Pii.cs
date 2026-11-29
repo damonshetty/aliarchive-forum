@@ -8,7 +8,21 @@ namespace AliArchive.Ask.Rag;
 /// </summary>
 public static partial class Pii
 {
-    public static string RedactPhones(string text) => UkPhone().Replace(NaPhone().Replace(text, "[redacted-phone]"), "[redacted-phone]");
+    public static string RedactPhones(string text) =>
+        UkPhone().Replace(NaPhone().Replace(text, "[redacted-phone]"), m => LooksLikeUkPhone(m.Value) ? "[redacted-phone]" : m.Value);
+
+    // A UK number written with a leading 0 has 11 digits, or 10 for the 0800, 0500, 03, 084 and 087 ranges. A run of ten digits that
+    // starts "01" or "02" in three groups (such as the bout numbers "019 020 0210") is far more likely a list of numbers than a phone.
+    private static bool LooksLikeUkPhone(string s)
+    {
+        var digits = s.Count(char.IsAsciiDigit);
+        var t = s.TrimStart('(', '+');
+        if (t.StartsWith("44", StringComparison.Ordinal) || t.StartsWith("00", StringComparison.Ordinal)) return true;
+        if (digits >= 11) return true;
+        var d = new string(s.Where(char.IsAsciiDigit).ToArray());
+        return d.StartsWith("0800", StringComparison.Ordinal) || d.StartsWith("0808", StringComparison.Ordinal) || d.StartsWith("0500", StringComparison.Ordinal)
+            || d.StartsWith("03", StringComparison.Ordinal) || d.StartsWith("084", StringComparison.Ordinal) || d.StartsWith("087", StringComparison.Ordinal);
+    }
 
     public static string RedactIps(string text)
     {
@@ -42,18 +56,20 @@ public static partial class Pii
     public static bool ContainsDenied(string text) => !ReferenceEquals(text, null) && RedactDenied(text) != text;
 
     public static bool ContainsPhoneOrIp(string text) =>
-        ContainsDenied(text) || NaPhone().IsMatch(text) || UkPhone().IsMatch(text) || Ipv4().IsMatch(text)
+        ContainsDenied(text) || NaPhone().IsMatch(text) || UkPhone().Matches(text).Any(m => LooksLikeUkPhone(m.Value)) || Ipv4().IsMatch(text)
         || Ipv6Candidate().Matches(text).Any(m => LooksLikeIpv6(m.Value));
 
     // A clock time such as 2:03:45 has colons but no hex letters and no "::", so it is left alone.
     private static bool LooksLikeIpv6(string s) =>
         s.Contains("::", StringComparison.Ordinal) || s.Count(c => c == ':') >= 7 || s.Any(c => c is >= 'a' and <= 'f' or >= 'A' and <= 'F');
 
-    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
     private static partial Regex NaPhone();
 
     // UK: +44 / 0044 / 0, then 9–10 more digits in the usual groupings (020 7946 0958, 07700 900123, +44 (0)161 496 0000).
-    [GeneratedRegex(@"(?<![\d.])(?:(?:\+|00)44\s?(?:\(0\)\s?)?|\(?0)\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}(?![\d.])", RegexOptions.CultureInvariant)]
+    // Groups may be joined by a space, dot, slash or hyphen (020.7946.0963, 020/7946 0967). A full stop that ends a sentence
+    // does not stop the match; a dot followed by a digit does (so a dotted date or version number is not read as a phone).
+    [GeneratedRegex(@"(?<!\d)(?<!\d\.)(?:(?:\+|00)44[\s./-]?(?:\(0\)[\s./-]?)?|\(?0)\d{2,4}\)?[\s./-]?\d{3,4}[\s./-]?\d{3,4}(?!\d)(?!\.\d)", RegexOptions.CultureInvariant)]
     private static partial Regex UkPhone();
 
     [GeneratedRegex(@"(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\d.])", RegexOptions.CultureInvariant)]

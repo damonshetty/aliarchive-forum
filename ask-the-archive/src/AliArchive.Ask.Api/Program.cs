@@ -21,9 +21,11 @@ if (args.Length >= 2 && args[0] == "--sync")
 {
     var baseUrl = Environment.GetEnvironmentVariable("ASK_FORUM_BASE") ?? "https://aliarchive.org";
     var previous = SnapshotStore.Load(args[1]);
-    using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+    using var http = new HttpClient(new SocketsHttpHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(30) };
     var optOut = int.TryParse(Environment.GetEnvironmentVariable("ASK_OPTOUT_FIELD_ID"), out var of) ? of : (int?)null;
-    var (snap, stats) = await new DiscourseSync(http, new SyncOptions { BaseUrl = baseUrl, OptOutFieldId = optOut }).FullSyncAsync(previous);
+    var apiKey = Environment.GetEnvironmentVariable("ASK_FORUM_API_KEY_FILE") is { Length: > 0 } keyFile && File.Exists(keyFile) ? File.ReadAllText(keyFile).Trim() : null;
+    var (snap, stats) = await new DiscourseSync(http, new SyncOptions { BaseUrl = baseUrl, OptOutFieldId = optOut, ApiKey = apiKey, ApiUsername = Environment.GetEnvironmentVariable("ASK_FORUM_API_USER") ?? "system" }).FullSyncAsync(previous);
+    if (stats.Reason is not null) { Console.Error.WriteLine(stats.Reason); return 2; }
     SnapshotStore.Save(args[1], snap);
     Console.WriteLine(JsonSerializer.Serialize(stats));
     return 0;
@@ -44,6 +46,9 @@ public sealed record AskSettings
     public int AsksPerMinute { get; init; } = 10;
     public string PathBase { get; init; } = "/ask-api";
     public int? OptOutFieldId { get; init; }
+    /// <summary>Read-only Discourse API key for the hidden opt-out field. From ASK_FORUM_API_KEY_FILE only (never an env var, never logged).</summary>
+    public string? ForumApiKey { get; init; }
+    public string ForumApiUsername { get; init; } = "system";
     public IReadOnlyList<IPAddress> TrustedProxies { get; init; } = [];
 
     public static AskSettings FromEnvironment() => new()
@@ -54,6 +59,8 @@ public sealed record AskSettings
         ResyncMinutes = int.TryParse(Env("ASK_RESYNC_MINUTES"), out var m) ? m : 15,
         AsksPerMinute = int.TryParse(Env("ASK_PER_MINUTE"), out var r) ? r : 10,
         OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var o) ? o : null,
+        ForumApiKey = Env("ASK_FORUM_API_KEY_FILE") is { } kf && File.Exists(kf) ? File.ReadAllText(kf).Trim() : null,
+        ForumApiUsername = Env("ASK_FORUM_API_USER") ?? "system",
         TrustedProxies = (Env("ASK_TRUSTED_PROXIES") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Select(x => IPAddress.TryParse(x, out var ip) ? ip : null).OfType<IPAddress>().ToList()
     };
@@ -76,8 +83,9 @@ public static class AskApi
         var holder = new IndexHolder(snapshot, seed is null ? settings.DataPath : null);
         builder.Services.AddSingleton(holder);
         builder.Services.AddSingleton(settings);
+        // No redirects: the opt-out API key must never follow a redirect to another host.
         builder.Services.AddHttpClient("forum", c => c.Timeout = TimeSpan.FromSeconds(30))
-            .ConfigurePrimaryHttpMessageHandler(() => forumHandler ?? new SocketsHttpHandler());
+            .ConfigurePrimaryHttpMessageHandler(() => forumHandler ?? new SocketsHttpHandler { AllowAutoRedirect = false });
         builder.Services.AddSingleton<SyncWorker>();
         builder.Services.AddHostedService(sp => sp.GetRequiredService<SyncWorker>());
 

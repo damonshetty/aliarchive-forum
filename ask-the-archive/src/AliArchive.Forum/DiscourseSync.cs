@@ -18,9 +18,18 @@ public sealed record SyncOptions
     /// "leave my posts out of Ask the Archive". Null = no opt-out field configured.
     /// </summary>
     public int? OptOutFieldId { get; init; }
+    /// <summary>
+    /// Read-only Discourse API key used ONLY to read the opt-out user field. That field is hidden on public profiles
+    /// (show on profile = off), so an anonymous read cannot see it. Create a granular key limited to
+    /// "users: show" (read) and nothing else. Never committed, never logged; read from ASK_FORUM_API_KEY_FILE.
+    /// Required whenever <see cref="OptOutFieldId"/> is set: without it the full sync does not run (fail closed).
+    /// </summary>
+    public string? ApiKey { get; init; }
+    /// <summary>Discourse username the key acts as (Api-Username header). A key bound to a user can leave it empty.</summary>
+    public string ApiUsername { get; init; } = "system";
 }
 
-public sealed record SyncStats(int Requests, int Topics, int Posts, int NewTombstones, IReadOnlyDictionary<string, int> Excluded, bool RobotsBlocked, bool Aborted = false)
+public sealed record SyncStats(int Requests, int Topics, int Posts, int NewTombstones, IReadOnlyDictionary<string, int> Excluded, bool RobotsBlocked, bool Aborted = false, int OptOutUnreadable = 0, string? Reason = null)
 {
     /// <summary>True when the snapshot must NOT replace the current one.</summary>
     public bool KeepPrevious => RobotsBlocked || Aborted;
@@ -43,6 +52,7 @@ public sealed class DiscourseSync
     private RobotsTxt _robots = RobotsTxt.AllowAll;
     private int _requests;
     private bool _lastFailedTransient;
+    private int _optOutUnreadable;
 
     public DiscourseSync(HttpClient http, SyncOptions options, Func<TimeSpan, CancellationToken, Task>? delay = null, TimeProvider? clock = null)
     {
@@ -59,6 +69,11 @@ public sealed class DiscourseSync
         _requests = 0;
         var excluded = new Dictionary<string, int>();
         void Exclude(string reason) => excluded[reason] = excluded.GetValueOrDefault(reason) + 1;
+
+        _optOutUnreadable = 0;
+        // Fail closed: the opt-out field is hidden on profiles, so without the read-only key we could not tell who opted out.
+        if (_options.OptOutFieldId is not null && string.IsNullOrEmpty(_options.ApiKey))
+            return (previous ?? ForumSnapshot.Empty(_options.BaseUrl), new SyncStats(0, 0, 0, 0, excluded, false, Aborted: true, Reason: "opt-out field configured but no ASK_FORUM_API_KEY_FILE: not syncing"));
 
         _robots = RobotsTxt.Parse(await GetStringOrNullAsync("/robots.txt", ct, robotsCheck: false), _options.UserAgent);
         if (!_robots.IsAllowed("/t/1.json") || !_robots.IsAllowed("/latest.json"))
@@ -131,7 +146,7 @@ public sealed class DiscourseSync
             Excluded = excluded,
             OptedOut = optedOut.Order().ToList()
         };
-        return (snapshot, new SyncStats(_requests, posts.Select(p => p.TopicId).Distinct().Count(), posts.Count, fresh, excluded, false));
+        return (snapshot, new SyncStats(_requests, posts.Select(p => p.TopicId).Distinct().Count(), posts.Count, fresh, excluded, false, OptOutUnreadable: _optOutUnreadable));
     }
 
     /// <summary>Fetch one topic (used by the full sync and after a webhook says a topic changed).</summary>
@@ -192,8 +207,9 @@ public sealed class DiscourseSync
     }
 
     /// <summary>
-    /// Reads each author's public profile for the opt-out user field. If a profile can't be read
-    /// (server error), the member's previous choice is kept; members never silently opt back in.
+    /// Reads each author's profile (with the read-only API key) for the opt-out user field, which is hidden on public profiles.
+    /// Fail closed: if a profile can't be read, or comes back without any user_fields, the member's previous choice is kept,
+    /// and a member we have never read is left OUT until a profile read succeeds. Members never silently opt back in.
     /// </summary>
     public async Task<HashSet<string>> OptedOutAsync(IEnumerable<string> usernames, ForumSnapshot? previous, CancellationToken ct = default)
     {
@@ -203,13 +219,21 @@ public sealed class DiscourseSync
         foreach (var name in usernames.Select(u => u.ToLowerInvariant()).Distinct().Order())
         {
             if (name.Length == 0) continue;
-            using var doc = await GetJsonAsync($"/u/{Uri.EscapeDataString(name)}.json", ct);
+            using var doc = await GetJsonAsync($"/u/{Uri.EscapeDataString(name)}.json", ct, authenticated: true);
             if (doc is null)
             {
-                if (!_lastFailedTransient) result.Remove(name); // 404: account gone; its posts are gone too
+                if (!_lastFailedTransient) { result.Remove(name); continue; } // 404: account gone; its posts are gone too
+                if (previous is null || !previous.KnownMember(name)) { result.Add(name); _optOutUnreadable++; }
                 continue;
             }
-            if (doc.RootElement.TryGetProperty("user", out var user) && IsOptOut(user, field)) result.Add(name);
+            if (!doc.RootElement.TryGetProperty("user", out var user) || !user.TryGetProperty("user_fields", out var uf) || uf.ValueKind != JsonValueKind.Object)
+            {
+                // No user_fields at all: the key is missing, wrong or too weak. Treat the member as opted out.
+                result.Add(name);
+                _optOutUnreadable++;
+                continue;
+            }
+            if (IsOptOut(user, field)) result.Add(name);
             else result.Remove(name);
         }
         return result;
@@ -236,13 +260,16 @@ public sealed class DiscourseSync
         return set;
     }
 
-    private async Task<JsonDocument?> GetJsonAsync(string path, CancellationToken ct)
+    private async Task<JsonDocument?> GetJsonAsync(string path, CancellationToken ct, bool authenticated = false)
     {
-        var text = await GetStringOrNullAsync(path, ct, robotsCheck: true);
+        var text = await GetStringOrNullAsync(path, ct, robotsCheck: true, authenticated);
         return text is null ? null : JsonDocument.Parse(text);
     }
 
-    private async Task<string?> GetStringOrNullAsync(string path, CancellationToken ct, bool robotsCheck)
+    private bool IsSecureBase() =>
+        Uri.TryCreate(_options.BaseUrl, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps;
+
+    private async Task<string?> GetStringOrNullAsync(string path, CancellationToken ct, bool robotsCheck, bool authenticated = false)
     {
         _lastFailedTransient = false;
         if (robotsCheck && !_robots.IsAllowed(path))
@@ -254,6 +281,12 @@ public sealed class DiscourseSync
             using var request = new HttpRequestMessage(HttpMethod.Get, _options.BaseUrl.TrimEnd('/') + path);
             request.Headers.UserAgent.ParseAdd(_options.UserAgent);
             request.Headers.Accept.ParseAdd("application/json");
+            // The key goes only to profile reads, only over https, and is never logged.
+            if (authenticated && !string.IsNullOrEmpty(_options.ApiKey) && IsSecureBase())
+            {
+                request.Headers.TryAddWithoutValidation("Api-Key", _options.ApiKey);
+                if (!string.IsNullOrEmpty(_options.ApiUsername)) request.Headers.TryAddWithoutValidation("Api-Username", _options.ApiUsername);
+            }
             _lastRequest = _clock.GetUtcNow();
             _requests++;
             using var response = await _http.SendAsync(request, ct);
