@@ -2,12 +2,16 @@ name: Speed budget
 
 # Two jobs:
 #  * theme-size: static gzip budget for the theme source. Deterministic, every PR.
-#  * live-monitor: Lighthouse (median of 3) on the LIVE public site's home page
-#    and topic pages, checked against ops/speed-budget/budget.json. It measures
-#    what is deployed on aliarchive.org, NOT the code in the PR, so a red result
-#    means "the live site is over budget" (or the runner was slow), not "this PR
-#    is broken". Read-only GETs; the cookie banner is never accepted, so no
-#    analytics loads. Limits are set from baseline-runner.json (runner figures).
+#    This is the PR gate.
+#  * live-monitor: Lighthouse (median of 5, slow-runner runs discarded) on the LIVE
+#    public site's home, topic and quiz pages. It measures what is deployed on
+#    aliarchive.org, NOT the code in a PR, so it NEVER runs on a pull request and
+#    never blocks one (it is skipped there, and continue-on-error is on besides).
+#    Only deterministic limits (theme bytes, theme requests, third-party hosts)
+#    can turn it red. Score, LCP, TBT, CLS and byte breaches are soft: on the
+#    weekly schedule an issue is opened only when TWO consecutive scheduled runs
+#    both breach (ops/speed-budget/trend_alert.py). Read-only GETs; the cookie
+#    banner is never accepted, so no analytics loads.
 on:
   pull_request:
     paths:
@@ -42,20 +46,50 @@ jobs:
       - run: python3 -m unittest discover -s ops/speed-budget -p "test_*.py" -v
 
   lighthouse:
-    name: "Live monitor: Lighthouse on aliarchive.org (measures the live site, not this PR)"
+    name: "Live monitor: Lighthouse on aliarchive.org (non-blocking, never runs on a PR)"
+    # Never on a pull request: it measures the live site, not the PR. Belt and braces: continue-on-error too.
+    if: github.event_name != 'pull_request'
+    continue-on-error: true
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read     # download the previous scheduled run's summary
+      issues: write     # open the trend alert (only after two consecutive scheduled breaches)
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - run: npm install -g lighthouse@13.5.0
-      - name: Run budget
-        run: python3 ops/speed-budget/run_budget.py --runs 3 --keep lh-reports
+      - name: Run budget (median of 5; runs on a slow runner are repeated)
+        run: python3 ops/speed-budget/run_budget.py --runs 5 --keep lh-reports --summary-out lh-summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse-reports
           path: lh-reports/
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'schedule'
+        with:
+          name: lighthouse-summary
+          path: lh-summary.json
+          retention-days: 30
+      - name: Trend alert (scheduled runs only)
+        if: always() && github.event_name == 'schedule'
+        run: |
+          set +e
+          prev_id=$(gh run list --workflow speed-budget.yml --event schedule --status completed --limit 1 --json databaseId -q '.[0].databaseId')
+          if [ -n "$prev_id" ]; then gh run download "$prev_id" -n lighthouse-summary -D prev || true; fi
+          python3 ops/speed-budget/trend_alert.py --current lh-summary.json --previous prev/lh-summary.json | tee alert.txt
+          if [ "${PIPESTATUS[0]}" = 10 ]; then
+            open=$(gh issue list --state open --search "Speed budget alert in:title" --json number -q 'length')
+            if [ "$open" = 0 ]; then
+              gh issue create --title "Speed budget alert: live site under its floor on two scheduled runs" \
+                --body "$(cat alert.txt)"$'\n\n'"Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. A single low run is runner noise (see the benchmarkIndex in the job summary); two in a row is a trend."
+            fi
+          fi
+          exit 0

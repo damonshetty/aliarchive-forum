@@ -115,8 +115,14 @@ grep -q '\[SUCCESS\]' "$WORK/restore.out" && ok=yes || ok=no
 log "restore: exit $rc, success marker: $ok, $(( $(date +%s) - t1 )) s"
 # Straight after the restore, before Sidekiq picks up jobs from the restored data: pause Sidekiq,
 # switch off every webhook and email. (Belt and braces: the container has no route out anyway.)
-$DX bash -lc "cd /var/www/discourse && su discourse -c 'bundle exec rails r \"Sidekiq.pause!; WebHook.update_all(active: false); SiteSetting.disable_emails=%q(yes); puts WebHook.where(active: true).count\"'" > "$WORK/postrestore.out" 2>&1 || true
-log "post-restore: active webhooks now $(tail -n1 "$WORK/postrestore.out" | tr -cd '0-9' || echo '?'), emails disabled, Sidekiq paused"
+# Fail closed: if this command fails, or the active-webhook count is not exactly 0, stop (exit 5). No "|| true".
+set +e
+$DX bash -lc "cd /var/www/discourse && su discourse -c 'bundle exec rails r \"Sidekiq.pause!; WebHook.update_all(active: false); SiteSetting.disable_emails=%q(yes); puts WebHook.where(active: true).count\"'" > "$WORK/postrestore.out" 2>&1
+post_rc=$?
+set -e
+. "$HERE/post_restore_gate.sh"
+post_restore_gate "$post_rc" "$WORK/postrestore.out" || { log "post-restore: GATE FAILED (command exit $post_rc, output not logged), stopping"; exit 5; }
+log "post-restore: active webhooks 0, emails disabled, Sidekiq paused"
 
 for i in $(seq 1 60); do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/srv/status" || true)
