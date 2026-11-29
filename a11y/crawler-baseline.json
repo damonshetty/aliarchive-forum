@@ -1,0 +1,338 @@
+{
+ "_note": "Crawler (no-JS) view after this PR, recorded from the local copy on 2026-11-29. Everything listed is core Discourse ERB the theme cannot reach (README 'What is left'; UPSTREAM-DISCOURSE-DRAFT.md). crawler_gate.py fails on anything new, any rule with more nodes or a worse impact, a lost h1 or more images without alt. /tos, /privacy and /guidelines have an h1 only via the drafted post edit in drafts/static-page-h1.json (simulated in the audit, not live).",
+ "pages": {
+  "about@desktop": {
+   "axe": {
+    "empty-table-header": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "image-alt": {
+     "impact": "critical",
+     "nodes": 3
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 3
+  },
+  "about@m320": {
+   "axe": {
+    "empty-table-header": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "image-alt": {
+     "impact": "critical",
+     "nodes": 3
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 3
+  },
+  "about@m375": {
+   "axe": {
+    "empty-table-header": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "image-alt": {
+     "impact": "critical",
+     "nodes": 3
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 3
+  },
+  "categories@desktop": {
+   "axe": {
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 0
+  },
+  "categories@m320": {
+   "axe": {
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 0
+  },
+  "categories@m375": {
+   "axe": {
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 0
+  },
+  "guidelines@desktop": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "guidelines@m320": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "guidelines@m375": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "home@desktop": {
+   "axe": {
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 31
+  },
+  "home@m320": {
+   "axe": {
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 31
+  },
+  "home@m375": {
+   "axe": {
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 31
+  },
+  "latest@desktop": {
+   "axe": {
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 31
+  },
+  "latest@m320": {
+   "axe": {
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 31
+  },
+  "latest@m375": {
+   "axe": {
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "page-has-heading-one": {
+     "impact": "moderate",
+     "nodes": 1
+    }
+   },
+   "h1": false,
+   "imgsNoAlt": 31
+  },
+  "privacy@desktop": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "privacy@m320": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "privacy@m375": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "topic104@desktop": {
+   "axe": {},
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "topic104@m320": {
+   "axe": {},
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "topic104@m375": {
+   "axe": {},
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "tos@desktop": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "tos@m320": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  },
+  "tos@m375": {
+   "axe": {
+    "aria-allowed-role": {
+     "impact": "minor",
+     "nodes": 1
+    },
+    "landmark-unique": {
+     "impact": "moderate",
+     "nodes": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "nodes": 4
+    }
+   },
+   "h1": true,
+   "imgsNoAlt": 0
+  }
+ }
+}
