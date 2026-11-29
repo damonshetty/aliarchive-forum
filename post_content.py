@@ -1,6 +1,6 @@
 import csv,re,time,json,os,io,requests
 from PIL import Image
-B="https://2-28-226-249.sslip.io"
+B=os.environ["ALIARCHIVE_BASE"]
 S=requests.Session();S.headers.update({"Api-Key":open("../.apikey").read().strip(),"Api-Username":"aa_admin"})
 log=json.load(open("post_log.json")) if os.path.exists("post_log.json") else {}
 def save(): json.dump(log,open("post_log.json","w"),indent=1)

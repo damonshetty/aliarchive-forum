@@ -23,12 +23,12 @@ Whether the punch was a genuine knockout has been argued ever since. Some ringsi
 
 **Over to you:** what do you remember about this fight? Share stats, round-by-round analysis, stories and opinions below – and please cite sources for facts.
 
-**Sources:** Wikipedia, ["Muhammad Ali vs. Sonny Liston"](https://en.wikipedia.org/wiki/Muhammad_Ali_vs._Sonny_Liston); fight details from our [complete record](https://2-28-226-249.sslip.io/t/complete-professional-record-61-fights/22), cross-checked with Wikipedia's ["Muhammad Ali" professional boxing record](https://en.wikipedia.org/wiki/Muhammad_Ali#Professional_boxing_record).
+**Sources:** Wikipedia, ["Muhammad Ali vs. Sonny Liston"](https://en.wikipedia.org/wiki/Muhammad_Ali_vs._Sonny_Liston); fight details from our [complete record](https://SERVER_IP_DASHED.sslip.io/t/complete-professional-record-61-fights/22), cross-checked with Wikipedia's ["Muhammad Ali" professional boxing record](https://en.wikipedia.org/wiki/Muhammad_Ali#Professional_boxing_record).
 
-← Back to [Muhammad Ali's Famous Fights](https://2-28-226-249.sslip.io/t/muhammad-alis-famous-fights/40) · [Complete Professional Record](https://2-28-226-249.sslip.io/t/complete-professional-record-61-fights/22)
+← Back to [Muhammad Ali's Famous Fights](https://SERVER_IP_DASHED.sslip.io/t/muhammad-alis-famous-fights/40) · [Complete Professional Record](https://SERVER_IP_DASHED.sslip.io/t/complete-professional-record-61-fights/22)
 
 
-**Explore more:** [Fight Record Explorer](https://2-28-226-249.sslip.io/t/fight-record-explorer-filter-all-61-fights/68) · [Ali in numbers](https://2-28-226-249.sslip.io/t/ali-in-numbers-the-career-by-the-stats/67) · [Boxing glossary](https://2-28-226-249.sslip.io/t/boxing-glossary-for-ali-fans-ko-rtd-rope-a-dope-and-more/71) · [Rivals hub](https://2-28-226-249.sslip.io/t/rivals-frazier-norton-and-every-man-ali-fought-twice/69) · [Vote: greatest win](https://2-28-226-249.sslip.io/t/poll-what-was-alis-greatest-win/70) · [Guess Ali's weight for this fight](https://2-28-226-249.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=21)
+**Explore more:** [Fight Record Explorer](https://SERVER_IP_DASHED.sslip.io/t/fight-record-explorer-filter-all-61-fights/68) · [Ali in numbers](https://SERVER_IP_DASHED.sslip.io/t/ali-in-numbers-the-career-by-the-stats/67) · [Boxing glossary](https://SERVER_IP_DASHED.sslip.io/t/boxing-glossary-for-ali-fans-ko-rtd-rope-a-dope-and-more/71) · [Rivals hub](https://SERVER_IP_DASHED.sslip.io/t/rivals-frazier-norton-and-every-man-ali-fought-twice/69) · [Vote: greatest win](https://SERVER_IP_DASHED.sslip.io/t/poll-what-was-alis-greatest-win/70) · [Guess Ali's weight for this fight](https://SERVER_IP_DASHED.sslip.io/t/weigh-in-guess-alis-weight-on-fight-day/103?fight=21)
 
 Spotted an error? [Suggest a correction with a source](/t/how-we-check-our-facts/115).
 

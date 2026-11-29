@@ -1,6 +1,6 @@
 import asyncio,json
 from playwright.async_api import async_playwright
-B='https://2-28-226-249.sslip.io'
+B=__import__("os").environ.get("ALIARCHIVE_BASE", "https://aliarchive.org")
 pages=[81,82,83,84,85,86,87,99,100,101,102,103,104,68,98]
 async def main():
   async with async_playwright() as p:
