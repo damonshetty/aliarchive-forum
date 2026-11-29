@@ -1,6 +1,6 @@
 import sys,asyncio
 from playwright.async_api import async_playwright
-B="https://<server-ip-dashed>.sslip.io"
+B=__import__("os").environ.get("ALIARCHIVE_BASE", "https://aliarchive.org")
 async def main(tag,paths):
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path="/usr/bin/google-chrome")

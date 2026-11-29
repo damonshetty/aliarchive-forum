@@ -1,7 +1,7 @@
 # Ali Archive build plan
 Status as of 24 Oct 2026. Live version: https://cursor.com/canvas/store-1c4c246d-8833-4503-8240-74a030dc65ab/6c1d6f0b-619c-4309-be71-1907fee335f1
 
-Setup: Discourse self-hosted on Hetzner (cx23, Nuremberg, IP <server-ipv4>), domain aliarchive.org at 123 Reg, private repo github.com/damonshetty/aliarchive-forum. Secrets in Documents\Ali-Archive.
+Setup: Discourse self-hosted on Hetzner (cx23, Nuremberg, IP SERVER_IP), domain aliarchive.org at 123 Reg, private repo github.com/damonshetty/aliarchive-forum. Secrets in Documents\Ali-Archive.
 
 ## 1. Foundations
 - [x] Domain registered (aliarchive.org)
@@ -14,7 +14,7 @@ Setup: Discourse self-hosted on Hetzner (cx23, Nuremberg, IP <server-ipv4>), dom
 
 ## 2. Go live hidden
 - [ ] Choose aliarchive.org or forum.aliarchive.org
-- [ ] DNS A record at 123 Reg -> <server-ipv4>
+- [ ] DNS A record at 123 Reg -> SERVER_IP
 - [ ] HTTPS
 - [ ] Email sending (Brevo/Mailgun) with SPF, DKIM, DMARC
 - [ ] legal@ and noreply@ mailboxes

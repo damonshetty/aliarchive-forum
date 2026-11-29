@@ -49,7 +49,7 @@ env:
   ## TODO: The domain name this Discourse instance will respond to
   ## Required. Discourse will not work with a bare IP number.
   DISCOURSE_HOSTNAME: "aliarchive.org"  # live since 27 Nov 2026
-  DISCOURSE_HOSTNAME_ALIASES: "www.aliarchive.org,<server-ip-dashed>.sslip.io"  # on the cert; nginx 301s them to the apex
+  DISCOURSE_HOSTNAME_ALIASES: "www.aliarchive.org,SERVER_IP_DASHED.sslip.io"  # on the cert; nginx 301s them to the apex
   LETSENCRYPT_ACCOUNT_EMAIL: "[LETSENCRYPT_EMAIL]"
 
   ## Uncomment if you want the container to be started with the same

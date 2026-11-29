@@ -1,8 +1,8 @@
 # Brevo SMTP connected to the forum (18 November 2026)
 
 - **Date:** 18 November 2026, about 11:33–11:38 GMT (Europe/London, UTC+0)
-- **Approved work:** Take a Discourse backup, add Brevo SMTP settings to `app.yml`, restart the container, and send a test email to `<owner-personal-address>`.
-- **Not done:** No DNS changes, no hostname cutover, no go-live, no spending, and no change to noindex. `DISCOURSE_HOSTNAME` remains `<server-ip-dashed>.sslip.io`.
+- **Approved work:** Take a Discourse backup, add Brevo SMTP settings to `app.yml`, restart the container, and send a test email to `<owner personal address>`.
+- **Not done:** No DNS changes, no hostname cutover, no go-live, no spending, and no change to noindex. `DISCOURSE_HOSTNAME` remains `SERVER_IP_DASHED.sslip.io`.
 - **Secrets:** The SMTP password is not recorded here. The one-time updater script was deleted from the server and from this box after it ran. `app.yml` is not in git.
 
 ## Backup
@@ -21,7 +21,7 @@ Only the SMTP env block was changed. The preview hostname was left alone.
 
 | Setting | Value |
 |---|---|
-| `DISCOURSE_HOSTNAME` | `<server-ip-dashed>.sslip.io` (unchanged) |
+| `DISCOURSE_HOSTNAME` | `SERVER_IP_DASHED.sslip.io` (unchanged) |
 | `DISCOURSE_SMTP_ADDRESS` | `smtp-relay.brevo.com` |
 | `DISCOURSE_SMTP_PORT` | `587` (was commented out) |
 | `DISCOURSE_SMTP_USER_NAME` | `<brevo-smtp-login>` |
@@ -36,7 +36,7 @@ Only the SMTP env block was changed. The preview hostname was left alone.
 
 - Applied with `cd /var/discourse && sudo ./launcher destroy app && sudo ./launcher start app` (env picked up without a rebuild).
 - Destroy started 11:35:18 GMT; the start command finished 11:35:28 GMT.
-- HTTPS to `https://<server-ip-dashed>.sslip.io/` (full GET, browser user agent, pinned to `<server-ipv4>`) returned 502, then 503, then **200 at 11:35:56 GMT**.
+- HTTPS to `https://SERVER_IP_DASHED.sslip.io/` (full GET, browser user agent, pinned to `SERVER_IP`) returned 502, then 503, then **200 at 11:35:56 GMT**.
 - **Downtime: about 38 seconds.**
 - After restart: `X-Robots-Tag: noindex, nofollow` still present. HSTS still on (`max-age=31536000`). Discourse version still `2026.11.0-latest.1`.
 - Container env matches the new SMTP settings (password length checked, value not recorded).
@@ -58,11 +58,11 @@ The site setting `notification_email` was already `noreply@aliarchive.org` and w
 
 The scoped content API key cannot call admin email routes, so the test was sent with Rails, the same way the admin UI does:
 
-`TestMailer.send_test("<owner-personal-address>")` then `Email::Sender.new(message, :test_message).send`.
+`TestMailer.send_test("<owner personal address>")` then `Email::Sender.new(message, :test_message).send`.
 
 - Sent at 11:37:36 GMT.
-- `EmailLog` id 1: to `<owner-personal-address>`, type `test_message`, `bounced` false.
-- Brevo accepted it: SMTP response `250 2.0.0 OK: queued as <42aeddc8-2a1b-468e-bc50-de50122a9c04@<server-ip-dashed>.sslip.io>`.
+- `EmailLog` id 1: to `<owner personal address>`, type `test_message`, `bounced` false.
+- Brevo accepted it: SMTP response `250 2.0.0 OK: queued as <42aeddc8-2a1b-468e-bc50-de50122a9c04@SERVER_IP_DASHED.sslip.io>`.
 - No skipped email log rows. `production_errors.log` was empty.
 - The Message-ID host is the sslip preview hostname, which is expected until the launch-day hostname cutover. The From address is `noreply@aliarchive.org`.
 

@@ -21,7 +21,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SSH_KEY="${SSH_KEY:-$ROOT/ssh/id_ed25519}"
-SSH_HOST="${SSH_HOST:-<admin-user>@<server-ipv4>}"
+SSH_HOST="${SSH_HOST:?set SSH_HOST to user@server (see the local private notes)}"
 APPLY=0
 FORCE=0
 

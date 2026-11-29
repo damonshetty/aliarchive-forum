@@ -7,7 +7,7 @@ after Damon has reviewed the set and the hostname is aliarchive.org.
 
 Usage:
   python3 tools/build_launch_sitemap.py
-  python3 tools/build_launch_sitemap.py --host https://aliarchive.org --source-base https://<server-ip-dashed>.sslip.io
+  python3 tools/build_launch_sitemap.py --host https://aliarchive.org --source-base https://aliarchive.org
 """
 from __future__ import annotations
 
@@ -183,7 +183,7 @@ def main():
     ap.add_argument("--host", default="https://aliarchive.org", help="canonical host written into <loc>")
     ap.add_argument(
         "--source-base",
-        default="https://<server-ip-dashed>.sslip.io",
+        default="https://aliarchive.org",
         help="live site used only to read slugs and lastmod (GET, no writes)",
     )
     ap.add_argument("--offline", action="store_true", help="do not fetch slugs; use /t/<id> placeholders")

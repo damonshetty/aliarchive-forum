@@ -7,7 +7,7 @@ def _get(*a,**k):
         time.sleep(15)
     return r
 requests.get=_get
-K=open('../.apikey').read().strip();B='https://<server-ip-dashed>.sslip.io'
+K=open('../.apikey').read().strip();B=__import__("os").environ["ALIARCHIVE_BASE"]
 def h(u='aa_admin'):return {'Api-Key':K,'Api-Username':u}
 A=h('aa_admin')
 CR={28:"Photo: Muhammad Ali, 1966 (Dutch National Archives / Anefo) — via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammad_Ali_1966.jpg). Cropped, [CC BY-SA 3.0 NL](https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en). Not taken at this fight; shows Ali in the same year.",
