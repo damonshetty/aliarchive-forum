@@ -1,8 +1,8 @@
 # Language policy: options for the owner to confirm
 
-Status: **decided, by deferral.** Damon did not pick an option himself; he deferred to the reviewer's recommendation
+Status: **decided, by deferral.** The owner did not pick an option directly; the owner deferred to the reviewer's recommendation
 (round 5 review of PR #4). The reviewer recommended option (b): posts and sentences in languages the rules don't cover are
-linked, never quoted. That is what the branch does and it is the default. Nothing is live. If Damon wants a different
+linked, never quoted. That is what the branch does and it is the default. Nothing is live. If the owner wants a different
 option later, (a) is still a switch and (c) is described below.
 
 ## Decision record
@@ -10,7 +10,7 @@ option later, (a) is still a switch and (c) is described below.
 - **What was decided:** option (b). Text in a language the rules don't cover is never quoted. The post is offered as a
   link with a generic label ("A post in Welsh in this topic, not quoted"; "an unknown language" when the language is
   not clear).
-- **Who decided, and how:** Damon deferred to the reviewer's recommendation. It is recorded as a deferral, not as his
+- **Who decided, and how:** The owner deferred to the reviewer's recommendation. It is recorded as a deferral, not as the owner's
   own explicit choice between the options.
 - **When:** round 6 of PR #4, 29 Nov 2026 (GMT).
 - **Tightened in round 6 (default-deny quoting):** a sentence is quoted only when it passes positive checks (covered
@@ -102,7 +102,7 @@ How to read this honestly:
 - Code blocks and pasted blockquotes are never quoted under any option (they are checked, and an instruction there holds
   the post). A member's tally in a code block is lost from answers.
 
-## Recommendation (the reviewer's, which Damon deferred to)
+## Recommendation (the reviewer's, which the owner deferred to)
 
 (b). Nothing the rules can't read is quoted, and members who write in other languages are still findable through a
 labelled link. (c) can come later if moderators who read those languages volunteer. (a) remains available as a switch.

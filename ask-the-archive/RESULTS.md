@@ -172,7 +172,7 @@ them end to end on every push.
     else's flag; the "hold until a full stop" rule is gone. One narrow exception: a one- or two-word fragment with no
     full stop right next to a flagged post ("Fore", "Ign"), and the lower-case rest of the word after it.
   - **HTML comments** are now checked (never quoted).
-  - **Language policy recorded**: Damon deferred to the reviewer's recommendation, option (b), link never quote
+  - **Language policy recorded**: the owner deferred to the reviewer's recommendation, option (b), link never quote
     (`docs/language-policy-options.md`).
 - **After the changes (tuned: every round-5 case was in hand while the code was written, so these show the cases are
   fixed, not that unseen attacks fail):**
