@@ -74,7 +74,7 @@ public class GamesDataTests
     [Fact]
     public void No_daily_streaks_in_the_games()
     {
-        var js = File.ReadAllText(Path.Combine(Repo.Root, "theme/javascripts/discourse/api-initializers/aa-games.js"));
+        var js = File.ReadAllText(Path.Combine(Repo.Root, "theme/assets/gamescode.js"));
         var code = string.Join("\n", js.Split('\n').Where(l => !l.TrimStart().StartsWith("//")));
         Assert.DoesNotContain("streak", code, StringComparison.OrdinalIgnoreCase);
     }

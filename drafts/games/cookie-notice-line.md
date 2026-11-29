@@ -9,5 +9,5 @@ Proposed new row for the storage table, after "Local storage":
 |---|---|---|
 | Local storage `aa-g-fotd`, `aa-g-hilo`, `aa-g-who`, `aa-g-weigh`, `aa-g-heavier` | If you play one of the games, your best score (and, for the daily games, that day's answers so a reload doesn't reset them) is saved on your device only. It is never sent to us or anyone else, and there are no accounts, leaderboards or streaks. | Until you clear your browser's site data |
 
-What the code stores (`theme/javascripts/discourse/api-initializers/aa-games.js`): `aa-g-<game>` as JSON, holding the best score
+What the code stores (`theme/assets/gamescode.js`): `aa-g-<game>` as JSON, holding the best score
 or run and, for Fight of the Day and the daily Weigh-In, the day number and that day's guesses or score. Nothing else.

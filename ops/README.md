@@ -75,7 +75,7 @@ Raw numbers: `ops/speed-budget/baseline.json` (box) and `baseline-runner.json` (
 * **SEO ≥ 65 on the two topics**: both are deliberately `noindex` (they are not in the 63 approved indexed URLs), and Lighthouse scores `noindex` as a failed `is-crawlable` audit. Home must stay ≥ 95.
 * **Accessibility ≥ 95**: topics are at 97 because of a 22 px category badge (`target-size`), fixed in the accessibility PR.
 
-Theme source budgets (gzip): JS 14,029 → limit 16,500 (18,500 since 29 Nov 2026 for the games in #6: 17,847); CSS 4,572 → 5,500; data assets 12,592 → 15,000 (quiz + games data; the fight explorer data, fetched only on the explorer topic, has its own limit of 12,500 since 29 Nov 2026); consent component 4,714 → 5,500.
+Theme source budgets (gzip): JS 14,029 → limit 16,500 (the games code is not theme JS: it is the on-demand asset `theme/assets/gamescode.js`, limit 9,500, loaded only on game topics); CSS 4,572 → 5,500; data assets 12,592 → 15,000 (quiz + games data; the fight explorer data, fetched only on the explorer topic, has its own limit of 12,500 since 29 Nov 2026); consent component 4,714 → 5,500.
 
 Run locally: `npm i -g lighthouse@13.5.0 && python3 ops/speed-budget/run_budget.py` (about 1 minute per Lighthouse run).
 
