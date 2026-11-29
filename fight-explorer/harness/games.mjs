@@ -9,11 +9,15 @@ const { chromium } = require("playwright");
 const axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const js = fs.readFileSync(path.join(ROOT, "theme/javascripts/discourse/api-initializers/aa-games.js"), "utf8")
   .replace(/^import .*$/m, "const apiInitializer = (fn) => fn;").replace("export default", "window.AAInit =").replace(/settings\./g, "window.settings.");
+// The theme's game rules (plain-CSS lines of common.scss) so axe sees the real target sizes, not bare UA buttons.
+const css = fs.readFileSync(path.join(ROOT, "theme/common/common.scss"), "utf8").split("\n").filter((l) => /^(:root|\.aa-[gw]|@media[^{]*\{ *\.aa-g)/.test(l)).join("\n")
+  // Stand-in for Discourse core .btn (dark scheme: --primary text on --primary-low), which the bare page lacks.
+  + "\n.btn{display:inline-block;padding:8px 14px;background:#3a3834;color:#ede6d6;border:0;text-decoration:none}";
 const real = JSON.parse(fs.readFileSync(path.join(ROOT, "theme/assets/gamesdata.js"), "utf8"));
 const fake = { q: real.q, f: [], w: [] };
 for (let i = 1; i <= 10; i++) { fake.f.push([i, `Jan ${i}, 197${i % 10}`, `Test Opponent ${i}`, i % 4 ? "W" : "L", "UD", 5 + i, "Test City", "U.S.", null, null, i % 2 ? "Test Venue" : null]); fake.w.push([i, 200 + i, 205 - i / 2]); }
 const ids = ["fotd", "hilo", "who", "weigh", "heavier"];
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Games harness</title></head><body><main><h1>Games</h1><div class="cooked">${ids.map((i) => `<section aria-label="${i}"><div data-wrap="aa-game" data-id="${i}"></div></section>`).join("")}</div></main></body></html>`;
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Games harness</title><style>${css}</style></head><body><main><h1>Games</h1><div class="cooked">${ids.map((i) => `<section aria-label="${i}"><div data-wrap="aa-game" data-id="${i}"></div></section>`).join("")}</div></main></body></html>`;
 const chrome = `${process.env.HOME}/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome`;
 const b = await chromium.launch({ executablePath: fs.existsSync(chrome) ? chrome : undefined });
 const fails = []; const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? "PASS " : "FAIL ") + m); };
