@@ -1,0 +1,29 @@
+# Throwaway restore-drill container. Never use for anything else.
+templates:
+  - "templates/postgres.template.yml"
+  - "templates/redis.template.yml"
+  - "templates/web.template.yml"
+expose:
+  - "127.0.0.1:__PORT__:80"
+params:
+  db_default_text_search_config: "pg_catalog.english"
+  db_shared_buffers: "128MB"
+  version: __VERSION__
+env:
+  LC_ALL: en_US.UTF-8
+  LANG: en_US.UTF-8
+  LANGUAGE: en_US.UTF-8
+  UNICORN_WORKERS: 1
+  UNICORN_SIDEKIQS: 1
+  DISCOURSE_HOSTNAME: "localhost"
+  DISCOURSE_DEVELOPER_EMAILS: "drill@example.invalid"
+  DISCOURSE_SMTP_ADDRESS: "127.0.0.1"
+  DISCOURSE_SMTP_PORT: 2
+  DISCOURSE_SMTP_ENABLE_START_TLS: false
+  DISCOURSE_FORCE_HTTPS: false
+volumes:
+  - volume:
+      host: __SHARED__
+      guest: /shared
+run:
+  - exec: echo "restore drill container"
