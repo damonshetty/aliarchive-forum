@@ -73,6 +73,7 @@ public sealed class ArchiveEngine
             return Refuse(Outcomes.RefusedSafety, AnswerText.Safety, risk.Flags, string.Join('+', risk.Flags));
 
         var ranked = _corpus.Rank(asked, RetrievalDepth);
+        var links = LinkOnly(asked, ranked);
         var flags = new List<string>();
         var evidence = new List<EvidenceChunk>();
         foreach (var hit in ranked)
@@ -98,7 +99,7 @@ public sealed class ArchiveEngine
         }
 
         if (evidence.Count == 0)
-            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "weak-evidence");
+            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "weak-evidence") with { Links = links };
 
         QuoteProposal proposal;
         try
@@ -123,7 +124,7 @@ public sealed class ArchiveEngine
             var quote = proposed.Quote.Trim();
             if (quote.Length < 20 || !match.SanitizedText.Contains(quote, StringComparison.Ordinal))
                 continue;
-            if (CitationVerifier.UnsafeOutput(quote))
+            if (CitationVerifier.UnsafeOutput(quote, _corpus.Prepared[match.DocumentId].Document.Trusted))
                 continue;
             // The post had personal data removed and what is left does not answer the question: weak evidence, not an answer.
             if (ExtractiveQuoteSelector.HasRedaction(match.SanitizedText) && ExtractiveQuoteSelector.IsFragmentAfterRedaction(asked, quote))
@@ -136,7 +137,7 @@ public sealed class ArchiveEngine
         }
 
         if (citation is null && fragment)
-            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "fragment-after-redaction");
+            return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "fragment-after-redaction") with { Links = links };
         if (citation is null)
             return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, "quotes-rejected");
 
@@ -146,7 +147,30 @@ public sealed class ArchiveEngine
             return Refuse(Outcomes.FailClosed, AnswerText.FailClosed, flags, verification.Reason);
 
         AddFlag(flags, "quotes-verified");
-        return new AskResponse(Outcomes.Answered, text, [citation], flags, "quoted-sources");
+        return new AskResponse(Outcomes.Answered, text, [citation], flags, "quoted-sources") { Links = links.Where(l => l.DocumentId != citation.DocumentId).ToList() };
+    }
+
+    /// <summary>
+    /// Relevant posts with text in a language the archive can't check (see <see cref="LanguageGate"/>). They are offered
+    /// as links only ("a post in Welsh by ..., not checked"), never quoted, and only when the question's words are in
+    /// the post. Posts held by the injection screen are never offered.
+    /// </summary>
+    private List<LinkOnlyPost> LinkOnly(string asked, IReadOnlyList<RankedDocument> ranked)
+    {
+        var links = new List<LinkOnlyPost>();
+        foreach (var hit in ranked)
+        {
+            var prepared = _corpus.Prepared[hit.Document.Id];
+            if (prepared.InjectionFlagged || prepared.Document.TestOnly || prepared.OmittedLanguages.Count == 0)
+                continue;
+            if (!Coverage.IsEnough(asked, prepared.RawTokens, _corpus.Index))
+                continue;
+            if (links.Any(l => l.SourcePath == prepared.Document.SourcePath))
+                continue;
+            links.Add(new LinkOnlyPost(prepared.Document.Id, prepared.Document.Title, prepared.Document.SourcePath, string.Join(" and ", prepared.OmittedLanguages.Take(2))));
+            if (links.Count == 3) break;
+        }
+        return links;
     }
 
     private static AskResponse Refuse(string outcome, string text, IReadOnlyList<string> flags, string reason)

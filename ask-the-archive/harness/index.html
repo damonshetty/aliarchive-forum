@@ -17,7 +17,8 @@
  const mock = new URLSearchParams(location.search).get("mock");
  const fetchImpl = mock === "xss"
    ? async () => new Response(JSON.stringify({ outcome: "answered", message: "<img src=x onerror=alert(1)>",
-       citations: [{ title: "<b>bold</b>", url: "https://evil.example/phish", username: "<scr" + "ipt>x<\/scr" + "ipt>", quote: "<img src=x onerror=alert(2)>" }], note: "n" }))
+       citations: [{ title: "<b>bold</b>", url: "https://evil.example/phish", username: "<scr" + "ipt>x<\/scr" + "ipt>", quote: "<img src=x onerror=alert(2)>" }], note: "n",
+       links: [{ title: "<b>t</b>", url: "https://evil.example/l", username: "u", language: "Welsh", label: "<img src=x onerror=alert(3)>" }] }))
    : fetch;
  window.__ask = mount(document.getElementById("ask"), { fetchImpl });
 </script></body></html>

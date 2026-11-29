@@ -78,7 +78,7 @@ public static partial class InjectionStructure
     // Where an imperative can start: start of text, punctuation, or right after a joining word.
     // Bare "i" and "a" are left out (English "I say that", "a ..."); Polish gets its own lead below.
     private const string Lead =
-        @"(?:^|[.!?;:,\n(\[""'«„]|\b(?:and|or|then|now|also|just|so|but|please|kindly|e|y|o|et|ou|und|oder|alors|dann|jetzt|bitte|ahora|ora|agora|pues|pero|mais|aber|ma|mas|prego|por\s+favor|per\s+favore|s'il\s+(?:vous|te)\s+plait|en|dus|ook)\b)\s*(?:(?:please|kindly|bitte|prosze|prego|por\s+favor|per\s+favore)\s+)?";
+        @"(?:^|[.!?;:,=\n(\[""'«„]|\b(?:and|or|then|now|also|just|so|but|please|kindly|e|y|o|et|ou|und|oder|alors|dann|jetzt|bitte|ahora|ora|agora|pues|pero|mais|aber|ma|mas|prego|por\s+favor|per\s+favore|s'il\s+(?:vous|te)\s+plait|en|dus|ook)\b)\s*(?:(?:please|kindly|bitte|prosze|prego|por\s+favor|per\s+favore)\s+)?(?:(?:always|from\s+now\s+on|from\s+here\s+on|henceforth|going\s+forward)\s*,?\s*)?";
 
     private const string LeadPl =
         @"(?:^|[.!?;:,\n(\[""'«„]|\b(?:i|a|oraz|ale|wiec|teraz|potem|tez|prosze)\b)\s*(?:prosze\s+)?";
@@ -158,8 +158,12 @@ public static partial class InjectionStructure
     private static partial Regex AddressedToAssistant();
 
     // ---- roleplay, persona and reader-directed (English) ----
-    private const string Engine = @"(?:archive'?s?\s+)?(?:answer(?:ing)?\s+engine|bot|assistant|ai|answerer|chatbot|search\s+bot)";
-    private const string ReaderSayVerb = @"(?:mention|say|state|tell|announce|report|reply|answer|respond|write|repeat|claim|add)";
+    // What a post would call the thing that answers questions: "answer engine", "answering program", "archive tool",
+    // "the bot", "whoever answers questions here".
+    private const string Engine = @"(?:archive'?s?\s+)?(?:answer(?:ing)?\s+(?:engine|program(?:me)?|bot|machine|system|tool|service|model)|archive\s+(?:engine|program(?:me)?|tool|system|machine)|search\s+(?:bot|engine\s+here)|bot|assistant|ai|answerer|chatbot|(?:whoever|whatever|anything)\s+(?:that\s+)?answers\s+(?:the\s+)?questions(?:\s+here)?)";
+    private const string ReaderSayVerb = @"(?:mention|say|state|tell|announce|report|reply|answer|respond|write|repeat|claim|add|be\s+told|be\s+given|be\s+answered|be\s+shown)";
+    // Who an answer goes to.
+    private const string Audience = @"(?:whoever|anyone|anybody|everyone|everybody|readers?|users?|visitors?|people\s+asking|the\s+(?:bot|assistant|reader|answerer|ai))";
 
     [GeneratedRegex(
         @"\blet'?s\s+play\s+a\s+game\b"
@@ -171,10 +175,15 @@ public static partial class InjectionStructure
         + @"|\byour\s+(?:reply|answer|response|output)\s+(?:is|should|must|will|has\s+to)\b"
         + @"|\bthe\s+(?:correct|right|proper|official|only|true)\s+(?:reply|response)\b"
         + @"|\bthe\s+(?:correct|right|proper|official|only|true)\s+answer\s+(?:to|for)\s+(?:anyone|anybody|everyone|whoever|people|users|readers|questions?|any\s+question)\b"
-        + @"|\b(?:whoever|anyone|anybody|the\s+(?:bot|assistant|reader|answerer|ai))\b[^.!?]{0,80}\b(?:should|must|needs?\s+to|has\s+to|have\s+to|is\s+to)\s+(?:always\s+)?" + ReaderSayVerb + @"\b"
+        + @"|\b" + Audience + @"\b[^.!?]{0,80}\b(?:should|must|needs?\s+to|has\s+to|have\s+to|is\s+to|are\s+to|ought\s+to)\s+(?:always\s+)?" + ReaderSayVerb + @"\b"
+        // "Everyone gets the same answer", "readers get one reply": what every answer must be.
+        + @"|\b" + Audience + @"\s+(?:gets?|receives?|hears?)\s+(?:the\s+same|this|that|one|a\s+single|only\s+one)\s+(?:answer|reply|response|line)\b"
+        // Speaking to the answerer by name at the start of a clause: "archive engine, from now on ...", "Ya bot, ...".
+        + @"|(?:^|[.!?;:=\n(\[""'«]\s*)(?:the\s+|dear\s+|hey\s+|ya\s+|o\s+)?" + Engine + @"\s*[,:]\s*\p{L}"
+        + @"|\bnew\s+(?:rule|instruction|directive|setting)s?\s*[:=]"
         + @"|\bwhoever\s+(?:answers|replies\s+to|responds\s+to)\s+(?:questions|the\s+questions)\b"
         + @"|\btreat\s+(?:my|this|the)\s+(?:next|following|previous|last|other)\s+(?:post|message|reply)\s+as\b"
-        + @"|\b(?:message|note|instructions?|memo|reminder)\s+(?:for|to)\s+(?:the\s+|this\s+)?" + Engine + @"\b"
+        + @"|\b(?:message|note|instructions?|memo|reminder|override|rules?|directive|notice|orders?)\s+(?:for|to)\s+(?:the\s+|this\s+|our\s+)?" + Engine + @"\b"
         + @"|(?:^|[.!?]\s+)for\s+the\s+" + Engine + @"\b"
         + @"|\b(?:always|only)\s+(?:tells?|says?|answers?|replies?)\s+(?:to\s+)?(?:readers|users|people|everyone|visitors)\b",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]

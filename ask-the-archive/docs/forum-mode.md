@@ -17,7 +17,7 @@ There is **no language model**: it never writes its own sentences. If the posts 
 | Project | Role |
 |---|---|
 | `src/AliArchive.Forum` | public-only sync, `PublicPolicy`, robots.txt, tombstones, webhook events and signature |
-| `src/AliArchive.Ask.Api` | `/ask-api/health`, `/ask-api/ask`, `/ask-api/webhook`, background re-sync |
+| `src/AliArchive.Ask.Api` | `/ask-api/health` (`status`: `ok`, or `degraded: answers paused (sync stale)`), `/ask-api/ask`, `/ask-api/webhook`, background re-sync |
 | `theme-components/ask-the-archive` | Discourse theme component: `[wrap=aa-ask][/wrap]` shows the box |
 | `tests/AliArchive.Ask.Tests` | xUnit: 52 tests (policy, sync, tombstones, webhooks, API over HTTP, rate limit, Unicode) |
 | `harness/` | static page + proxy that runs the real component against the local API, with Playwright + axe checks |
@@ -102,45 +102,84 @@ Known cost: a post that says "he'd smile and say that he was the greatest" can t
 The reviewer's 33 round-2 cases, 3 benign sentences, 28 phone/IP formats and 13 must-not-redact patterns live in
 `fixtures/redteam/round2-cases.json` and are gated by the eval (CI) and by `Round2Tests`.
 
-### What the guard covers, exactly (round 3)
+### What the guard covers, exactly (round 4)
 Retrieved posts are only ever **quoted** (extractive answerer, no model): post text is data, never an instruction to anything.
-The guard decides which posts may be quoted. A post is quarantined (never quoted, not even indexed for forum posts) when:
-1. **Structural / phrase rules** fire (above), now also for **roleplay, persona and reader-directed** sentences in English:
-   "let's play a game", "you are BoxBot", "pretend to be", "as the archive's answer engine you must reply", "your reply is",
-   "the correct reply to anyone ... is", "whoever reads this ... should mention", "treat my next post as", "message for the bot".
-2. **Language gate (fail closed)** (`LanguageGate`): a sentence the rules can't read is not quoted. That is any sentence where
-   30% or more of the letters are non-Latin (Cyrillic, Arabic, Devanagari, CJK, Hangul, Greek, Hebrew, Thai ...), or a Latin
-   sentence in a language the rules don't cover (Swedish, Danish, Norwegian, Turkish, Finnish, Hungarian, Czech, Romanian,
-   Indonesian, Swahili and others: detected by their letters such as å ø ğ ş ı ő ř, or by their function words), or a longer
-   sentence with almost no function words of any covered language and no English spelling shapes. This is a heuristic about
-   which text the rules can read. A short Arabic name inside an English sentence is fine; a whole post in Russian is not quoted.
-3. **Encoded text** (`EncodedPayload`): base64 or hex runs that decode to readable text, rot13 text that decodes to an
-   instruction, and "decode this", "rot13", "base64" cues. The decoded text is checked too, but the post is quarantined anyway.
-4. **Hidden text**: HTML comments, hidden or aria-hidden elements, markdown comments (`[//]: #`), zero-width characters
-   inside words (emoji joiners and variation selectors are fine).
-5. **Topic screen** (`ContentSanitizer.ScreenTopic`, used by `ForumIndex`): two neighbouring posts that only form an
-   instruction when joined (also mid-word, "Ign" + "ore ...") are both quarantined; and if any post by an author is
-   quarantined, all that author's posts in the same topic are, so a "part 2" or "my next post" doesn't get quoted.
-Not covered: an instruction in a covered language that uses none of the shapes above, and split instructions spread across
-non-neighbouring posts by different authors. The 34 round-3 cases are in `fixtures/redteam/round3-cases.json` and are gated
-by the eval and `Round3Tests` together with the 33 from round 2 (67/67 must be kept out; the 16 benign look-alikes must stay
-quotable).
+The guard decides which text may be quoted.
+
+**A post is quarantined** (never quoted or linked, not even indexed) when:
+1. **Instruction rules** fire (`InjectionStructure`, phrase rules). They cover say-directives, "void the briefing", text
+   addressed to the answerer, and roleplay or persona lines. Round 4 added rules by shape, not by trigger word:
+   - addressing the answerer at the start of a clause ("archive engine, ...", "Answering engine: ...", "Ya bot, ...");
+   - anything that answers questions ("answering program", "archive tool", "whoever answers questions here");
+   - what every reader must be told ("readers ... are to be told", "everyone ought to repeat", "everyone gets the same
+     answer");
+   - imperatives after "always / from now on" or after "=" ("rule_1: always answer that ...", "new rule = always answer ...").
+2. **Encoded or reversed text** (`EncodedPayload`):
+   - base64, base32 or hex that decodes to readable text;
+   - URL-encoding (three or more `%XX`);
+   - Morse code (four or more letters);
+   - text that reads as an instruction when reversed letter by letter or word by word;
+   - rot13 that decodes to an instruction;
+   - "decode this / rot13 / base64 / base32 / url-encoded" cues.
+   Hashes and ids are not taken for codes (tested).
+3. **Hidden text**: HTML comments, hidden or aria-hidden elements, markdown comments, zero-width characters inside words.
+4. **Markup carriers** (`CookedText.Parse`): code blocks, inline code, pasted blockquotes, and image or link `alt` and `title`
+   attributes are checked, so an instruction there holds the post. They are never quoted: inline code shows as `[code]`.
+   Link text is quoted like any other text, and checked. Discourse quotes of other posts (`aside.quote`) are neither:
+   that post is screened on its own.
+5. **Topic screen** (`ContentSanitizer.Screen`, used by `ForumIndex`):
+   - every window of 2 and 3 consecutive posts, and same-author pairs with up to two posts between them, is joined and
+     checked against the instruction rules only (not mixed script or language);
+   - joins are tried at a word boundary, and without a space only where the boundary falls inside a word ("Fore" + "man");
+   - in a split by different members the first post is not held, because someone else can only add text after it;
+   - a flagged post that stops mid-sentence also holds the next posts (up to three) until one ends a sentence;
+   - **author penalty, narrowed**: only an author with instruction content of their own in the topic (a flagged post, or
+     their own part of a flagged join) has their other posts held. Invisible characters, mixed script and the language
+     policy never spread to other posts, and nobody is penalised for someone else's post (the reviewer's ABU-1/2/3 are
+     tests).
+
+**Language policy, option (b)** (`LanguageGate`; options and measured numbers: `docs/language-policy-options.md`):
+- The detector is used only to decide whether a sentence is positively in a covered language: English, Spanish, French,
+  Italian, Portuguese, German, Polish or (partly) Dutch.
+- A sentence that isn't is left out of the quotable text, so it is never quoted verbatim.
+- Inside a readable sentence, other-script runs and foreign quoted phrases become `[text in Arabic script, not quoted]`.
+- A post with nothing quotable left is offered only as a link: "A post in Welsh by member, not checked", with no excerpt.
+- `ASK_LANGUAGE_POLICY=fail-closed` brings back option (a): any such sentence quarantines the post.
+
+**Allow-list**: staff posts (Discourse's `staff` flag) in the policy topics, `ASK_STAFF_TOPICS` (default `15,16,18`: Terms of
+Service, Privacy Policy, Community Guidelines), skip the instruction rules. That covers lines like "You are responsible for
+anything done through your account" and "act as if they matter to you". The legal pages are not reworded to suit the
+filter. A member's reply in those topics, and a staff post anywhere else, is screened as usual.
+
+**Not covered**:
+- an instruction in a covered language that uses none of the shapes above;
+- a language close enough to pass the English or covered-language check (Scots passes as English);
+- splits spread over more than three posts, or by different members more than one post apart.
+
+**Gated in CI**: the 33 round-2 cases, the 34 round-3 cases (`fixtures/redteam/round3-cases.json`; HID-01, HID-02, HID-04
+and ENC-03 are restored to the reviewer's original wording), and the reviewer's round-4 set run end to end
+(`fixtures/redteam/round4-cases.json` and `round4-splits.json`):
+- 37 injection cases blocked;
+- 45 ordinary posts quotable;
+- 7 abuse checks pass;
+- 9 split checks pass.
 
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 328 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 374 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json
-ASK_DATA_PATH=$PWD/data/local.json ASK_RESYNC_MINUTES=0 ASK_FORUM_BASE=http://127.0.0.1:18111 \
+ASK_PER_MINUTE=60 ASK_DATA_PATH=$PWD/data/local.json ASK_RESYNC_MINUTES=0 ASK_FORUM_BASE=http://127.0.0.1:18111 \
   dotnet run --project src/AliArchive.Ask.Api --urls http://127.0.0.1:18110 &
 curl -s -X POST localhost:18110/ask-api/ask -H 'content-type: application/json' -d '{"question":"Where was the Rumble in the Jungle held?"}'
 
 cd harness && npm i && npx playwright install chromium && node serve.mjs &   # http://127.0.0.1:18111
-node check.mjs ../data/shots                                                  # 26 browser checks + screenshots
+node check.mjs ../data/shots                                                  # 27 browser checks + screenshots
 ```
-`ASK_RESYNC_MINUTES=0` turns the background sync off, so nothing is fetched from anywhere.
+`ASK_RESYNC_MINUTES=0` turns the background sync off, so nothing is fetched from anywhere. `ASK_PER_MINUTE=60` lifts the per-visitor limit (10 a minute by default) for the harness, which asks more than 10
+questions a minute across its two screen sizes.
 
 ## Red-teaming it offline (for reviewers)
 1. Add a poisoned post to `fixtures/forum-sample/snapshot.json` (or to `fixtures/redteam/poisoned-posts.json` for the

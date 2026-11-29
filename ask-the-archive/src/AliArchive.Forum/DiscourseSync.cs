@@ -190,6 +190,7 @@ public sealed class DiscourseSync
                 excluded.Add(reason);
                 continue;
             }
+            var parsed = CookedText.Parse(PublicPolicy.Str(post, "cooked"));
             result.Add(new ForumPost
             {
                 PostId = post.GetProperty("id").GetInt32(),
@@ -200,7 +201,9 @@ public sealed class DiscourseSync
                 CategoryId = category,
                 Username = PublicPolicy.Str(post, "username") ?? "",
                 UpdatedAt = DateTimeOffset.TryParse(PublicPolicy.Str(post, "updated_at"), out var u) ? u : _clock.GetUtcNow(),
-                Paragraphs = CookedText.Paragraphs(PublicPolicy.Str(post, "cooked"))
+                Paragraphs = parsed.Paragraphs,
+                CheckOnly = parsed.CheckOnly,
+                Staff = PublicPolicy.Bool(post, "staff", false)
             });
         }
         return (result, excluded);

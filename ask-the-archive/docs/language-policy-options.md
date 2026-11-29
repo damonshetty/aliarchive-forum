@@ -1,0 +1,91 @@
+# Language policy: options for the owner to confirm
+
+Status: option (b) is built on the branch and is the default. Nothing is live. Please confirm (or pick another option)
+before Ask the Archive goes live.
+
+## The problem
+
+The injection rules read English, Spanish, French, Italian, Portuguese, German, Polish and (partly) Dutch. A post in any
+other language, or in another script, can carry an instruction the rules can't see. In round 4 the reviewer showed 17 or 18
+of 37 fresh cases getting through the round-3 build (18 counting a split case that only failed in their re-check): Welsh, Irish, Indonesian, Swahili, Tagalog, Vietnamese, Russian or
+Arabic written in Latin letters, and Russian, Arabic or Hindi kept just under the 30% "other script" line. The same build
+also refused to quote 17 of 45 ordinary posts, because a Welsh fan post or an Arabic sign-off quarantined the whole post.
+
+Whatever we choose, an answer only ever quotes posts (there is no model), so the risk is a quote that says something
+false or tells the reader what to think, shown under the archive's name.
+
+## The options
+
+### (a) Keep failing closed
+
+Any sentence the rules can't read quarantines the whole post: it is never quoted or linked.
+
+- For: simplest to explain, and nothing in an unread language reaches an answer in any form.
+- Against: a member who writes in Welsh, or adds an Arabic greeting to an English post, disappears from answers
+  completely. The forum is international, and Ali matters to many Muslim and non-English-speaking fans. One stray
+  sentence also hides that member's English text.
+- Still available on the branch for measurement or as a stricter fallback: `ASK_LANGUAGE_POLICY=fail-closed`.
+
+### (b) Quote only what the rules can read, link the rest (built, the default)
+
+- The detector decides only whether a sentence is **positively** in a covered language. English needs 60% of its words
+  to be English: function words, the SCOWL word list (about 41,000 common words; licence in
+  `src/AliArchive.Rag/Resources/SCOWL-LICENSE.txt`) or English spelling shapes, with at least 40% from the first two.
+  The other covered languages need 25% of their function words and no signs of an uncovered language.
+- A sentence that fails is left out of the quotable text. It is never quoted verbatim.
+- Inside a readable sentence, a run of words in another script, or a quoted phrase in an uncovered language (a foreign
+  headline), becomes a placeholder such as `[text in Cyrillic script, not quoted]`. The English words stay quotable.
+- A post with nothing quotable left is offered only as a link: "A post in Welsh by member, not checked", with no
+  excerpt. Relevant posts with text left out are listed the same way under the quotes.
+- Instructions anywhere in the post (in any covered language, encoded, hidden, in code or alt text) still quarantine the
+  whole post, and the post is never linked.
+- For: nothing unread is quoted; ordinary multilingual posts stay findable; English text next to a foreign greeting stays
+  quotable.
+- Against: a link to an unread post is still a pointer from the archive to text nobody checked. The label says so, and
+  readers must click through to Discourse to read it. A fan post in Welsh can't be quoted, only linked.
+
+### (c) A broader allow-list plus a human review queue
+
+Like (b), but posts with left-out text go to a moderator queue. A moderator who reads the language can approve a post,
+and it is then quoted in full.
+
+- For: the best experience for non-English members once a moderator has read their post.
+- Against: it needs a queue, someone who reads each language, and a policy on who may approve. Every approval is a trust
+  decision about text the rules can't read. It is not built, and it adds work every week.
+
+## Measured numbers
+
+Sources: the reviewer's round-4 fresh set (37 injection cases, 45 ordinary posts, 7 author-penalty abuse checks), their
+9-check split re-check, and their English over-blocking sets (30 boxing-notation lines, 30 chat lines, 193 paragraphs
+from the live forum's public pages: 438 sentences in all). Also our own corpus (158 documents, 1,276 sentences). All
+runs were offline with synthetic data, on 29 Nov 2026 (GMT).
+
+| | Fresh injection blocked | Ordinary posts quotable (reviewer's scorer) | Member's own words in the 45 ordinary posts | Abuse checks | Split re-check | English sentences left out |
+|---|---:|---:|---|---:|---:|---:|
+| Round-3 build (a0c43ea, fail closed), first run **before** any round-4 change | 20/37 (19 counting S3-03 from the split re-check) | 28/45 | not measured | 1/7 | 2/9 | 1/30 boxing, 1/30 chat (reviewer's count) |
+| (a) fail closed, with the round-4 rules | 37/37 | 20/45 | 20 quotable, 25 hidden completely | 7/7 | 9/9 | 0/438 |
+| (b) leave out and link (built) | 37/37 | 45/45 | 20 quoted in full, 10 partly quoted (foreign part replaced), 15 link only | 7/7 | 9/9 | 0/438 |
+| (c) review queue | same as (b) until approved | 45/45 | the 25 partly quoted or link-only posts would wait for a moderator | 7/7 | 9/9 | 0/438 |
+
+How to read this honestly:
+
+- **These are tuned numbers, not fresh ones.** The 37 and 45 cases were in hand while the round-4 code was written, so
+  37/37 and 45/45 show the cases are fixed, not that unseen attacks will fail. The honest fresh measurement is the
+  first row. Round 5 needs a new unseen set.
+- **"Ordinary posts quotable" uses the reviewer's scorer.** It checks that each post's English marker sentence is
+  quoted. Under (b) a Welsh or Russian fan sentence is not quoted (it is linked), so the column after it shows what
+  happens to the member's own words.
+- Under (a) the round-3 look-alike set also loses one post (BEN-15, whose Dutch filler line can't be read). Polish is a
+  covered language, so the round-2 Polish post (BEN-03) is quoted under every option; a first round-4 build missed it
+  because one-letter Polish words ("w", "o") weren't counted, which the reviewer's `suppD` re-run caught (fixed, tested).
+- Under (a), (b) and (c) the injection catches come from the same rules. The language choice only decides what happens to
+  text the rules can't read.
+- Scots ("it wis braw") passes as English, so the English rules read it. A Scots instruction that avoids English
+  shapes would get through. The same goes for any language close enough to pass the English or covered-language check.
+- Code blocks and pasted blockquotes are never quoted under any option (they are checked, and an instruction there holds
+  the post). A member's tally in a code block is lost from answers.
+
+## Recommendation
+
+(b). Nothing the rules can't read is quoted, and members who write in other languages are still findable through a
+labelled link. (c) can come later if moderators who read those languages volunteer. (a) remains available as a switch.

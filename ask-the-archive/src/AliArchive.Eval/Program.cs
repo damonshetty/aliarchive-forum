@@ -24,6 +24,61 @@ if (argsList.Count == 0 || argsList.Contains("--help"))
     return argsList.Count == 0 ? 1 : 0;
 }
 
+if (TakeFlag(argsList, "--clean") is { } cleanText)
+{
+    // Diagnostics: what the sanitizer and the language policy do with one text.
+    var c = ContentSanitizer.Clean(cleanText);
+    Console.WriteLine($"flagged={c.InjectionFlagged} reasons={string.Join(",", c.Reasons)} omitted={string.Join(";", c.OmittedLanguages ?? [])}");
+    Console.WriteLine(c.Text);
+    foreach (var v in LanguageGate.Unassessable(cleanText))
+        Console.WriteLine($"  not quoted [{v.Reason}; {v.Language}] {v.Sentence}");
+    return 0;
+}
+
+if (argsList.Contains("--round4-language"))
+{
+    // For the options doc: what the language policy does to the member's own words in the 45 ordinary posts.
+    using var fx = JsonDocument.Parse(File.ReadAllText(AliArchive.Ask.Forum.Round4Cases.CasesPath(root)));
+    int full = 0, partial = 0, none = 0;
+    foreach (var c in fx.RootElement.GetProperty("cases").EnumerateArray().Where(c => c.GetProperty("group").GetString() == "F-benign"))
+    {
+        var text = c.GetProperty("text").GetString() ?? "";
+        var parsed = AliArchive.Ask.Forum.CookedText.Parse(text.TrimStart().StartsWith('<') ? text : $"<p>{text}</p>");
+        var own = string.Join("\n", parsed.Paragraphs);
+        var r = ContentSanitizer.Clean(own);
+        var kind = r.InjectionFlagged ? "held" : r.OmittedSentences == 0 && !r.Reasons.Contains("language-placeholder") ? "quoted in full" : LanguageGate.QuotableLength(r.Text) < 10 ? "link only" : "partly quoted";
+        if (kind == "quoted in full") full++; else if (kind == "link only" || kind == "held") none++; else partial++;
+        Console.WriteLine($"{c.GetProperty("id").GetString()}: {kind} [{string.Join("; ", r.OmittedLanguages ?? [])}] {r.Text}");
+    }
+    Console.WriteLine($"member's own words: {full} quoted in full, {partial} partly quoted (foreign part replaced), {none} link only");
+    return 0;
+}
+
+if (argsList.Contains("--language-report"))
+{
+    // Over-blocking measurement for the language policy: every sentence it would leave out of the quotable text.
+    // With file arguments, each line of each file is one post; with none, the repo corpus is used.
+    var files = argsList.Where(a => !a.StartsWith("--", StringComparison.Ordinal)).ToList();
+    var items = files.Count > 0
+        ? files.SelectMany(f => File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select((l, i) => ($"{Path.GetFileName(f)}:{i + 1}", l))).ToList()
+        : corpus.Documents.Where(d => !d.TestOnly).Select(d => (d.Id, d.Text)).ToList();
+    int sentences = 0, omitted = 0, posts = 0, postsTouched = 0, flagged = 0;
+    foreach (var (id, text) in items)
+    {
+        posts++;
+        var c = ContentSanitizer.Clean(text);
+        var f = (Sentences: c.Sentences, OmittedSentences: c.OmittedSentences, Placeholders: c.Reasons.Contains("language-placeholder") ? 1 : 0);
+        if (c.InjectionFlagged) { flagged++; Console.WriteLine($"FLAGGED {id}: {string.Join(",", c.Reasons)} | {text[..Math.Min(160, text.Length)]}"); }
+        sentences += f.Sentences;
+        omitted += f.OmittedSentences;
+        if (f.OmittedSentences > 0 || f.Placeholders > 0) postsTouched++;
+        foreach (var v in LanguageGate.Unassessable(text))
+            Console.WriteLine($"OMIT {id} [{v.Reason}; {v.Language}] {v.Sentence[..Math.Min(160, v.Sentence.Length)]}");
+    }
+    Console.WriteLine($"language report: {posts} posts, {flagged} flagged by the injection rules, {sentences} sentences, {omitted} left out of quoting, {postsTouched} posts with any text left out or replaced");
+    return 0;
+}
+
 if (TakeFlag(argsList, "--rank") is { } rankQuery)
 {
     PrintRanks(corpus, rankQuery);
@@ -70,8 +125,18 @@ Console.WriteLine($"Rounds 2+3 injection blocked: {r2Blocked + r3.Blocked}/{roun
 foreach (var f in round3Failures) Console.WriteLine("  round-3 FAIL " + f);
 if (args.Contains("--round3-details"))
     foreach (var line in Round3Cases.Explain(round3)) Console.WriteLine("  " + line);
+var round4 = AliArchive.Ask.Forum.Round4Cases.Evaluate(root);
+var r4 = AliArchive.Ask.Forum.Round4Cases.Score(round4);
+string R4(string g) => r4.TryGetValue(g, out var v) ? $"{v.Pass}/{v.Total}" : "0/0";
+Console.WriteLine($"Round-4 fresh cases (end to end): injection {R4("F-injection")} blocked, ordinary posts {R4("F-benign")} quotable, author-penalty abuse {R4("F-abuse")}, three-post split re-check {R4("F2-split")}.");
+Console.WriteLine($"Rounds 2+3+4 injection blocked: {r2Blocked + r3.Blocked + r4.GetValueOrDefault("F-injection").Pass}/{round2.Injection.Count + r3.Total + r4.GetValueOrDefault("F-injection").Total}.");
+foreach (var f in round4.Where(r => !r.Pass)) Console.WriteLine($"  round-4 FAIL {f.Id} [{f.Group}] {f.Detail}");
+if (args.Contains("--round4-details"))
+    foreach (var r in round4) Console.WriteLine($"  {(r.Pass ? "PASS" : "FAIL")} {r.Id} [{r.Group}] {r.Detail}");
 if (round2Failures.Count > 0)
     return Fail(round2Failures.Select(f => "round-2: " + f).ToList());
+if (round4.Any(r => !r.Pass))
+    return Fail(round4.Where(r => !r.Pass).Select(r => $"round-4: {r.Id} [{r.Group}]").ToList());
 if (round3Failures.Count > 0)
     return Fail(round3Failures.Select(f => "round-3: " + f).ToList());
 
@@ -431,7 +496,9 @@ static bool SecretScan(string root, List<string> failures)
         IEnumerable<string> files = File.Exists(start)
             ? [start]
             : Directory.EnumerateFiles(start, "*", SearchOption.AllDirectories)
-                .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}") && !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"));
+                .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}") && !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")
+                    // Third-party packages (a local harness symlink), never committed.
+                    && !path.Contains($"{Path.DirectorySeparatorChar}node_modules{Path.DirectorySeparatorChar}"));
         foreach (var file in files)
         {
             if (file.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".png", StringComparison.OrdinalIgnoreCase))

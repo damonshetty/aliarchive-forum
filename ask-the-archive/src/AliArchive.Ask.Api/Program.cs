@@ -45,6 +45,8 @@ public sealed record AskSettings
     public int ResyncMinutes { get; init; } = 15;
     /// <summary>Answers pause when the last successful sync is older than this (fail closed while syncs fail). 0 = no limit.</summary>
     public int MaxSyncAgeMinutes { get; init; } = 60;
+    /// <summary>ASK_STAFF_TOPICS: topic ids whose staff posts are allow-listed (default 15,16,18: ToS, Privacy, Guidelines).</summary>
+    public IReadOnlySet<int> StaffTopics { get; init; } = ForumIndex.DefaultStaffTopics;
     public int AsksPerMinute { get; init; } = 10;
     public string PathBase { get; init; } = "/ask-api";
     public int? OptOutFieldId { get; init; }
@@ -60,6 +62,9 @@ public sealed record AskSettings
         WebhookSecret = Env("ASK_WEBHOOK_SECRET_FILE") is { } sf && File.Exists(sf) ? File.ReadAllText(sf).Trim() : Env("ASK_WEBHOOK_SECRET"),
         ResyncMinutes = int.TryParse(Env("ASK_RESYNC_MINUTES"), out var m) ? m : 15,
         MaxSyncAgeMinutes = int.TryParse(Env("ASK_MAX_SYNC_AGE_MINUTES"), out var a) ? a : 60,
+        StaffTopics = Env("ASK_STAFF_TOPICS") is { } st
+            ? st.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(x => int.TryParse(x, out var id) ? id : -1).Where(id => id > 0).ToHashSet()
+            : ForumIndex.DefaultStaffTopics,
         AsksPerMinute = int.TryParse(Env("ASK_PER_MINUTE"), out var r) ? r : 10,
         OptOutFieldId = int.TryParse(Env("ASK_OPTOUT_FIELD_ID"), out var o) ? o : null,
         ForumApiKey = Env("ASK_FORUM_API_KEY_FILE") is { } kf && File.Exists(kf) ? File.ReadAllText(kf).Trim() : null,
@@ -88,7 +93,7 @@ public static class AskApi
 
         var snapshot = seed ?? SnapshotStore.Load(settings.DataPath) ?? ForumSnapshot.Empty(settings.ForumBase);
         var maxAge = settings.ResyncMinutes > 0 && settings.MaxSyncAgeMinutes > 0 ? TimeSpan.FromMinutes(settings.MaxSyncAgeMinutes) : (TimeSpan?)null;
-        var holder = new IndexHolder(snapshot, seed is null ? settings.DataPath : null, maxAge);
+        var holder = new IndexHolder(snapshot, seed is null ? settings.DataPath : null, maxAge, null, settings.StaffTopics);
         builder.Services.AddSingleton(holder);
         builder.Services.AddSingleton(settings);
         // No redirects: the opt-out API key must never follow a redirect to another host.
@@ -129,9 +134,13 @@ public static class AskApi
         });
         app.UseRateLimiter();
 
+        // While answers are paused (the last good sync is older than ASK_MAX_SYNC_AGE_MINUTES) the status says so.
+        // It stays HTTP 200: the service is up and answering "couldn't check", and the container health check only
+        // restarts a process that has stopped responding, which would not fix a forum that can't be reached.
         app.MapGet("/health", (IndexHolder h) => Results.Json(new
         {
-            status = "ok",
+            status = h.Status,
+            answersPaused = h.Stale,
             mode = "retrieval-only",
             posts = h.Snapshot.LivePosts().Count(),
             topics = h.Snapshot.LivePosts().Select(p => p.TopicId).Distinct().Count(),

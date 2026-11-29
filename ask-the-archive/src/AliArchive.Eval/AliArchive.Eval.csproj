@@ -10,6 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\AliArchive.Rag\AliArchive.Rag.csproj" />
+    <ProjectReference Include="..\AliArchive.Forum\AliArchive.Forum.csproj" />
     <ProjectReference Include="..\AliArchive.Mcp\AliArchive.Mcp.csproj" />
     <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
   </ItemGroup>

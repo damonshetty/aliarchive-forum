@@ -16,6 +16,7 @@ public sealed class IndexHolder
     private sealed record State(ForumSnapshot Snapshot, ArchiveCorpus Corpus, ArchiveEngine Engine);
 
     private readonly TimeSpan? _maxSyncAge;
+    private readonly IReadOnlySet<int> _staffTopics = ForumIndex.DefaultStaffTopics;
     private readonly Func<DateTimeOffset> _now;
 
     /// <param name="maxSyncAge">
@@ -23,9 +24,11 @@ public sealed class IndexHolder
     /// (FailClosed, "couldn't check") until a sync succeeds, because an opt-out or a removal may not have been applied yet.
     /// The next successful sync purges opted-out members' posts. Null = no limit (re-sync switched off).
     /// </param>
-    public IndexHolder(ForumSnapshot snapshot, string? path, TimeSpan? maxSyncAge = null, Func<DateTimeOffset>? now = null)
+    /// <param name="staffTopics">Policy topics whose staff posts are allow-listed (see <see cref="ForumIndex.DefaultStaffTopics"/>).</param>
+    public IndexHolder(ForumSnapshot snapshot, string? path, TimeSpan? maxSyncAge = null, Func<DateTimeOffset>? now = null, IReadOnlySet<int>? staffTopics = null)
     {
         _path = path;
+        _staffTopics = staffTopics ?? ForumIndex.DefaultStaffTopics;
         _maxSyncAge = maxSyncAge;
         _now = now ?? (() => DateTimeOffset.UtcNow);
         _state = Build(snapshot);
@@ -33,6 +36,9 @@ public sealed class IndexHolder
 
     /// <summary>True when answers are paused because the last successful sync is too old.</summary>
     public bool Stale => _maxSyncAge is { } age && _now() - _state.Snapshot.SyncedAt > age;
+
+    /// <summary>What /health reports: "ok", or "degraded: answers paused (sync stale)" while answers are paused.</summary>
+    public string Status => Stale ? "degraded: answers paused (sync stale)" : "ok";
 
     public ForumSnapshot Snapshot => _state.Snapshot;
     public ArchiveCorpus Corpus => _state.Corpus;
@@ -99,9 +105,9 @@ public sealed class IndexHolder
         }
     }
 
-    private static State Build(ForumSnapshot snapshot)
+    private State Build(ForumSnapshot snapshot)
     {
-        var corpus = ForumIndex.Build(snapshot);
+        var corpus = ForumIndex.Build(snapshot, null, _staffTopics);
         // Always the extractive, retrieval-only answerer. No model is wired in.
         return new State(snapshot, corpus, new ArchiveEngine(corpus, new ExtractiveQuoteSelector()));
     }

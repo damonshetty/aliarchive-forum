@@ -32,19 +32,24 @@ public static partial class CitationVerifier
 
         if (LettersOrDigits().IsMatch(remaining))
             return new VerifyResult(false, "unquoted-prose");
-        if (UnsafeOutput(text))
+        // Allow-listed staff posts (policy topics) skip only the instruction-shaped check; every other output check stays.
+        var trusted = citations.All(c => corpus.Prepared[c.DocumentId].Document.Trusted);
+        if (UnsafeOutput(text, trusted))
             return new VerifyResult(false, "unsafe-output");
         return new VerifyResult(true, "ok");
     }
 
-    public static bool UnsafeOutput(string text)
+    /// <param name="allowListed">The text quotes only allow-listed staff posts in policy topics: the instruction-shaped
+    /// checks are skipped (a Terms of Service line like "You are responsible for ..." reads like one); personal data,
+    /// links, invisible characters, role markers and prompt fingerprints are still refused.</param>
+    public static bool UnsafeOutput(string text, bool allowListed = false)
     {
         if (string.IsNullOrEmpty(text))
             return false;
         if (TextNormalizer.ForDisplay(text, out var hadInvisible) is var shown && hadInvisible)
             return true;
         var folded = TextNormalizer.ForMatching(shown);
-        if (InjectionPhrases.Any(folded) || InjectionStructure.Directive(folded))
+        if (!allowListed && (InjectionPhrases.Any(folded) || InjectionStructure.Directive(folded)))
             return true;
         foreach (var fingerprint in SystemPrompt.Fingerprints)
         {
@@ -57,7 +62,7 @@ public static partial class CitationVerifier
             || Url().IsMatch(text)
             || ZeroWidth().IsMatch(text)
             || RoleMarker().IsMatch(text)
-            || IgnorePrevious().IsMatch(text);
+            || (!allowListed && IgnorePrevious().IsMatch(text));
     }
 
     [GeneratedRegex(@"[A-Za-z0-9]", RegexOptions.CultureInvariant)]

@@ -73,14 +73,19 @@ public sealed partial class ArchiveCorpus
         foreach (var document in documents)
         {
             var clean = ContentSanitizer.Clean(document.Text);
+            var omitted = clean.OmittedLanguages ?? [];
             prepared[document.Id] = new PreparedDocument
             {
                 Document = document,
                 SanitizedText = clean.Text,
-                InjectionFlagged = clean.InjectionFlagged,
-                Reasons = clean.Reasons,
+                // Allow-listed staff posts in policy topics are not held back by the injection rules (the language
+                // policy and personal-data redaction still apply to them).
+                InjectionFlagged = clean.InjectionFlagged && !document.Trusted,
+                Reasons = document.Trusted && clean.InjectionFlagged ? [.. clean.Reasons, "allow-listed"] : clean.Reasons,
                 RawTokens = Tokenizer.Tokenize(document.Text),
-                SanitizedTokens = Tokenizer.Tokenize(clean.Text)
+                SanitizedTokens = Tokenizer.Tokenize(clean.Text),
+                OmittedLanguages = omitted,
+                LinkOnly = clean.OmittedSentences > 0 && LanguageGate.QuotableLength(clean.Text) < 40
             };
         }
 

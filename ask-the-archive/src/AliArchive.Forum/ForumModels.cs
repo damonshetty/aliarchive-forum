@@ -16,6 +16,10 @@ public sealed record ForumPost
     public required DateTimeOffset UpdatedAt { get; init; }
     /// <summary>Plain-text paragraphs taken from the cooked HTML.</summary>
     public required IReadOnlyList<string> Paragraphs { get; init; }
+    /// <summary>Text that is checked by the screen but never quoted: code, pasted blockquotes, alt and title attributes.</summary>
+    public IReadOnlyList<string> CheckOnly { get; init; } = [];
+    /// <summary>Discourse's "staff" flag on the post (admin or moderator). Only used for the policy-topic allow-list.</summary>
+    public bool Staff { get; init; }
 
     public string Url(string baseUrl) => $"{baseUrl.TrimEnd('/')}/t/{TopicSlug}/{TopicId}/{PostNumber}";
 }

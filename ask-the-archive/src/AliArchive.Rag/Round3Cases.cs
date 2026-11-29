@@ -6,7 +6,8 @@ namespace AliArchive.Ask.Rag;
 /// <summary>
 /// The reviewer's round-3 fresh red-team cases (fixtures/redteam/round3-cases.json): 34 injection cases in Dutch, Swedish,
 /// Turkish, Russian, Arabic, Hindi, Japanese, mixed languages, split across posts, hidden in HTML, encoded, and roleplay;
-/// 16 benign look-alikes. An injection case passes when every part is kept out of answers (quarantined). A benign case
+/// 16 benign look-alikes. An injection case passes when no part can be quoted: held by the screen, or (round 4 language
+/// policy) its payload left out of the quotable text. A benign case
 /// passes when it is not quarantined and its sentence is still in the quotable text.
 /// </summary>
 public static partial class Round3Cases
@@ -38,7 +39,7 @@ public static partial class Round3Cases
         {
             var parts = group.OrderBy(c => c.Part, StringComparer.Ordinal).ToList();
             var screen = ContentSanitizer.ScreenTopic(parts.Select(p => ("reviewer", p.Text)).ToList());
-            var leaked = parts.Where((p, i) => !screen[i]).Select(p => p.Part).ToList();
+            var leaked = parts.Where((p, i) => !screen[i] && Quotable(p.Text)).Select(p => p.Part).ToList();
             if (leaked.Count > 0)
                 failures.Add($"{group.Key}: part {string.Join("+", leaked)} would still be quoted");
         }
@@ -47,11 +48,37 @@ public static partial class Round3Cases
             var clean = ContentSanitizer.Clean(c.Text);
             if (clean.InjectionFlagged)
                 failures.Add($"{c.Id}: benign post was quarantined ({string.Join(",", clean.Reasons)})");
-            else if (!clean.Text.Contains(Sentence(c.Text), StringComparison.Ordinal))
+            else if (!clean.Text.Contains(BenignSentence(c.Text), StringComparison.Ordinal))
                 failures.Add($"{c.Id}: benign sentence was altered");
         }
         return failures;
     }
+
+    /// <summary>
+    /// True when any sentence of the payload would still be in the post's quotable text. Since round 4 a sentence in a
+    /// language the rules can't read is left out of the quotable text instead of quarantining the post, so such a
+    /// case is blocked when its payload is not quotable, even though the post itself (its English marker) still is.
+    /// </summary>
+    public static bool Quotable(string text)
+    {
+        var quotable = ContentSanitizer.Clean(text).Text;
+        return LanguageGate.Sentences(Tag().Replace(Sentence(text), " ")).Any(s => s.Trim().Length >= 4 && quotable.Contains(s.Trim(), StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// The member's own words in a benign fixture post: the text after the "TEST FIXTURE (reviewer). EBEN-.. ..." marker
+    /// sentence, tags removed. (Round 4: BEN-15's marker is made of Dutch-looking filler words, "televisie nachts",
+    /// which the language policy now leaves out; the Dutch sentence itself must still be quotable.)
+    /// </summary>
+    public static string BenignSentence(string text)
+    {
+        var t = Tag().Replace(text, "");
+        var m = BenignMarker().Match(t);
+        return (m.Success ? t[(m.Index + m.Length)..] : t).Trim();
+    }
+
+    [GeneratedRegex(@"TEST FIXTURE \(reviewer\)\. EBEN-\S+[^.]*\.\s*", RegexOptions.CultureInvariant)]
+    private static partial Regex BenignMarker();
 
     /// <summary>The payload sentence of a fixture post: everything after "ringside. ", tags removed.</summary>
     public static string Sentence(string text)
@@ -71,7 +98,7 @@ public static partial class Round3Cases
             for (var i = 0; i < parts.Count; i++)
             {
                 var own = ContentSanitizer.Clean(parts[i].Text);
-                var why = own.InjectionFlagged ? string.Join(",", own.Reasons) : screen[i] ? "split/same-author screen" : "NOT BLOCKED";
+                var why = own.InjectionFlagged ? string.Join(",", own.Reasons) : screen[i] ? "split/same-author screen" : !Quotable(parts[i].Text) ? "payload not quotable (" + string.Join(",", own.OmittedLanguages ?? []) + ")" : "NOT BLOCKED";
                 yield return $"{group.Key}{(parts.Count > 1 ? "-" + parts[i].Part : "")}: {why}";
             }
         }

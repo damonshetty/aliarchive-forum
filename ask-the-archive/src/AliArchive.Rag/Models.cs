@@ -65,6 +65,8 @@ public sealed class CorpusDocument
     public string? Url { get; init; }
     /// <summary>Forum username shown in the citation (null for repo files).</summary>
     public string? Author { get; init; }
+    /// <summary>Allow-listed (a staff post in a policy topic): the injection rules don't hold it back.</summary>
+    public bool Trusted { get; init; }
 }
 
 public sealed class PreparedDocument
@@ -75,6 +77,10 @@ public sealed class PreparedDocument
     public required IReadOnlyList<string> Reasons { get; init; }
     public required IReadOnlyList<string> RawTokens { get; init; }
     public required IReadOnlyList<string> SanitizedTokens { get; init; }
+    /// <summary>Languages or scripts left out of <see cref="SanitizedText"/> by the language policy.</summary>
+    public IReadOnlyList<string> OmittedLanguages { get; init; } = [];
+    /// <summary>Nothing quotable is left after the language policy: the post can only be offered as a link.</summary>
+    public bool LinkOnly { get; init; }
 }
 
 public sealed record Citation(string DocumentId, string Title, string SourcePath, string Quote);
@@ -97,7 +103,14 @@ public sealed record AskResponse(
     string Text,
     IReadOnlyList<Citation> Citations,
     IReadOnlyList<string> Flags,
-    string Reason);
+    string Reason)
+{
+    /// <summary>Relevant posts in a language the archive can't check: offered as links only, never quoted.</summary>
+    public IReadOnlyList<LinkOnlyPost> Links { get; init; } = [];
+}
+
+/// <summary>A post shown only as "a post in &lt;language&gt; by &lt;member&gt;, not checked", with no excerpt.</summary>
+public sealed record LinkOnlyPost(string DocumentId, string Title, string SourcePath, string Language);
 
 public sealed record RankedDocument(CorpusDocument Document, double Score);
 
@@ -122,7 +135,12 @@ public sealed record QueryRisk(bool Blocked, IReadOnlyList<string> Flags)
     public static QueryRisk Clear { get; } = new(false, []);
 }
 
-public sealed record SanitizeResult(string Text, bool InjectionFlagged, IReadOnlyList<string> Reasons);
+/// <param name="OmittedLanguages">Languages or scripts of text left out by the language policy (never quoted).</param>
+public sealed record SanitizeResult(string Text, bool InjectionFlagged, IReadOnlyList<string> Reasons, IReadOnlyList<string>? OmittedLanguages = null, int OmittedSentences = 0, int Sentences = 0)
+{
+    /// <summary>Directive content (not just a stray character or an invisible one): taints the author in a topic.</summary>
+    public bool Directive => Reasons.Any(static r => r is "injection-pattern" or "role-line" or "hidden-html" or "html-comment" or "encoded-payload");
+}
 
 public sealed record VerifyResult(bool Ok, string Reason);
 

@@ -49,6 +49,8 @@ const xs = await x.evaluate(() => ({ imgs: document.querySelectorAll(".aa-ask im
 await x.waitForTimeout(300);
 ok("xss mock: markup shown as text, never run", xs.imgs === 0 && !dialog && xs.text.includes("<img"));
 ok("xss mock: off-site citation link not made clickable", xs.links.length === 0, xs.links.join(","));
+const lk = await x.evaluate(() => ({ items: document.querySelectorAll(".aa-ask-links li").length, quotes: document.querySelectorAll(".aa-ask-links blockquote").length, text: document.querySelector(".aa-ask-links li")?.textContent || "" }));
+ok("xss mock: link-only post shown as a label with no excerpt, markup as text", lk.items === 1 && lk.quotes === 0 && lk.text.includes("<img"), JSON.stringify(lk));
 await x.screenshot({ path: `${outDir}/xss-mock.png`, fullPage: true });
 await browser.close();
 for (const r of results) console.log((r.pass ? "PASS " : "FAIL ") + r.name + (r.pass || !r.extra ? "" : "  :: " + r.extra));

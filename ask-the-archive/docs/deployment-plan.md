@@ -51,6 +51,11 @@ docker run -d --name ask-the-archive --restart unless-stopped \
   instead, use that address; check `/ask-api/health` from outside and the rate-limit log after turning it on.
 - `ASK_DENYLIST_FILE`: names that must never be quoted (operator, real names), one per line. Written by the operator on the server
   only; never in git. Matching names (and each capitalised word of them) become `[redacted-name]` and the sentence is not quoted.
+- `ASK_STAFF_TOPICS` (optional, default `15,16,18`): topic ids whose **staff** posts skip the instruction rules (the Terms of
+  Service, Privacy Policy and Community Guidelines topics on aliarchive.org, which read like instructions: "You are responsible
+  for ...", "act as if ..."). Check the ids on the live forum before go-live; members' replies there are screened as usual.
+- `ASK_LANGUAGE_POLICY` (optional): leave unset for option (b) in `language-policy-options.md` (text the rules can't read is left
+  out of quotes and offered as a labelled link). `fail-closed` brings back option (a).
 (The app user is uid 1654. If the secret file is root-only, `chmod 644` a copy that only this container mounts, or use Docker secrets.)
 
 ## nginx (no rebuild needed)
@@ -94,7 +99,7 @@ secret, "Check TLS certificate" on. Events: **Topic** and **Post** events, plus 
    opted-out member is served more than 60 minutes after they opt out**, whatever happens to the syncs. Keep
    `ASK_MAX_SYNC_AGE_MINUTES` at least `ASK_RESYNC_MINUTES` + two sync durations, or answers will pause between healthy syncs.
    A new member's posts that arrive by webhook are not indexed until their profile has been read (unreadable = left out).
-1. Run the container, check `curl 127.0.0.1:8090/ask-api/health` shows posts > 0 after the first sync.
+1. Run the container, check `curl 127.0.0.1:8090/ask-api/health` shows posts > 0 after the first sync. While syncs are failing for longer than `ASK_MAX_SYNC_AGE_MINUTES` (60), `status` reads `degraded: answers paused (sync stale)` and `answersPaused` is `true` (still HTTP 200, so the container isn't restarted for a forum outage).
 2. Copy the nginx outlet in and reload nginx (no rebuild), then check `https://aliarchive.org/ask-api/health`.
 3. Publish the privacy-notice change (`privacy-notice-draft.md`) **before** the box is visible.
 4. Install `theme-components/ask-the-archive` as a component of the main theme, then add `[wrap=aa-ask][/wrap]` to one pinned topic.

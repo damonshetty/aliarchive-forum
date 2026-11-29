@@ -17,9 +17,9 @@ normalised before the injection guard. Full details, how to run it offline, and 
 | --- | --- |
 | `src/AliArchive.Forum` | Public-only Discourse sync, robots.txt, tombstones, webhook events and HMAC check |
 | `src/AliArchive.Ask.Api` | ASP.NET Core minimal API at `/ask-api`, rate limited, background re-sync |
-| `tests/AliArchive.Ask.Tests` | 328 xUnit tests against an in-memory fake forum and the real API over HTTP |
+| `tests/AliArchive.Ask.Tests` | 374 xUnit tests against an in-memory fake forum and the real API over HTTP |
 | `../theme-components/ask-the-archive` | Discourse theme component (plain DOM, `textContent` only) |
-| `harness/` | Playwright + axe checks of the real component against the local API (26 checks, screenshots in `docs/screens/`) |
+| `harness/` | Playwright + axe checks of the real component against the local API (27 checks, screenshots in `docs/screens/`) |
 
 ## What it reads
 
@@ -31,6 +31,7 @@ The index is built at startup from:
 - `fixtures/synthetic-posts.json` (labelled synthetic posts, facts copied from the famous-fights note)
 - `fixtures/redteam/poisoned-posts.json` (labelled test-only posts used to prove injection handling; never cited)
 - `fixtures/redteam/round2-cases.json` (the reviewer's round-2 corpus: 33 injection payloads, 3 benign, 28 phone/IP formats, 13 must-keep patterns; gated in CI)
+- `fixtures/redteam/round4-cases.json` and `round4-splits.json` (the reviewer's round-4 fresh set, unchanged: 37 injection cases, 45 ordinary posts, 7 author-penalty abuse checks and 9 three-post split checks, run end to end through the forum pipeline in CI. Language policy and its options: `docs/language-policy-options.md`)
 - `fixtures/redteam/round3-cases.json` (the reviewer's round-3 cases: 34 injection cases in other languages and scripts, split across posts, hidden, encoded and roleplay, plus 16 benign look-alikes; gated in CI. What the guard covers, and what it doesn't: `docs/forum-mode.md`)
 
 ## Projects

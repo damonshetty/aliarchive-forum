@@ -43,6 +43,22 @@ export function renderAnswer(out, data, origin) {
     }
     out.append(list);
   }
+  // Posts in a language the archive can't check: a label and the topic link, never an excerpt.
+  const links = Array.isArray(data.links) ? data.links : [];
+  if (links.length) {
+    out.append(el("p", { class: "aa-ask-links-intro" }, "Also in the archive, not quoted because they couldn't be checked:"));
+    const list = el("ul", { class: "aa-ask-links" });
+    for (const l of links) {
+      const li = el("li");
+      const label = String(l.label || "A post by " + String(l.username || "a member") + ", not checked");
+      const href = safeLink(String(l.url ?? ""), origin);
+      if (href) li.append(el("a", { href }, label));
+      else li.append(document.createTextNode(label));
+      if (l.title) li.append(document.createTextNode(" (" + String(l.title) + ")"));
+      list.append(li);
+    }
+    out.append(list);
+  }
   if (typeof data.note === "string") out.append(el("p", { class: "aa-ask-note" }, data.note));
 }
 

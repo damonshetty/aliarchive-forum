@@ -9,29 +9,51 @@ public static class ForumIndex
     public const int MaxChunk = 600;
 
     /// <summary>
-    /// Posts the topic screen keeps out of answers: flagged on their own, part of a directive split across neighbouring
-    /// posts, or by an author who has a quarantined post in the same topic. They are not indexed at all.
+    /// Policy topics whose STAFF posts are allow-listed (Terms of Service, Privacy Policy, Community Guidelines): their
+    /// wording ("You are responsible for anything done through your account", "act as if they matter to you") reads
+    /// like an instruction, and rewording a legal page to suit a filter is the wrong way round. Only posts Discourse
+    /// marks as staff are trusted; a member's reply in the same topic is screened as usual. Set by ASK_STAFF_TOPICS.
     /// </summary>
-    public static HashSet<int> Quarantined(ForumSnapshot snapshot)
+    public static IReadOnlySet<int> DefaultStaffTopics { get; } = new HashSet<int> { 15, 16, 18 };
+
+    public static bool Trusted(ForumPost post, IReadOnlySet<int>? staffTopics) =>
+        post.Staff && staffTopics is not null && staffTopics.Contains(post.TopicId);
+
+    /// <summary>The text the screen reads for a post: its quotable paragraphs and the check-only carriers.</summary>
+    public static string ScreenText(ForumPost post) => string.Join("\n", post.Paragraphs.Concat(post.CheckOnly));
+
+    /// <summary>
+    /// Posts the topic screen keeps out of answers (see <see cref="ContentSanitizer.Screen"/>): flagged on their own,
+    /// part of a directive split across neighbouring posts, continuing a flagged post, or by an author with directive
+    /// content of their own in the topic. They are not indexed at all.
+    /// </summary>
+    public static HashSet<int> Quarantined(ForumSnapshot snapshot, IReadOnlySet<int>? staffTopics = null) =>
+        Screened(snapshot, staffTopics).Where(kv => kv.Value.Length > 0).Select(kv => kv.Key).ToHashSet();
+
+    /// <summary>Why each post is held ("" = not held), by post id.</summary>
+    public static Dictionary<int, string> Screened(ForumSnapshot snapshot, IReadOnlySet<int>? staffTopics = null)
     {
-        var bad = new HashSet<int>();
+        var result = new Dictionary<int, string>();
         foreach (var topic in snapshot.LivePosts().GroupBy(p => p.TopicId))
         {
             var posts = topic.OrderBy(p => p.PostNumber).ToList();
-            var screen = ContentSanitizer.ScreenTopic(posts.Select(p => (p.Username, string.Join("\n", p.Paragraphs))).ToList());
+            var screen = ContentSanitizer.Screen(
+                posts.Select(p => (p.Username, ScreenText(p))).ToList(),
+                posts.Select(p => Trusted(p, staffTopics)).ToList());
             for (var i = 0; i < posts.Count; i++)
-                if (screen[i]) bad.Add(posts[i].PostId);
+                result[posts[i].PostId] = screen.Held[i] ? screen.Why[i] : "";
         }
-        return bad;
+        return result;
     }
 
-    public static IEnumerable<CorpusDocument> Documents(ForumSnapshot snapshot)
+    public static IEnumerable<CorpusDocument> Documents(ForumSnapshot snapshot, IReadOnlySet<int>? staffTopics = null)
     {
-        var quarantined = Quarantined(snapshot);
+        var quarantined = Quarantined(snapshot, staffTopics);
         foreach (var post in snapshot.LivePosts())
         {
             if (quarantined.Contains(post.PostId))
                 continue;
+            var trusted = Trusted(post, staffTopics);
             var n = 0;
             foreach (var chunk in Chunks(post.Paragraphs))
             {
@@ -46,14 +68,15 @@ public static class ForumIndex
                     SourcePath = $"forum/t/{post.TopicId}/{post.PostNumber}",
                     Kind = "forum-post",
                     Url = post.Url(snapshot.BaseUrl),
-                    Author = post.Username
+                    Author = post.Username,
+                    Trusted = trusted
                 };
             }
         }
     }
 
-    public static ArchiveCorpus Build(ForumSnapshot snapshot, IEnumerable<CorpusDocument>? extra = null) =>
-        ArchiveCorpus.FromDocuments("", Documents(snapshot).Concat(extra ?? []));
+    public static ArchiveCorpus Build(ForumSnapshot snapshot, IEnumerable<CorpusDocument>? extra = null, IReadOnlySet<int>? staffTopics = null) =>
+        ArchiveCorpus.FromDocuments("", Documents(snapshot, staffTopics).Concat(extra ?? []));
 
     private static IEnumerable<string> Chunks(IReadOnlyList<string> paragraphs)
     {
