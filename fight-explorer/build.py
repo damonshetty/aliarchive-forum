@@ -47,8 +47,8 @@ def num(v):
 WIKI_CREDIT = {
     "text": "Values marked \u201cnot yet verified\u201d, and the nickname and title notes, come from an older record adapted from "
             "the \u201cProfessional boxing record\u201d table in the Wikipedia article \u201cBoxing career of Muhammad Ali\u201d (revision 1376342853 of "
-            "23 Sep 2026, the version current when it was read on 24 Oct 2026), by Wikipedia contributors, "
-            "licensed CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
+            "23 Sep 2026, the version current when it was read on 24 Oct 2026), by Wikipedia contributors. "
+            "That Wikipedia text is licensed under CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
     "source_url": "https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record",
     "revision": 1376342853, "table": "Professional boxing record",
     "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"}
