@@ -37,4 +37,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash -n ops/restore-drill/restore_drill.sh
+      - name: Post-restore gate fails closed
+        run: ops/restore-drill/test_post_restore_gate.sh
       - run: ops/restore-drill/restore_fixture_ci.sh

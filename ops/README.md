@@ -31,14 +31,24 @@ Tech: Bash, Python 3 (stdlib only), Lighthouse 13, Docker, the official `discour
 ## Speed budget
 
 * `ops/speed-budget/pages.json`: the pages measured: home `/`, a fight topic (`/t/…/34`) and a quiz topic that loads theme JS data (`/t/…/82`).
-* `run_budget.py`: runs Lighthouse (mobile and desktop presets, median of 3), extracts scores, LCP, FCP, TBT, CLS, bytes, request counts, **theme bytes** (`/theme-javascripts/` and theme stylesheets) and **third-party hosts**, then checks `budget.json`.
+* `run_budget.py`: runs Lighthouse (mobile and desktop presets, median of 5, slow-runner runs repeated), extracts scores, LCP, FCP, TBT, CLS, bytes, request counts, **theme bytes** (`/theme-javascripts/` and theme stylesheets) and **third-party hosts**, then checks `budget.json`.
   `--record` writes `baseline.json` (box figures); `--from-dir DIR…` re-checks saved reports without network, and with `--record-runner` writes `baseline-runner.json` from the raw reports of several GitHub-runner jobs (the figures the budget limits are set from).
 
-The Lighthouse job is a **live monitor**: it measures what is deployed on aliarchive.org, not the PR's code. A red result there means the live site (or the runner) was slow, not that the PR is broken.
+The Lighthouse job is a **live monitor** and never runs on a pull request: it measures what is deployed on aliarchive.org, not the PR's code. See "What can fail, and what only warns" below.
 * `theme_size_check.py`: gzip size of the theme source, so a regression is caught in the PR before deploy.
 * `test_budget.py`: unit tests for the parser, the median and the checker.
 
 Read-only: Lighthouse only loads public pages. The cookie banner is never accepted, so Google Analytics never loads (and the `third_party_hosts: 0` budget would fail if anything external loaded before consent).
+
+### What can fail, and what only warns
+
+The Lighthouse job is a **live monitor, not a pull-request gate**. It measures what is deployed on aliarchive.org, so it does not run on pull requests at all (and has `continue-on-error: true` besides). It runs on a weekly schedule, on pushes to main that touch the theme, and by hand.
+
+* **Hard (turns the job red):** theme bytes, theme requests and third-party hosts. They are identical on every run and every runner, so they are the real theme guard. The PR gate for the same thing is the static `theme-size` job.
+* **Soft (a WARN in the job summary, never a failure):** Lighthouse scores, LCP, TBT, CLS and total bytes. Runner noise moves these, not the site: in the 15 raw runs the reviewer pulled, home desktop scored 62–78, and every run under 65 had a Lighthouse `benchmarkIndex` of 2,500 or less (healthy runners score 2,877–4,021).
+* **Median of 5, slow runs repeated.** `run_budget.py` records each run's `benchmarkIndex`. A run below 2,500 is discarded and repeated (up to 4 extra runs). If a page still has fewer than 5 healthy runs it is marked `runner_slow`, shown in the summary next to its benchmark, and its soft breaches are not counted.
+* **Alert on a trend.** On scheduled runs `trend_alert.py` compares this run's soft breaches with the previous scheduled run's (downloaded from its `lighthouse-summary` artifact). Only **two consecutive scheduled runs** that both breach open one GitHub issue ("Speed budget alert"), and only if none is open. A deterministic failure alerts at once. A first-ever run or a single bad run does not alert.
+* The issue-opening step uses the repository's own `GITHUB_TOKEN` (`issues: write` on this job only). It has not been exercised yet on the real schedule; the decision logic is unit-tested (`test_budget.py`).
 
 ### Baseline (28 Nov 2026, measured from the box, Lighthouse 13.5.0, median of 3)
 
@@ -57,7 +67,7 @@ Raw numbers: `ops/speed-budget/baseline.json` (box) and `baseline-runner.json` (
 
 ### Why the limits are what they are (`budget.json`)
 
-* **Performance ≥ 50 mobile / ≥ 65 desktop.** GitHub's shared runners are slower and noisier than the box. On the first runner run (28 Nov 2026, 22:14 GMT) the same pages scored 66–69 mobile and 70–84 desktop, with mobile TBT up to 2.5 s. The floors sit about 15 points under the runner numbers so the job catches real regressions, not runner jitter.
+* **Performance ≥ 50 mobile / ≥ 65 desktop (≥ 60 on home desktop).** GitHub's shared runners are slower and noisier than the box. `baseline-runner.json` holds the medians of 12 runs from 4 runner jobs (28 Nov 2026): home 68 mobile / 72 desktop, topic 69 / 84, quiz 69 / 85. Against those medians the floors sit **18–20 points under on five of the six pages**, and the home/desktop floor sits 12 under (72 vs 60, about 2 standard deviations of the 15 raw runs, SD 5.1). This is why the performance, LCP, TBT, CLS and byte limits are **soft** (see "What can fail" below).
 * **LCP ≤ 2.5 s mobile** (Google's "good" threshold) and **≤ 1.5 s desktop**. **TBT ≤ 3.5 s mobile / 0.8 s desktop.** Most of the TBT is Discourse's own Ember bundle, not the theme.
 * **CLS ≤ 0.1**, except **home desktop ≤ 0.2**: the hero already measures 0.151 (known, recorded in `ga4-consent/README.md` too). Tighten this when the hero gets a fixed height.
 * **Total bytes ≤ 3.0 MB.** Page weight varies between runs by about 0.35 MB (2.16–2.52 MB on the home page), because lazy-loaded topic thumbnails land inside or outside the measurement window. **Theme bytes ≤ 35 kB** and **theme requests ≤ 10** are stable (28,703 bytes, 8 requests on every run) and are the real theme guard.
@@ -77,7 +87,7 @@ Rules it enforces (from the 28 Nov 2026 review):
 
 * **Throwaway only.** A fresh container named `aa-restore-drill`, bound to `127.0.0.1` only, built from the same `discourse_docker` and Discourse commits as live. A `trap` destroys the container, its image and its network and deletes the work directory on every exit, pass or fail (and on Ctrl-C/TERM). The work directory is `mktemp -d /var/tmp/aa-drill.XXXXXX` with `chmod 700`, outside the repo; any `aa-drill.*` left by a killed run and older than 6 h is swept at the start.
 * **Restored data never leaves the container.** Nothing is copied out; the work directory is private and wiped.
-* **No network once real data is in.** After bootstrap (which needs the internet for gems) the container is detached from the default bridge and attached to an `--internal` Docker network, and the script checks egress is blocked (it stops before the restore if not). Straight after the restore it pauses Sidekiq and runs `WebHook.update_all(active: false)`, so the restored live webhooks can never fire. The box reaches the drill site on its internal-network address. Tested on the box 28 Nov 2026 with a stand-in container: egress open → blocked after the switch, host → container HTTP 200.
+* **No network once real data is in.** After bootstrap (which needs the internet for gems) the container is detached from the default bridge and attached to an `--internal` Docker network, and the script checks egress is blocked (it stops before the restore if not). Straight after the restore it pauses Sidekiq and runs `WebHook.update_all(active: false)`, so the restored live webhooks can never fire. This step fails closed (exit 5): there is no `|| true`, and the drill stops if the command fails or the active-webhook count it prints is not exactly 0 (`post_restore_gate.sh`, tested by `test_post_restore_gate.sh` in CI). The box reaches the drill site on its internal-network address. Tested on the box 28 Nov 2026 with a stand-in container: egress open → blocked after the switch, host → container HTTP 200.
 * **Counts only in the log.** The log (`ops/restore-drill/results/`, gitignored) holds file name, size, hash result, timings, HTTP status codes, row counts and the verdict. Discourse's own restore output is discarded with the work directory.
 * **No mail.** SMTP points at `127.0.0.1:2` and `disable_emails` is set to `yes` before and after the restore.
 * **Independent expected values.** `dump_counts.py` counts rows straight from `dump.sql.gz` inside the backup (no database), so the comparison does not trust the restore to grade itself.
