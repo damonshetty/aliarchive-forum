@@ -27,4 +27,4 @@ This month we're looking for contemporary sources for three fights:
 ## Review notes
 - It replaces the "19 prompt replies at once" plan from idea 4, which is less spammy and gives a social reason to take part.
 - Pinning the thread for the month is a staff action. There's no setting change.
-- It depends on idea 4 step 1 (Damon's yes). Without that, the wording "extra sources" must change.
+- It depends on idea 4 step 1 (the owner's yes). Without that, the wording "extra sources" must change.

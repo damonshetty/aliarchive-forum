@@ -64,4 +64,4 @@ Setup: Discourse self-hosted on Hetzner (cx23, Nuremberg, IP SERVER_IP), domain 
 - Licensed or public-domain images only
 - Cite sources for fights and quotes
 - No secrets in git
-- Damon approves before anything goes public
+- The owner approves before anything goes public

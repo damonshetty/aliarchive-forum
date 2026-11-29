@@ -66,4 +66,4 @@ The scoped content API key cannot call admin email routes, so the test was sent 
 - No skipped email log rows. `production_errors.log` was empty.
 - The Message-ID host is the sslip preview hostname, which is expected until the launch-day hostname cutover. The From address is `noreply@aliarchive.org`.
 
-Damon should look in Hotmail (including junk) for the test message from `noreply@aliarchive.org`.
+The owner should look in Hotmail (including junk) for the test message from `noreply@aliarchive.org`.

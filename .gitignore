@@ -25,3 +25,5 @@ __pycache__/
 # Ask the Archive build output
 ask-the-archive/**/bin/
 ask-the-archive/**/obj/
+*.pyc
+server/rendered/

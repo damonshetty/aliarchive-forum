@@ -58,7 +58,7 @@ env:
 
   ## TODO: List of comma delimited emails that will be made admin and developer
   ## on initial signup example 'user1@example.com,user2@example.com'
-  DISCOURSE_DEVELOPER_EMAILS: "damon@aliarchive.org"
+  DISCOURSE_DEVELOPER_EMAILS: "[DEVELOPER_EMAILS]"  # from ALIARCHIVE_DEVELOPER_EMAILS via tools/render_server_config.sh
 
   ## TODO: Configure the mail server
   ##       (used for validation of new accounts, notifications, digests, etc.)
