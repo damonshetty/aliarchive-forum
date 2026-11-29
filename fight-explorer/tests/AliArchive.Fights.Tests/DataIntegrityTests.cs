@@ -78,8 +78,103 @@ public class DataIntegrityTests
             var readings = f["readings"]!.AsArray();
             Assert.True(readings.Count >= 2, $"#{no} {field}: a dispute needs two readings");
             Assert.Equal(readings.Count, readings.Select(r => r!["value"]!.ToJsonString()).Distinct().Count());
-            Assert.All(readings, r => Assert.NotEmpty(r!["cites"]!.AsArray()));
+            // Every reading has its own source, except the old record's value, which is shown (marked lead) but never counts as one.
+            Assert.Contains(readings, r => r!["lead"] is null);
+            foreach (var r in readings)
+                if (r!["lead"] is not null) { Assert.Empty(r["cites"]!.AsArray()); Assert.Equal(f["lead"]!.ToJsonString(), r["value"]!.ToJsonString()); }
+                else Assert.NotEmpty(r["cites"]!.AsArray());
         }
+    }
+
+    private static bool Qualifies(JsonObject sources, JsonObject cite)
+    {
+        var s = sources[(string)cite["source"]!]!;
+        return ((string)s["kind"]!).StartsWith("contemporary") && (string)s["read"]! == "full text";
+    }
+
+    [Fact]
+    public void Verified_means_a_contemporary_source_read_in_full()
+    {
+        var sources = Repo.Fights["sources"]!.AsObject();
+        foreach (var (no, field, f) in Repo.Fields())
+        {
+            var st = (string)f["status"]!;
+            var cites = f["cites"]!.AsArray().Select(c => c!.AsObject()).ToList();
+            if (st is "verified" or "corrected")
+                Assert.True(cites.Any(c => Qualifies(sources, c)), $"#{no} {field} is {st} without a contemporary full-text source");
+            if (st == "partial")
+            {
+                Assert.False(cites.Any(c => Qualifies(sources, c)), $"#{no} {field}: partial although a qualifying source is cited");
+                Assert.NotNull(f["why_partial"]);
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData(1)] [InlineData(51)] [InlineData(58)] [InlineData(59)]
+    public void Fights_on_later_or_excerpt_only_sources_are_not_verified(int no)
+    {
+        var fight = Repo.Fights["fights"]!.AsArray().Single(f => (int)f!["no"]! == no)!;
+        Assert.Equal("partial", (string)fight["status"]!);
+    }
+
+    [Fact]
+    public void Cooper_I_time_is_disputed_and_its_other_fields_are_partial()
+    {
+        var f = Repo.Fights["fights"]!.AsArray().Single(x => (int)x!["no"]! == 19)!["fields"]!;
+        Assert.Equal("disputed", (string)f["time"]!["status"]!);
+        Assert.Contains(f["time"]!["readings"]!.AsArray(), r => (string)r!["value"]! == "1:15");
+        foreach (var k in new[] { "date", "result", "method", "round", "venue" }) Assert.Equal("partial", (string)f[k]!["status"]!);
+    }
+
+    [Fact]
+    public void Every_source_says_how_it_was_read_and_when()
+    {
+        foreach (var kv in Repo.Fights["sources"]!.AsObject())
+        {
+            Assert.Contains((string)kv.Value!["read"]!, new[] { "full text", "excerpt", "abstract" });
+            Assert.Matches(@"^\d{4}-\d{2}-\d{2}$", (string)kv.Value!["checked"]!);
+        }
+    }
+
+    [Fact]
+    public void Stoppages_follow_the_official_result_and_differing_headlines_are_shown()
+    {
+        var sources = Repo.Fights["sources"]!.AsObject();
+        var holmes = Repo.Fights["fights"]!.AsArray().Single(x => (int)x!["no"]! == 60)!["fields"]!;
+        Assert.Equal("KO", (string)holmes["method"]!["value"]!);
+        Assert.Equal("11/15", (string)holmes["round"]!["value"]!);
+        Assert.DoesNotContain(holmes["method"]!["cites"]!.AsArray(), c => (string)c!["source"]! == "WP-1980-10-03");
+        Assert.Contains(holmes["method"]!["differs"]!.AsArray(), c => (string)c!["source"]! == "WP-1980-10-03");
+        foreach (var (no, field, f) in Repo.Fields().Where(x => x.F["convention"] is not null))
+            Assert.False(string.IsNullOrWhiteSpace((string?)f["note"]), $"#{no} {field}: convention without a note");
+        foreach (var (no, field, f) in Repo.Fields().Where(x => x.F["differs"] is not null))
+            Assert.All(f["differs"]!.AsArray(), c => Assert.True(sources.ContainsKey((string)c!["source"]!)));
+    }
+
+    [Fact]
+    public void Explorer_lines_show_how_each_source_was_read_with_quote_and_link()
+    {
+        var rows = JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "theme/assets/explorerdata.js")))!.AsArray();
+        foreach (var r in rows)
+            foreach (var p in r![12]!.AsArray())
+                foreach (var c in p!["cites"]!.AsArray())
+                {
+                    Assert.Contains((string)c!["read"]!, new[] { "full text", "excerpt", "abstract" });
+                    Assert.Matches(@"^\d{1,2} [A-Z][a-z]{2} \d{4}$", (string)c["checked"]!);
+                    Assert.StartsWith("https://", (string)c["url"]!);
+                    Assert.False(string.IsNullOrWhiteSpace((string?)c["quote"]));
+                }
+    }
+
+    [Fact]
+    public void Wikipedia_derived_values_carry_the_CC_BY_SA_credit()
+    {
+        var js = File.ReadAllText(Path.Combine(Repo.Root, "theme/javascripts/discourse/api-initializers/aa-explorer.js"));
+        Assert.Contains("CC BY-SA 4.0", js);
+        Assert.Contains("https://creativecommons.org/licenses/by-sa/4.0/", js);
+        Assert.Contains("https://en.wikipedia.org/wiki/Boxing_career_of_Muhammad_Ali", js);
+        Assert.Equal("CC BY-SA 4.0", (string)Repo.Fights["credit"]!["licence"]!);
     }
 
     [Fact]
@@ -144,6 +239,6 @@ public class DataIntegrityTests
     {
         var rows = JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "theme/assets/explorerdata.js")))!.AsArray();
         foreach (var r in rows.Where(r => (string)r![11]! == "u"))
-            Assert.Empty(r![12]!.AsArray());
+            Assert.All(r![12]!.AsArray(), p => { Assert.Empty(p!["cites"]!.AsArray()); Assert.True((bool)p["lead"]!); });
     }
 }

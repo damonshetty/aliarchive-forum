@@ -44,7 +44,22 @@ def num(v):
     return int(v) if isinstance(v, float) and v.is_integer() else v
 
 
-def fight_record(row, w, ev):
+WIKI_CREDIT = {
+    "text": "Values marked \u201cnot yet verified\u201d, and the nickname and title notes, come from an older record adapted from "
+            "Wikipedia, \u201cBoxing career of Muhammad Ali\u201d (professional record table, read 24 Oct 2026), by Wikipedia contributors, "
+            "licensed CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
+    "source_url": "https://en.wikipedia.org/wiki/Boxing_career_of_Muhammad_Ali",
+    "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"}
+PARTIAL_WHY = "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+
+
+def qualifies(src, sid):
+    """The 'verified' rule: a contemporary (or primary) source whose full text was read."""
+    s = src[sid]
+    return s.get("kind", "").startswith("contemporary") and s.get("read") == "full text"
+
+
+def fight_record(row, w, ev, src):
     fields = {}
     for f in SHOWN:
         e = ev.get(f)
@@ -53,9 +68,14 @@ def fight_record(row, w, ev):
             fields[f] = {"value": num(lv), "status": "unverified", "cites": [], "lead": num(lv)}
             continue
         rec = {"status": e["status"], "cites": [{"source": s, "quote": q} for s, q in e.get("cites", [])], "lead": num(lv)}
+        if e.get("differs"):
+            rec["differs"] = [{"source": s, "quote": q} for s, q in e["differs"]]
+        if e.get("convention"):
+            rec["convention"] = True
         if e["status"] == "disputed":
             rec["value"] = None
-            rec["readings"] = [{"value": r["value"], "label": r.get("label", ""), "cites": [{"source": s, "quote": q} for s, q in r["cites"]]} for r in e["readings"]]
+            rec["readings"] = [{"value": r["value"], "label": r.get("label", ""), **({"lead": True} if r.get("lead") else {}),
+                                "cites": [{"source": s, "quote": q} for s, q in r["cites"]]} for r in e["readings"]]
         else:
             rec["value"] = num(e["value"])
         if rec["status"] == "corrected" and lv in (None, ""):
@@ -65,6 +85,8 @@ def fight_record(row, w, ev):
                 continue
             if e.get(k):
                 rec[k] = e[k]
+        if rec["status"] in ("verified", "corrected") and not any(qualifies(src, c["source"]) for c in rec["cites"]):
+            rec["claimed"] = rec["status"]; rec["status"] = "partial"; rec["why_partial"] = PARTIAL_WHY
         fields[f] = rec
     # The opponent counts as verified when a cited quote for this fight names him (surname match).
     if fields["opponent"]["status"] == "unverified":
@@ -74,6 +96,8 @@ def fight_record(row, w, ev):
                 if surname in c["quote"].lower():
                     fields["opponent"] = {"value": row["opponent"], "status": "verified", "cites": [c], "lead": row["opponent"],
                                           "derived": "a quote cited for this fight names him"}
+                    if not qualifies(src, c["source"]):
+                        fields["opponent"].update(claimed="verified", status="partial", why_partial=PARTIAL_WHY)
                     break
             if fields["opponent"]["status"] == "verified":
                 break
@@ -92,7 +116,7 @@ def fight_record(row, w, ev):
 
 def build():
     lead, weigh, ev, src = load()
-    fights = [fight_record(r, weigh.get(r["no"]), ev.get(r["no"], {})) for r in lead]
+    fights = [fight_record(r, weigh.get(r["no"]), ev.get(r["no"], {}), src) for r in lead]
     counts = {s: sum(f["status"] == s for f in fights) for s in ("verified", "partial", "disputed", "unverified")}
     field_counts = {}
     for f in fights:
@@ -101,17 +125,37 @@ def build():
             field_counts[v["status"]] += 1
     data = {
         "_about": "Ali's 61 professional fights. Each field carries a status and citations to primary or contemporary sources. "
-                  "'unverified' fields show the old Wikipedia-derived record value as a lead only.",
+                  "verified/corrected need at least one contemporary source read in full text; a field resting only on later, "
+                  "editorial or excerpt-only sources is 'partial'. 'unverified' fields show the old Wikipedia-derived record value as a lead only.",
+        "credit": WIKI_CREDIT,
         "generated_from": ["content/ali-fight-record.csv (lead)", "content/weighins.csv (lead)", "fight-explorer/data/evidence.json", "fight-explorer/data/sources.json"],
         "stats": {"fights": len(fights), "by_status": counts, "fields_by_status": dict(sorted(field_counts.items()))},
         "sources": src, "fights": fights}
     return data
 
 
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def day(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+
 def short(src, sid):
     s = src[sid]
     d = s.get("published", "")
-    return f"{s['publisher']}{', ' + d if d else ''}"
+    return f"{s['publisher']}{', ' + d if d else ', date not seen'}"
+
+
+def cite_obj(src, c):
+    """What the <details> shows for one citation: who, what kind, how it was read, when it was checked, the quote and the link."""
+    s = src[c["source"]]
+    return {"src": short(src, c["source"]), "kind": s["kind"], "read": s["read"], "checked": day(s["checked"]), "quote": c["quote"], "url": s["url"]}
+
+
+def read_tag(src, cites):
+    return "; ".join(f"{short(src, c['source'])} ({src[c['source']]['kind']}; {src[c['source']]['read']}, checked {day(src[c['source']]['checked'])})" for c in cites)
 
 
 def explorer_rows(data):
@@ -131,13 +175,36 @@ def explorer_rows(data):
             v = fl[k]
             if v["status"] == "unverified":
                 continue
+            cites = list(v["cites"])
             if v["status"] == "disputed":
-                prov.append(f"{LABEL[k]} DISPUTED: " + " vs ".join(f"{r['value']} ({r['label']}; {'; '.join(short(src, c['source']) for c in r['cites'])})" for r in v["readings"]))
+                parts = []
+                for r in v["readings"]:
+                    parts.append(f"{r['value']} ({r['label']})" if r.get("lead") else f"{r['value']} ({r['label']}; {read_tag(src, r['cites'])})")
+                    cites += r["cites"]
+                line = f"{LABEL[k]} DISPUTED: " + " vs ".join(parts)
             else:
-                tag = "corrected (old record: " + str(v["lead"]) + ")" if v["status"] == "corrected" else "verified"
-                prov.append(f"{LABEL[k]} {v['value']}: {tag}, " + "; ".join(short(src, c["source"]) for c in v["cites"]))
+                if v["status"] == "partial":
+                    tag = "partial, not verified (" + v["why_partial"] + ")"
+                elif v.get("convention"):
+                    tag = "official result (old record: " + str(v["lead"]) + ", the same facts written another way)"
+                elif v["status"] == "corrected":
+                    tag = "corrected (old record: " + str(v["lead"]) + ")"
+                else:
+                    tag = "verified"
+                line = f"{LABEL[k]} {v['value']}: {tag}, " + read_tag(src, v["cites"])
+            if v.get("derived"):
+                line += f". Worked out from the source: {v['derived']}"
+            if v.get("note"):
+                line += f". Note: {v['note']}"
+            for c in v.get("differs", []):
+                line += f". A contemporary headline differs: \u201c{c['quote']}\u201d ({short(src, c['source'])}; {src[c['source']]['read']})"
+                cites.append(c)
+            prov.append({"line": line, "cites": [cite_obj(src, c) for c in cites]})
         if f["open"]:
-            prov.append("Open: " + f["open"])
+            prov.append({"line": "Open: " + f["open"], "cites": []})
+        if any(fl[k]["status"] == "unverified" for k in SHOWN):
+            prov.append({"line": ("Not yet checked: " if f["status"] == "unverified" else "Other fields not yet checked: ")
+                         + "shown from the older Wikipedia-derived record (CC BY-SA 4.0, see the credit below the table).", "cites": [], "lead": True})
         rows.append([str(f["no"]), val("date", o[1]), o[2], val("result", o[3]), val("method", o[4]), str(val("round", o[5])),
                      loc, o[7], val("record_after", o[8]), o[9], o[10], f["status"][0], prov])
     return rows
