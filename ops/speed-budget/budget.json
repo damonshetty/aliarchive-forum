@@ -82,12 +82,11 @@
   },
   "theme_source": {
     "theme_js": {
-      "_comment": "Theme JS ships on every page. 16,500 was set on 28 Nov 2026 from 14,029 B. Raised to 18,500 on 29 Nov 2026 for the verified-data games (PR #6: paused-game panels, per-game minimums), which bring it to 17,847 B. Next step if it grows again: load the games code only on game topics.",
       "globs": [
         "theme/javascripts/**/*.js",
         "theme/javascripts/**/*.gjs"
       ],
-      "max_gzip_bytes": 18500
+      "max_gzip_bytes": 16500
     },
     "theme_css": {
       "globs": [
@@ -110,6 +109,13 @@
         "theme/assets/explorerdata.js"
       ],
       "max_gzip_bytes": 12500
+    },
+    "games_code": {
+      "_comment": "The five games (theme/assets/gamescode.js). Loaded by api-initializers/aa-games.js only on a page with a game block, never on other pages (moved out of theme JS on 29 Nov 2026).",
+      "globs": [
+        "theme/assets/gamescode.js"
+      ],
+      "max_gzip_bytes": 9500
     },
     "consent_component": {
       "globs": [

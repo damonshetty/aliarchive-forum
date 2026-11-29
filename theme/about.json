@@ -8,7 +8,8 @@
     "inter": "assets/inter.woff2",
     "quizdata": "assets/quizdata.js",
     "explorerdata": "assets/explorerdata.js",
-    "gamesdata": "assets/gamesdata.js"
+    "gamesdata": "assets/gamesdata.js",
+    "gamescode": "assets/gamescode.js"
   },
   "color_schemes": {
     "Ali Archive Dark": {

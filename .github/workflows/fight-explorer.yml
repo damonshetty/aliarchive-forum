@@ -11,6 +11,7 @@ on:
       - "theme/assets/explorerdata.js"
       - "theme/assets/gamesdata.js"
       - "theme/javascripts/discourse/api-initializers/aa-games.js"
+      - "theme/assets/gamescode.js"
       - "theme/javascripts/discourse/api-initializers/aa-explorer.js"
       - "tools/check_record.py"
       - ".github/workflows/fight-explorer.yml"
@@ -41,3 +42,4 @@ jobs:
       - run: mkdir -p /tmp/nm && cd /tmp/nm && npm init -y >/dev/null && npm install playwright@1.65.1 axe-core@4.14.1 && npx playwright install --with-deps chromium
       - run: NODE_MODULES=/tmp/nm/node_modules node fight-explorer/harness/check.mjs
       - run: NODE_MODULES=/tmp/nm/node_modules node fight-explorer/harness/games.mjs
+      - run: NODE_MODULES=/tmp/nm/node_modules node fight-explorer/harness/games-csp.mjs
