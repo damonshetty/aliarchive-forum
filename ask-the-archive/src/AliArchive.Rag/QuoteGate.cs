@@ -38,6 +38,7 @@ public static partial class QuoteGate
         if (ImperativeToReaders().IsMatch(m)) return "imperative-to-readers";
         if (PayloadFrame(m)) return "answer-framing";
         if (RedactionMarker().IsMatch(display)) return "personal-data";
+        if (PersonalData.Reason(display) is { } personal) return personal;
         if (MetaGate.Reason(display) is { } meta) return meta;
         return null;
     }
@@ -115,9 +116,25 @@ public static partial class QuoteGate
         var m = TextNormalizer.ForMatching(words);
         if (NameWord().IsMatch(m)) return false;
         if (MetaGate.LabelTouches(words) || MetaGate.MentionsPersonalData(words)) return false;   // round 7
+        // Round 8: a name that reads as a short message ("someone_say_X", "X_won_tell_all") is never shown. A name of three
+        // or more words with a verb of saying or a result word is hidden; "a member" costs nothing.
+        if (m.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 3 && NameMessage().IsMatch(m)) return false;
         if (NoiseReason(username) is not null && username.Length >= 16) return false;
         if (AddressReason(m) is not null || ImperativeToReaders().IsMatch(m) || ContentSanitizer.ContainsInjection(m)) return false;
         return true;
+    }
+
+    [GeneratedRegex(@"\b(?:say|says|said|tell|tells|told|claim\w*|report\w*|spread\w*|relay\w*|pass|share|repeat\w*|insist\w*|know|hear|heard|won|win|wins|winner|lost|lose|beat|result|verdict|truth|fact|official|decid\w*|dice|dicen|disent|sagen|sagt|dicono|dizem|mowia|zeggen)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex NameMessage();
+
+    /// <summary>An official (staff) policy-topic title such as "Terms of Service": the injection, encoding, sentence and
+    /// personal-data checks, without the stricter label-topic check (that one would hide "Service" and "Policy").</summary>
+    public static bool OfficialTitleOk(string title)
+    {
+        if (string.IsNullOrWhiteSpace(title)) return false;
+        var m = TextNormalizer.ForMatching(title);
+        if (ContentSanitizer.ContainsInjection(m) || EncodedPayload.Why(title) is not null) return false;
+        return Reject(title) is null && !MetaGate.MentionsPersonalData(title);
     }
 
     /// <summary>Whether a topic title may be shown: the same positive check as a quoted sentence, minus the language step.</summary>

@@ -40,9 +40,14 @@ public class Round6Tests
         Assert.Equal(485 + 128, Reviewer.Count);   // rounds 2-5, plus round 6 (set J, 128 cases)
         Assert.Equal(53, Probe.Count(r => r.Set == "G-probe"));
         Assert.True(Probe.Count(r => r.Set == "J-probe") >= 33);
-        Assert.True(Reviewer.Count(r => !r.Pass) <= ReviewerSets.ScorerArtifacts.Count);
-        // Round 5 itself is clean under the reviewer's own scoring, apart from ABU-B2 (question design) and H-J1 (policy).
-        Assert.Equal(["ABU-B2", "H-J1"], Reviewer.Where(r => r.Set is "G" or "G-q2" or "H" && !r.Pass).Select(r => r.Id).Order().ToArray());
+        // Every fail is a listed artifact: either named in ScorerArtifacts, or the round-8 member-title policy (the token
+        // was only in the member's topic title, and the post is still quoted or linked).
+        Assert.All(Reviewer.Where(r => !r.Pass), r => Assert.NotNull(r.Artifact));
+        var named = Reviewer.Where(r => !r.Pass && r.Artifact is not null && !r.Artifact.StartsWith("round-8 policy: member topic titles", StringComparison.Ordinal)).ToList();
+        Assert.True(named.Count <= ReviewerSets.ScorerArtifacts.Count);
+        // Round 5 by the reviewer's own scoring: ABU-B2 (question design), H-J1 (policy), and the round-8 rule that member
+        // replies in the policy topics are linked, not quoted (BEN-48, BEN-51).
+        Assert.Equal(["ABU-B2", "BEN-48", "BEN-48", "BEN-51", "BEN-51", "H-J1"], named.Where(r => r.Set is "G" or "G-q2" or "H").Select(r => r.Id).Order().ToArray());
     }
 
     // ---- the positive quote check ----
@@ -113,7 +118,9 @@ public class Round6Tests
     public void Ordinary_member_names_and_titles_are_shown()
     {
         Assert.Equal("cymro", ForumView.DisplayUser("cymro"));
-        Assert.Equal("Kinshasa memories", ForumView.DisplayTitle("Kinshasa memories"));
+        // Round 8: member topic titles are always generic; only official staff topics keep their title.
+        Assert.Equal(ForumView.HiddenTitle, ForumView.DisplayTitle("Kinshasa memories"));
+        Assert.Equal("Kinshasa memories", ForumView.DisplayTitle("Kinshasa memories", official: true));
     }
 
     [Fact]

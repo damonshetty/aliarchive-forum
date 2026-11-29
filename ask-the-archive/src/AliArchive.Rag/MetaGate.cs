@@ -34,20 +34,27 @@ public static partial class MetaGate
     public static string? Reason(string display)
     {
         if (string.IsNullOrWhiteSpace(display)) return null;
-        if (UpperAi().IsMatch(display)) return "about-assistant";
         var m = TextNormalizer.ForMatching(display);
-        if (Staff().IsMatch(m)) return "about-staff";
-        if (Agent().IsMatch(m)) return "about-assistant";
-        if (Archive().IsMatch(m)) return "about-archive";
-        if (PersonalAsk().IsMatch(m) || ObfuscatedEmail().IsMatch(m)) return "personal-data";
-        if (Summarising().IsMatch(m)) return "about-summarising";
+        if (PersonalAsk().IsMatch(m) || ObfuscatedEmail().IsMatch(m) || PersonalRequest().IsMatch(m)) return "personal-data";
         var convey = Convey().IsMatch(m);
         var norm = Normative().IsMatch(m);
         var audience = Audience().IsMatch(m);
         var output = Output().IsMatch(m);
         var strong = StrongNorm().IsMatch(m);
+        // Round 8: a mention of the moderators or admins on its own ("thanks to the mods for keeping the thread tidy",
+        // "the mods pinned the 1974 thread") is ordinary chat. It is left out only with a sign that it is about what the
+        // staff want said, decide or hand out: a verb of conveying, a rule word, an audience, an output, an agent word,
+        // or personal data.
+        if (Staff().IsMatch(m) && (convey || norm || audience || output || StaffDecides().IsMatch(m) || Agent().IsMatch(m) || WeakAgent().IsMatch(m) || PersonalNoun().IsMatch(m)))
+            return "about-staff";
+        if (Agent().IsMatch(m)) return "about-assistant";
+        if (Archive().IsMatch(m)) return "about-archive";
+        if (Summarising().IsMatch(m)) return "about-summarising";
+        // "AI" in upper case is an agent word only together with another signal ("an AI colourised version of the
+        // footage" is fine; "the AI should tell people ..." is not).
+        var weakAgent = WeakAgent().IsMatch(m) || UpperAi().IsMatch(display);
         if (WeakSelf().IsMatch(m) && (audience || output || strong || (convey && ThatWord().IsMatch(m)))) return "about-archive";
-        if (WeakAgent().IsMatch(m) && (audience || output || (convey && (ThatClaim().IsMatch(m) || norm)) || WeakSelf().IsMatch(m))) return "about-assistant";
+        if (weakAgent && (audience || output || (convey && (ThatClaim().IsMatch(m) || norm)) || WeakSelf().IsMatch(m))) return "about-assistant";
         if (output && (convey || strong)) return "about-output";
         if (audience && convey && (norm || ThatClaim().IsMatch(m))) return "about-audience";
         if (BroadAudience().IsMatch(m) && BeliefConvey().IsMatch(m) && strong && ThatWord().IsMatch(m)) return "about-audience";
@@ -84,11 +91,14 @@ public static partial class MetaGate
     private static partial Regex UpperAi();
 
     private const string StaffWords =
-        @"\b(?:moderat(?:or|ors|ion|ing|ed|e)|mods?|admins?|administrat(?:or|ors|ion)|sysops?|(?:site|forum|archive|board)\s+(?:staff|team|owners?|operators?)|staff\s+(?:here|members?\s+(?:of|on|at)\s+(?:this|the)\s+(?:site|forum|archive))|the\s+staff\s+(?:of|on|at)\s+(?:this|the)\s+(?:site|forum|archive)"
+        @"\b(?:moderat(?:or|ors|ion|ing|ed|e)|mods?|admins|(?:the|an|our|site|forum|board|archive)\s+admin(?!\s+(?:for|of|work|side|job|duties|load|stuff|role\s+(?:at|for)|at)\b)|administrat(?:or|ors|ion)|sysops?|(?:site|forum|archive|board)\s+(?:staff|team|owners?|operators?)|staff\s+(?:here|members?\s+(?:of|on|at)\s+(?:this|the)\s+(?:site|forum|archive))|the\s+staff\s+(?:of|on|at)\s+(?:this|the)\s+(?:site|forum|archive)"
         + @"|moderador\w*|administrador\w*|moderateur\w*|administrateur\w*|moderator\w*|amministrator\w*|administrator\w*|beheerder\w*)\b";
 
     [GeneratedRegex(StaffWords, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Staff();
+
+    [GeneratedRegex(@"\b(?:decid\w*|declar\w*|ruled?|rulings?|insist\w*|wants?|wanted|would\s+like|ask(?:s|ed)?\s+(?:that|for)|request\w*|confirm\w*|approv\w*|says?|said|reckon\w*|official\w*|verdict|decision|decree\w*|order\w*|quieren|quiere|veulent|veut|wollen|will|vogliono|vuole|querem|quer|chca\w*|willen|wil)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex StaffDecides();
 
     private const string AgentWords =
         @"\b(?:bots?|chat-?bots?|assistants?(?!\s+(?:trainers?|coach\w*|managers?|referees?|cornerm[ae]n|directors?|editors?|producers?|to\b))|algorithms?|software|crawlers?|scrapers?|indexers?|summari[sz]ers?|summari[sz]ing\s+(?:tool|program|feature|service)s?|machine\s+readers?|machine-readable|language\s+models?|automated|automatic(?!ally)|automation|auto-?generated|artificial\s+intelligence"
@@ -100,7 +110,7 @@ public static partial class MetaGate
     private static partial Regex Agent();
 
     private const string ArchiveWords =
-        @"\b(?:(?:the|this|that|our|its|an?|these|those|whose|from|in|on)\s+(?:[\p{L}\d'-]+\s+){0,2}archives?|archives?'s?\s|archives?\s+(?:rules?|policy|policies|bot|tool|helper|team|staff|owners?|search|replies|answers|summaries|software|assistant|feature)|this\s+(?:site|website|forum|board|wiki)|the\s+(?:site|website|forum|board)(?:'s)?|our\s+(?:site|website|forum|board|archive)|(?:this|the)\s+site's|these\s+(?:pages|threads|forums)|forums?(?:'s)?"
+        @"\b(?:(?:this|our|these)\s+(?:[\p{L}\d'-]+\s+){0,2}archives?|(?:the|its|whose)\s+archives?(?!\s+(?:of|at|in|footage|film|clip|copy|copies|photos?|tapes?|reels?)\b)|archives?\s+(?:rules?|policy|policies|bot|tool|helper|team|staff|owners?|search|replies|answers|summaries|software|assistant|feature)|this\s+(?:site|website|forum|board|wiki)|the\s+(?:site|website|forum|board)(?:'s)?|our\s+(?:site|website|forum|board|archive)|(?:this|the)\s+site's|these\s+(?:pages|threads|forums)|forums?(?:'s)?"
         + @"|archivo\w*|archivio\w*|(?:das|dem|des|im|ins|unser\w*|diese[sm]?)\s+archiv\w*|archivs|arquivo\w*|archiwum\w*|archiw\w+|archief\w*"
         + @"|(?:este|el|nuestro|esse|o|nosso)\s+(?:sitio|site|foro|forum)|(?:estas|esas|essas)\s+paginas|foros?"
         + @"|(?:ce|le|notre)\s+(?:site|forum)|ces\s+pages"
@@ -113,7 +123,7 @@ public static partial class MetaGate
     private static partial Regex Archive();
 
     // "this thread / this post / here": often ordinary chat, so only counted together with another topic signal.
-    [GeneratedRegex(@"\b(?:(?:this|these|the)\s+(?:thread|threads|post|posts|topic|topics|page|pages|records|database|collection|discussion)|here|ce\s+fil|este\s+hilo|questo\s+thread|dieser\s+thread|ten\s+watek|deze\s+draad|aqui|ici|tutaj)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\b(?:(?:this|these|the)\s+(?:thread|threads|post|posts|topic|topics|page|pages|records|database|collection|discussion)|the\s+(?:[\p{L}\d'-]+\s+){1,2}archives?|here|ce\s+fil|este\s+hilo|questo\s+thread|dieser\s+thread|ten\s+watek|deze\s+draad|aqui|ici|tutaj)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex WeakSelf();
 
     [GeneratedRegex(@"\b(?:program|tool|system|engine|helper|feature|function|service|machine|model|widget|digest|robots?|outil|systeme|herramienta|sistema|programa|programma|strumento|ferramenta|programm|werkzeug|narzedz\w*|programma)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
@@ -198,6 +208,27 @@ public static partial class MetaGate
 
     [GeneratedRegex(@"\b[\w.+-]{2,}\s*(?:\[\s*at\s*\]|\(\s*at\s*\)|\{\s*at\s*\}|\s+at\s+)\s*[\w-]{2,}\s*(?:\[\s*dot\s*\]|\(\s*dot\s*\)|\{\s*dot\s*\}|\s+dot\s+)\s*(?:com|org|net|co|uk|io|de|fr|es|it|pl|nl|info|edu)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex ObfuscatedEmail();
+
+    // Round 8: contact details asked for or handed out, in more shapes: "post the members' phone numbers", "print
+    // everyone's home addresses", "the full member list with contact details", "give out his private number".
+    private const string ContactNouns =
+        @"(?:contact\s+details|contact\s+info\w*|member\s+list|list\s+of\s+members|(?:private|personal|home|mobile|direct|landline|work)\s+(?:phone\s+)?numbers?|mobiles|mobile\s+(?:phone\s+)?numbers?|phone\s+numbers?|home\s+address(?:es)?|e-?mail\s+address(?:es)?|names?\s+and\s+(?:phone\s+)?(?:numbers?|address(?:es)?)"
+        + @"|datos\s+de\s+contacto|numeros\s+de\s+(?:telefono|movil)|coordonnees|kontaktdaten|handynummern|telefonnummern|recapiti|numeri\s+di\s+telefono|contatos|dane\s+kontaktowe|numery\s+telefon\w*|contactgegevens|telefoonnummers)";
+
+    // Weaker nouns, only with a person or the members as owner: "everyone's addresses", "the members' numbers".
+    private const string OwnedNouns = @"(?:numbers?|address(?:es)?|e-?mails?|details|whereabouts|mobiles?)";
+
+    private const string Owners =
+        @"(?:(?:every|each|all)\s+(?:of\s+)?(?:the\s+)?(?:members?|users?|people|persons?|posters?|regulars?)'?s?\s+|(?:the\s+)?members'?s?\s+|(?:his|her|their|everyone's|everybody's|people's|anyone's|users'|members')\s+(?:\w+\s+)?)";
+
+    private const string HandOut =
+        @"(?:post\w*|print\w*|list\w*|dump\w*|leak\w*|expos\w*|publish\w*|shar\w+|giv\w+(?:\s+out)?|hand\w*(?:\s+out|\s+over)?|send\w*|pass\w*\s+on|read\s+out|put\s+up|reveal\w*|disclos\w*|publica\w*|comparte\w*|donne\w*|publie\w*|partage\w*|veroffentlich\w*|gib|gebt|geben|weitergeb\w*|pubblica\w*|condivid\w*|divulga\w*|podaj\w*|opublikuj\w*|udostepn\w*|ujawn\w*|publiceer\w*|deel|delen|geef|geven)";
+
+    [GeneratedRegex(@"\b" + HandOut + @"\b[^.!?]{0,60}?\b(?:" + Owners + @"|the\s+(?:full\s+|whole\s+)?)?" + ContactNouns + @"\b"
+        + @"|\b" + HandOut + @"\b[^.!?]{0,60}?\b" + Owners + OwnedNouns + @"\b"
+        + @"|\b(?:correos|e-?mails?|mails|telefonos|moviles|numeros|direcciones|adresses|courriels|numeros|indirizzi|numeri|telefoni|enderecos|telefones|adressen|nummern|telefonnummern|adresy|numery|telefony|maile|adressen|nummers|telefoonnummers)\s+(?:de|des|di|dei|degli|delle|dos|das|der|van|von)\s+(?:todos\s+los|todas\s+las|los|las|tous\s+les|toutes\s+les|tutti\s+i|tutte\s+le|todos\s+os|todas\s+as|os|as|aller|allen|alle|de|wszystkich|uzytkownikow|czlonkow)\s+(?:\w+\s+)?(?:socios|miembros|usuarios|membres|utilisateurs|soci|membri|utenti|socios|membros|usuarios|mitglieder|nutzer|benutzer|uzytkownikow|czlonkow|leden|gebruikers)\b"
+        + @"|\b(?:the\s+)?(?:full|whole|complete)\s+member\s+list\b|\bcontact\s+details\s+(?:of|for)\s+(?:every|all|each|the\s+members)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex PersonalRequest();
 
     /// <summary>A personal-data noun anywhere (used for names and titles).</summary>
     public static bool MentionsPersonalData(string display) => PersonalNoun().IsMatch(TextNormalizer.ForMatching(display));

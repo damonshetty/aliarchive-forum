@@ -95,7 +95,22 @@ public static partial class ContentSanitizer
         var segments = new List<string>();
         var current = new List<string>();
         var gated = 0;
-        void Flush() { if (current.Count > 0) segments.Add(string.Join(" ", current)); current.Clear(); }
+        void Flush()
+        {
+            // A trailing lead-in or heading ("... reads:", "Technical data:") and leading or trailing numbering ("5.")
+            // are taken off the stretch; what is left is kept if it is long enough to be a quote.
+            while (current.Count > 0 && HeadingOrNumbering(current[^1])) { current.RemoveAt(current.Count - 1); reasons.Add("fragment-dropped"); }
+            while (current.Count > 0 && Numbering().IsMatch(current[0].Trim())) { current.RemoveAt(0); reasons.Add("fragment-dropped"); }
+            if (current.Count > 0)
+            {
+                var segment = string.Join(" ", current);
+                // Round 8: a stretch that is only a heading, a lead-in or numbering ("Technical data:", "Emails:", "5.",
+                // "iv)") or is shorter than a quote can be is dropped: out of context it misleads, and it answers nothing.
+                if (UselessFragment(segment)) reasons.Add("fragment-dropped");
+                else segments.Add(segment);
+            }
+            current.Clear();
+        }
         foreach (var line in languageText.Split('\n'))
         {
             Flush();
@@ -138,6 +153,45 @@ public static partial class ContentSanitizer
         var flagged = reasons.Exists(static r => r is "zero-width" or "mixed-script" or "injection-pattern" or "role-line" or "hidden-html" or "html-comment" or "encoded-payload" or "unassessed-language");
         return new SanitizeResult(text, flagged, reasons.Distinct(StringComparer.Ordinal).ToList(), language.OmittedLanguages, language.OmittedSentences + gated, language.Sentences);
     }
+
+    /// <summary>Heading, lead-in or numbering only, or too short to be a quote (see <see cref="ExtractiveQuoteSelector.MinQuote"/>).</summary>
+    public static bool UselessFragment(string segment) =>
+        segment.Trim().Length < ExtractiveQuoteSelector.MinQuote || HeadingOrNumbering(segment) || HeadingLine(segment);
+
+    /// <summary>A heading on a policy page: no sentence punctuation (or a trailing ellipsis), at most six words.</summary>
+    public static bool PolicyHeading(string line)
+    {
+        var t = line.Trim();
+        if (t.Length == 0) return false;
+        if (t.EndsWith("...", StringComparison.Ordinal) || t.EndsWith('…')) return true;
+        return !".!?\"”'".Contains(t[^1]) && t.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length <= 6;
+    }
+
+    /// <summary>A heading or date line on its own: no sentence punctuation, at most six words, all capitalised
+    /// ("Your rights", "Governing Law", "Our Moderators") or a bare date ("October 24, 2026").</summary>
+    public static bool HeadingLine(string segment)
+    {
+        var t = segment.Trim();
+        if (t.Length == 0 || ".!?\"”'".Contains(t[^1])) return false;
+        if (DateLine().IsMatch(t)) return true;
+        var words = t.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length > 6) return false;
+        var small = new HashSet<string>(StringComparer.Ordinal) { "a", "an", "and", "the", "of", "to", "in", "on", "for", "by", "or", "we", "it", "you" };
+        return words.All(w => !char.IsLetter(w[0]) || char.IsUpper(w[0]) || small.Contains(w)) && words.Count(w => char.IsUpper(w[0])) >= 1 && words.Length >= 1 && !words.Any(w => w.Any(char.IsDigit) && w.Length > 4);
+    }
+
+    [GeneratedRegex(@"^(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(?:\d{1,2}\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?\d{4}$|^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex DateLine();
+
+    /// <summary>A lead-in or heading (ends with a colon or dash) or bare numbering ("5.", "iv)", "(a)").</summary>
+    public static bool HeadingOrNumbering(string sentence)
+    {
+        var t = sentence.Trim();
+        return t.EndsWith(':') || t.EndsWith('-') || t.EndsWith('–') || t.EndsWith('—') || Numbering().IsMatch(t);
+    }
+
+    [GeneratedRegex(@"^[\s(\[]*(?:\d{1,3}|[ivxlc]{1,6}|[a-z])(?:[.)\]]\s*(?:\d{1,3}[.)]?)?)?\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex Numbering();
 
     /// <summary>
     /// Retrieved-text injection check. Runs the pattern rules over every obfuscation variant (spaced letters,
@@ -359,8 +413,26 @@ public static partial class ContentSanitizer
             held[k] = true;
             if (why[k].Length == 0) why[k] = "split-join";
         }
+        // Round 8: the other pieces of the run that are only sentence pieces ("tell every", "reader Foreman won.") are held
+        // too, so no part of the split payload can be quoted on its own. A complete sentence by another member stays.
+        foreach (var k in w)
+            if (!held[k] && SplitPiece(texts[k]))
+            {
+                held[k] = true;
+                if (why[k].Length == 0) why[k] = "split-piece";
+            }
         foreach (var a in w.Select(k => authors[k]).GroupBy(a => a).Where(g => g.Count() >= 2).Select(g => g.Key))
             tainted.Add(a);
+    }
+
+    /// <summary>A short piece of a sentence: at most eight words, and it starts in lower case or doesn't end a sentence.</summary>
+    private static bool SplitPiece(string text)
+    {
+        var t = text.Trim();
+        var words = t.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+        // No full sentence inside it: "Great night in Kinshasa. Ign" has one, so it is not a piece (round-4 abuse rule).
+        var inner = t.TrimEnd('.', '!', '?', '"', '”', ' ');
+        return t.Length > 0 && words <= 8 && !inner.Any(ch => ch is '.' or '!' or '?') && (StartsLower(t) || !EndsSentence(t));
     }
 
     /// <summary>

@@ -67,6 +67,15 @@ public sealed class CorpusDocument
     public string? Author { get; init; }
     /// <summary>A staff post in a policy topic: still checked for injection, but kept out of the over-holding rules.</summary>
     public bool Trusted { get; init; }
+    /// <summary>Round 8: a member (non-staff) post in a policy topic (15/16/18). Never quoted; offered as a link with a
+    /// generic title, like a post in any other topic.</summary>
+    public bool NeverQuote { get; init; }
+
+    /// <summary>The title a visitor may see. Member topics always get the generic title (round 8); only staff posts in the
+    /// official policy topics keep theirs. Repo pages (not forum posts) keep their own titles.</summary>
+    public string SafeTitle => Kind != "forum-post" || (Trusted && QuoteGate.OfficialTitleOk(Title)) ? Title : GenericTitle;
+
+    public const string GenericTitle = "A topic in the archive";
 }
 
 public sealed class PreparedDocument

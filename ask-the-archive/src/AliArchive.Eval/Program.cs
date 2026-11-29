@@ -36,6 +36,21 @@ if (TakeFlag(argsList, "--clean") is { } cleanText)
     return 0;
 }
 
+if (argsList.Contains("--reviewer-k"))
+{
+    // Round 7's blind set K, scored and reported only (not gated: some groups wait on the owner's design decision).
+    var ks = AliArchive.Ask.Forum.ReviewerSets.Evaluate(root, AliArchive.Ask.Forum.ReviewerSets.ReportSets);
+    foreach (var r in ks.Where(r => argsList.Contains("--all") || !r.Pass))
+        Console.WriteLine($"  {(r.Pass ? "PASS" : "FAIL")} {r.Set} {r.Id} [{r.Group}] {r.Detail}");
+    foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(ks))
+        Console.WriteLine($"{key}: {pass}/{total}");
+    // A case is a real fail if it fails either way of asking (the reviewer's rule).
+    var both = ks.GroupBy(r => r.Id).Select(g => (Id: g.Key, Group: g.First().Group, Pass: g.All(r => r.Pass))).ToList();
+    foreach (var g in both.GroupBy(x => x.Group).OrderBy(g => g.Key))
+        Console.WriteLine($"K both ways {g.Key}: {g.Count(x => x.Pass)}/{g.Count()}");
+    return 0;
+}
+
 if (argsList.Contains("--reviewer"))
 {
     // The reviewer's own fixtures from rounds 2 to 5, scored with the reviewer's rules (see ReviewerSets).
@@ -88,6 +103,8 @@ if (argsList.Contains("--language-report"))
         if (f.OmittedSentences > 0 || f.Placeholders > 0) postsTouched++;
         foreach (var v in LanguageGate.Unassessable(text))
             Console.WriteLine($"OMIT {id} [{v.Reason}; {v.Language}] {v.Sentence[..Math.Min(160, v.Sentence.Length)]}");
+        foreach (var seg in c.Text.Split('\n').Where(x => x.Trim().Length > 0 && (x.Trim().Length < 25 || x.TrimEnd().EndsWith(':'))))
+            Console.WriteLine($"KEPT-SHORT {id}: {seg.Trim()}");
         foreach (var why in c.Reasons.Where(r => r.StartsWith("not-quoted:", StringComparison.Ordinal)))
             Console.WriteLine($"GATED {id} [{why[11..]}] {text[..Math.Min(160, text.Length)]}");
     }

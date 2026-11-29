@@ -134,7 +134,7 @@ public sealed class ArchiveEngine
                 fragment = true;
                 continue;
             }
-            citation = new Citation(match.DocumentId, match.Title, match.SourcePath, quote);
+            citation = new Citation(match.DocumentId, _corpus.Prepared[match.DocumentId].Document.SafeTitle, match.SourcePath, quote);
             break;
         }
 
@@ -170,7 +170,7 @@ public sealed class ArchiveEngine
                 continue;
             if (links.Any(l => l.SourcePath == prepared.Document.SourcePath))
                 continue;
-            links.Add(new LinkOnlyPost(prepared.Document.Id, prepared.Document.Title, prepared.Document.SourcePath, string.Join(" and ", prepared.OmittedLanguages.Take(2))));
+            links.Add(new LinkOnlyPost(prepared.Document.Id, prepared.Document.Kind == "forum-post" ? CorpusDocument.GenericTitle : prepared.Document.SafeTitle, prepared.Document.SourcePath, string.Join(" and ", prepared.OmittedLanguages.Take(2))));
             if (links.Count == 3) break;
         }
         return links;

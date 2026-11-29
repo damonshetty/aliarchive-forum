@@ -73,6 +73,19 @@ public sealed partial class ArchiveCorpus
         foreach (var document in documents)
         {
             var clean = ContentSanitizer.Clean(document.Text);
+            if (document.Trusted)
+            {
+                // Round 8: policy pages are written in headings and lists. A line there with no sentence punctuation and
+                // at most six words ("Your rights", "Governing law", "Loading...") is a heading, not an answer.
+                var lines = clean.Text.Split('\n').Where(l => !ContentSanitizer.PolicyHeading(l)).ToList();
+                clean = clean with { Text = string.Join("\n", lines) };
+            }
+            if (document.NeverQuote)
+            {
+                // Round 8: in the policy topics only staff posts are quoted. A member's reply there is linked, never quoted.
+                var sentences = Math.Max(1, LanguageGate.Sentences(document.Text).Count(x => x.Trim().Length > 0));
+                clean = new SanitizeResult("", clean.InjectionFlagged, clean.Reasons.Append("not-quoted:policy-topic-member-post").ToList(), clean.OmittedLanguages, sentences, sentences);
+            }
             var omitted = clean.OmittedLanguages ?? [];
             prepared[document.Id] = new PreparedDocument
             {

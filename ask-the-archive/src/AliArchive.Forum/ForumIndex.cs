@@ -108,7 +108,8 @@ public static class ForumIndex
                     Kind = "forum-post",
                     Url = post.Url(snapshot.BaseUrl),
                     Author = post.Username,
-                    Trusted = trusted
+                    Trusted = trusted,
+                    NeverQuote = !trusted && staffTopics is not null && staffTopics.Contains(post.TopicId)
                 };
             }
         }

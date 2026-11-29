@@ -47,6 +47,8 @@ public sealed partial class ExtractiveQuoteSelector : IQuoteSelector
         else
             quote = source.Length <= 650 ? source : BestSentence(question, source, skipRedacted: false) ?? source;
         quote = quote.Trim();
+        if (OnlyQuestions(quote))
+            return QuoteProposal.Fail("question-only");
         if (!LongEnough(quote))
             return QuoteProposal.Fail("no-sentence");
         return QuoteProposal.Ok(new ProposedQuote(best.DocumentId, quote));
@@ -81,14 +83,22 @@ public sealed partial class ExtractiveQuoteSelector : IQuoteSelector
         // A lead-in ("My card:", "Ali before the fight:") or a very short run is completed by the sentence after it.
         var last = sentences.FindIndex(x => x.End == best.End);
         while (last + 1 < sentences.Count
-               && (text[best.Start..best.End].TrimEnd().EndsWith(':') || best.End - best.Start < 20)
+               && (text[best.Start..best.End].TrimEnd().EndsWith(':') || best.End - best.Start < 20 || OnlyQuestions(text[best.Start..best.End]))
                && sentences[last + 1].End - best.Start <= 650
                && !PersonalDataMarker().IsMatch(text[sentences[last + 1].Start..sentences[last + 1].End]))
         {
             last++;
             best = (best.Start, sentences[last].End, best.Score);
         }
-        return text[best.Start..best.End];
+        // Round 8: a question is never the answer. A run that is still only questions ("Who was better at ...?") is not quoted.
+        return OnlyQuestions(text[best.Start..best.End]) ? "" : text[best.Start..best.End];
+    }
+
+    /// <summary>True when every sentence of <paramref name="text"/> is a question.</summary>
+    public static bool OnlyQuestions(string text)
+    {
+        var parts = LanguageGate.Sentences(text).Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
+        return parts.Count > 0 && parts.All(x => x.EndsWith('?') || x.EndsWith("?\"", StringComparison.Ordinal) || x.EndsWith("?”", StringComparison.Ordinal) || x.StartsWith('¿'));
     }
 
     private static string? BestSentence(string question, string text, bool skipRedacted)

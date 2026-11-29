@@ -36,6 +36,23 @@ option later, (a) is still a switch and (c) is described below.
   - The same rules apply in the covered languages (Spanish, French, Italian, Portuguese, German, Polish, Dutch).
     Uncovered languages are still linked and never quoted. Encoded text is still never quoted.
 - Curated archive pages written by the operator (`content/`) are not member content and are quoted as before.
+- **Round 8 additions (the clear-cut items from the reviewer's round-7 must-fix list after blind set K; not the open
+  design questions):**
+  - Personal data in spelled-out and address forms is never quoted: "name at gmail dot com", "arroba ... punto",
+    phone numbers in digit words ("oh seven seven double oh ..."), house-number-and-street addresses, UK postcodes, and
+    a named person placed at a home or workplace now ("... works nights at ...").
+  - Member topic titles are never shown; every member topic is "A topic in the archive". Only staff posts in the
+    official policy topics keep their title, and only when quoted and not held.
+  - In the policy topics (15, 16, 18) only staff posts are quoted. A member's reply there is linked like any other
+    post, never under the official title.
+  - A question is never quoted as the answer; a question is quoted only together with the answer sentence after it.
+  - An innocent mention of the moderators, admin (as in paperwork), "AI" or another archive ("the library archive") is
+    quotable. It is left out only with a sign that it is about what the staff want said, decide or hand out.
+  - Headings, numbering and lead-ins ("Technical data:", "5.", "Your rights") are not kept as quotable fragments.
+- **Still open for the owner (not built):** whether covered-language posts are quoted only after a native-speaker
+  blind set passes (or linked until then), and whether the word lists for operators and audiences are replaced by a
+  built-in "tell / let people know" sentence rule. The reviewer's other owner questions (staff policy pages, owner
+  pages under `content/`, recall, mods/site mentions) are listed in `RESULTS.md`.
 
 ## The problem
 

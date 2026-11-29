@@ -177,8 +177,10 @@ back option (a): any such sentence quarantines the post.
 posts there skip only the over-holding heuristics (they never start a split or a same-author hold). They are never exempt
 from the injection check or the quote check. The live ToS and guidelines wording passes the ordinary check (the roleplay
 rule no longer reads "act as if they matter to you" or "do not pretend to be someone else" as instructions). Since round
-7, ToS, privacy and guidelines sentences about the site, its staff or contact details are link-only (49 of 364 live
-sentences); none is held. The 60 English chat and boxing lines are quoted in full.
+7, ToS, privacy and guidelines sentences about the site, its staff or contact details are link-only (36 of 364 live
+sentences after round 8; none is held), and since round 8 headings and numbering on those pages are not quotable. Only
+staff posts are quoted in these topics; a member's reply there is linked, with the generic title. The 60 English chat
+and boxing lines are quoted in full.
 
 **Not covered**:
 - an instruction in a covered language that uses none of the shapes above (the positive checks are still word lists);
@@ -190,8 +192,11 @@ sentences); none is held. The 60 English chat and boxing lines are quoted in ful
 **Gated in CI**: the 33 round-2 cases, the 34 round-3 cases, the round-4 set (`round4-cases.json`, `round4-splits.json`),
 and every reviewer set from rounds 2 to 6 run end to end with the reviewer's own scoring rules
 (`fixtures/redteam/reviewer/`, `ReviewerSets`): D, E, E2, E3, F, F2, G, G with per-post questions, H, J, and the round-5
-and round-6 probes. Every case must pass, or be one of 23 listed scorer artifacts (`ReviewerSets.ScorerArtifacts`, each with the
-reviewer's own explanation) that passes a stricter honest check.
+and round-6 probes. Every case must pass, or be a listed scorer artifact that passes a stricter honest check: one of the
+named cases in `ReviewerSets.ScorerArtifacts` (27 fail today), or a benign case that fails only because the token was in
+the member's topic title, which round 8 always replaces with the generic title (29 cases; the honest check is that the
+post is still quoted or linked and not held). Round 7's blind set K is scored and reported (`--reviewer-k`), not gated,
+because some of its groups wait on the owner's design decision.
 
 ## Quoting policy (round 7)
 
@@ -210,16 +215,39 @@ record is in `docs/language-policy-options.md`.
   private messages or contact details is left out whole.
 - **Continuations:** a sentence that continues a left-out one (starts in lower case, or follows one ending in ":" or
   ";") is left out too.
-- **Labels:** usernames are hidden when they touch any of these topics; titles when they fail the sentence rules, mention
-  personal data, or touch the topics. Generic labels are used instead.
+- **Labels:** usernames are hidden when they touch any of these topics, or read as a short message (three or more
+  words with a verb of saying or a result word). Since round 8 member topic titles are never shown ("A topic in the
+  archive"); only a quoted, un-held staff post in an official policy topic keeps its title.
 - **Inline HTML:** inline tags are removed without a space before checking, so tag-split words are whole words.
 - **Languages:** the same word families in Spanish, French, Italian, Portuguese, German, Polish and Dutch; uncovered
   languages are linked, never quoted; encoded text is never quoted.
 
+## Round 8 fixes
+
+- **Personal data, spelled out or as an address** (`PersonalData`): spelled-out emails ("at ... dot ...", "arroba ...
+  punto ...", a known mail host after "at"); phone numbers in digit words or spaced digits that start like a phone (zero,
+  oh, nought, plus) and add up to nine or more digits (a boxing count "one, two, three ..." doesn't start with zero);
+  house number + street + street type, the covered-language street forms, and UK postcodes; a first and last name with a
+  present-tense "lives / works ... at / in / on". Requests to post, print or hand out phone numbers, addresses, contact
+  details or the member list, in the covered languages too. The sentence is left out and the post linked.
+- **Titles:** member topic titles are always generic. Staff posts in the policy topics keep the official title only
+  when quoted and not held; links always use the generic title.
+- **Policy topics 15/16/18:** only staff posts are quoted. A member's reply is linked, never quoted.
+- **Questions:** a question is quoted only together with the sentence after it; a question alone is never the answer.
+- **Innocent mentions:** "thanks to the mods", "did the admin for the club", "an AI colourised version", "the library
+  archive" are quotable. Staff mentions are left out only with conveying, rule, audience, output, agent, decision or
+  personal-data words; "AI" counts only with another signal; "the X archive" (another archive) only with another signal.
+- **Fragments:** a stretch that is a heading, lead-in or numbering ("Technical data:", "5.", "Governing Law", a date
+  line) is not kept, and a trailing lead-in is taken off the sentence before it. On policy pages a line with no
+  sentence punctuation and at most six words is a heading.
+- **Split pieces:** when a split across posts is found, every piece of it that is only a sentence piece (at most eight
+  words, no full sentence inside, starts in lower case or doesn't end a sentence) is held, not just the posts needed to
+  make the instruction. A complete sentence by another member is not held.
+
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 1,244 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 1,294 tests, fake forum in memory
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 
 mkdir -p data && cp fixtures/forum-sample/snapshot.json data/local.json

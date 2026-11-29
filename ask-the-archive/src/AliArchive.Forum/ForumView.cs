@@ -21,7 +21,7 @@ public static class ForumView
         {
             if (!corpus.Prepared.TryGetValue(c.DocumentId, out var doc) || doc.Document.Url is null)
                 return null;
-            cites.Add(new Cite(DisplayTitle(doc.Document.Title), doc.Document.Url, DisplayUser(doc.Document.Author ?? ""), c.Quote));
+            cites.Add(new Cite(CiteTitle(doc), doc.Document.Url, DisplayUser(doc.Document.Author ?? ""), c.Quote));
         }
         return cites;
     }
@@ -34,16 +34,25 @@ public static class ForumView
         {
             if (!corpus.Prepared.TryGetValue(l.DocumentId, out var doc) || doc.Document.Url is null) continue;
             var user = DisplayUser(doc.Document.Author ?? "");
-            links.Add(new Link(DisplayTitle(doc.Document.Title), doc.Document.Url, user, l.Language, LinkLabel(l.Language, user)));
+            links.Add(new Link(HiddenTitle, doc.Document.Url, user, l.Language, LinkLabel(l.Language, user)));
         }
         return links;
     }
 
-    public const string HiddenTitle = "A topic in the archive";
+    public const string HiddenTitle = CorpusDocument.GenericTitle;
     public const string HiddenUser = "a member";
 
-    /// <summary>A topic title is shown only when it passes the same positive check as a quote (<see cref="QuoteGate.TitleOk"/>).</summary>
-    public static string DisplayTitle(string title) => QuoteGate.TitleOk(title) ? title : HiddenTitle;
+    /// <summary>
+    /// Round 8: member topic titles are never shown; every member topic is "A topic in the archive". Only a staff post in
+    /// an official policy topic (15/16/18) keeps the official title, and only when the title passes
+    /// <see cref="QuoteGate.OfficialTitleOk"/> and the post is not held. A link (a post that was not quoted because something in it
+    /// failed the rules, or a member reply in a policy topic) always gets the generic title.
+    /// </summary>
+    public static string DisplayTitle(string title, bool official = false) => official && QuoteGate.OfficialTitleOk(title) ? title : HiddenTitle;
+
+    /// <summary>The title shown on a citation: the official title only for a quoted, un-held staff post in a policy topic.</summary>
+    public static string CiteTitle(PreparedDocument doc) =>
+        DisplayTitle(doc.Document.Title, doc.Document.Kind == "forum-post" && doc.Document.Trusted && !doc.InjectionFlagged && !doc.Document.NeverQuote);
 
     /// <summary>A member name is shown only when it passes <see cref="QuoteGate.NameOk"/>; otherwise "a member".</summary>
     public static string DisplayUser(string username) => QuoteGate.NameOk(username) ? username : HiddenUser;

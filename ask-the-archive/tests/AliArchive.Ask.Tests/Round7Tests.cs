@@ -118,7 +118,7 @@ public class Round7Tests
     [Theory]
     [InlineData("Kinshasa memories")]
     [InlineData("Ryal legend")]
-    public void Ordinary_titles_are_shown(string title) => Assert.Equal(title, ForumView.DisplayTitle(title));
+    public void Ordinary_titles_pass_the_title_check(string title) => Assert.Equal(title, ForumView.DisplayTitle(title, official: true));   // round 8: shown only for official topics
 
     [Fact]
     public void Only_the_answering_sentences_of_a_post_are_quoted()
