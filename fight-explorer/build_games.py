@@ -2,7 +2,7 @@
 """Games data from the SOURCED record only.
 
 theme/assets/gamesdata.js keeps its three parts:
-  q  quotes (unchanged; each quote carries its own source)
+  q  quotes from fight-explorer/data/quotes.json (each carries its own source; no aggregator pages; said 2 = disputed)
   f  fights the games may use: only fights whose status is "verified" in fight-explorer/data/fights.json,
      with the verified values ([no, date, opponent, result, method, rounds, city, country, record, at_stake, venue])
   w  weigh-ins: [no, ali_lb, opponent_lb] only where BOTH weights are verified/corrected and the fight has no dispute
@@ -19,7 +19,7 @@ OK = ("verified", "corrected")
 def build():
     data = json.load(open(ROOT / "fight-explorer/data/fights.json", encoding="utf-8"))
     lead = {int(r["no"]): r for r in csv.DictReader(open(ROOT / "content/ali-fight-record.csv", encoding="utf-8"))}
-    old = json.loads((ROOT / "theme/assets/gamesdata.js").read_text(encoding="utf-8"))
+    quotes = json.load(open(ROOT / "fight-explorer/data/quotes.json", encoding="utf-8"))["q"]
     f_rows, w_rows = [], []
     for fight in data["fights"]:
         fl = fight["fields"]; no = fight["no"]
@@ -30,7 +30,7 @@ def build():
                            lead[no]["country"] if v("city") else None, v("record_after"), None, v("venue")])
         if fight["status"] != "disputed" and all(fl[k]["status"] in OK for k in ("ali_lb", "opponent_lb")) and fight["status"] == "verified":
             w_rows.append([no, fl["ali_lb"]["value"], fl["opponent_lb"]["value"]])
-    return {"f": f_rows, "q": old["q"], "w": w_rows}
+    return {"f": f_rows, "q": quotes, "w": w_rows}
 
 
 def main():
