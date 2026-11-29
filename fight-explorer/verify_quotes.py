@@ -20,7 +20,7 @@ ok = bad = missing = 0
 for no, fields in ev.items():
     for field, e in fields.items():
         if field.startswith("_"): continue
-        cites = list(e.get("cites", [])) + [c for r in e.get("readings", []) for c in r["cites"]]
+        cites = list(e.get("cites", [])) + [c for r in e.get("readings", []) for c in r["cites"]] + list(e.get("differs", []))
         for sid, q in cites:
             t = texts.get(sid)
             if t is None: missing += 1; print(f"NO CACHE #{no} {field} {sid}"); continue

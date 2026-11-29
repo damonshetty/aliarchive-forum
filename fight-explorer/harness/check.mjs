@@ -29,12 +29,18 @@ for (const [w, h] of [[1280, 900], [320, 640]]) {
     cover: document.querySelector(".aa-ex-cover")?.textContent || "",
     badges: [...document.querySelectorAll(".aa-ex-st")].map((e) => e.textContent),
     disputed: [...document.querySelectorAll(".aa-ex-src li")].map((e) => e.textContent).filter((t) => t.includes("DISPUTED")),
+    checkedLines: [...document.querySelectorAll(".aa-ex-cite")].filter((e) => /read: (full text|excerpt|abstract); checked \d{1,2} \w{3} \d{4}/.test(e.textContent) && e.querySelector("q") && e.querySelector("a[href^='https://']")).length,
+    cites: document.querySelectorAll(".aa-ex-cite").length,
+    credit: document.querySelector(".aa-ex-credit")?.textContent || "",
     scrollW: document.documentElement.scrollWidth,
   }));
   ok(r.rows === 61, `${w}px: 61 rows (got ${r.rows})`);
   ok(new RegExp(`${stats.verified} of 61 fights fully verified`).test(r.cover), `${w}px: coverage line: ${r.cover.slice(0, 80)}…`);
   ok(r.badges.filter((t) => t === "Not yet verified").length === stats.unverified, `${w}px: ${stats.unverified} 'Not yet verified' badges`);
-  ok(r.disputed.length === 1 && r.disputed[0].includes("1:00") && r.disputed[0].includes("1:54"), `${w}px: disputed time shows both readings`);
+  ok(r.disputed.some((t) => t.includes("1:00") && t.includes("1:54") && t.includes("2:12 (old record")), `${w}px: #21 disputed time shows both readings and the old-record reading`);
+  ok(r.disputed.some((t) => t.includes("1:15") && t.includes("2:15 (old record")), `${w}px: #19 time 1:15 shown as disputed`);
+  ok(r.cites > 0 && r.checkedLines === r.cites, `${w}px: every citation shows quote, link, how it was read and the checked-on date (${r.checkedLines}/${r.cites})`);
+  ok(/CC BY-SA 4\.0/.test(r.credit) && /Wikipedia/.test(r.credit), `${w}px: CC BY-SA credit for the Wikipedia-derived values`);
   ok(r.scrollW <= w, `${w}px: no page-level horizontal scroll (${r.scrollW})`);
   await p.selectOption('select[aria-label="Source check"]', "v");
   const nv = await p.evaluate(() => document.querySelectorAll(".aa-ex-table tbody tr").length);

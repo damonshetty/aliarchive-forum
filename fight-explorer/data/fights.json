@@ -1,5 +1,11 @@
 {
- "_about": "Ali's 61 professional fights. Each field carries a status and citations to primary or contemporary sources. 'unverified' fields show the old Wikipedia-derived record value as a lead only.",
+ "_about": "Ali's 61 professional fights. Each field carries a status and citations to primary or contemporary sources. verified/corrected need at least one contemporary source read in full text; a field resting only on later, editorial or excerpt-only sources is 'partial'. 'unverified' fields show the old Wikipedia-derived record value as a lead only.",
+ "credit": {
+  "text": "Values marked “not yet verified”, and the nickname and title notes, come from an older record adapted from Wikipedia, “Boxing career of Muhammad Ali” (professional record table, read 24 Oct 2026), by Wikipedia contributors, licensed CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
+  "source_url": "https://en.wikipedia.org/wiki/Boxing_career_of_Muhammad_Ali",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
  "generated_from": [
   "content/ali-fight-record.csv (lead)",
   "content/weighins.csv (lead)",
@@ -10,15 +16,16 @@
   "fights": 61,
   "by_status": {
    "verified": 8,
-   "partial": 10,
-   "disputed": 1,
+   "partial": 9,
+   "disputed": 2,
    "unverified": 42
   },
   "fields_by_status": {
    "corrected": 11,
-   "disputed": 1,
+   "disputed": 2,
+   "partial": 29,
    "unverified": 527,
-   "verified": 132
+   "verified": 102
   }
  },
  "sources": {
@@ -29,7 +36,9 @@
    "published": "1964-02-26",
    "kind": "contemporary",
    "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-upset.html",
-   "access": "full text (NYT archive)"
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
   },
   "AP-1964-02-25": {
    "publisher": "Associated Press",
@@ -37,7 +46,9 @@
    "published": "1964-02-25",
    "kind": "contemporary (reprint)",
    "url": "https://apnews.com/general-news-3fca67bb59444856a2dfd541180197a7",
-   "access": "excerpt via search index"
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "NYT-1965-05-27-time": {
    "publisher": "The New York Times",
@@ -45,7 +56,9 @@
    "published": "1965-05-27",
    "kind": "contemporary",
    "url": "https://www.nytimes.com/1965/05/27/archives/maine-boxing-official-willing-to-change-time-of-knockout-in-title.html",
-   "access": "excerpt via search index"
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "NYT-1965-05-27-walcott": {
    "publisher": "The New York Times",
@@ -54,7 +67,9 @@
    "published": "1965-05-27",
    "kind": "contemporary",
    "url": "https://www.nytimes.com/1965/05/27/archives/stroke-of-12-haunting-jersey-joe-but-walcott-defends-his-handling.html",
-   "access": "excerpt via search index"
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "NYT-1965-05-27-congress": {
    "publisher": "The New York Times",
@@ -62,7 +77,9 @@
    "published": "1965-05-27",
    "kind": "contemporary",
    "url": "https://www.nytimes.com/1965/05/27/archives/congress-urged-to-act-congress-inquiry-is-urged-on-fight.html",
-   "access": "excerpt via search index"
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "NYT-1974-01-29": {
    "publisher": "The New York Times",
@@ -71,7 +88,9 @@
    "published": "1974-01-29",
    "kind": "contemporary",
    "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-frazier.html",
-   "access": "full text (NYT archive)"
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
   },
   "NYT-1974-10-30": {
    "publisher": "The New York Times",
@@ -80,7 +99,9 @@
    "published": "1974-10-30",
    "kind": "contemporary",
    "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-foreman.html",
-   "access": "full text (NYT archive)"
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
   },
   "NYT-1980-10-03": {
    "publisher": "The New York Times",
@@ -89,7 +110,9 @@
    "published": "1980-10-03",
    "kind": "contemporary",
    "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-holmesstops.html",
-   "access": "full text (NYT archive)"
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
   },
   "WP-1980-10-03": {
    "publisher": "The Washington Post",
@@ -97,7 +120,9 @@
    "published": "1980-10-03",
    "kind": "contemporary",
    "url": "https://www.washingtonpost.com/archive/politics/1980/10/03/holmes-stops-ali-with-tko-after-round-10/a1881423-0bca-4761-a261-5679309494ff/",
-   "access": "headline via search index"
+   "access": "headline via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "NYT-1984-09-23": {
    "publisher": "The New York Times",
@@ -106,15 +131,29 @@
    "published": "1984-09-23",
    "kind": "retrospective (reporter who covered the fights)",
    "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-price.html",
-   "access": "full text (NYT archive)"
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
   },
   "TIMES-1963-06": {
    "publisher": "The Times (London)",
-   "title": "Report of Clay v Cooper, Wembley, 18 June 1963, reprinted in 'Thrillas and Rumbles as reported by The Times' (6 June 2016)",
-   "published": "1963-06-19",
+   "title": "Report of Clay v Cooper, Wembley, 18 June 1963 (body text), as reprinted in 'Thrillas and Rumbles as reported by The Times' (6 June 2016)",
+   "published": "",
    "kind": "contemporary (reprint)",
    "url": "https://www.thetimes.com/sport/boxing/article/thrillas-and-rumbles-as-reported-by-the-times-kkx6lc6nl",
-   "access": "excerpt via search index; original page date not seen (reprint labels the fight June 18, 1963)"
+   "access": "excerpt via search index; the original 1963 page and its date were not seen (the report says 'last night')",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "TIMES-2016-06-06": {
+   "publisher": "The Times (London)",
+   "title": "Thrillas and Rumbles as reported by The Times: the 2016 page's own heading and summary line above the 1963 report",
+   "published": "2016-06-06",
+   "kind": "editorial (2016 heading of a reprint)",
+   "url": "https://www.thetimes.com/sport/boxing/article/thrillas-and-rumbles-as-reported-by-the-times-kkx6lc6nl",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "LAT-2005-04-28": {
    "publisher": "Los Angeles Times",
@@ -122,7 +161,9 @@
    "published": "2005-04-28",
    "kind": "retrospective",
    "url": "https://www.latimes.com/archives/la-xpm-2005-apr-28-me-passings28.4-story.html",
-   "access": "excerpt via search index"
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "AP-TISH-1960": {
    "publisher": "Associated Press",
@@ -130,7 +171,9 @@
    "published": "",
    "kind": "retrospective",
    "url": "https://apnews.com/article/sports-history-fd7f38e252321679f4fddac69b05ce2e",
-   "access": "excerpt via search index"
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
   },
   "OSJ-1961-06-27": {
    "publisher": "Oregon Statesman (Salem), AP report",
@@ -138,7 +181,9 @@
    "published": "1961-06-27",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1961-06-27/ed-1/seq-10/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "NYER-1962-02-24": {
    "publisher": "The New Yorker",
@@ -147,7 +192,9 @@
    "published": "1962-02-24",
    "kind": "contemporary",
    "url": "https://www.newyorker.com/magazine/1962/03/03/poet-and-pedagogue",
-   "access": "full text (newyorker.com)"
+   "access": "full text (newyorker.com)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "OSJ-1962-02-11": {
    "publisher": "Oregon Statesman (Salem), AP report",
@@ -155,7 +202,9 @@
    "published": "1962-02-11",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-02-11/ed-1/seq-11/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "ERG-1962-04-24": {
    "publisher": "Eugene Register-Guard, United Press International report",
@@ -163,7 +212,9 @@
    "published": "1962-04-24",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-04-24/ed-1/seq-16/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "OSJ-1962-04-24": {
    "publisher": "Oregon Statesman (Salem), Associated Press report",
@@ -171,7 +222,9 @@
    "published": "1962-04-24",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-04-24/ed-1/seq-9/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "OSJ-1962-05-20": {
    "publisher": "Oregon Statesman (Salem), Associated Press report",
@@ -179,7 +232,9 @@
    "published": "1962-05-20",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-05-20/ed-1/seq-8/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "ERG-1962-05-20": {
    "publisher": "Eugene Register-Guard, Associated Press report",
@@ -187,7 +242,9 @@
    "published": "1962-05-20",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-05-20/ed-1/seq-13/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "OSJ-1962-07-21": {
    "publisher": "Oregon Statesman (Salem), Associated Press report",
@@ -195,7 +252,9 @@
    "published": "1962-07-21",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-07-21/ed-1/seq-9/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "ERG-1962-07-21": {
    "publisher": "Eugene Register-Guard, Associated Press report",
@@ -203,7 +262,9 @@
    "published": "1962-07-21",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-07-21/ed-1/seq-7/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "OSJ-1962-11-16-p1": {
    "publisher": "Oregon Statesman (Salem), Associated Press report",
@@ -211,7 +272,9 @@
    "published": "1962-11-16",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-11-16/ed-1/seq-1/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "OSJ-1962-11-16-p15": {
    "publisher": "Oregon Statesman (Salem), Associated Press report",
@@ -219,7 +282,9 @@
    "published": "1962-11-16",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-11-16/ed-1/seq-15/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   },
   "OSJ-1963-01-25": {
    "publisher": "Oregon Statesman (Salem), Associated Press report",
@@ -227,7 +292,9 @@
    "published": "1963-01-25",
    "kind": "contemporary",
    "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1963-01-25/ed-1/seq-11/",
-   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)"
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
   }
  },
  "fights": [
@@ -236,7 +303,7 @@
    "status": "partial",
    "fields": {
     "date": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "LAT-2005-04-28",
@@ -244,11 +311,13 @@
       }
      ],
      "lead": "Oct 29, 1960",
-     "value": "Oct 29, 1960"
+     "value": "Oct 29, 1960",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "opponent": {
      "value": "Tunney Hunsaker",
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "AP-TISH-1960",
@@ -256,10 +325,12 @@
       }
      ],
      "lead": "Tunney Hunsaker",
-     "derived": "a quote cited for this fight names him"
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "result": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "LAT-2005-04-28",
@@ -271,10 +342,12 @@
       }
      ],
      "lead": "W",
-     "value": "W"
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "method": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "LAT-2005-04-28",
@@ -282,10 +355,12 @@
       }
      ],
      "lead": "UD",
-     "value": "UD"
+     "value": "UD",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "round": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "LAT-2005-04-28",
@@ -297,10 +372,12 @@
       }
      ],
      "lead": "6",
-     "value": "6"
+     "value": "6",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "city": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "AP-TISH-1960",
@@ -308,7 +385,9 @@
       }
      ],
      "lead": "Louisville, Kentucky",
-     "value": "Louisville, Kentucky"
+     "value": "Louisville, Kentucky",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "time": {
      "value": null,
@@ -317,7 +396,7 @@
      "lead": null
     },
     "venue": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "LAT-2005-04-28",
@@ -325,7 +404,9 @@
       }
      ],
      "lead": "Freedom Hall",
-     "value": "Freedom Hall"
+     "value": "Freedom Hall",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "record_after": {
      "value": "1-0",
@@ -2038,55 +2119,63 @@
   },
   {
    "no": 19,
-   "status": "partial",
+   "status": "disputed",
    "fields": {
     "date": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
-       "source": "TIMES-1963-06",
+       "source": "TIMES-2016-06-06",
        "quote": "Cassius Clay v Henry Cooper I Wembley Stadium, June 18, 1963"
       }
      ],
      "lead": "Jun 18, 1963",
-     "value": "Jun 18, 1963"
+     "value": "Jun 18, 1963",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "opponent": {
      "value": "Henry Cooper",
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
-       "source": "TIMES-1963-06",
+       "source": "TIMES-2016-06-06",
        "quote": "Cassius Clay v Henry Cooper I Wembley Stadium, June 18, 1963"
       }
      ],
      "lead": "Henry Cooper",
-     "derived": "a quote cited for this fight names him"
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "result": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
-       "source": "TIMES-1963-06",
+       "source": "TIMES-2016-06-06",
        "quote": "Clay won by technical knockout in round five"
       }
      ],
      "lead": "W",
-     "value": "W"
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "method": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
-       "source": "TIMES-1963-06",
+       "source": "TIMES-2016-06-06",
        "quote": "Clay won by technical knockout in round five"
       }
      ],
      "lead": "TKO",
-     "value": "TKO"
+     "value": "TKO",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "round": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "TIMES-1963-06",
@@ -2094,7 +2183,9 @@
       }
      ],
      "lead": "5/10",
-     "value": "5/10"
+     "value": "5/10",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "city": {
      "value": "London",
@@ -2103,19 +2194,32 @@
      "lead": "London"
     },
     "time": {
-     "status": "corrected",
-     "cites": [
+     "status": "disputed",
+     "cites": [],
+     "lead": "2:15",
+     "value": null,
+     "readings": [
       {
-       "source": "TIMES-1963-06",
-       "quote": "was sent to his corner after 1min 15sec of the 5th round"
+       "value": "1:15",
+       "label": "The Times' 1963 report, as reprinted (excerpt only)",
+       "cites": [
+        {
+         "source": "TIMES-1963-06",
+         "quote": "was sent to his corner after 1min 15sec of the 5th round"
+        }
+       ]
+      },
+      {
+       "value": "2:15",
+       "label": "old record (Wikipedia-derived lead, not a source)",
+       "lead": true,
+       "cites": []
       }
      ],
-     "lead": "2:15",
-     "value": "1:15",
-     "note": "Only one primary source seen. The old record's 2:15 came from aggregator leads; a second contemporary report is needed."
+     "note": "Single source: only one contemporary report has been seen, and only as an excerpt. Disputed until a second contemporary report is read in full."
     },
     "venue": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "TIMES-1963-06",
@@ -2124,7 +2228,9 @@
      ],
      "lead": "Wembley Stadium",
      "value": "Empire Stadium, Wembley",
-     "note": "The old record's 'Wembley Stadium' is the same ground."
+     "note": "The old record's 'Wembley Stadium' is the same ground.",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "record_after": {
      "value": "19-0",
@@ -2145,7 +2251,7 @@
      "lead": 185
     }
    },
-   "open": null,
+   "open": "Date, result and method rest on the 2016 page's own heading, not the 1963 report; the 1963 page and its date have not been seen. Needs a 1963 report read in full.",
    "lead_only": {
     "fighting_as": "Cassius Clay",
     "notes": "Floored by Cooper's left hook at end of round 4 before winning on cuts",
@@ -2198,8 +2304,9 @@
       }
      ],
      "lead": "RTD",
+     "convention": true,
      "value": "TKO",
-     "note": "Liston did not come out for round 7. Modern records write this as RTD after 6; both contemporary reports scored it TKO 7."
+     "note": "Official result as scored at the time: both contemporary reports call it a technical knockout in the seventh. Liston did not come out for round 7; the old record writes the same facts as RTD after 6 (another recording convention), so this is a convention difference, not an error in the old record."
     },
     "round": {
      "status": "corrected",
@@ -2210,7 +2317,9 @@
       }
      ],
      "lead": "6/15",
-     "value": "7/15"
+     "convention": true,
+     "value": "7/15",
+     "note": "Same convention point as the method: the official result counts the round he failed to answer the bell for."
     },
     "city": {
      "status": "verified",
@@ -2278,7 +2387,7 @@
    "status": "disputed",
    "fields": {
     "date": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1965-05-27-time",
@@ -2287,22 +2396,26 @@
      ],
      "lead": "May 25, 1965",
      "value": "May 25, 1965",
-     "derived": "dateline May 26, fight 'last night'"
+     "derived": "dateline May 26, fight 'last night'",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "opponent": {
      "value": "Sonny Liston",
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
-       "source": "NYT-1965-05-27-congress",
-       "quote": "Cassius Clay's first-round knockout of Sonny Liston Tuesday night"
+       "source": "NYT-1965-05-27-time",
+       "quote": "a review of the television film here earlier today showed Liston hitting the canvas at 1:44 of the first round. Adding 10 seconds, the official knockout would be 1:54"
       }
      ],
      "lead": "Sonny Liston",
-     "derived": "a quote cited for this fight names him"
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "result": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1965-05-27-congress",
@@ -2310,10 +2423,12 @@
       }
      ],
      "lead": "W",
-     "value": "W"
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "method": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1965-05-27-congress",
@@ -2321,10 +2436,12 @@
       }
      ],
      "lead": "KO",
-     "value": "KO"
+     "value": "KO",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "round": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1965-05-27-congress",
@@ -2332,10 +2449,12 @@
       }
      ],
      "lead": "1/15",
-     "value": "1/15"
+     "value": "1/15",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "city": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1965-05-27-time",
@@ -2343,7 +2462,9 @@
       }
      ],
      "lead": "Lewiston, Maine",
-     "value": "Lewiston, Maine"
+     "value": "Lewiston, Maine",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "time": {
      "status": "disputed",
@@ -2370,12 +2491,18 @@
          "quote": "a review of the television film here earlier today showed Liston hitting the canvas at 1:44 of the first round. Adding 10 seconds, the official knockout would be 1:54"
         }
        ]
+      },
+      {
+       "value": "2:12",
+       "label": "old record (Wikipedia-derived lead, not a source)",
+       "lead": true,
+       "cites": []
       }
      ],
-     "note": "The old record's 2:12 matches neither contemporary figure."
+     "note": "The old record's 2:12 matches neither contemporary figure; it is shown as the old-record reading."
     },
     "venue": {
-     "status": "corrected",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1965-05-27-walcott",
@@ -2383,7 +2510,9 @@
       }
      ],
      "lead": "Civic Center",
-     "value": "Central Maine Youth Center"
+     "value": "Central Maine Youth Center",
+     "claimed": "corrected",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "record_after": {
      "value": "21-0",
@@ -4843,7 +4972,7 @@
     },
     "opponent": {
      "value": "Joe Frazier",
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -4851,10 +4980,12 @@
       }
      ],
      "lead": "Joe Frazier",
-     "derived": "a quote cited for this fight names him"
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "result": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -4862,10 +4993,12 @@
       }
      ],
      "lead": "W",
-     "value": "W"
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "method": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -4873,10 +5006,12 @@
       }
      ],
      "lead": "RTD",
-     "value": "RTD"
+     "value": "RTD",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "round": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -4884,7 +5019,9 @@
       }
      ],
      "lead": "14/15",
-     "value": "14/15"
+     "value": "14/15",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "city": {
      "value": "Quezon City",
@@ -4899,7 +5036,7 @@
      "lead": "3:00"
     },
     "venue": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -4907,7 +5044,9 @@
       }
      ],
      "lead": "Philippine Coliseum",
-     "value": "Philippine Coliseum"
+     "value": "Philippine Coliseum",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "record_after": {
      "value": "49-2",
@@ -5412,7 +5551,7 @@
    "status": "partial",
    "fields": {
     "date": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -5420,11 +5559,13 @@
       }
      ],
      "lead": "Feb 15, 1978",
-     "value": "Feb 15, 1978"
+     "value": "Feb 15, 1978",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "opponent": {
      "value": "Leon Spinks",
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -5432,10 +5573,12 @@
       }
      ],
      "lead": "Leon Spinks",
-     "derived": "a quote cited for this fight names him"
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "result": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -5443,7 +5586,9 @@
       }
      ],
      "lead": "L",
-     "value": "L"
+     "value": "L",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "method": {
      "value": "SD",
@@ -5520,7 +5665,7 @@
      "lead": "Leon Spinks"
     },
     "result": {
-     "status": "verified",
+     "status": "partial",
      "cites": [
       {
        "source": "NYT-1984-09-23",
@@ -5528,7 +5673,9 @@
       }
      ],
      "lead": "W",
-     "value": "W"
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
     },
     "method": {
      "value": "UD",
@@ -5628,30 +5775,40 @@
      "value": "L"
     },
     "method": {
-     "status": "verified",
+     "status": "corrected",
      "cites": [
       {
        "source": "NYT-1980-10-03",
-       "quote": "sitting tired and battered on a stool, unable to answer the bell for the 11th round"
+       "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
       },
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "sitting tired and battered on a stool, unable to answer the bell for the 11th round"
+      }
+     ],
+     "lead": "RTD",
+     "differs": [
       {
        "source": "WP-1980-10-03",
        "quote": "Holmes Stops Ali With TKO After Round 10"
       }
      ],
-     "lead": "RTD",
-     "value": "RTD"
+     "convention": true,
+     "value": "KO",
+     "note": "Official result under WBC rules as reported at the time: an 11th-round knockout (Ali did not answer the bell for round 11). The Washington Post headline differs (TKO after round 10). The old record writes the same facts as RTD 10, another recording convention."
     },
     "round": {
-     "status": "verified",
+     "status": "corrected",
      "cites": [
       {
        "source": "NYT-1980-10-03",
-       "quote": "unable to answer the bell for the 11th round in his scheduled 15-round contest"
+       "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
       }
      ],
      "lead": "10/15",
-     "value": "10/15"
+     "convention": true,
+     "value": "11/15",
+     "note": "Official result counts round 11, which Ali did not answer the bell for; the old record counts the 10 rounds completed."
     },
     "city": {
      "status": "corrected",

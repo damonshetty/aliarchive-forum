@@ -37,7 +37,8 @@ public sealed class ApiTests : IAsyncLifetime
     {
         var t = (await Get("/fights/21"))["fields"]!["time"]!;
         Assert.Equal("disputed", (string)t["status"]!);
-        Assert.Equal(new[] { "1:00", "1:54" }, t["readings"]!.AsArray().Select(r => (string)r!["value"]!));
+        Assert.Equal(new[] { "1:00", "1:54" }, t["readings"]!.AsArray().Where(r => r!["lead"] is null).Select(r => (string)r!["value"]!));
+        Assert.Contains(t["readings"]!.AsArray(), r => r!["lead"] is not null && (string)r["value"]! == "2:12");
     }
 
     [Fact]
