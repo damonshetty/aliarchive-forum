@@ -1,0 +1,174 @@
+{
+  "_note": "Per-field evidence. A field not listed for a fight is UNVERIFIED (the explorer still shows the old lead value, marked as such). Quotes are short and verbatim from the cited source; a letter in [brackets] is a drop capital that the archive page renders as an image; an ellipsis (...) marks an omission. status (as recorded here; build.py then applies the source rule): verified = source agrees with the old record; corrected = source contradicts the old record and its value is used; disputed = sources disagree, every reading is shown with its source. 'derived' explains a value worked out from the source (e.g. dateline + 'last night'). A field whose cites are all later (retrospective), editorial or excerpt-only is shown as 'partial' by build.py. Method and round follow the official result as reported at the time ('convention': the old record writes the same facts another way); 'differs' lists contemporary headlines that word the result differently. A reading with 'lead': true is the old record's value, shown so readers can see it, and is never a source.",
+  "fights": {
+    "1": {
+      "date": {"value": "Oct 29, 1960", "status": "verified", "cites": [["LAT-2005-04-28", "at Louisville's Freedom Hall on Oct. 29, 1960"]]},
+      "result": {"value": "W", "status": "verified", "cites": [["LAT-2005-04-28", "Clay won by a unanimous decision."], ["AP-TISH-1960", "wins his first professional fight beating Tunney Hunsaker"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["LAT-2005-04-28", "Clay won by a unanimous decision."]]},
+      "round": {"value": "6", "status": "verified", "cites": [["LAT-2005-04-28", "By the end of the sixth and final round"], ["AP-TISH-1960", "on points in 6 rounds"]]},
+      "venue": {"value": "Freedom Hall", "status": "verified", "cites": [["LAT-2005-04-28", "at Louisville's Freedom Hall"]]},
+      "city": {"value": "Louisville, Kentucky", "status": "verified", "cites": [["AP-TISH-1960", "in Louisville, Kentucky"]]},
+      "_open": "Weights unverified. A Courier-Journal report (30 Oct 1960) as reproduced on an aggregator gives Clay 186 lb and Hunsaker 192 lb, the reverse of the old weigh-in row (192/186). The original page has not been seen, so neither figure is used."
+    },
+    "7": {
+      "date": {"value": "Jun 26, 1961", "status": "verified", "cites": [["OSJ-1961-06-27", "decision Monday night over"]], "derived": "Statesman issue of Tuesday 27 Jun 1961 reports the bout as 'Monday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1961-06-27", "Cassius Clay Beats Sabedong"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["OSJ-1961-06-27", "pounded out a unanimous 10"]]},
+      "round": {"value": "10", "status": "verified", "cites": [["OSJ-1961-06-27", "The bout was the first 10-round"]]},
+      "city": {"value": "Winchester, Nevada", "status": "verified", "cites": [["OSJ-1961-06-27", "LAS VEGAS"]], "derived": "dateline: Las Vegas", "note": "Period reports were datelined Las Vegas, as this AP report is. Winchester is an unincorporated town in the Las Vegas area, so the old record's name is kept: a naming difference, not an error."}
+    },
+    "11": {
+      "date": {"value": "Feb 10, 1962", "status": "verified", "cites": [["OSJ-1962-02-11", "lied Saturday and stopped Sonny"]], "derived": "Statesman issue of Sunday 11 Feb 1962 reports the bout as 'Saturday'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1962-02-11", "Saturday and stopped Sonny Banks of Detroit"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["OSJ-1962-02-11", "Referee Ruby Goldstein halted the scrap"]]},
+      "round": {"value": "4/10", "status": "verified", "cites": [["OSJ-1962-02-11", "in 26 seconds of the fourth round of a television"]]},
+      "time": {"value": "0:26", "status": "verified", "cites": [["OSJ-1962-02-11", "stopped Sonny Banks of Detroit in 26 seconds of the fourth round"]]},
+      "venue": {"value": "Madison Square Garden", "status": "verified", "cites": [["OSJ-1962-02-11", "Madison Square Garden"]]},
+      "city": {"value": "New York City, New York", "status": "verified", "cites": [["OSJ-1962-02-11", "NEW YORK (AP)"]]},
+      "ali_lb": {"value": 194.5, "status": "corrected", "cites": [["NYER-1962-03-03", "The weights were announced: Clay, 194½; Banks, 191¼."]], "lead": 194},
+      "opponent_lb": {"value": 191.25, "status": "corrected", "cites": [["NYER-1962-03-03", "The weights were announced: Clay, 194½; Banks, 191¼."]], "lead": 191}
+    },
+    "13": {
+      "date": {"value": "Apr 23, 1962", "status": "verified", "cites": [["ERG-1962-04-24", "initial card of 10-rounders Monday night at the Sports Arena"]], "derived": "Register-Guard issue of Tuesday 24 Apr 1962 reports the card as 'Monday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["ERG-1962-04-24", "Clay, 196½, disposed of trial horse George Logan, 205"]]},
+      "round": {"value": "4/10", "status": "verified", "cites": [["ERG-1962-04-24", "in one minute, 34 seconds of the fourth"]]},
+      "time": {"value": "1:34", "status": "verified", "cites": [["ERG-1962-04-24", "in one minute, 34 seconds of the fourth"]]},
+      "venue": {"value": "Memorial Sports Arena", "status": "verified", "cites": [["ERG-1962-04-24", "Monday night at the Sports Arena"]], "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name of the same Los Angeles venue, which this report does not give."},
+      "city": {"value": "Los Angeles, California", "status": "verified", "cites": [["ERG-1962-04-24", "LOS ANGELES"]], "derived": "dateline"},
+      "record_after": {"value": "13-0", "status": "verified", "cites": [["ERG-1962-04-24", "for his 13th straight victory without defeat"]]},
+      "ali_lb": {"value": 196.5, "status": "verified", "cites": [["ERG-1962-04-24", "Clay, 196½, disposed of trial horse George Logan, 205"]]},
+      "opponent_lb": {"value": 205, "status": "verified", "cites": [["ERG-1962-04-24", "Clay, 196½, disposed of trial horse George Logan, 205"]]},
+      "_open": "Method not verified: the reports say 'knockout' (AP, UPI) without saying whether the referee stopped it."
+    },
+    "14": {
+      "date": {"value": "May 19, 1962", "status": "verified", "cites": [["ERG-1962-05-20", "at St. Nicholas Arena Saturday night"]], "derived": "Register-Guard issue of Sunday 20 May 1962 reports the bout as 'Saturday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["ERG-1962-05-20", "Clay Stops Daniels"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["ERG-1962-05-20", "Referee Mark Conn halted the contest at 2:21 of the seventh"]]},
+      "round": {"value": "7/10", "status": "verified", "cites": [["ERG-1962-05-20", "Clay Stops Daniels In Seventh Round"]]},
+      "time": {"value": "2:21", "status": "verified", "cites": [["ERG-1962-05-20", "Referee Mark Conn halted the contest at 2:21 of the seventh"]]},
+      "venue": {"value": "St. Nicholas Arena", "status": "verified", "cites": [["ERG-1962-05-20", "at St. Nicholas Arena Saturday night"]]},
+      "city": {"value": "New York City, New York", "status": "verified", "cites": [["ERG-1962-05-20", "NEW YORK"]], "derived": "dateline"},
+      "record_after": {"value": "14-0", "status": "verified", "cites": [["ERG-1962-05-20", "It was Clay's 14th victory in an all-winning pro career"]]},
+      "ali_lb": {"value": 196, "status": "verified", "cites": [["ERG-1962-05-20", "Clay weighed 196"]]},
+      "opponent_lb": {"value": 189, "status": "verified", "cites": [["ERG-1962-05-20", "6-foot-4 189 pound opponent"]]}
+    },
+    "15": {
+      "date": {"value": "Jul 20, 1962", "status": "verified", "cites": [["OSJ-1962-07-21", "round fight Friday, fulfilling"]], "derived": "Statesman issue of Saturday 21 Jul 1962 reports the fight as 'Friday'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1962-07-21", "knocked out Alejandro"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["OSJ-1962-07-21", "knocked out Alejandro"]]},
+      "round": {"value": "5/10", "status": "verified", "cites": [["OSJ-1962-07-21", "in the fifth round of their scheduled 10-round"]]},
+      "time": {"value": "1:48", "status": "verified", "cites": [["OSJ-1962-07-21", "ended the fiery match in 1:48 of the fifth"]]},
+      "venue": {"value": "Memorial Sports Arena", "status": "verified", "cites": [["ERG-1962-07-21", "saw the prediction come true in the sports arena"]], "note": "The report says 'the sports arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."},
+      "city": {"value": "Los Angeles, California", "status": "verified", "cites": [["OSJ-1962-07-21", "LOS ANGELES (AP)"]], "derived": "dateline"},
+      "record_after": {"value": "15-0", "status": "verified", "cites": [["OSJ-1962-07-21", "This was the 15th straight"]]},
+      "ali_lb": {"value": 199, "status": "verified", "cites": [["OSJ-1962-07-21", "The 20-year-old Clay, weighing 199"]]},
+      "opponent_lb": {"value": 208, "status": "verified", "cites": [["OSJ-1962-07-21", "Lavorante weighed 208"]]}
+    },
+    "16": {
+      "date": {"value": "Nov 15, 1962", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "Clay lived up to his prediction Thursday night"]], "derived": "Statesman issue of Friday 16 Nov 1962 reports the fight as 'Thursday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "Clay lived up to his prediction Thursday night ... knock ing out an aging and pudgy Archie Moore"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["OSJ-1962-11-16-p15", "Moore went down three times before the referee ended the"]], "note": "The AP report says Clay knocked Moore out; its photo caption says Moore went down three times before the referee ended the fight, i.e. a referee stoppage."},
+      "round": {"value": "4/12", "status": "corrected", "cites": [["OSJ-1962-11-16-p1", "in the fourth round of their scheduled 12-round heavyweight"]], "lead": "4/10", "note": "The AP report gives a scheduled 12-round fight; the old record said 10."},
+      "time": {"value": "1:35", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "after one minute, 35 seconds of the fourth"]]},
+      "venue": {"value": "Memorial Sports Arena", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "fight in the Sports Arena"]], "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."},
+      "city": {"value": "Los Angeles, California", "status": "verified", "cites": [["OSJ-1962-11-16-p1", "LOS ANGELES (AP)"]], "derived": "dateline"},
+      "ali_lb": {"value": 204, "status": "verified", "cites": [["OSJ-1962-11-16-p15", "Clay weighed 204, the heaviest of his relatively brief career"]]},
+      "opponent_lb": {"value": 197, "status": "corrected", "cites": [["OSJ-1962-11-16-p15", "Moore, from San Diego, Calif., weighed 197 for this, his 220th ring appearance"]], "lead": 192, "note": "The AP report gives Moore at 197; the old weigh-in row had 192. Read from the page image because the OCR text of that column is garbled elsewhere."}
+    },
+    "17": {
+      "date": {"value": "Jan 24, 1963", "status": "verified", "cites": [["OSJ-1963-01-25", "fight Thursday night at the Civic Arena"]], "derived": "Statesman issue of Friday 25 Jan 1963 reports the fight as 'Thursday night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["OSJ-1963-01-25", "Cass i us Clay knocked out a rugged but outclassed Charley Powell"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["OSJ-1963-01-25", "floored the former professional football player for the full count"]]},
+      "round": {"value": "3/10", "status": "verified", "cites": [["OSJ-1963-01-25", "in the third round of a scheduled 10-round heavyweight fight"]]},
+      "time": {"value": "2:04", "status": "verified", "cites": [["OSJ-1963-01-25", "The knockout came in 2:04 of the third round"]]},
+      "venue": {"value": "Civic Arena", "status": "verified", "cites": [["OSJ-1963-01-25", "Thursday night at the Civic Arena"]]},
+      "city": {"value": "Pittsburgh, Pennsylvania", "status": "verified", "cites": [["OSJ-1963-01-25", "PITTSBURGH (AP)"]], "derived": "dateline"},
+      "record_after": {"value": "17-0", "status": "verified", "cites": [["OSJ-1963-01-25", "in winning his 17th straight professional fight without a defeat"]]},
+      "ali_lb": {"value": 205, "status": "verified", "cites": [["OSJ-1963-01-25", "Clay weighed 205; Powell 214"]]},
+      "opponent_lb": {"value": 214, "status": "verified", "cites": [["OSJ-1963-01-25", "Clay weighed 205; Powell 214"]]}
+    },
+    "19": {
+      "date": {"value": "Jun 18, 1963", "status": "verified", "cites": [["TIMES-2016-06-06", "Cassius Clay v Henry Cooper I Wembley Stadium, June 18, 1963"]]},
+      "result": {"value": "W", "status": "verified", "cites": [["TIMES-2016-06-06", "Clay won by technical knockout in round five"]]},
+      "method": {"value": "TKO", "status": "verified", "cites": [["TIMES-2016-06-06", "Clay won by technical knockout in round five"]]},
+      "round": {"value": "5/10", "status": "verified", "cites": [["TIMES-1963-06", "was sent to his corner after 1min 15sec of the 5th round"]]},
+      "time": {"status": "disputed", "lead": "2:15", "readings": [{"value": "1:15", "label": "The Times' 1963 report, as reprinted (excerpt only)", "cites": [["TIMES-1963-06", "was sent to his corner after 1min 15sec of the 5th round"]]}, {"value": "2:15", "label": "old record (Wikipedia-derived lead, not a source)", "lead": true, "cites": []}], "note": "Single source: only one contemporary report has been seen, and only as an excerpt. Disputed until a second contemporary report is read in full."},
+      "venue": {"value": "Empire Stadium, Wembley", "status": "verified", "cites": [["TIMES-1963-06", "at the Empire Stadium, Wembley, last night"]], "note": "The old record's 'Wembley Stadium' is the same ground."},
+      "_open": "Date, result and method rest on the 2016 page's own heading, not the 1963 report; the 1963 page and its date have not been seen. Needs a 1963 report read in full."
+    },
+    "20": {
+      "date": {"value": "Feb 25, 1964", "status": "verified", "cites": [["NYT-1964-02-26", "[M]iami Beach, Feb 25--"]], "derived": "dateline Feb 25, fight 'tonight'"},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1964-02-26", "Cassius Clay won the world heavyweight title tonight"]]},
+      "method": {"value": "TKO", "status": "corrected", "lead": "RTD", "cites": [["NYT-1964-02-26", "The victory was scored as a technical knockout in the seventh round"], ["AP-1964-02-25", "it went into the record books as a controversial seventh round technical knockout"]], "note": "Official result as scored at the time: both contemporary reports call it a technical knockout in the seventh. Liston did not come out for round 7; the old record writes the same facts as RTD after 6 (another recording convention), so this is a convention difference, not an error in the old record.", "convention": true},
+      "round": {"value": "7/15", "status": "corrected", "lead": "6/15", "cites": [["NYT-1964-02-26", "was unable to answer the bell for the seventh round"]], "convention": true, "note": "Same convention point as the method: the official result counts the round he failed to answer the bell for."},
+      "venue": {"value": "Convention Hall", "status": "corrected", "lead": "Convention Center", "cites": [["NYT-1964-02-26", "A crowd of 8,297, on its feet through the early rounds at Convention Hall"]]},
+      "city": {"value": "Miami Beach, Florida", "status": "verified", "cites": [["NYT-1964-02-26", "[M]iami Beach, Feb 25--"]]},
+      "opponent_lb": {"value": 218, "status": "verified", "cites": [["NYT-1964-02-26", "he virtually hurled his 218 pounds at the dodging, bobbing, dancing Clay"]]}
+    },
+    "21": {
+      "date": {"value": "May 25, 1965", "status": "verified", "cites": [["NYT-1965-05-27-time", "LEWISTON, Me., May 26 ... last night's short, sour heavyweight title fight"]], "derived": "dateline May 26, fight 'last night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1965-05-27-congress", "Cassius Clay's first-round knockout of Sonny Liston Tuesday night"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["NYT-1965-05-27-congress", "Liston went down from a right-hand punch and was counted out by the timekeeper"]]},
+      "round": {"value": "1/15", "status": "verified", "cites": [["NYT-1965-05-27-congress", "Cassius Clay's first-round knockout of Sonny Liston"]]},
+      "time": {"status": "disputed", "lead": "2:12", "readings": [{"value": "1:00", "label": "official timekeeper's figure", "cites": [["NYT-1965-05-27-time", "As of now, the length of the controversial bout stands at one minute"]]}, {"value": "1:54", "label": "from the television film", "cites": [["NYT-1965-05-27-time", "a review of the television film here earlier today showed Liston hitting the canvas at 1:44 of the first round. Adding 10 seconds, the official knockout would be 1:54"]]}, {"value": "2:12", "label": "old record (Wikipedia-derived lead, not a source)", "lead": true, "cites": []}], "note": "The old record's 2:12 matches neither contemporary figure; it is shown as the old-record reading."},
+      "venue": {"value": "Central Maine Youth Center", "status": "corrected", "lead": "Civic Center", "cites": [["NYT-1965-05-27-walcott", "the ring at the Central Maine Youth Center in nearby Lewiston"]]},
+      "city": {"value": "Lewiston, Maine", "status": "verified", "cites": [["NYT-1965-05-27-time", "LEWISTON, Me., May 26"]]}
+    },
+    "32": {
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1974-01-29", "Frazier, the winner by a unanimous 15-round decision at the Garden nearly three years ago"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["NYT-1974-01-29", "the winner by a unanimous 15-round decision"]]},
+      "round": {"value": "15", "status": "verified", "cites": [["NYT-1974-01-29", "the winner by a unanimous 15-round decision"]]},
+      "venue": {"value": "Madison Square Garden", "status": "verified", "cites": [["NYT-1974-01-29", "at the Garden nearly three years ago in their heavyweight title showdown"]]}
+    },
+    "43": {
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1974-10-30", "Ken Norton, the California heavyweight who broke Ali's jaw in winning a 12-round decision early last year"]]},
+      "round": {"value": "12", "status": "verified", "cites": [["NYT-1974-10-30", "in winning a 12-round decision early last year"]]},
+      "_open": "Decision type (split) not confirmed yet: the source says only 'decision'."
+    },
+    "46": {
+      "date": {"value": "Jan 28, 1974", "status": "verified", "cites": [["NYT-1974-01-29", "a unanimous decision over Joe Frazier at Madison Square Garden last night"]], "derived": "published Jan 29, 1974, fight 'last night'"},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1974-01-29", "Muhammad Ali was awarded a unanimous decision over Joe Frazier"]]},
+      "method": {"value": "UD", "status": "verified", "cites": [["NYT-1974-01-29", "Muhammad Ali was awarded a unanimous decision"]]},
+      "round": {"value": "12", "status": "verified", "cites": [["NYT-1974-01-29", "[A]fter 12 busy rounds"]]},
+      "venue": {"value": "Madison Square Garden", "status": "verified", "cites": [["NYT-1974-01-29", "at Madison Square Garden last night"]]},
+      "city": {"value": "New York City, New York", "status": "verified", "cites": [["NYT-1974-01-29", "Ali Beats Frazier On Decision Here"]], "derived": "'Here' in a New York Times headline, with the Madison Square Garden venue"},
+      "ali_lb": {"value": 212, "status": "verified", "cites": [["NYT-1974-01-29", "Frazier, at 209 pounds, moving aggressively at his 212-pound rival"]]},
+      "opponent_lb": {"value": 209, "status": "verified", "cites": [["NYT-1974-01-29", "Frazier, at 209 pounds"]]}
+    },
+    "47": {
+      "date": {"value": "Oct 30, 1974", "status": "verified", "cites": [["NYT-1974-10-30", "[K]inshasa, Zaire, Wednesday, Oct. 30--Muhammad Ali became today"]]},
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1974-10-30", "with an eighth-round knockout of George Foreman"]]},
+      "method": {"value": "KO", "status": "verified", "cites": [["NYT-1974-10-30", "he was counted out by Zack Clayton, the referee"]]},
+      "round": {"value": "8/15", "status": "verified", "cites": [["NYT-1974-10-30", "with an eighth-round knockout of George Foreman"]]},
+      "time": {"value": "2:58", "status": "verified", "cites": [["NYT-1974-10-30", "counted out by Zack Clayton, the referee, at 2 minutes 58 seconds of the round"]]},
+      "venue": {"value": "Stade du 20 Mai", "status": "verified", "cites": [["NYT-1974-10-30", "nearly 60,000 in the Stade du 20 Mai"]]},
+      "city": {"value": "Kinshasa", "status": "verified", "cites": [["NYT-1974-10-30", "[K]inshasa, Zaire, Wednesday, Oct. 30"]]},
+      "record_after": {"value": "45-2", "status": "verified", "cites": [["NYT-1974-10-30", "Ali has now won 45 of 47 bouts"]]},
+      "ali_lb": {"value": 216.5, "status": "verified", "cites": [["NYT-1974-10-30", "Ali, who weighed 216 1/2 pounds to Foreman's 220 at Saturday's weigh-in"]]},
+      "opponent_lb": {"value": 220, "status": "verified", "cites": [["NYT-1974-10-30", "Ali, who weighed 216 1/2 pounds to Foreman's 220 at Saturday's weigh-in"]]}
+    },
+    "51": {
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1984-09-23", "Joe Frazier had lost. His manager, Eddie Futch, had surrendered for him after the 14th round"]]},
+      "method": {"value": "RTD", "status": "verified", "cites": [["NYT-1984-09-23", "His manager, Eddie Futch, had surrendered for him after the 14th round"]]},
+      "round": {"value": "14/15", "status": "verified", "cites": [["NYT-1984-09-23", "had surrendered for him after the 14th round"]]},
+      "venue": {"value": "Philippine Coliseum", "status": "verified", "cites": [["NYT-1984-09-23", "[W]hen that epic in brutality ended in the Philippine Coliseum"]]}
+    },
+    "58": {
+      "date": {"value": "Feb 15, 1978", "status": "verified", "cites": [["NYT-1984-09-23", "he lost the title to Leon Spinks on Feb. 15, 1978"]]},
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1984-09-23", "he lost the title to Leon Spinks on Feb. 15, 1978"]]}
+    },
+    "59": {
+      "result": {"value": "W", "status": "verified", "cites": [["NYT-1984-09-23", "Seven months later he regained the crown"]]}
+    },
+    "60": {
+      "date": {"value": "Oct 2, 1980", "status": "verified", "cites": [["NYT-1980-10-03", "There were no more miracles tonight for Muhammad Ali"]], "derived": "published Oct 3, 1980, fight 'tonight' under a same-day dateline"},
+      "result": {"value": "L", "status": "verified", "cites": [["NYT-1980-10-03", "unable to answer the bell for the 11th round in his scheduled 15-round contest with Larry Holmes"]]},
+      "method": {"status": "disputed", "lead": "RTD", "readings": [{"value": "RTD", "label": "retired on his stool after 10 rounds, as the New York Times reported it", "cites": [["NYT-1980-10-03", "sitting tired and battered on a stool, unable to answer the bell for the 11th round"]]}, {"value": "KO", "label": "how the New York Times said the WBC would record it (a forecast, not the record itself)", "cites": [["NYT-1980-10-03", "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."]]}, {"value": "TKO", "label": "Washington Post headline", "cites": [["WP-1980-10-03", "Holmes Stops Ali With TKO After Round 10"]]}], "note": "Verified: Ali lost, and the fight was stopped between rounds 10 and 11 because he did not come out for the 11th. Disputed: how that is written down. The three contemporary readings above differ, and the WBC's own record has not been seen."},
+      "round": {"status": "disputed", "lead": "10/15", "readings": [{"value": "10/15", "label": "10 rounds completed: unable to answer the bell for the 11th (New York Times); TKO after round 10 (Washington Post headline)", "cites": [["NYT-1980-10-03", "sitting tired and battered on a stool, unable to answer the bell for the 11th round"], ["WP-1980-10-03", "Holmes Stops Ali With TKO After Round 10"]]}, {"value": "11/15", "label": "an 11th-round knockout, as the New York Times said the WBC would record it", "cites": [["NYT-1980-10-03", "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."]]}], "note": "All sources agree Ali completed 10 rounds and did not answer the bell for the 11th. Whether the record says round 10 or round 11 depends on the convention, and the WBC's own record has not been seen."},
+      "venue": {"value": "Caesars Palace", "status": "verified", "note": "A temporary outdoor arena built by the hotel.", "cites": [["NYT-1980-10-03", "the temporary 24,790-seat arena constructed by Caesars Palace Hotel"]]},
+      "city": {"value": "Paradise, Nevada", "status": "verified", "cites": [["NYT-1980-10-03", "[L]AS VEGAS, Nev. -- There were no more miracles tonight"]], "derived": "dateline: Las Vegas", "note": "Period reports were datelined Las Vegas, as this New York Times report is. Paradise is an unincorporated town in the Las Vegas area, where Caesars Palace stands, so the old record's name is kept: a naming difference, not an error."},
+      "ali_lb": {"value": 217.5, "status": "verified", "cites": [["NYT-1980-10-03", "He slimmed down from 254 pounds to 217 1/2 by yesterday's weigh-in"]]},
+      "opponent_lb": {"value": 211.5, "status": "verified", "cites": [["NYT-1980-10-03", "Holmes, sleek and fit at 211 1/2 pounds"]]}
+    }
+  }
+}

@@ -1,0 +1,6001 @@
+{
+ "_about": "Ali's 61 professional fights. Each field carries a status and citations to primary or contemporary sources. verified/corrected need at least one contemporary source read in full text; a field resting only on later, editorial or excerpt-only sources is 'partial'. 'unverified' fields show the old Wikipedia-derived record value as a lead only.",
+ "credit": {
+  "text": "Values marked “not yet verified”, and the nickname and title notes, come from an older record adapted from the “Professional boxing record” table in the Wikipedia article “Boxing career of Muhammad Ali” (revision 1376342853 of 23 Sep 2026, the version current when it was read on 24 Oct 2026), by Wikipedia contributors. That Wikipedia text is licensed under CC BY-SA 4.0. Changes: reformatted into this table; every checked field is replaced by the value from a cited source.",
+  "source_url": "https://en.wikipedia.org/w/index.php?title=Boxing_career_of_Muhammad_Ali&oldid=1376342853#Professional_boxing_record",
+  "revision": 1376342853,
+  "table": "Professional boxing record",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "generated_from": [
+  "content/ali-fight-record.csv (lead)",
+  "content/weighins.csv (lead)",
+  "fight-explorer/data/evidence.json",
+  "fight-explorer/data/sources.json"
+ ],
+ "stats": {
+  "fights": 61,
+  "by_status": {
+   "verified": 7,
+   "partial": 9,
+   "disputed": 3,
+   "unverified": 42
+  },
+  "fields_by_status": {
+   "corrected": 7,
+   "disputed": 4,
+   "partial": 29,
+   "unverified": 527,
+   "verified": 104
+  }
+ },
+ "sources": {
+  "NYT-1964-02-26": {
+   "publisher": "The New York Times",
+   "author": "Robert Lipsyte",
+   "title": "Clay Wins Title in Seventh-Round Upset As Liston Is Halted by Shoulder Injury",
+   "published": "1964-02-26",
+   "kind": "contemporary",
+   "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-upset.html",
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
+  },
+  "AP-1964-02-25": {
+   "publisher": "Associated Press",
+   "title": "AP Was There: First heavyweight crown for 'The Greatest' (reprint of the AP report)",
+   "published": "1964-02-25",
+   "kind": "contemporary (reprint)",
+   "url": "https://apnews.com/general-news-3fca67bb59444856a2dfd541180197a7",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "NYT-1965-05-27-time": {
+   "publisher": "The New York Times",
+   "title": "Maine Boxing Official Willing to Change Time of Knockout in Title Fight; Film Challenges One-Minute Mark",
+   "published": "1965-05-27",
+   "kind": "contemporary",
+   "url": "https://www.nytimes.com/1965/05/27/archives/maine-boxing-official-willing-to-change-time-of-knockout-in-title.html",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "NYT-1965-05-27-walcott": {
+   "publisher": "The New York Times",
+   "author": "Steve Cady",
+   "title": "Stroke of 12 Haunting Jersey Joe; But Walcott Defends His Handling of Title Contest",
+   "published": "1965-05-27",
+   "kind": "contemporary",
+   "url": "https://www.nytimes.com/1965/05/27/archives/stroke-of-12-haunting-jersey-joe-but-walcott-defends-his-handling.html",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "NYT-1965-05-27-congress": {
+   "publisher": "The New York Times",
+   "title": "Congress Urged to Act; Congress Inquiry Is Urged on Fight",
+   "published": "1965-05-27",
+   "kind": "contemporary",
+   "url": "https://www.nytimes.com/1965/05/27/archives/congress-urged-to-act-congress-inquiry-is-urged-on-fight.html",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "NYT-1974-01-29": {
+   "publisher": "The New York Times",
+   "author": "Dave Anderson",
+   "title": "Ali Beats Frazier On Decision Here",
+   "published": "1974-01-29",
+   "kind": "contemporary",
+   "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-frazier.html",
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
+  },
+  "NYT-1974-10-30": {
+   "publisher": "The New York Times",
+   "author": "Dave Anderson",
+   "title": "Ali Regains Title, Flooring Foreman",
+   "published": "1974-10-30",
+   "kind": "contemporary",
+   "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-foreman.html",
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
+  },
+  "NYT-1980-10-03": {
+   "publisher": "The New York Times",
+   "author": "Michael Katz",
+   "title": "Holmes Stops Ali and Keeps Heavyweight Title",
+   "published": "1980-10-03",
+   "kind": "contemporary",
+   "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-holmesstops.html",
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
+  },
+  "WP-1980-10-03": {
+   "publisher": "The Washington Post",
+   "title": "Holmes Stops Ali With TKO After Round 10",
+   "published": "1980-10-03",
+   "kind": "contemporary",
+   "url": "https://www.washingtonpost.com/archive/politics/1980/10/03/holmes-stops-ali-with-tko-after-round-10/a1881423-0bca-4761-a261-5679309494ff/",
+   "access": "headline via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "NYT-1984-09-23": {
+   "publisher": "The New York Times",
+   "author": "Dave Anderson",
+   "title": "For Ali, What Price the Thrilla in Manila?",
+   "published": "1984-09-23",
+   "kind": "retrospective (reporter who covered the fights)",
+   "url": "https://archive.nytimes.com/www.nytimes.com/books/98/10/25/specials/ali-price.html",
+   "access": "full text (NYT archive)",
+   "read": "full text",
+   "checked": "2026-11-28"
+  },
+  "TIMES-1963-06": {
+   "publisher": "The Times (London)",
+   "title": "Report of Clay v Cooper, Wembley, 18 June 1963 (body text), as reprinted in 'Thrillas and Rumbles as reported by The Times' (6 June 2016)",
+   "published": "",
+   "kind": "contemporary (reprint)",
+   "url": "https://www.thetimes.com/sport/boxing/article/thrillas-and-rumbles-as-reported-by-the-times-kkx6lc6nl",
+   "access": "excerpt via search index; the original 1963 page and its date were not seen (the report says 'last night')",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "TIMES-2016-06-06": {
+   "publisher": "The Times (London)",
+   "title": "Thrillas and Rumbles as reported by The Times: the 2016 page's own heading and summary line above the 1963 report",
+   "published": "2016-06-06",
+   "kind": "editorial (2016 heading of a reprint)",
+   "url": "https://www.thetimes.com/sport/boxing/article/thrillas-and-rumbles-as-reported-by-the-times-kkx6lc6nl",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "LAT-2005-04-28": {
+   "publisher": "Los Angeles Times",
+   "title": "Tunney Hunsaker, 75; Losing Boxer in Ali's First Pro Fight",
+   "published": "2005-04-28",
+   "kind": "retrospective",
+   "url": "https://www.latimes.com/archives/la-xpm-2005-apr-28-me-passings28.4-story.html",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "AP-TISH-1960": {
+   "publisher": "Associated Press",
+   "title": "Today in Sports History-Cassius Clay wins his first pro bout",
+   "published": "",
+   "kind": "retrospective",
+   "url": "https://apnews.com/article/sports-history-fd7f38e252321679f4fddac69b05ce2e",
+   "access": "excerpt via search index",
+   "read": "excerpt",
+   "checked": "2026-11-28"
+  },
+  "OSJ-1961-06-27": {
+   "publisher": "Oregon Statesman (Salem), AP report",
+   "title": "Cassius Clay Beats Sabedong",
+   "published": "1961-06-27",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1961-06-27/ed-1/seq-10/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "NYER-1962-03-03": {
+   "publisher": "The New Yorker",
+   "author": "A. J. Liebling",
+   "title": "Poet and Pedagogue",
+   "published": "1962-03-03",
+   "kind": "contemporary",
+   "url": "https://www.newyorker.com/magazine/1962/03/03/poet-and-pedagogue",
+   "access": "full text (newyorker.com)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "OSJ-1962-02-11": {
+   "publisher": "Oregon Statesman (Salem), AP report",
+   "title": "Clay Stops Banks in 4th (AP report, 'Video Win')",
+   "published": "1962-02-11",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-02-11/ed-1/seq-11/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "ERG-1962-04-24": {
+   "publisher": "Eugene Register-Guard, United Press International report",
+   "title": "Clay, Machen Ring Victors (UPI report)",
+   "published": "1962-04-24",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-04-24/ed-1/seq-16/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "OSJ-1962-04-24": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Machen in Easy KO; Clay Wins",
+   "published": "1962-04-24",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-04-24/ed-1/seq-9/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "OSJ-1962-05-20": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Clay in TKO Win",
+   "published": "1962-05-20",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-05-20/ed-1/seq-8/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "ERG-1962-05-20": {
+   "publisher": "Eugene Register-Guard, Associated Press report",
+   "title": "Clay Stops Daniels In Seventh Round",
+   "published": "1962-05-20",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-05-20/ed-1/seq-13/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "OSJ-1962-07-21": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Clay KOs Lavorante In the Fifth",
+   "published": "1962-07-21",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-07-21/ed-1/seq-9/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "ERG-1962-07-21": {
+   "publisher": "Eugene Register-Guard, Associated Press report",
+   "title": "Clay KOs Lavorante In Fifth; Cassius' Win Was Expected",
+   "published": "1962-07-21",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042472/1962-07-21/ed-1/seq-7/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "OSJ-1962-11-16-p1": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Archie Moore Is Finished in Fourth",
+   "published": "1962-11-16",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-11-16/ed-1/seq-1/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "OSJ-1962-11-16-p15": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "Old Mongoose Kayoed in Fourth By Brash Young Louisville Lip",
+   "published": "1962-11-16",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1962-11-16/ed-1/seq-15/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  },
+  "OSJ-1963-01-25": {
+   "publisher": "Oregon Statesman (Salem), Associated Press report",
+   "title": "'Lip' Drops Powell In 'Predicted' 3rd",
+   "published": "1963-01-25",
+   "kind": "contemporary",
+   "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1963-01-25/ed-1/seq-11/",
+   "access": "page OCR text (Historic Oregon Newspapers, University of Oregon)",
+   "read": "full text",
+   "checked": "2026-11-29"
+  }
+ },
+ "fights": [
+  {
+   "no": 1,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "LAT-2005-04-28",
+       "quote": "at Louisville's Freedom Hall on Oct. 29, 1960"
+      }
+     ],
+     "lead": "Oct 29, 1960",
+     "value": "Oct 29, 1960",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "opponent": {
+     "value": "Tunney Hunsaker",
+     "status": "partial",
+     "cites": [
+      {
+       "source": "AP-TISH-1960",
+       "quote": "wins his first professional fight beating Tunney Hunsaker"
+      }
+     ],
+     "lead": "Tunney Hunsaker",
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "result": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "LAT-2005-04-28",
+       "quote": "Clay won by a unanimous decision."
+      },
+      {
+       "source": "AP-TISH-1960",
+       "quote": "wins his first professional fight beating Tunney Hunsaker"
+      }
+     ],
+     "lead": "W",
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "method": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "LAT-2005-04-28",
+       "quote": "Clay won by a unanimous decision."
+      }
+     ],
+     "lead": "UD",
+     "value": "UD",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "round": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "LAT-2005-04-28",
+       "quote": "By the end of the sixth and final round"
+      },
+      {
+       "source": "AP-TISH-1960",
+       "quote": "on points in 6 rounds"
+      }
+     ],
+     "lead": "6",
+     "value": "6",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "city": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "AP-TISH-1960",
+       "quote": "in Louisville, Kentucky"
+      }
+     ],
+     "lead": "Louisville, Kentucky",
+     "value": "Louisville, Kentucky",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "LAT-2005-04-28",
+       "quote": "at Louisville's Freedom Hall"
+      }
+     ],
+     "lead": "Freedom Hall",
+     "value": "Freedom Hall",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "record_after": {
+     "value": "1-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1-0"
+    },
+    "ali_lb": {
+     "value": 192,
+     "status": "unverified",
+     "cites": [],
+     "lead": 192
+    },
+    "opponent_lb": {
+     "value": 186,
+     "status": "unverified",
+     "cites": [],
+     "lead": 186
+    }
+   },
+   "open": "Weights unverified. A Courier-Journal report (30 Oct 1960) as reproduced on an aggregator gives Clay 186 lb and Hunsaker 192 lb, the reverse of the old weigh-in row (192/186). The original page has not been seen, so neither figure is used.",
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "notes": "Professional debut as Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 2,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Dec 27, 1960",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Dec 27, 1960"
+    },
+    "opponent": {
+     "value": "Herb Siler",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Herb Siler"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "4/8",
+     "status": "unverified",
+     "cites": [],
+     "lead": "4/8"
+    },
+    "city": {
+     "value": "Miami Beach, Florida",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Miami Beach, Florida"
+    },
+    "time": {
+     "value": "1:00",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:00"
+    },
+    "venue": {
+     "value": "Municipal Auditorium",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Municipal Auditorium"
+    },
+    "record_after": {
+     "value": "2-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2-0"
+    },
+    "ali_lb": {
+     "value": 193,
+     "status": "unverified",
+     "cites": [],
+     "lead": 193
+    },
+    "opponent_lb": {
+     "value": 191,
+     "status": "unverified",
+     "cites": [],
+     "lead": 191
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 3,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Jan 17, 1961",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jan 17, 1961"
+    },
+    "opponent": {
+     "value": "Tony Esperti",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Tony Esperti"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "3/8",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3/8"
+    },
+    "city": {
+     "value": "Miami Beach, Florida",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Miami Beach, Florida"
+    },
+    "time": {
+     "value": "1:30",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:30"
+    },
+    "venue": {
+     "value": "Municipal Auditorium",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Municipal Auditorium"
+    },
+    "record_after": {
+     "value": "3-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3-0"
+    },
+    "ali_lb": {
+     "value": 195,
+     "status": "unverified",
+     "cites": [],
+     "lead": 195
+    },
+    "opponent_lb": {
+     "value": 197,
+     "status": "unverified",
+     "cites": [],
+     "lead": 197
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 4,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Feb 7, 1961",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Feb 7, 1961"
+    },
+    "opponent": {
+     "value": "Jim Robinson",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jim Robinson"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "KO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "KO"
+    },
+    "round": {
+     "value": "1/8",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1/8"
+    },
+    "city": {
+     "value": "Miami Beach, Florida",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Miami Beach, Florida"
+    },
+    "time": {
+     "value": "1:34",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:34"
+    },
+    "venue": {
+     "value": "Convention Center",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Convention Center"
+    },
+    "record_after": {
+     "value": "4-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "4-0"
+    },
+    "ali_lb": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "opponent_lb": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 5,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Feb 21, 1961",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Feb 21, 1961"
+    },
+    "opponent": {
+     "value": "Donnie Fleeman",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Donnie Fleeman"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "RTD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "RTD"
+    },
+    "round": {
+     "value": "6/8",
+     "status": "unverified",
+     "cites": [],
+     "lead": "6/8"
+    },
+    "city": {
+     "value": "Miami Beach, Florida",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Miami Beach, Florida"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Municipal Auditorium",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Municipal Auditorium"
+    },
+    "record_after": {
+     "value": "5-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "5-0"
+    },
+    "ali_lb": {
+     "value": 190,
+     "status": "unverified",
+     "cites": [],
+     "lead": 190
+    },
+    "opponent_lb": {
+     "value": 184,
+     "status": "unverified",
+     "cites": [],
+     "lead": 184
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 6,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Apr 19, 1961",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Apr 19, 1961"
+    },
+    "opponent": {
+     "value": "LaMar Clark",
+     "status": "unverified",
+     "cites": [],
+     "lead": "LaMar Clark"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "KO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "KO"
+    },
+    "round": {
+     "value": "2/8",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2/8"
+    },
+    "city": {
+     "value": "Louisville, Kentucky",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Louisville, Kentucky"
+    },
+    "time": {
+     "value": "1:27",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:27"
+    },
+    "venue": {
+     "value": "Freedom Hall",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Freedom Hall"
+    },
+    "record_after": {
+     "value": "6-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "6-0"
+    },
+    "ali_lb": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "opponent_lb": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 7,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "decision Monday night over"
+      }
+     ],
+     "lead": "Jun 26, 1961",
+     "value": "Jun 26, 1961",
+     "derived": "Statesman issue of Tuesday 27 Jun 1961 reports the bout as 'Monday night'"
+    },
+    "opponent": {
+     "value": "Duke Sabedong",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "Cassius Clay Beats Sabedong"
+      }
+     ],
+     "lead": "Duke Sabedong",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "Cassius Clay Beats Sabedong"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "pounded out a unanimous 10"
+      }
+     ],
+     "lead": "UD",
+     "value": "UD"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "The bout was the first 10-round"
+      }
+     ],
+     "lead": "10",
+     "value": "10"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1961-06-27",
+       "quote": "LAS VEGAS"
+      }
+     ],
+     "lead": "Winchester, Nevada",
+     "value": "Winchester, Nevada",
+     "note": "Period reports were datelined Las Vegas, as this AP report is. Winchester is an unincorporated town in the Las Vegas area, so the old record's name is kept: a naming difference, not an error.",
+     "derived": "dateline: Las Vegas"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Las Vegas Convention Center",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Las Vegas Convention Center"
+    },
+    "record_after": {
+     "value": "7-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "7-0"
+    },
+    "ali_lb": {
+     "value": 194,
+     "status": "unverified",
+     "cites": [],
+     "lead": 194
+    },
+    "opponent_lb": {
+     "value": 225,
+     "status": "unverified",
+     "cites": [],
+     "lead": 225
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 8,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Jul 22, 1961",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jul 22, 1961"
+    },
+    "opponent": {
+     "value": "Alonzo Johnson",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Alonzo Johnson"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "10",
+     "status": "unverified",
+     "cites": [],
+     "lead": "10"
+    },
+    "city": {
+     "value": "Louisville, Kentucky",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Louisville, Kentucky"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Freedom Hall",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Freedom Hall"
+    },
+    "record_after": {
+     "value": "8-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "8-0"
+    },
+    "ali_lb": {
+     "value": 192.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 192.5
+    },
+    "opponent_lb": {
+     "value": 189,
+     "status": "unverified",
+     "cites": [],
+     "lead": 189
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 9,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Oct 7, 1961",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Oct 7, 1961"
+    },
+    "opponent": {
+     "value": "Alex Miteff",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Alex Miteff"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "6/10",
+     "status": "unverified",
+     "cites": [],
+     "lead": "6/10"
+    },
+    "city": {
+     "value": "Louisville, Kentucky",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Louisville, Kentucky"
+    },
+    "time": {
+     "value": "1:45",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:45"
+    },
+    "venue": {
+     "value": "Freedom Hall",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Freedom Hall"
+    },
+    "record_after": {
+     "value": "9-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "9-0"
+    },
+    "ali_lb": {
+     "value": 188,
+     "status": "unverified",
+     "cites": [],
+     "lead": 188
+    },
+    "opponent_lb": {
+     "value": 210,
+     "status": "unverified",
+     "cites": [],
+     "lead": 210
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 10,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Nov 29, 1961",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Nov 29, 1961"
+    },
+    "opponent": {
+     "value": "Willi Besmanoff",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Willi Besmanoff"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "7/10",
+     "status": "unverified",
+     "cites": [],
+     "lead": "7/10"
+    },
+    "city": {
+     "value": "Louisville, Kentucky",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Louisville, Kentucky"
+    },
+    "time": {
+     "value": "1:55",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:55"
+    },
+    "venue": {
+     "value": "Freedom Hall",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Freedom Hall"
+    },
+    "record_after": {
+     "value": "10-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "10-0"
+    },
+    "ali_lb": {
+     "value": 193,
+     "status": "unverified",
+     "cites": [],
+     "lead": 193
+    },
+    "opponent_lb": {
+     "value": 205.25,
+     "status": "unverified",
+     "cites": [],
+     "lead": 205.25
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 11,
+   "status": "verified",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "lied Saturday and stopped Sonny"
+      }
+     ],
+     "lead": "Feb 10, 1962",
+     "value": "Feb 10, 1962",
+     "derived": "Statesman issue of Sunday 11 Feb 1962 reports the bout as 'Saturday'"
+    },
+    "opponent": {
+     "value": "Sonny Banks",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Saturday and stopped Sonny Banks of Detroit"
+      }
+     ],
+     "lead": "Sonny Banks",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Saturday and stopped Sonny Banks of Detroit"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Referee Ruby Goldstein halted the scrap"
+      }
+     ],
+     "lead": "TKO",
+     "value": "TKO"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "in 26 seconds of the fourth round of a television"
+      }
+     ],
+     "lead": "4/10",
+     "value": "4/10"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "NEW YORK (AP)"
+      }
+     ],
+     "lead": "New York City, New York",
+     "value": "New York City, New York"
+    },
+    "time": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "stopped Sonny Banks of Detroit in 26 seconds of the fourth round"
+      }
+     ],
+     "lead": "0:26",
+     "value": "0:26"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-02-11",
+       "quote": "Madison Square Garden"
+      }
+     ],
+     "lead": "Madison Square Garden",
+     "value": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "11-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "11-0"
+    },
+    "ali_lb": {
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "NYER-1962-03-03",
+       "quote": "The weights were announced: Clay, 194½; Banks, 191¼."
+      }
+     ],
+     "lead": 194,
+     "value": 194.5
+    },
+    "opponent_lb": {
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "NYER-1962-03-03",
+       "quote": "The weights were announced: Clay, 194½; Banks, 191¼."
+      }
+     ],
+     "lead": 191,
+     "value": 191.25
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 12,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Feb 28, 1962",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Feb 28, 1962"
+    },
+    "opponent": {
+     "value": "Don Warner",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Don Warner"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "4/10",
+     "status": "unverified",
+     "cites": [],
+     "lead": "4/10"
+    },
+    "city": {
+     "value": "Miami Beach, Florida",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Miami Beach, Florida"
+    },
+    "time": {
+     "value": "0:34",
+     "status": "unverified",
+     "cites": [],
+     "lead": "0:34"
+    },
+    "venue": {
+     "value": "Convention Center",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Convention Center"
+    },
+    "record_after": {
+     "value": "12-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12-0"
+    },
+    "ali_lb": {
+     "value": 195,
+     "status": "unverified",
+     "cites": [],
+     "lead": 195
+    },
+    "opponent_lb": {
+     "value": 189.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 189.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 13,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "initial card of 10-rounders Monday night at the Sports Arena"
+      }
+     ],
+     "lead": "Apr 23, 1962",
+     "value": "Apr 23, 1962",
+     "derived": "Register-Guard issue of Tuesday 24 Apr 1962 reports the card as 'Monday night'"
+    },
+    "opponent": {
+     "value": "George Logan",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": "George Logan",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "in one minute, 34 seconds of the fourth"
+      }
+     ],
+     "lead": "4/10",
+     "value": "4/10"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "LOS ANGELES"
+      }
+     ],
+     "lead": "Los Angeles, California",
+     "value": "Los Angeles, California",
+     "derived": "dateline"
+    },
+    "time": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "in one minute, 34 seconds of the fourth"
+      }
+     ],
+     "lead": "1:34",
+     "value": "1:34"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Monday night at the Sports Arena"
+      }
+     ],
+     "lead": "Memorial Sports Arena",
+     "value": "Memorial Sports Arena",
+     "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name of the same Los Angeles venue, which this report does not give."
+    },
+    "record_after": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "for his 13th straight victory without defeat"
+      }
+     ],
+     "lead": "13-0",
+     "value": "13-0"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": 196.5,
+     "value": 196.5
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-04-24",
+       "quote": "Clay, 196½, disposed of trial horse George Logan, 205"
+      }
+     ],
+     "lead": 205,
+     "value": 205
+    }
+   },
+   "open": "Method not verified: the reports say 'knockout' (AP, UPI) without saying whether the referee stopped it.",
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 14,
+   "status": "verified",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "at St. Nicholas Arena Saturday night"
+      }
+     ],
+     "lead": "May 19, 1962",
+     "value": "May 19, 1962",
+     "derived": "Register-Guard issue of Sunday 20 May 1962 reports the bout as 'Saturday night'"
+    },
+    "opponent": {
+     "value": "Billy Daniels",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay Stops Daniels"
+      }
+     ],
+     "lead": "Billy Daniels",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay Stops Daniels"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Referee Mark Conn halted the contest at 2:21 of the seventh"
+      }
+     ],
+     "lead": "TKO",
+     "value": "TKO"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay Stops Daniels In Seventh Round"
+      }
+     ],
+     "lead": "7/10",
+     "value": "7/10"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "NEW YORK"
+      }
+     ],
+     "lead": "New York City, New York",
+     "value": "New York City, New York",
+     "derived": "dateline"
+    },
+    "time": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Referee Mark Conn halted the contest at 2:21 of the seventh"
+      }
+     ],
+     "lead": "2:21",
+     "value": "2:21"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "at St. Nicholas Arena Saturday night"
+      }
+     ],
+     "lead": "St. Nicholas Arena",
+     "value": "St. Nicholas Arena"
+    },
+    "record_after": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "It was Clay's 14th victory in an all-winning pro career"
+      }
+     ],
+     "lead": "14-0",
+     "value": "14-0"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "Clay weighed 196"
+      }
+     ],
+     "lead": 196,
+     "value": 196
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-05-20",
+       "quote": "6-foot-4 189 pound opponent"
+      }
+     ],
+     "lead": 189,
+     "value": 189
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 15,
+   "status": "verified",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "round fight Friday, fulfilling"
+      }
+     ],
+     "lead": "Jul 20, 1962",
+     "value": "Jul 20, 1962",
+     "derived": "Statesman issue of Saturday 21 Jul 1962 reports the fight as 'Friday'"
+    },
+    "opponent": {
+     "value": "Alejandro Lavorante",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "Lavorante weighed 208"
+      }
+     ],
+     "lead": "Alejandro Lavorante",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "knocked out Alejandro"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "knocked out Alejandro"
+      }
+     ],
+     "lead": "KO",
+     "value": "KO"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "in the fifth round of their scheduled 10-round"
+      }
+     ],
+     "lead": "5/10",
+     "value": "5/10"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "LOS ANGELES (AP)"
+      }
+     ],
+     "lead": "Los Angeles, California",
+     "value": "Los Angeles, California",
+     "derived": "dateline"
+    },
+    "time": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "ended the fiery match in 1:48 of the fifth"
+      }
+     ],
+     "lead": "1:48",
+     "value": "1:48"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "ERG-1962-07-21",
+       "quote": "saw the prediction come true in the sports arena"
+      }
+     ],
+     "lead": "Memorial Sports Arena",
+     "value": "Memorial Sports Arena",
+     "note": "The report says 'the sports arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."
+    },
+    "record_after": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "This was the 15th straight"
+      }
+     ],
+     "lead": "15-0",
+     "value": "15-0"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "The 20-year-old Clay, weighing 199"
+      }
+     ],
+     "lead": 199,
+     "value": 199
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-07-21",
+       "quote": "Lavorante weighed 208"
+      }
+     ],
+     "lead": 208,
+     "value": 208
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 16,
+   "status": "verified",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "Clay lived up to his prediction Thursday night"
+      }
+     ],
+     "lead": "Nov 15, 1962",
+     "value": "Nov 15, 1962",
+     "derived": "Statesman issue of Friday 16 Nov 1962 reports the fight as 'Thursday night'"
+    },
+    "opponent": {
+     "value": "Archie Moore",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "Clay lived up to his prediction Thursday night ... knock ing out an aging and pudgy Archie Moore"
+      }
+     ],
+     "lead": "Archie Moore",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "Clay lived up to his prediction Thursday night ... knock ing out an aging and pudgy Archie Moore"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p15",
+       "quote": "Moore went down three times before the referee ended the"
+      }
+     ],
+     "lead": "TKO",
+     "value": "TKO",
+     "note": "The AP report says Clay knocked Moore out; its photo caption says Moore went down three times before the referee ended the fight, i.e. a referee stoppage."
+    },
+    "round": {
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "in the fourth round of their scheduled 12-round heavyweight"
+      }
+     ],
+     "lead": "4/10",
+     "value": "4/12",
+     "note": "The AP report gives a scheduled 12-round fight; the old record said 10."
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "LOS ANGELES (AP)"
+      }
+     ],
+     "lead": "Los Angeles, California",
+     "value": "Los Angeles, California",
+     "derived": "dateline"
+    },
+    "time": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "after one minute, 35 seconds of the fourth"
+      }
+     ],
+     "lead": "1:35",
+     "value": "1:35"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p1",
+       "quote": "fight in the Sports Arena"
+      }
+     ],
+     "lead": "Memorial Sports Arena",
+     "value": "Memorial Sports Arena",
+     "note": "The report says 'the Sports Arena'; the old record's 'Memorial Sports Arena' is the full name, which this report does not give."
+    },
+    "record_after": {
+     "value": "16-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "16-0"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p15",
+       "quote": "Clay weighed 204, the heaviest of his relatively brief career"
+      }
+     ],
+     "lead": 204,
+     "value": 204
+    },
+    "opponent_lb": {
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "OSJ-1962-11-16-p15",
+       "quote": "Moore, from San Diego, Calif., weighed 197 for this, his 220th ring appearance"
+      }
+     ],
+     "lead": 192,
+     "value": 197,
+     "note": "The AP report gives Moore at 197; the old weigh-in row had 192. Read from the page image because the OCR text of that column is garbled elsewhere."
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "nickname": "Clay vs Moore",
+    "notes": "Beat his former trainer, legend Archie Moore; predicted the round",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 17,
+   "status": "verified",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "fight Thursday night at the Civic Arena"
+      }
+     ],
+     "lead": "Jan 24, 1963",
+     "value": "Jan 24, 1963",
+     "derived": "Statesman issue of Friday 25 Jan 1963 reports the fight as 'Thursday night'"
+    },
+    "opponent": {
+     "value": "Charlie Powell",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Cass i us Clay knocked out a rugged but outclassed Charley Powell"
+      }
+     ],
+     "lead": "Charlie Powell",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Cass i us Clay knocked out a rugged but outclassed Charley Powell"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "floored the former professional football player for the full count"
+      }
+     ],
+     "lead": "KO",
+     "value": "KO"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "in the third round of a scheduled 10-round heavyweight fight"
+      }
+     ],
+     "lead": "3/10",
+     "value": "3/10"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "PITTSBURGH (AP)"
+      }
+     ],
+     "lead": "Pittsburgh, Pennsylvania",
+     "value": "Pittsburgh, Pennsylvania",
+     "derived": "dateline"
+    },
+    "time": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "The knockout came in 2:04 of the third round"
+      }
+     ],
+     "lead": "2:04",
+     "value": "2:04"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Thursday night at the Civic Arena"
+      }
+     ],
+     "lead": "Civic Arena",
+     "value": "Civic Arena"
+    },
+    "record_after": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "in winning his 17th straight professional fight without a defeat"
+      }
+     ],
+     "lead": "17-0",
+     "value": "17-0"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Clay weighed 205; Powell 214"
+      }
+     ],
+     "lead": 205,
+     "value": 205
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "OSJ-1963-01-25",
+       "quote": "Clay weighed 205; Powell 214"
+      }
+     ],
+     "lead": 214,
+     "value": 214
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 18,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Mar 13, 1963",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Mar 13, 1963"
+    },
+    "opponent": {
+     "value": "Doug Jones",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Doug Jones"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "10",
+     "status": "unverified",
+     "cites": [],
+     "lead": "10"
+    },
+    "city": {
+     "value": "New York City, New York",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New York City, New York"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Madison Square Garden",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "18-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "18-0"
+    },
+    "ali_lb": {
+     "value": 202.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 202.5
+    },
+    "opponent_lb": {
+     "value": 188,
+     "status": "unverified",
+     "cites": [],
+     "lead": 188
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "notes": "Controversial close decision at MSG",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 19,
+   "status": "disputed",
+   "fields": {
+    "date": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "TIMES-2016-06-06",
+       "quote": "Cassius Clay v Henry Cooper I Wembley Stadium, June 18, 1963"
+      }
+     ],
+     "lead": "Jun 18, 1963",
+     "value": "Jun 18, 1963",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "opponent": {
+     "value": "Henry Cooper",
+     "status": "partial",
+     "cites": [
+      {
+       "source": "TIMES-2016-06-06",
+       "quote": "Cassius Clay v Henry Cooper I Wembley Stadium, June 18, 1963"
+      }
+     ],
+     "lead": "Henry Cooper",
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "result": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "TIMES-2016-06-06",
+       "quote": "Clay won by technical knockout in round five"
+      }
+     ],
+     "lead": "W",
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "method": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "TIMES-2016-06-06",
+       "quote": "Clay won by technical knockout in round five"
+      }
+     ],
+     "lead": "TKO",
+     "value": "TKO",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "round": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "TIMES-1963-06",
+       "quote": "was sent to his corner after 1min 15sec of the 5th round"
+      }
+     ],
+     "lead": "5/10",
+     "value": "5/10",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "city": {
+     "value": "London",
+     "status": "unverified",
+     "cites": [],
+     "lead": "London"
+    },
+    "time": {
+     "status": "disputed",
+     "cites": [],
+     "lead": "2:15",
+     "value": null,
+     "readings": [
+      {
+       "value": "1:15",
+       "label": "The Times' 1963 report, as reprinted (excerpt only)",
+       "cites": [
+        {
+         "source": "TIMES-1963-06",
+         "quote": "was sent to his corner after 1min 15sec of the 5th round"
+        }
+       ]
+      },
+      {
+       "value": "2:15",
+       "label": "old record (Wikipedia-derived lead, not a source)",
+       "lead": true,
+       "cites": []
+      }
+     ],
+     "note": "Single source: only one contemporary report has been seen, and only as an excerpt. Disputed until a second contemporary report is read in full."
+    },
+    "venue": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "TIMES-1963-06",
+       "quote": "at the Empire Stadium, Wembley, last night"
+      }
+     ],
+     "lead": "Wembley Stadium",
+     "value": "Empire Stadium, Wembley",
+     "note": "The old record's 'Wembley Stadium' is the same ground.",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "record_after": {
+     "value": "19-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "19-0"
+    },
+    "ali_lb": {
+     "value": 207,
+     "status": "unverified",
+     "cites": [],
+     "lead": 207
+    },
+    "opponent_lb": {
+     "value": 185,
+     "status": "unverified",
+     "cites": [],
+     "lead": 185
+    }
+   },
+   "open": "Date, result and method rest on the 2016 page's own heading, not the 1963 report; the 1963 page and its date have not been seen. Needs a 1963 report read in full.",
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "notes": "Floored by Cooper's left hook at end of round 4 before winning on cuts",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 20,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1964-02-26",
+       "quote": "[M]iami Beach, Feb 25--"
+      }
+     ],
+     "lead": "Feb 25, 1964",
+     "value": "Feb 25, 1964",
+     "derived": "dateline Feb 25, fight 'tonight'"
+    },
+    "opponent": {
+     "value": "Sonny Liston",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sonny Liston"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1964-02-26",
+       "quote": "Cassius Clay won the world heavyweight title tonight"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "NYT-1964-02-26",
+       "quote": "The victory was scored as a technical knockout in the seventh round"
+      },
+      {
+       "source": "AP-1964-02-25",
+       "quote": "it went into the record books as a controversial seventh round technical knockout"
+      }
+     ],
+     "lead": "RTD",
+     "convention": true,
+     "value": "TKO",
+     "note": "Official result as scored at the time: both contemporary reports call it a technical knockout in the seventh. Liston did not come out for round 7; the old record writes the same facts as RTD after 6 (another recording convention), so this is a convention difference, not an error in the old record."
+    },
+    "round": {
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "NYT-1964-02-26",
+       "quote": "was unable to answer the bell for the seventh round"
+      }
+     ],
+     "lead": "6/15",
+     "convention": true,
+     "value": "7/15",
+     "note": "Same convention point as the method: the official result counts the round he failed to answer the bell for."
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1964-02-26",
+       "quote": "[M]iami Beach, Feb 25--"
+      }
+     ],
+     "lead": "Miami Beach, Florida",
+     "value": "Miami Beach, Florida"
+    },
+    "time": {
+     "value": "3:00",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3:00"
+    },
+    "venue": {
+     "status": "corrected",
+     "cites": [
+      {
+       "source": "NYT-1964-02-26",
+       "quote": "A crowd of 8,297, on its feet through the early rounds at Convention Hall"
+      }
+     ],
+     "lead": "Convention Center",
+     "value": "Convention Hall"
+    },
+    "record_after": {
+     "value": "20-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "20-0"
+    },
+    "ali_lb": {
+     "value": 210.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 210.5
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1964-02-26",
+       "quote": "he virtually hurled his 218 pounds at the dodging, bobbing, dancing Clay"
+      }
+     ],
+     "lead": 218,
+     "value": 218
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Cassius Clay",
+    "titles_at_stake": "Won WBA, WBC, NYSAC, and The Ring heavyweight titles",
+    "nickname": "Clay vs Liston I",
+    "notes": "Won world title as Cassius Clay; announced name change (Cassius X, then Muhammad Ali) days later",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 21,
+   "status": "disputed",
+   "fields": {
+    "date": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1965-05-27-time",
+       "quote": "LEWISTON, Me., May 26 ... last night's short, sour heavyweight title fight"
+      }
+     ],
+     "lead": "May 25, 1965",
+     "value": "May 25, 1965",
+     "derived": "dateline May 26, fight 'last night'",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "opponent": {
+     "value": "Sonny Liston",
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1965-05-27-time",
+       "quote": "a review of the television film here earlier today showed Liston hitting the canvas at 1:44 of the first round. Adding 10 seconds, the official knockout would be 1:54"
+      }
+     ],
+     "lead": "Sonny Liston",
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "result": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1965-05-27-congress",
+       "quote": "Cassius Clay's first-round knockout of Sonny Liston Tuesday night"
+      }
+     ],
+     "lead": "W",
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "method": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1965-05-27-congress",
+       "quote": "Liston went down from a right-hand punch and was counted out by the timekeeper"
+      }
+     ],
+     "lead": "KO",
+     "value": "KO",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "round": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1965-05-27-congress",
+       "quote": "Cassius Clay's first-round knockout of Sonny Liston"
+      }
+     ],
+     "lead": "1/15",
+     "value": "1/15",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "city": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1965-05-27-time",
+       "quote": "LEWISTON, Me., May 26"
+      }
+     ],
+     "lead": "Lewiston, Maine",
+     "value": "Lewiston, Maine",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "time": {
+     "status": "disputed",
+     "cites": [],
+     "lead": "2:12",
+     "value": null,
+     "readings": [
+      {
+       "value": "1:00",
+       "label": "official timekeeper's figure",
+       "cites": [
+        {
+         "source": "NYT-1965-05-27-time",
+         "quote": "As of now, the length of the controversial bout stands at one minute"
+        }
+       ]
+      },
+      {
+       "value": "1:54",
+       "label": "from the television film",
+       "cites": [
+        {
+         "source": "NYT-1965-05-27-time",
+         "quote": "a review of the television film here earlier today showed Liston hitting the canvas at 1:44 of the first round. Adding 10 seconds, the official knockout would be 1:54"
+        }
+       ]
+      },
+      {
+       "value": "2:12",
+       "label": "old record (Wikipedia-derived lead, not a source)",
+       "lead": true,
+       "cites": []
+      }
+     ],
+     "note": "The old record's 2:12 matches neither contemporary figure; it is shown as the old-record reading."
+    },
+    "venue": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1965-05-27-walcott",
+       "quote": "the ring at the Central Maine Youth Center in nearby Lewiston"
+      }
+     ],
+     "lead": "Civic Center",
+     "value": "Central Maine Youth Center",
+     "claimed": "corrected",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "record_after": {
+     "value": "21-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "21-0"
+    },
+    "ali_lb": {
+     "value": 206,
+     "status": "unverified",
+     "cites": [],
+     "lead": 206
+    },
+    "opponent_lb": {
+     "value": 215.25,
+     "status": "unverified",
+     "cites": [],
+     "lead": 215.25
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles",
+    "nickname": "Phantom Punch",
+    "notes": "First-round \"phantom punch\" KO of Liston",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 22,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Nov 22, 1965",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Nov 22, 1965"
+    },
+    "opponent": {
+     "value": "Floyd Patterson",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Floyd Patterson"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "12/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12/15"
+    },
+    "city": {
+     "value": "Winchester, Nevada",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Winchester, Nevada"
+    },
+    "time": {
+     "value": "2:18",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2:18"
+    },
+    "venue": {
+     "value": "Las Vegas Convention Center",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Las Vegas Convention Center"
+    },
+    "record_after": {
+     "value": "22-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "22-0"
+    },
+    "ali_lb": {
+     "value": 210,
+     "status": "unverified",
+     "cites": [],
+     "lead": 210
+    },
+    "opponent_lb": {
+     "value": 196.75,
+     "status": "unverified",
+     "cites": [],
+     "lead": 196.75
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles",
+    "notes": "Punished Patterson, who refused to call him Ali",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 23,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Mar 29, 1966",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Mar 29, 1966"
+    },
+    "opponent": {
+     "value": "George Chuvalo",
+     "status": "unverified",
+     "cites": [],
+     "lead": "George Chuvalo"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "Toronto",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Toronto"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Maple Leaf Gardens",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Maple Leaf Gardens"
+    },
+    "record_after": {
+     "value": "23-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "23-0"
+    },
+    "ali_lb": {
+     "value": 215,
+     "status": "unverified",
+     "cites": [],
+     "lead": 215
+    },
+    "opponent_lb": {
+     "value": 216,
+     "status": "unverified",
+     "cites": [],
+     "lead": 216
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 24,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "May 21, 1966",
+     "status": "unverified",
+     "cites": [],
+     "lead": "May 21, 1966"
+    },
+    "opponent": {
+     "value": "Henry Cooper",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Henry Cooper"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "6/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "6/15"
+    },
+    "city": {
+     "value": "London",
+     "status": "unverified",
+     "cites": [],
+     "lead": "London"
+    },
+    "time": {
+     "value": "1:38",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:38"
+    },
+    "venue": {
+     "value": "Arsenal Stadium",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Arsenal Stadium"
+    },
+    "record_after": {
+     "value": "24-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "24-0"
+    },
+    "ali_lb": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "opponent_lb": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles",
+    "notes": "Rematch in London, stopped on cuts",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 25,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Aug 6, 1966",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Aug 6, 1966"
+    },
+    "opponent": {
+     "value": "Brian London",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Brian London"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "KO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "KO"
+    },
+    "round": {
+     "value": "3/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3/15"
+    },
+    "city": {
+     "value": "London",
+     "status": "unverified",
+     "cites": [],
+     "lead": "London"
+    },
+    "time": {
+     "value": "1:40",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:40"
+    },
+    "venue": {
+     "value": "Earls Court Exhibition Centre",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Earls Court Exhibition Centre"
+    },
+    "record_after": {
+     "value": "25-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "25-0"
+    },
+    "ali_lb": {
+     "value": 209.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 209.5
+    },
+    "opponent_lb": {
+     "value": 201.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 201.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 26,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Sep 10, 1966",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sep 10, 1966"
+    },
+    "opponent": {
+     "value": "Karl Mildenberger",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Karl Mildenberger"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "12/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12/15"
+    },
+    "city": {
+     "value": "Frankfurt",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Frankfurt"
+    },
+    "time": {
+     "value": "1:30",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:30"
+    },
+    "venue": {
+     "value": "Waldstadion",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Waldstadion"
+    },
+    "record_after": {
+     "value": "26-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "26-0"
+    },
+    "ali_lb": {
+     "value": 204,
+     "status": "unverified",
+     "cites": [],
+     "lead": 204
+    },
+    "opponent_lb": {
+     "value": 195,
+     "status": "unverified",
+     "cites": [],
+     "lead": 195
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 27,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Nov 14, 1966",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Nov 14, 1966"
+    },
+    "opponent": {
+     "value": "Cleveland Williams",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Cleveland Williams"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "3/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3/15"
+    },
+    "city": {
+     "value": "Houston, Texas",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Houston, Texas"
+    },
+    "time": {
+     "value": "1:08",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:08"
+    },
+    "venue": {
+     "value": "Astrodome",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Astrodome"
+    },
+    "record_after": {
+     "value": "27-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "27-0"
+    },
+    "ali_lb": {
+     "value": 212.75,
+     "status": "unverified",
+     "cites": [],
+     "lead": 212.75
+    },
+    "opponent_lb": {
+     "value": 210.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 210.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 28,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Feb 6, 1967",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Feb 6, 1967"
+    },
+    "opponent": {
+     "value": "Ernie Terrell",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Ernie Terrell"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "Houston, Texas",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Houston, Texas"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Astrodome",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Astrodome"
+    },
+    "record_after": {
+     "value": "28-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "28-0"
+    },
+    "ali_lb": {
+     "value": 212.25,
+     "status": "unverified",
+     "cites": [],
+     "lead": 212.25
+    },
+    "opponent_lb": {
+     "value": 212.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 212.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBC, NYSAC, and The Ring heavyweight titles; Won WBA heavyweight title",
+    "nickname": "\"What's my name?\"",
+    "notes": "Punished Terrell for calling him Clay",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 29,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Mar 22, 1967",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Mar 22, 1967"
+    },
+    "opponent": {
+     "value": "Zora Folley",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Zora Folley"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "KO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "KO"
+    },
+    "round": {
+     "value": "7/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "7/15"
+    },
+    "city": {
+     "value": "New York City, New York",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New York City, New York"
+    },
+    "time": {
+     "value": "1:48",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:48"
+    },
+    "venue": {
+     "value": "Madison Square Garden",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "29-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "29-0"
+    },
+    "ali_lb": {
+     "value": 211,
+     "status": "unverified",
+     "cites": [],
+     "lead": 211
+    },
+    "opponent_lb": {
+     "value": 203,
+     "status": "unverified",
+     "cites": [],
+     "lead": 203
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, NYSAC, and The Ring heavyweight titles",
+    "notes": "Last fight before 3.5-year exile for refusing the draft",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 30,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Oct 26, 1970",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Oct 26, 1970"
+    },
+    "opponent": {
+     "value": "Jerry Quarry",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jerry Quarry"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "RTD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "RTD"
+    },
+    "round": {
+     "value": "3/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3/15"
+    },
+    "city": {
+     "value": "Atlanta, Georgia",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Atlanta, Georgia"
+    },
+    "time": {
+     "value": "3:00",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3:00"
+    },
+    "venue": {
+     "value": "Municipal Auditorium",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Municipal Auditorium"
+    },
+    "record_after": {
+     "value": "30-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "30-0"
+    },
+    "ali_lb": {
+     "value": 213.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 213.5
+    },
+    "opponent_lb": {
+     "value": 197.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 197.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "notes": "First fight after exile",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 31,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Dec 7, 1970",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Dec 7, 1970"
+    },
+    "opponent": {
+     "value": "Oscar Bonavena",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Oscar Bonavena"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "15/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15/15"
+    },
+    "city": {
+     "value": "New York City, New York",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New York City, New York"
+    },
+    "time": {
+     "value": "2:03",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2:03"
+    },
+    "venue": {
+     "value": "Madison Square Garden",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "31-0",
+     "status": "unverified",
+     "cites": [],
+     "lead": "31-0"
+    },
+    "ali_lb": {
+     "value": 212,
+     "status": "unverified",
+     "cites": [],
+     "lead": 212
+    },
+    "opponent_lb": {
+     "value": 204,
+     "status": "unverified",
+     "cites": [],
+     "lead": 204
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Won vacant NABF heavyweight title",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 32,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "value": "Mar 8, 1971",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Mar 8, 1971"
+    },
+    "opponent": {
+     "value": "Joe Frazier",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "Frazier, the winner by a unanimous 15-round decision at the Garden nearly three years ago"
+      }
+     ],
+     "lead": "Joe Frazier",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "Frazier, the winner by a unanimous 15-round decision at the Garden nearly three years ago"
+      }
+     ],
+     "lead": "L",
+     "value": "L"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "the winner by a unanimous 15-round decision"
+      }
+     ],
+     "lead": "UD",
+     "value": "UD"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "the winner by a unanimous 15-round decision"
+      }
+     ],
+     "lead": "15",
+     "value": "15"
+    },
+    "city": {
+     "value": "New York City, New York",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New York City, New York"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "at the Garden nearly three years ago in their heavyweight title showdown"
+      }
+     ],
+     "lead": "Madison Square Garden",
+     "value": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "31-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "31-1"
+    },
+    "ali_lb": {
+     "value": 215,
+     "status": "unverified",
+     "cites": [],
+     "lead": 215
+    },
+    "opponent_lb": {
+     "value": 205.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 205.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "For WBA, WBC, and The Ring heavyweight titles",
+    "nickname": "Fight of the Century",
+    "notes": "First pro loss; floored by Frazier left hook in round 15",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 33,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Jul 26, 1971",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jul 26, 1971"
+    },
+    "opponent": {
+     "value": "Jimmy Ellis",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jimmy Ellis"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "12/12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12/12"
+    },
+    "city": {
+     "value": "Houston, Texas",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Houston, Texas"
+    },
+    "time": {
+     "value": "2:10",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2:10"
+    },
+    "venue": {
+     "value": "Astrodome",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Astrodome"
+    },
+    "record_after": {
+     "value": "32-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "32-1"
+    },
+    "ali_lb": {
+     "value": 220.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 220.5
+    },
+    "opponent_lb": {
+     "value": 189,
+     "status": "unverified",
+     "cites": [],
+     "lead": 189
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Won vacant NABF heavyweight title",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 34,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Nov 17, 1971",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Nov 17, 1971"
+    },
+    "opponent": {
+     "value": "Buster Mathis",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Buster Mathis"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12"
+    },
+    "city": {
+     "value": "Houston, Texas",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Houston, Texas"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Astrodome",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Astrodome"
+    },
+    "record_after": {
+     "value": "33-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "33-1"
+    },
+    "ali_lb": {
+     "value": 227,
+     "status": "unverified",
+     "cites": [],
+     "lead": 227
+    },
+    "opponent_lb": {
+     "value": 256,
+     "status": "unverified",
+     "cites": [],
+     "lead": 256
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained NABF heavyweight title",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 35,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Dec 26, 1971",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Dec 26, 1971"
+    },
+    "opponent": {
+     "value": "Jürgen Blin",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jürgen Blin"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "KO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "KO"
+    },
+    "round": {
+     "value": "7/12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "7/12"
+    },
+    "city": {
+     "value": "Zürich",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Zürich"
+    },
+    "time": {
+     "value": "2:12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2:12"
+    },
+    "venue": {
+     "value": "Hallenstadion",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Hallenstadion"
+    },
+    "record_after": {
+     "value": "34-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "34-1"
+    },
+    "ali_lb": {
+     "value": 220,
+     "status": "unverified",
+     "cites": [],
+     "lead": 220
+    },
+    "opponent_lb": {
+     "value": 198,
+     "status": "unverified",
+     "cites": [],
+     "lead": 198
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 36,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Apr 1, 1972",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Apr 1, 1972"
+    },
+    "opponent": {
+     "value": "Mac Foster",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Mac Foster"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "Tokyo",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Tokyo"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Nippon Budokan",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Nippon Budokan"
+    },
+    "record_after": {
+     "value": "35-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "35-1"
+    },
+    "ali_lb": {
+     "value": 226,
+     "status": "unverified",
+     "cites": [],
+     "lead": 226
+    },
+    "opponent_lb": {
+     "value": 211.75,
+     "status": "unverified",
+     "cites": [],
+     "lead": 211.75
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 37,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "May 1, 1972",
+     "status": "unverified",
+     "cites": [],
+     "lead": "May 1, 1972"
+    },
+    "opponent": {
+     "value": "George Chuvalo",
+     "status": "unverified",
+     "cites": [],
+     "lead": "George Chuvalo"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12"
+    },
+    "city": {
+     "value": "Vancouver, British Columbia",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Vancouver, British Columbia"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Pacific Coliseum",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Pacific Coliseum"
+    },
+    "record_after": {
+     "value": "36-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "36-1"
+    },
+    "ali_lb": {
+     "value": 217.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 217.5
+    },
+    "opponent_lb": {
+     "value": 221,
+     "status": "unverified",
+     "cites": [],
+     "lead": 221
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained NABF heavyweight title",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 38,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Jun 27, 1972",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jun 27, 1972"
+    },
+    "opponent": {
+     "value": "Jerry Quarry",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jerry Quarry"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "7/12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "7/12"
+    },
+    "city": {
+     "value": "Winchester, Nevada",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Winchester, Nevada"
+    },
+    "time": {
+     "value": "0:19",
+     "status": "unverified",
+     "cites": [],
+     "lead": "0:19"
+    },
+    "venue": {
+     "value": "Las Vegas Convention Center",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Las Vegas Convention Center"
+    },
+    "record_after": {
+     "value": "37-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "37-1"
+    },
+    "ali_lb": {
+     "value": 216.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 216.5
+    },
+    "opponent_lb": {
+     "value": 198,
+     "status": "unverified",
+     "cites": [],
+     "lead": 198
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained NABF heavyweight title",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 39,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Jul 19, 1972",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jul 19, 1972"
+    },
+    "opponent": {
+     "value": "Alvin Lewis",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Alvin Lewis"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "11/12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "11/12"
+    },
+    "city": {
+     "value": "Dublin",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Dublin"
+    },
+    "time": {
+     "value": "1:15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:15"
+    },
+    "venue": {
+     "value": "Croke Park",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Croke Park"
+    },
+    "record_after": {
+     "value": "38-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "38-1"
+    },
+    "ali_lb": {
+     "value": 218,
+     "status": "unverified",
+     "cites": [],
+     "lead": 218
+    },
+    "opponent_lb": {
+     "value": 224,
+     "status": "unverified",
+     "cites": [],
+     "lead": 224
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 40,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Sep 20, 1972",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sep 20, 1972"
+    },
+    "opponent": {
+     "value": "Floyd Patterson",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Floyd Patterson"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "RTD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "RTD"
+    },
+    "round": {
+     "value": "7/12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "7/12"
+    },
+    "city": {
+     "value": "New York City, New York",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New York City, New York"
+    },
+    "time": {
+     "value": "3:00",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3:00"
+    },
+    "venue": {
+     "value": "Madison Square Garden",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "39-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "39-1"
+    },
+    "ali_lb": {
+     "value": 218,
+     "status": "unverified",
+     "cites": [],
+     "lead": 218
+    },
+    "opponent_lb": {
+     "value": 188.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 188.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained NABF heavyweight title",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 41,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Nov 21, 1972",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Nov 21, 1972"
+    },
+    "opponent": {
+     "value": "Bob Foster",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Bob Foster"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "KO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "KO"
+    },
+    "round": {
+     "value": "8/12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "8/12"
+    },
+    "city": {
+     "value": "Stateline, Nevada",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Stateline, Nevada"
+    },
+    "time": {
+     "value": "0:40",
+     "status": "unverified",
+     "cites": [],
+     "lead": "0:40"
+    },
+    "venue": {
+     "value": "Sahara Tahoe",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sahara Tahoe"
+    },
+    "record_after": {
+     "value": "40-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "40-1"
+    },
+    "ali_lb": {
+     "value": 221,
+     "status": "unverified",
+     "cites": [],
+     "lead": 221
+    },
+    "opponent_lb": {
+     "value": 180,
+     "status": "unverified",
+     "cites": [],
+     "lead": 180
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained NABF heavyweight title",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 42,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Feb 14, 1973",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Feb 14, 1973"
+    },
+    "opponent": {
+     "value": "Joe Bugner",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Joe Bugner"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12"
+    },
+    "city": {
+     "value": "Winchester, Nevada",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Winchester, Nevada"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Las Vegas Convention Center",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Las Vegas Convention Center"
+    },
+    "record_after": {
+     "value": "41-1",
+     "status": "unverified",
+     "cites": [],
+     "lead": "41-1"
+    },
+    "ali_lb": {
+     "value": 217.25,
+     "status": "unverified",
+     "cites": [],
+     "lead": 217.25
+    },
+    "opponent_lb": {
+     "value": 219,
+     "status": "unverified",
+     "cites": [],
+     "lead": 219
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 43,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "value": "Mar 31, 1973",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Mar 31, 1973"
+    },
+    "opponent": {
+     "value": "Ken Norton",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "Ken Norton, the California heavyweight who broke Ali's jaw in winning a 12-round decision early last year"
+      }
+     ],
+     "lead": "Ken Norton",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "Ken Norton, the California heavyweight who broke Ali's jaw in winning a 12-round decision early last year"
+      }
+     ],
+     "lead": "L",
+     "value": "L"
+    },
+    "method": {
+     "value": "SD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "SD"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "in winning a 12-round decision early last year"
+      }
+     ],
+     "lead": "12",
+     "value": "12"
+    },
+    "city": {
+     "value": "San Diego, California",
+     "status": "unverified",
+     "cites": [],
+     "lead": "San Diego, California"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Sports Arena",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sports Arena"
+    },
+    "record_after": {
+     "value": "41-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "41-2"
+    },
+    "ali_lb": {
+     "value": 221,
+     "status": "unverified",
+     "cites": [],
+     "lead": 221
+    },
+    "opponent_lb": {
+     "value": 210,
+     "status": "unverified",
+     "cites": [],
+     "lead": 210
+    }
+   },
+   "open": "Decision type (split) not confirmed yet: the source says only 'decision'.",
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Lost NABF heavyweight title",
+    "notes": "Broken jaw; second career loss",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 44,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Sep 10, 1973",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sep 10, 1973"
+    },
+    "opponent": {
+     "value": "Ken Norton",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Ken Norton"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "SD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "SD"
+    },
+    "round": {
+     "value": "12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12"
+    },
+    "city": {
+     "value": "Inglewood, California",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Inglewood, California"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "The Forum",
+     "status": "unverified",
+     "cites": [],
+     "lead": "The Forum"
+    },
+    "record_after": {
+     "value": "42-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "42-2"
+    },
+    "ali_lb": {
+     "value": 212,
+     "status": "unverified",
+     "cites": [],
+     "lead": 212
+    },
+    "opponent_lb": {
+     "value": 205,
+     "status": "unverified",
+     "cites": [],
+     "lead": 205
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Won NABF heavyweight title",
+    "notes": "Avenged loss to Norton",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 45,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Oct 20, 1973",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Oct 20, 1973"
+    },
+    "opponent": {
+     "value": "Rudie Lubbers",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Rudie Lubbers"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "12",
+     "status": "unverified",
+     "cites": [],
+     "lead": "12"
+    },
+    "city": {
+     "value": "Jakarta",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jakarta"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Gelora Bung Karno Stadium",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Gelora Bung Karno Stadium"
+    },
+    "record_after": {
+     "value": "43-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "43-2"
+    },
+    "ali_lb": {
+     "value": 217.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 217.5
+    },
+    "opponent_lb": {
+     "value": 196,
+     "status": "unverified",
+     "cites": [],
+     "lead": 196
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 46,
+   "status": "verified",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "a unanimous decision over Joe Frazier at Madison Square Garden last night"
+      }
+     ],
+     "lead": "Jan 28, 1974",
+     "value": "Jan 28, 1974",
+     "derived": "published Jan 29, 1974, fight 'last night'"
+    },
+    "opponent": {
+     "value": "Joe Frazier",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "a unanimous decision over Joe Frazier at Madison Square Garden last night"
+      }
+     ],
+     "lead": "Joe Frazier",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "Muhammad Ali was awarded a unanimous decision over Joe Frazier"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "Muhammad Ali was awarded a unanimous decision"
+      }
+     ],
+     "lead": "UD",
+     "value": "UD"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "[A]fter 12 busy rounds"
+      }
+     ],
+     "lead": "12",
+     "value": "12"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "Ali Beats Frazier On Decision Here"
+      }
+     ],
+     "lead": "New York City, New York",
+     "value": "New York City, New York",
+     "derived": "'Here' in a New York Times headline, with the Madison Square Garden venue"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "at Madison Square Garden last night"
+      }
+     ],
+     "lead": "Madison Square Garden",
+     "value": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "44-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "44-2"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "Frazier, at 209 pounds, moving aggressively at his 212-pound rival"
+      }
+     ],
+     "lead": 212,
+     "value": 212
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-01-29",
+       "quote": "Frazier, at 209 pounds"
+      }
+     ],
+     "lead": 209,
+     "value": 209
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained NABF heavyweight title",
+    "nickname": "Super Fight II / Ali-Frazier II",
+    "notes": "Non-title rematch win over Frazier",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 47,
+   "status": "verified",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "[K]inshasa, Zaire, Wednesday, Oct. 30--Muhammad Ali became today"
+      }
+     ],
+     "lead": "Oct 30, 1974",
+     "value": "Oct 30, 1974"
+    },
+    "opponent": {
+     "value": "George Foreman",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "with an eighth-round knockout of George Foreman"
+      }
+     ],
+     "lead": "George Foreman",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "with an eighth-round knockout of George Foreman"
+      }
+     ],
+     "lead": "W",
+     "value": "W"
+    },
+    "method": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "he was counted out by Zack Clayton, the referee"
+      }
+     ],
+     "lead": "KO",
+     "value": "KO"
+    },
+    "round": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "with an eighth-round knockout of George Foreman"
+      }
+     ],
+     "lead": "8/15",
+     "value": "8/15"
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "[K]inshasa, Zaire, Wednesday, Oct. 30"
+      }
+     ],
+     "lead": "Kinshasa",
+     "value": "Kinshasa"
+    },
+    "time": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "counted out by Zack Clayton, the referee, at 2 minutes 58 seconds of the round"
+      }
+     ],
+     "lead": "2:58",
+     "value": "2:58"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "nearly 60,000 in the Stade du 20 Mai"
+      }
+     ],
+     "lead": "Stade du 20 Mai",
+     "value": "Stade du 20 Mai"
+    },
+    "record_after": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "Ali has now won 45 of 47 bouts"
+      }
+     ],
+     "lead": "45-2",
+     "value": "45-2"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "Ali, who weighed 216 1/2 pounds to Foreman's 220 at Saturday's weigh-in"
+      }
+     ],
+     "lead": 216.5,
+     "value": 216.5
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1974-10-30",
+       "quote": "Ali, who weighed 216 1/2 pounds to Foreman's 220 at Saturday's weigh-in"
+      }
+     ],
+     "lead": 220,
+     "value": 220
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Won WBA, WBC, and The Ring heavyweight titles",
+    "nickname": "Rumble in the Jungle",
+    "notes": "Rope-a-dope; regained heavyweight title",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 48,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Mar 24, 1975",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Mar 24, 1975"
+    },
+    "opponent": {
+     "value": "Chuck Wepner",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Chuck Wepner"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "15/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15/15"
+    },
+    "city": {
+     "value": "Richfield, Ohio",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Richfield, Ohio"
+    },
+    "time": {
+     "value": "2:41",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2:41"
+    },
+    "venue": {
+     "value": "Coliseum",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Coliseum"
+    },
+    "record_after": {
+     "value": "46-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "46-2"
+    },
+    "ali_lb": {
+     "value": 224,
+     "status": "unverified",
+     "cites": [],
+     "lead": 224
+    },
+    "opponent_lb": {
+     "value": 225,
+     "status": "unverified",
+     "cites": [],
+     "lead": 225
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "notes": "Inspired Rocky; Wepner scored a knockdown",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 49,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "May 16, 1975",
+     "status": "unverified",
+     "cites": [],
+     "lead": "May 16, 1975"
+    },
+    "opponent": {
+     "value": "Ron Lyle",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Ron Lyle"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "11/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "11/15"
+    },
+    "city": {
+     "value": "Winchester, Nevada",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Winchester, Nevada"
+    },
+    "time": {
+     "value": "1:08",
+     "status": "unverified",
+     "cites": [],
+     "lead": "1:08"
+    },
+    "venue": {
+     "value": "Las Vegas Convention Center",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Las Vegas Convention Center"
+    },
+    "record_after": {
+     "value": "47-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "47-2"
+    },
+    "ali_lb": {
+     "value": 224.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 224.5
+    },
+    "opponent_lb": {
+     "value": 219,
+     "status": "unverified",
+     "cites": [],
+     "lead": 219
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 50,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "July 1, 1975",
+     "status": "unverified",
+     "cites": [],
+     "lead": "July 1, 1975"
+    },
+    "opponent": {
+     "value": "Joe Bugner",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Joe Bugner"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "Kuala Lumpur",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Kuala Lumpur"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Stadium Merdeka",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Stadium Merdeka"
+    },
+    "record_after": {
+     "value": "48-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "48-2"
+    },
+    "ali_lb": {
+     "value": 224.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 224.5
+    },
+    "opponent_lb": {
+     "value": 230,
+     "status": "unverified",
+     "cites": [],
+     "lead": 230
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "notes": "Often reported as Jun 30, 1975 (fight started Jul 1 local time in Malaysia)",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 51,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "value": "Oct 1, 1975",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Oct 1, 1975"
+    },
+    "opponent": {
+     "value": "Joe Frazier",
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "Joe Frazier had lost. His manager, Eddie Futch, had surrendered for him after the 14th round"
+      }
+     ],
+     "lead": "Joe Frazier",
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "result": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "Joe Frazier had lost. His manager, Eddie Futch, had surrendered for him after the 14th round"
+      }
+     ],
+     "lead": "W",
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "method": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "His manager, Eddie Futch, had surrendered for him after the 14th round"
+      }
+     ],
+     "lead": "RTD",
+     "value": "RTD",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "round": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "had surrendered for him after the 14th round"
+      }
+     ],
+     "lead": "14/15",
+     "value": "14/15",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "city": {
+     "value": "Quezon City",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Quezon City"
+    },
+    "time": {
+     "value": "3:00",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3:00"
+    },
+    "venue": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "[W]hen that epic in brutality ended in the Philippine Coliseum"
+      }
+     ],
+     "lead": "Philippine Coliseum",
+     "value": "Philippine Coliseum",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "record_after": {
+     "value": "49-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "49-2"
+    },
+    "ali_lb": {
+     "value": 224.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 224.5
+    },
+    "opponent_lb": {
+     "value": 215.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 215.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "nickname": "Thrilla in Manila",
+    "notes": "Brutal finale of Ali-Frazier trilogy",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 52,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Feb 20, 1976",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Feb 20, 1976"
+    },
+    "opponent": {
+     "value": "Jean-Pierre Coopman",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jean-Pierre Coopman"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "KO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "KO"
+    },
+    "round": {
+     "value": "5/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "5/15"
+    },
+    "city": {
+     "value": "San Juan",
+     "status": "unverified",
+     "cites": [],
+     "lead": "San Juan"
+    },
+    "time": {
+     "value": "2:46",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2:46"
+    },
+    "venue": {
+     "value": "Roberto Clemente Coliseum",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Roberto Clemente Coliseum"
+    },
+    "record_after": {
+     "value": "50-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "50-2"
+    },
+    "ali_lb": {
+     "value": 226,
+     "status": "unverified",
+     "cites": [],
+     "lead": 226
+    },
+    "opponent_lb": {
+     "value": 206,
+     "status": "unverified",
+     "cites": [],
+     "lead": 206
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 53,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Apr 30, 1976",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Apr 30, 1976"
+    },
+    "opponent": {
+     "value": "Jimmy Young",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Jimmy Young"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "Landover, Maryland",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Landover, Maryland"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Capital Centre",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Capital Centre"
+    },
+    "record_after": {
+     "value": "51-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "51-2"
+    },
+    "ali_lb": {
+     "value": 230,
+     "status": "unverified",
+     "cites": [],
+     "lead": 230
+    },
+    "opponent_lb": {
+     "value": 209,
+     "status": "unverified",
+     "cites": [],
+     "lead": 209
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 54,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "May 24, 1976",
+     "status": "unverified",
+     "cites": [],
+     "lead": "May 24, 1976"
+    },
+    "opponent": {
+     "value": "Richard Dunn",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Richard Dunn"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "TKO",
+     "status": "unverified",
+     "cites": [],
+     "lead": "TKO"
+    },
+    "round": {
+     "value": "5/15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "5/15"
+    },
+    "city": {
+     "value": "Munich",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Munich"
+    },
+    "time": {
+     "value": "2:05",
+     "status": "unverified",
+     "cites": [],
+     "lead": "2:05"
+    },
+    "venue": {
+     "value": "Olympiahalle",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Olympiahalle"
+    },
+    "record_after": {
+     "value": "52-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "52-2"
+    },
+    "ali_lb": {
+     "value": 220,
+     "status": "unverified",
+     "cites": [],
+     "lead": 220
+    },
+    "opponent_lb": {
+     "value": 207,
+     "status": "unverified",
+     "cites": [],
+     "lead": 207
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 55,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Sep 28, 1976",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sep 28, 1976"
+    },
+    "opponent": {
+     "value": "Ken Norton",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Ken Norton"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "New York City, New York",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New York City, New York"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Yankee Stadium",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Yankee Stadium"
+    },
+    "record_after": {
+     "value": "53-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "53-2"
+    },
+    "ali_lb": {
+     "value": 221,
+     "status": "unverified",
+     "cites": [],
+     "lead": 221
+    },
+    "opponent_lb": {
+     "value": 217.5,
+     "status": "unverified",
+     "cites": [],
+     "lead": 217.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "notes": "Controversial decision at Yankee Stadium",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 56,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "May 16, 1977",
+     "status": "unverified",
+     "cites": [],
+     "lead": "May 16, 1977"
+    },
+    "opponent": {
+     "value": "Alfredo Evangelista",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Alfredo Evangelista"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "Landover, Maryland",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Landover, Maryland"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Capital Centre",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Capital Centre"
+    },
+    "record_after": {
+     "value": "54-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "54-2"
+    },
+    "ali_lb": {
+     "value": 221,
+     "status": "unverified",
+     "cites": [],
+     "lead": 221
+    },
+    "opponent_lb": {
+     "value": 209,
+     "status": "unverified",
+     "cites": [],
+     "lead": 209
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 57,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Sep 29, 1977",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sep 29, 1977"
+    },
+    "opponent": {
+     "value": "Earnie Shavers",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Earnie Shavers"
+    },
+    "result": {
+     "value": "W",
+     "status": "unverified",
+     "cites": [],
+     "lead": "W"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "New York City, New York",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New York City, New York"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Madison Square Garden",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Madison Square Garden"
+    },
+    "record_after": {
+     "value": "55-2",
+     "status": "unverified",
+     "cites": [],
+     "lead": "55-2"
+    },
+    "ali_lb": {
+     "value": 225,
+     "status": "unverified",
+     "cites": [],
+     "lead": 225
+    },
+    "opponent_lb": {
+     "value": 211,
+     "status": "unverified",
+     "cites": [],
+     "lead": 211
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Retained WBA, WBC, and The Ring heavyweight titles",
+    "notes": "Shavers rocked Ali; last great performance",
+    "famous": "no"
+   }
+  },
+  {
+   "no": 58,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "he lost the title to Leon Spinks on Feb. 15, 1978"
+      }
+     ],
+     "lead": "Feb 15, 1978",
+     "value": "Feb 15, 1978",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "opponent": {
+     "value": "Leon Spinks",
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "he lost the title to Leon Spinks on Feb. 15, 1978"
+      }
+     ],
+     "lead": "Leon Spinks",
+     "derived": "a quote cited for this fight names him",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "result": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "he lost the title to Leon Spinks on Feb. 15, 1978"
+      }
+     ],
+     "lead": "L",
+     "value": "L",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "method": {
+     "value": "SD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "SD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "Winchester, Nevada",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Winchester, Nevada"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Las Vegas Hilton",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Las Vegas Hilton"
+    },
+    "record_after": {
+     "value": "55-3",
+     "status": "unverified",
+     "cites": [],
+     "lead": "55-3"
+    },
+    "ali_lb": {
+     "value": 224,
+     "status": "unverified",
+     "cites": [],
+     "lead": 224
+    },
+    "opponent_lb": {
+     "value": 197,
+     "status": "unverified",
+     "cites": [],
+     "lead": 197
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Lost WBA, WBC, and The Ring heavyweight titles",
+    "nickname": "Ali vs Spinks I",
+    "notes": "Lost title to 7-fight novice Leon Spinks",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 59,
+   "status": "partial",
+   "fields": {
+    "date": {
+     "value": "Sep 15, 1978",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Sep 15, 1978"
+    },
+    "opponent": {
+     "value": "Leon Spinks",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Leon Spinks"
+    },
+    "result": {
+     "status": "partial",
+     "cites": [
+      {
+       "source": "NYT-1984-09-23",
+       "quote": "Seven months later he regained the crown"
+      }
+     ],
+     "lead": "W",
+     "value": "W",
+     "claimed": "verified",
+     "why_partial": "every cited source is later (retrospective), an editorial heading or read only as an excerpt"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "15",
+     "status": "unverified",
+     "cites": [],
+     "lead": "15"
+    },
+    "city": {
+     "value": "New Orleans, Louisiana",
+     "status": "unverified",
+     "cites": [],
+     "lead": "New Orleans, Louisiana"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Superdome",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Superdome"
+    },
+    "record_after": {
+     "value": "56-3",
+     "status": "unverified",
+     "cites": [],
+     "lead": "56-3"
+    },
+    "ali_lb": {
+     "value": 221,
+     "status": "unverified",
+     "cites": [],
+     "lead": 221
+    },
+    "opponent_lb": {
+     "value": 201,
+     "status": "unverified",
+     "cites": [],
+     "lead": 201
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "Won WBA and The Ring heavyweight titles",
+    "nickname": "Ali vs Spinks II",
+    "notes": "First three-time lineal heavyweight champion",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 60,
+   "status": "disputed",
+   "fields": {
+    "date": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "There were no more miracles tonight for Muhammad Ali"
+      }
+     ],
+     "lead": "Oct 2, 1980",
+     "value": "Oct 2, 1980",
+     "derived": "published Oct 3, 1980, fight 'tonight' under a same-day dateline"
+    },
+    "opponent": {
+     "value": "Larry Holmes",
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "unable to answer the bell for the 11th round in his scheduled 15-round contest with Larry Holmes"
+      }
+     ],
+     "lead": "Larry Holmes",
+     "derived": "a quote cited for this fight names him"
+    },
+    "result": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "unable to answer the bell for the 11th round in his scheduled 15-round contest with Larry Holmes"
+      }
+     ],
+     "lead": "L",
+     "value": "L"
+    },
+    "method": {
+     "status": "disputed",
+     "cites": [],
+     "lead": "RTD",
+     "value": null,
+     "readings": [
+      {
+       "value": "RTD",
+       "label": "retired on his stool after 10 rounds, as the New York Times reported it",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "sitting tired and battered on a stool, unable to answer the bell for the 11th round"
+        }
+       ]
+      },
+      {
+       "value": "KO",
+       "label": "how the New York Times said the WBC would record it (a forecast, not the record itself)",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
+        }
+       ]
+      },
+      {
+       "value": "TKO",
+       "label": "Washington Post headline",
+       "cites": [
+        {
+         "source": "WP-1980-10-03",
+         "quote": "Holmes Stops Ali With TKO After Round 10"
+        }
+       ]
+      }
+     ],
+     "note": "Verified: Ali lost, and the fight was stopped between rounds 10 and 11 because he did not come out for the 11th. Disputed: how that is written down. The three contemporary readings above differ, and the WBC's own record has not been seen."
+    },
+    "round": {
+     "status": "disputed",
+     "cites": [],
+     "lead": "10/15",
+     "value": null,
+     "readings": [
+      {
+       "value": "10/15",
+       "label": "10 rounds completed: unable to answer the bell for the 11th (New York Times); TKO after round 10 (Washington Post headline)",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "sitting tired and battered on a stool, unable to answer the bell for the 11th round"
+        },
+        {
+         "source": "WP-1980-10-03",
+         "quote": "Holmes Stops Ali With TKO After Round 10"
+        }
+       ]
+      },
+      {
+       "value": "11/15",
+       "label": "an 11th-round knockout, as the New York Times said the WBC would record it",
+       "cites": [
+        {
+         "source": "NYT-1980-10-03",
+         "quote": "Under World Boxing Council rules, the fight will go into the record book as an 11th-round knockout."
+        }
+       ]
+      }
+     ],
+     "note": "All sources agree Ali completed 10 rounds and did not answer the bell for the 11th. Whether the record says round 10 or round 11 depends on the convention, and the WBC's own record has not been seen."
+    },
+    "city": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "[L]AS VEGAS, Nev. -- There were no more miracles tonight"
+      }
+     ],
+     "lead": "Paradise, Nevada",
+     "value": "Paradise, Nevada",
+     "note": "Period reports were datelined Las Vegas, as this New York Times report is. Paradise is an unincorporated town in the Las Vegas area, where Caesars Palace stands, so the old record's name is kept: a naming difference, not an error.",
+     "derived": "dateline: Las Vegas"
+    },
+    "time": {
+     "value": "3:00",
+     "status": "unverified",
+     "cites": [],
+     "lead": "3:00"
+    },
+    "venue": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "the temporary 24,790-seat arena constructed by Caesars Palace Hotel"
+      }
+     ],
+     "lead": "Caesars Palace",
+     "value": "Caesars Palace",
+     "note": "A temporary outdoor arena built by the hotel."
+    },
+    "record_after": {
+     "value": "56-4",
+     "status": "unverified",
+     "cites": [],
+     "lead": "56-4"
+    },
+    "ali_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "He slimmed down from 254 pounds to 217 1/2 by yesterday's weigh-in"
+      }
+     ],
+     "lead": 217.5,
+     "value": 217.5
+    },
+    "opponent_lb": {
+     "status": "verified",
+     "cites": [
+      {
+       "source": "NYT-1980-10-03",
+       "quote": "Holmes, sleek and fit at 211 1/2 pounds"
+      }
+     ],
+     "lead": 211.5,
+     "value": 211.5
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "titles_at_stake": "For WBC, and vacant The Ring heavyweight titles",
+    "nickname": "The Last Hurrah",
+    "notes": "Ill-advised comeback; corner stopped it",
+    "famous": "yes"
+   }
+  },
+  {
+   "no": 61,
+   "status": "unverified",
+   "fields": {
+    "date": {
+     "value": "Dec 11, 1981",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Dec 11, 1981"
+    },
+    "opponent": {
+     "value": "Trevor Berbick",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Trevor Berbick"
+    },
+    "result": {
+     "value": "L",
+     "status": "unverified",
+     "cites": [],
+     "lead": "L"
+    },
+    "method": {
+     "value": "UD",
+     "status": "unverified",
+     "cites": [],
+     "lead": "UD"
+    },
+    "round": {
+     "value": "10",
+     "status": "unverified",
+     "cites": [],
+     "lead": "10"
+    },
+    "city": {
+     "value": "Nassau",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Nassau"
+    },
+    "time": {
+     "value": null,
+     "status": "unverified",
+     "cites": [],
+     "lead": null
+    },
+    "venue": {
+     "value": "Queen Elizabeth Sports Centre",
+     "status": "unverified",
+     "cites": [],
+     "lead": "Queen Elizabeth Sports Centre"
+    },
+    "record_after": {
+     "value": "56-5",
+     "status": "unverified",
+     "cites": [],
+     "lead": "56-5"
+    },
+    "ali_lb": {
+     "value": 236,
+     "status": "unverified",
+     "cites": [],
+     "lead": 236
+    },
+    "opponent_lb": {
+     "value": 218,
+     "status": "unverified",
+     "cites": [],
+     "lead": 218
+    }
+   },
+   "open": null,
+   "lead_only": {
+    "fighting_as": "Muhammad Ali",
+    "nickname": "Drama in Bahama",
+    "notes": "Final fight",
+    "famous": "yes"
+   }
+  }
+ ]
+}

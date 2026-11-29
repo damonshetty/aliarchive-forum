@@ -202,6 +202,13 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .aa-footer { max-width: 900px; margin: 2em auto 1.5em; padding: 1em 1em 0; border-top: 1px solid rgba(255,255,255,.12); font-size: .85em; color: var(--primary-medium); text-align: center; }
 .aa-footer a { color: var(--aa-gold-2, var(--tertiary)); text-decoration: underline; text-underline-offset: 2px; margin-left: .3em; }
 
+/* Fight explorer: source status */
+.aa-ex-cover { font-size: .9em; opacity: .9; }
+.aa-ex-st { display: inline-block; font-size: .8em; padding: 0 .4em; border-radius: 3px; border: 1px solid currentColor; cursor: pointer; }
+.aa-ex-st.v { color: var(--success); } .aa-ex-st.d { color: var(--danger); } .aa-ex-st.u { opacity: .75; cursor: default; }
+.aa-ex-src ul { margin: .3em 0 0 1em; font-size: .8em; min-width: 16em; }
+.aa-ex-cite { margin: .2em 0 .4em; } .aa-ex-credit { font-size: .8em; margin-top: .8em; }
+
 /* Round 18: accessibility fix pack (Big Ideas Reviewer audit, 28 Nov 2026).
    Plain CSS only, so the same rules can be injected by a11y/harness.mjs for testing. */
 /* M1: active legal tab. Core crawler CSS forces `body.crawler a { color: var(--tertiary) !important }`,

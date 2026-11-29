@@ -98,9 +98,17 @@
     },
     "theme_data": {
       "globs": [
-        "theme/assets/*.js"
+        "theme/assets/quizdata.js",
+        "theme/assets/gamesdata.js"
       ],
       "max_gzip_bytes": 15000
+    },
+    "explorer_data": {
+      "_comment": "Fight explorer record with per-field citations (PR #5). Fetched on demand only on the explorer topic, never on other pages. 10,183 B gzip on 29 Nov 2026; limit leaves ~20% headroom.",
+      "globs": [
+        "theme/assets/explorerdata.js"
+      ],
+      "max_gzip_bytes": 12500
     },
     "consent_component": {
       "globs": [
