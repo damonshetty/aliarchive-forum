@@ -9,7 +9,7 @@
 - Of the 36 fight threads, **17 have a Sources section** and **19 don't**. Those 19 have no fact source in the opening post. /t/28, /t/29 and /t/35 link only to their photo credits.
 - So "61 fight threads" (in builder-ideas.md) is wrong. Copy should say "61 fights, 36 fight threads".
 
-## Step 1, needs Damon's yes (live post edits, not done)
+## Step 1, needs the owner's yes (live post edits, not done)
 Add a Sources line to the 19 threads, citing the Wikipedia professional record the facts already come from (the same format as /t/73–97). After that, every fight thread has a source, and the tag only asks for *extra* ones.
 
 | Topic | Title |
@@ -54,4 +54,4 @@ WHERE g.name='extra-sources-wanted' AND t.deleted_at IS NULL ORDER BY t.id
 ## Review notes
 - v1: confirmed by hand that /t/28, /t/29 and /t/35 link only to photo credits.
 - v2: tag renamed, the prompt reworded as an invitation, the quoting rule added, step 1 (bulk Wikipedia source) made the first step, and the 61 / 44 / 36 / 39 / 19 counts reconciled.
-- v2 critical pass: if Damon says no to step 1, the tag should be `add-a-source`, and the prompt's first line must change, because it would no longer be true that a source is already shown.
+- v2 critical pass: if the owner says no to step 1, the tag should be `add-a-source`, and the prompt's first line must change, because it would no longer be true that a source is already shown.

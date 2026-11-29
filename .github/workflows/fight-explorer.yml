@@ -1,0 +1,43 @@
+name: Fight explorer data
+
+# The sourced fight record: rebuild check (outputs match evidence), the old-record cross-check,
+# xUnit data-integrity + API tests, and the explorer rendered in a browser with axe.
+on:
+  pull_request:
+    paths:
+      - "fight-explorer/**"
+      - "content/ali-fight-record.csv"
+      - "content/weighins.csv"
+      - "theme/assets/explorerdata.js"
+      - "theme/assets/gamesdata.js"
+      - "theme/javascripts/discourse/api-initializers/aa-games.js"
+      - "theme/javascripts/discourse/api-initializers/aa-explorer.js"
+      - "tools/check_record.py"
+      - ".github/workflows/fight-explorer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fight-explorer/build.py --check
+      - run: python3 fight-explorer/build_games.py --check
+      - run: python3 tools/check_record.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet test fight-explorer/AliArchive.Fights.sln -c Release
+  explorer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: mkdir -p /tmp/nm && cd /tmp/nm && npm init -y >/dev/null && npm install playwright@1.65.1 axe-core@4.14.1 && npx playwright install --with-deps chromium
+      - run: NODE_MODULES=/tmp/nm/node_modules node fight-explorer/harness/check.mjs
+      - run: NODE_MODULES=/tmp/nm/node_modules node fight-explorer/harness/games.mjs

@@ -1,0 +1,122 @@
+{
+  "_comment": "Soft floors (Lighthouse scores, LCP, TBT, CLS, total bytes) are alert thresholds for the live monitor, set from baseline-runner.json (median of 12 runs from 4 GitHub-runner jobs, 28 Nov 2026) with margin for runner noise. Only theme_bytes, theme_requests and third_party_hosts are hard limits. See ops/README.md.",
+  "pages": {
+    "home/mobile": {
+      "performance": 50,
+      "accessibility": 95,
+      "best_practices": 95,
+      "seo": 95,
+      "lcp_ms": 2500,
+      "tbt_ms": 3500,
+      "cls": 0.1,
+      "total_bytes": 3000000,
+      "theme_bytes": 35000,
+      "theme_requests": 10,
+      "third_party_hosts": 0
+    },
+    "home/desktop": {
+      "performance": 60,
+      "accessibility": 95,
+      "best_practices": 95,
+      "seo": 95,
+      "lcp_ms": 1500,
+      "tbt_ms": 800,
+      "cls": 0.2,
+      "total_bytes": 3000000,
+      "theme_bytes": 35000,
+      "theme_requests": 10,
+      "third_party_hosts": 0
+    },
+    "topic/mobile": {
+      "performance": 50,
+      "accessibility": 95,
+      "best_practices": 95,
+      "seo": 65,
+      "lcp_ms": 2500,
+      "tbt_ms": 3500,
+      "cls": 0.1,
+      "total_bytes": 3000000,
+      "theme_bytes": 35000,
+      "theme_requests": 10,
+      "third_party_hosts": 0
+    },
+    "topic/desktop": {
+      "performance": 65,
+      "accessibility": 95,
+      "best_practices": 95,
+      "seo": 65,
+      "lcp_ms": 1500,
+      "tbt_ms": 800,
+      "cls": 0.1,
+      "total_bytes": 3000000,
+      "theme_bytes": 35000,
+      "theme_requests": 10,
+      "third_party_hosts": 0
+    },
+    "quiz/mobile": {
+      "performance": 50,
+      "accessibility": 95,
+      "best_practices": 95,
+      "seo": 65,
+      "lcp_ms": 2500,
+      "tbt_ms": 3500,
+      "cls": 0.1,
+      "total_bytes": 3000000,
+      "theme_bytes": 35000,
+      "theme_requests": 10,
+      "third_party_hosts": 0
+    },
+    "quiz/desktop": {
+      "performance": 65,
+      "accessibility": 95,
+      "best_practices": 95,
+      "seo": 65,
+      "lcp_ms": 1500,
+      "tbt_ms": 800,
+      "cls": 0.1,
+      "total_bytes": 3000000,
+      "theme_bytes": 35000,
+      "theme_requests": 10,
+      "third_party_hosts": 0
+    }
+  },
+  "theme_source": {
+    "theme_js": {
+      "_comment": "Theme JS ships on every page. 16,500 was set on 28 Nov 2026 from 14,029 B. Raised to 18,500 on 29 Nov 2026 for the verified-data games (PR #6: paused-game panels, per-game minimums), which bring it to 17,847 B. Next step if it grows again: load the games code only on game topics.",
+      "globs": [
+        "theme/javascripts/**/*.js",
+        "theme/javascripts/**/*.gjs"
+      ],
+      "max_gzip_bytes": 18500
+    },
+    "theme_css": {
+      "globs": [
+        "theme/common/*.scss",
+        "theme/desktop/*.scss",
+        "theme/mobile/*.scss"
+      ],
+      "max_gzip_bytes": 5500
+    },
+    "theme_data": {
+      "globs": [
+        "theme/assets/quizdata.js",
+        "theme/assets/gamesdata.js"
+      ],
+      "max_gzip_bytes": 15000
+    },
+    "explorer_data": {
+      "_comment": "Fight explorer record with per-field citations (PR #5). Fetched on demand only on the explorer topic, never on other pages. 10,183 B gzip on 29 Nov 2026; limit leaves ~20% headroom.",
+      "globs": [
+        "theme/assets/explorerdata.js"
+      ],
+      "max_gzip_bytes": 12500
+    },
+    "consent_component": {
+      "globs": [
+        "ga4-consent/component/javascripts/**/*.gjs",
+        "ga4-consent/component/common/*.scss"
+      ],
+      "max_gzip_bytes": 5500
+    }
+  }
+}

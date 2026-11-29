@@ -5,7 +5,7 @@
 2) Sitemap topic count == number of public (listed) topics. Unlisted drafts are excluded by design.
 Usage: python3 tools/link_sitemap_check.py [--seed] [--no-external]"""
 import re, sys, json, urllib.request, urllib.error, concurrent.futures as cf
-BASE = "https://<server-ip-dashed>.sslip.io"; UA = "Mozilla/5.0 AliArchiveLinkCheck"
+BASE = __import__("os").environ.get("ALIARCHIVE_BASE", "https://aliarchive.org"); UA = "Mozilla/5.0 AliArchiveLinkCheck"
 def req(u, method="GET", js=False):
     q = urllib.request.Request(u, method=method, headers={"User-Agent": UA, **({"Accept": "application/json"} if js else {})})
     return urllib.request.urlopen(q, timeout=25)

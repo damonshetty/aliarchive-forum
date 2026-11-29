@@ -3,7 +3,7 @@
 **Result: PASS.** The fresh pre-launch backup restores cleanly into a
 matching Discourse build, and the restored forum matches live exactly.
 
-Approved by Damon (27 Nov 2026, "We can get that live today"; full
+Approved by the owner (27 Nov 2026, "We can get that live today"; full
 restore test on the box only, no Hetzner throwaway server).
 
 ## Backup tested

@@ -1,6 +1,6 @@
 # Applying GA4 + consent to live
 
-Applied to https://aliarchive.org on 28 November 2026 after Damon said “ok deploy”
+Applied to https://aliarchive.org on 28 November 2026 after the owner said “ok deploy”
 (17:09 GMT). There was no spend and no DNS change.
 
 Measurement ID: `G-6GDQ93SPC9`.
@@ -8,7 +8,7 @@ Do **not** fill in Discourse's `ga_universal_tracking_code` setting.
 
 ## 0. Decisions and later GA admin outcomes
 
-Damon said, through Grok Bot on 28 November 2026, “do with what you recomend”,
+The owner said, through Grok Bot on 28 November 2026, “do with what you recomend”,
 and later “ok deploy”.
 
 - Banner wording: the component defaults in `component/settings.yml`.
@@ -19,11 +19,11 @@ and later “ok deploy”.
   activity” **off** (confirmed in GA admin on 28 November 2026).
 - Google signals: **off** (confirmed in GA admin on 28 November 2026).
 - Redact the search parameter `q`: **not possible**. On 28 November 2026, Google
-  Analytics admin rejected `q` as a URL query parameter to redact. After Damon
+  Analytics admin rejected `q` as a URL query parameter to redact. After the owner
   said “Yep” (17:40 GMT), the live Cookie Notice was edited to remove the claim
   that search terms are redacted in GA. The Privacy Policy had no equivalent
   wording. Google Analytics is still not run on search results or private pages.
-- Damon clicked the user-data collection acknowledgement in GA admin. This is
+- The owner clicked the user-data collection acknowledgement in GA admin. This is
   harmless because the site sends no user-provided data.
 
 If he later wants different banner text, change the theme-component settings
@@ -34,12 +34,12 @@ after install rather than editing the code.
 1. On the live host:
 
    ```bash
-   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes <admin-user>@<server-ipv4> \
+   ssh -i ssh/id_ed25519 -o IdentitiesOnly=yes SSH_USER@SERVER_IP \
      'sudo docker exec app discourse backup'
    ```
 
 2. Copy the new `ali-archive-*.tar.gz` to the box (`/workspace/aliarchive/backups/`)
-   and to Damon's PC (`%USERPROFILE%\Documents\Ali-Archive`).
+   and to the owner's PC (backup folder in the local private notes).
 3. Record the SHA-256. Confirm `tar -tzf` lists `dump.sql.gz` and `uploads/`.
 4. Keep this tarball until the checks in step 8 have passed.
 
@@ -80,11 +80,11 @@ None of this touches the server. Recorded outcomes:
    period for user-level data and key events. Google deletes data that has
    reached the end of the period automatically on a monthly cycle. This
    setting does not affect Google's standard aggregated reports.
-6. Damon clicked the **user-data collection acknowledgement** in GA admin
+6. The owner clicked the **user-data collection acknowledgement** in GA admin
    (28 November 2026). This is harmless because the site sends no
    user-provided data.
 7. Optional: filter internal / staff IP traffic. Not decided; skip unless
-   Damon asks. GA4 has no Universal Analytics `anonymize_ip` flag; IP is
+   the owner asks. GA4 has no Universal Analytics `anonymize_ip` flag; IP is
    used for coarse geo and then discarded. Google signals should stay off.
 8. The privacy-policy drafts already name the contracting entity and
    transfer wording from Google's published terms (see
@@ -225,11 +225,11 @@ Applied live on 28 November 2026 (“ok deploy”), with these outcomes:
 6. Redact query parameter `q`: not possible (GA rejected `q` on 28 November
    2026). The live Cookie Notice no longer claims that search terms are
    redacted in GA. The Privacy Policy had no equivalent wording.
-7. User-data collection acknowledgement: clicked by Damon; harmless because
+7. User-data collection acknowledgement: clicked by the owner; harmless because
    the site sends no user-provided data.
 
 Still open:
 
 8. **Internal / staff IP filters** in GA admin, optional.
 9. **Operator name, contact address and ICO number** on the legal pages
-   (placeholders stay until Damon decides those separately).
+   (placeholders stay until the owner decides those separately).

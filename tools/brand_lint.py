@@ -7,7 +7,7 @@ Usage: python3 tools/brand_lint.py [--seed] | --files a.md b.md  (--seed injects
 Exit 1 if any branding hit."""
 import re, sys, os, glob, json, urllib.request
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://<server-ip-dashed>.sslip.io"
+BASE = os.environ.get("ALIARCHIVE_BASE", "https://aliarchive.org")
 PHRASES = [r"float like a butterfly", r"sting like a bee", r"greatest of all time", r"\bG\.?O\.?A\.?T\b",
            r"\bthe greatest\b", r"I am the greatest", r"thrilla in manila", r"rumble in the jungle",
            r"rope[- ]a[- ]dope", r"\bthe champ\b", r"Muhammad Ali Enterprises"]

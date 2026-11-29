@@ -28,3 +28,14 @@ ask-the-archive/**/obj/
 
 # Ask the Archive local forum snapshot (built from the public API; not committed)
 ask-the-archive/data/
+
+# Restore drill scratch (throwaway Discourse, wiped after every run)
+ops/restore-drill/work/
+restore-drill-work/
+ops/speed-budget/work/
+ops/speed-budget/work.log
+ops/restore-drill/results/
+
+# Python bytecode; rendered server config (real values, never committed)
+*.pyc
+server/rendered/
