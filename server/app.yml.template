@@ -49,7 +49,7 @@ env:
   ## TODO: The domain name this Discourse instance will respond to
   ## Required. Discourse will not work with a bare IP number.
   DISCOURSE_HOSTNAME: "aliarchive.org"  # live since 27 Nov 2026
-  DISCOURSE_HOSTNAME_ALIASES: "www.aliarchive.org,2-28-226-249.sslip.io"  # on the cert; nginx 301s them to the apex
+  DISCOURSE_HOSTNAME_ALIASES: "www.aliarchive.org,SERVER_IP_DASHED.sslip.io"  # on the cert; nginx 301s them to the apex
   LETSENCRYPT_ACCOUNT_EMAIL: "[LETSENCRYPT_EMAIL]"
 
   ## Uncomment if you want the container to be started with the same
@@ -58,7 +58,7 @@ env:
 
   ## TODO: List of comma delimited emails that will be made admin and developer
   ## on initial signup example 'user1@example.com,user2@example.com'
-  DISCOURSE_DEVELOPER_EMAILS: "damon@aliarchive.org"
+  DISCOURSE_DEVELOPER_EMAILS: "[DEVELOPER_EMAILS]"  # from ALIARCHIVE_DEVELOPER_EMAILS via tools/render_server_config.sh
 
   ## TODO: Configure the mail server
   ##       (used for validation of new accounts, notifications, digests, etc.)

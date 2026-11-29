@@ -1,6 +1,6 @@
 import json,os,time,requests,sys
 sys.path.insert(0,'.');from people import P,PHOTO
-K=open('../../.apikey').read().strip();B='https://2-28-226-249.sslip.io'
+K=open('../../.apikey').read().strip();B=os.environ['ALIARCHIVE_BASE']
 S=requests.Session();S.headers.update({'Api-Key':K,'Api-Username':'aa_admin'})
 def req(m,p,**k):
     for i in range(8):
