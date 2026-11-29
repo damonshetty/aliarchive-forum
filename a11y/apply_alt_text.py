@@ -29,7 +29,7 @@ def call(method, path, body=None):
     data = None
     if body is not None:
         data = json.dumps(body).encode(); h["Content-Type"] = "application/json"
-    time.sleep(1.0)  # stay well under Discourse's API rate limits
+    time.sleep(2.0)  # stay well under Discourse's API rate limits (60/min for admin keys; a GET + PUT per post)
     r = urllib.request.urlopen(urllib.request.Request(base + path, data=data, method=method, headers=h), timeout=30)
     return r.read().decode()
 
@@ -74,7 +74,13 @@ for d in (DRAFTS if __name__ == "__main__" else []):
         if not os.path.exists(f): continue
         call("PUT", f"/posts/{pid}.json", {"post": {"raw": open(f).read(), "edit_reason": "Roll back alt-text edit"}}); done += 1
         continue
-    raw = call("GET", f"/raw/{d['topic_id']}/{d['post_number']}")
+    if mode in ("apply", "rollback"):
+        # With an API key, /raw/ is an HTML route: Discourse can 302 it (e.g. to the key user's profile when a
+        # required user field is empty), and the redirected page would silently look like "old alt not found".
+        # /posts/{id}.json is the API route and returns the raw markdown directly.
+        raw = json.loads(call("GET", f"/posts/{pid}.json"))["raw"]
+    else:
+        raw = call("GET", f"/raw/{d['topic_id']}/{d['post_number']}")
     upd = new_raw(raw, d)
     if upd == raw:
         print(f"skip t/{d['topic_id']}: old alt not found (already applied or edited)"); skipped += 1; continue
