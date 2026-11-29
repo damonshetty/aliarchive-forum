@@ -9,8 +9,9 @@ name: Speed budget
 #    never blocks one (it is skipped there, and continue-on-error is on besides).
 #    Only deterministic limits (theme bytes, theme requests, third-party hosts)
 #    can turn it red. Score, LCP, TBT, CLS and byte breaches are soft: on the
-#    weekly schedule an issue is opened only when TWO consecutive scheduled runs
-#    both breach (ops/speed-budget/trend_alert.py). Read-only GETs; the cookie
+#    weekly schedule a trend is flagged only when TWO consecutive scheduled runs
+#    both breach; opening an issue for it is OFF unless repo variable
+#    SPEED_ALERT_OPEN_ISSUE is "true" (ops/speed-budget/trend_alert.py). Read-only GETs; the cookie
 #    banner is never accepted, so no analytics loads.
 on:
   pull_request:
@@ -55,7 +56,7 @@ jobs:
     permissions:
       contents: read
       actions: read     # download the previous scheduled run's summary
-      issues: write     # open the trend alert (only after two consecutive scheduled breaches)
+      issues: write     # only used if vars.SPEED_ALERT_OPEN_ISSUE == 'true' (off by default)
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -85,7 +86,9 @@ jobs:
           prev_id=$(gh run list --workflow speed-budget.yml --event schedule --status completed --limit 1 --json databaseId -q '.[0].databaseId')
           if [ -n "$prev_id" ]; then gh run download "$prev_id" -n lighthouse-summary -D prev || true; fi
           python3 ops/speed-budget/trend_alert.py --current lh-summary.json --previous prev/lh-summary.json | tee alert.txt
-          if [ "${PIPESTATUS[0]}" = 10 ]; then
+          # Issue-opening is OFF unless the repo variable SPEED_ALERT_OPEN_ISSUE is "true" (owner's choice, 29 Nov 2026).
+          # With it off, a trend breach is only printed in this step's log.
+          if [ "${PIPESTATUS[0]}" = 10 ] && [ "${{ vars.SPEED_ALERT_OPEN_ISSUE }}" = "true" ]; then
             open=$(gh issue list --state open --search "Speed budget alert in:title" --json number -q 'length')
             if [ "$open" = 0 ]; then
               gh issue create --title "Speed budget alert: live site under its floor on two scheduled runs" \
