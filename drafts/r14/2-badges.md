@@ -1,6 +1,6 @@
 # Idea 2: badges (DRAFT v2, not created)
 
-**Status:** draft only. All three start as **manual grants**. The optional SQL needs the hidden `enable_badge_sql` setting, which stays off unless Damon decides otherwise.
+**Status:** draft only. All three start as **manual grants**. The optional SQL needs the hidden `enable_badge_sql` setting, which stays off unless the owner decides otherwise.
 
 | Badge | Description (shown to members) | How it is earned | Icon (default set) | Type |
 |---|---|---|---|---|

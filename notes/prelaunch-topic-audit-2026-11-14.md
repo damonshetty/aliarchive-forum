@@ -274,7 +274,7 @@ Most HTML pages send `X-Robots-Tag: noindex, nofollow`. These did **not**, when 
 - [x] Close the `X-Robots-Tag` gap on `/u/`, `/tags`, `/tag/` and 404 responses (done 15 Nov 2026). Leave this nginx map in place at launch.
 - [x] Add noindex for `/t/.../print`, paginated lists (`?page=`), `/raw/` and `.json` (done 16 Nov 2026, same nginx map). Print views and `/latest?page=2` still canonicalise to themselves; the header is what will keep them out of the index at launch. `/search` is still outstanding.
 - [ ] Confirm Discourse’s default `robots.txt` once `allow_index_in_robots_txt` is true, and tighten it if needed. Do not block Googlebot in `robots.txt` before it can see noindex tags.
-- [ ] **Wait for launch (script ready, do not run yet):** shrink `/sitemap_1.xml` to the staged set with `tools/apply_launch_indexing.sh`, after Damon's review of `notes/launch/indexable-topic-ids.txt`. Method: `notes/launch/sitemap-staging.md`. Then submit that sitemap in Google Search Console after cut-over.
+- [ ] **Wait for launch (script ready, do not run yet):** shrink `/sitemap_1.xml` to the staged set with `tools/apply_launch_indexing.sh`, after the owner's review of `notes/launch/indexable-topic-ids.txt`. Method: `notes/launch/sitemap-staging.md`. Then submit that sitemap in Google Search Console after cut-over.
 - [ ] Redirect or noindex [/t/5](https://SERVER_IP_DASHED.sslip.io/t/5) in favour of [/t/72](https://SERVER_IP_DASHED.sslip.io/t/72).
 - [ ] Add a unique story write-up to the 19 templated fight threads, starting with /t/34, /t/35, /t/31, /t/25 and /t/26, then re-rate them.
 - [ ] Add crawlable intro text (or static summaries) to the JavaScript explorer, quizzes and games before they are indexed.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # LAUNCH ONLY. Do not run on the preview host.
 #
-# After Damon has reviewed the topic list and DNS has been cut over to
+# After the owner has reviewed the topic list and DNS has been cut over to
 # aliarchive.org, this script:
 #   1. rebuilds the trimmed sitemap and launch nginx snippets
 #   2. installs them on the server (sitemap override + topic whitelist)
@@ -41,7 +41,7 @@ for arg in "$@"; do
 done
 
 if [ "$APPLY" -ne 1 ]; then
-  echo "Refusing to run: pass --apply-indexing on launch day, after Damon's review."
+  echo "Refusing to run: pass --apply-indexing on launch day, after the owner's review."
   echo "This script is intentionally a no-op without that flag."
   exit 1
 fi

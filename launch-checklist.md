@@ -15,7 +15,7 @@ Preview: https://SERVER_IP_DASHED.sslip.io · Updated 25 Oct 2026 · Status: **n
 - [ ] **noindex**: allow_index_in_robots_txt=false. Every page sends `X-Robots-Tag: noindex, nofollow`. robots.txt disallows `*` and allows googlebot only so that Google can see the noindex tag.
 - [ ] **Approval-only signups**: must_approve_users=true.
 
-## Blocked: needs Damon (not done by the bot)
+## Blocked: needs the owner (not done by the bot)
 - [ ] **Domain and DNS**: point aliarchive.org to the server, run a Discourse rebuild with the new hostname, and set up HTTPS (Let's Encrypt).
 - [ ] **Email**: SMTP provider plus SPF, DKIM and DMARC records. disable_emails is currently "non-staff", and the yellow "Outgoing email has been disabled" banner shows until this is fixed. Signups and password resets depend on email.
 - [ ] **legal@aliarchive.org must work once the domain and email are live.** It is the takedown and counter-notice contact in the Copyright & Takedown Policy (/t/19), and people without an account can only reach us that way. Send a test email before launch.
@@ -28,13 +28,13 @@ Preview: https://SERVER_IP_DASHED.sslip.io · Updated 25 Oct 2026 · Status: **n
 - [ ] **Wepner result**: our record says TKO; Wikipedia's fight article says KO. Pick one.
 - [ ] Take a final backup and download it off-server before switching DNS.
 
-- [ ] **Quiz league: APPROVED for after launch** (Damon, 3 Nov 2026). Run month 1 by hand as a staff topic with a poll, with no prizes and no paid entry, as in notes/r13/quiz-league-proposal.md. Only consider a plugin if more than about 30 people take part.
+- [ ] **Quiz league: APPROVED for after launch** (the owner, 3 Nov 2026). Run month 1 by hand as a staff topic with a poll, with no prizes and no paid entry, as in notes/r13/quiz-league-proposal.md. Only consider a plugin if more than about 30 people take part.
 
 ## CDN decision
 - **Now:** a single Hetzner server with brotli and immutable caching. For a UK/EU audience at preview scale, LCP is already 0.3–0.5 s on desktop and about 1.0–1.2 s on simulated mobile, so a CDN would not change the scores much.
 - **Option A (recommended at launch):** put Cloudflare (free plan) in front of the domain as a proxy. You get edge caching of /assets and /uploads, DDoS protection and HTTP/3. You must set Cloudflare's "Rocket Loader" off and bypass the cache for /message-bus.
 - **Option B:** set Discourse's `cdn_url` and `s3_cdn_url` with a pull CDN such as BunnyCDN (about $1/month at this scale). This needs DNS work.
-- Both options need the domain/DNS step first, so the decision is for Damon.
+- Both options need the domain/DNS step first, so the decision is for the owner.
 
 ## Lighthouse (before → after, simulated)
 | Page | Perf mobile | Perf desktop | TBT mobile |

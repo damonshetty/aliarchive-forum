@@ -3,7 +3,7 @@
 
 This is prep only. It does not change robots, site settings, or the live
 nginx config. To install and flip indexing, use tools/apply_launch_indexing.sh
-after Damon has reviewed the set and the hostname is aliarchive.org.
+after the owner has reviewed the set and the hostname is aliarchive.org.
 
 Usage:
   python3 tools/build_launch_sitemap.py

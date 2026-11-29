@@ -45,7 +45,7 @@ Want your own post removed or your credit changed? Flag the post or message @sta
 - No "COA", "authenticated", "authentic", "certified", "genuine" or "official" in titles.
 - Signed items: "signed (not verified)".
 
-## Planned settings (to apply only after Damon approves; not applied)
+## Planned settings (to apply only after the owner approves; not applied)
 | Setting | Planned value | Why |
 |---|---|---|
 | Category: require topic approval | ON | Staff check rights before an item goes public |
@@ -71,5 +71,5 @@ Uploaded images would be stored on [ALI HOST TBC].
 ## Review notes
 - v1: removed "Official" from the example, flagged the site-wide upload setting, and noted that ticks can't be enforced.
 - v2: added the copyright-vs-ownership tick, signed (not verified), the title bans, the disclaimer in the description, the removals line, the Photo Archive yes/no and the notification line. Reply approval is replaced by holds for images and new members.
-- v2 critical pass: the image and new-member holds are **site-wide**, not category-only, so they affect every category. That's acceptable before launch but Damon should know. Banned title words are a staff checklist item, because watched words would be another setting change.
+- v2 critical pass: the image and new-member holds are **site-wide**, not category-only, so they affect every category. That's acceptable before launch but the owner should know. Banned title words are a staff checklist item, because watched words would be another setting change.
 - v3: the removals line now matches /t/19 ("remove when a notice looks valid"). Donors can still remove their own posts on request. The holds are now **TL0 only**. On this Discourse version they're the group settings `approve_unless_allowed_groups` and `skip_review_media_groups`. The old `*_trust_level` names don't exist, so I corrected them. I kept the image hold because the setting exists. It's redundant while all TL0 posts are held anyway, but it still applies if the general hold is ever relaxed.
