@@ -192,7 +192,15 @@ function dial() {
   h += '<g class="aa-w-needle"><line x1="100" y1="110" x2="100" y2="40"/><circle cx="100" cy="110" r="6"/></g>';
   s.innerHTML = h;
   const set = (v) => { const deg = Math.max(-130, Math.min(130, ((v - 210) / 30) * 69)); s.querySelector(".aa-w-needle").style.transform = `rotate(${deg}deg)`; s.setAttribute("aria-label", "Scale reads " + LB(v)); };
-  set(180); return { svg: s, set };
+  // Drag the needle itself (pointer: mouse, pen, touch); the range slider stays the keyboard/AT control.
+  const pick = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(s.getScreenCTM().inverse()); const deg = Math.atan2(p.x - 100, 110 - p.y) * 180 / Math.PI; return Math.round(Math.max(180, Math.min(240, 210 + (deg / 69) * 30)) * 2) / 2; };
+  const drag = (cb) => {
+    s.classList.add("is-draggable");
+    s.addEventListener("pointerdown", (e) => { if (!s.classList.contains("is-draggable") || e.button > 0) return; e.preventDefault(); s.setPointerCapture(e.pointerId); s.classList.add("is-dragging"); cb(pick(e)); });
+    s.addEventListener("pointermove", (e) => { if (s.classList.contains("is-dragging")) cb(pick(e)); });
+    const end = () => s.classList.remove("is-dragging"); s.addEventListener("pointerup", end); s.addEventListener("pointercancel", end); s.addEventListener("lostpointercapture", end);
+  };
+  set(180); return { svg: s, set, drag, stop: () => s.classList.remove("is-draggable", "is-dragging") };
 }
 const mark = (d) => (d <= 1 ? "🟩" : d <= 3 ? "🟨" : d <= 7 ? "🟧" : "🟥");
 const pts = (d) => Math.max(0, Math.round(100 - d * 10));
@@ -216,11 +224,15 @@ function weigh(root) {
         const w = set[i], f = fightOf(w), dl = dial();
         const val = el("output", { class: "aa-w-val" }, "200 lb");
         const sl = el("input", { type: "range", min: "180", max: "240", step: "0.5", value: "200", class: "aa-w-slider", "aria-label": "Your guess in pounds" });
-        sl.addEventListener("input", () => { val.textContent = LB(+sl.value); dl.set(+sl.value); });
+        const upd = (v) => { sl.value = v; val.textContent = LB(+sl.value); dl.set(+sl.value); };
+        sl.addEventListener("input", () => upd(+sl.value));
+        dl.drag((v) => { if (!sl.disabled) upd(v); });
+        const hint = el("p", { class: "aa-g-sub aa-w-hint", id: "aa-w-hint" }, "Drag the needle, or use the slider under the scale, to set your guess.");
+        sl.setAttribute("aria-describedby", "aa-w-hint");
         const out = el("div", { class: "aa-g-out" });
         const btn = el("button", { type: "button", class: "btn btn-primary aa-g-go" }, "Weigh in");
         btn.addEventListener("click", () => {
-          const g = +sl.value, d = Math.abs(g - w[1]); sl.disabled = true; btn.remove(); dl.set(w[1]);
+          const g = +sl.value, d = Math.abs(g - w[1]); sl.disabled = true; dl.stop(); btn.remove(); dl.set(w[1]);
           const p = pts(d); tot += p; row += mark(d); beep(d <= 3);
           out.append(el("div", { class: "aa-g-score " + (d <= 3 ? "is-ok" : "is-no") }, "Ali weighed " + LB(w[1]) + " · you were " + (d ? d + " lb out" : "spot on") + " · +" + p),
             el("p", { class: "aa-g-sub" }, f[2] + " weighed " + LB(w[2]) + "."),
@@ -231,7 +243,7 @@ function weigh(root) {
         stage.innerHTML = "";
         stage.append(el("p", { class: "aa-g-sub" }, (daily ? "Daily #" + (day + 1) : "Free play") + " · Fight " + (i + 1) + " of 5 · Score " + tot),
           el("div", { class: "aa-w-fight" }, el("strong", {}, "Ali vs " + f[2]), el("span", {}, (f[1] || "date not yet verified") + " · " + where(f))),
-          dl.svg, val, sl, btn, out);
+          hint, dl.svg, sl, val, btn, out);
         focusTo(sl);
       }
       function finish() {
