@@ -5,12 +5,12 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { apiInitializer } from "discourse/lib/api";
 
-// Visible "Log out" on the account pages Discourse can force a user onto
-// (second-factor setup, required profile fields), where the normal user
-// menu is not usable. Uses the standard session DELETE with the CSRF token.
-// JSON-only requests are exempt from the forced redirects, so this works
-// even before 2FA is set up.
-const FORCED_ROUTES = ["preferences.second-factor", "preferences.profile"];
+// Compact "Signed in as <user> · Log out" bar on every page, for logged-in
+// users only (logged-out visitors get nothing, so no layout shift). It also
+// works on the pages Discourse can force a user onto (2FA setup, required
+// profile fields), where the normal user menu is not usable. Uses the
+// standard session DELETE with the CSRF token; JSON-only requests are exempt
+// from the forced redirects.
 
 const XHR_HEADERS = {
   Accept: "application/json",
@@ -30,14 +30,11 @@ async function csrfToken() {
 
 class AaLogoutBar extends Component {
   @service currentUser;
-  @service router;
   @tracked busy = false;
   @tracked failed = false;
 
   get show() {
-    return (
-      !!this.currentUser && FORCED_ROUTES.includes(this.router.currentRouteName)
-    );
+    return !!this.currentUser;
   }
 
   @action
@@ -81,8 +78,10 @@ class AaLogoutBar extends Component {
   <template>
     {{#if this.show}}
       <div class="aa-logout-bar">
-        <span class="aa-logout-bar__text">Signed in as
-          <strong>{{this.currentUser.username}}</strong></span>
+        <span class="aa-logout-bar__text"><span
+            class="aa-logout-bar__label"
+          >Signed in as </span><strong
+          >{{this.currentUser.username}}</strong></span>
         <button
           type="button"
           class="btn btn-default aa-logout-btn"
