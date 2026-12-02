@@ -25,6 +25,7 @@ Content is ordinary Discourse topics and posts, organised into categories (fight
 Operational pieces in this repository:
 
 - `theme/` — the custom theme (SCSS, JavaScript, fonts, data).
+- `plugins/aa-seo-descriptions/` — hand-written search descriptions for the 63 indexable pages (plugin, not the theme).
 - `content/` — fight record and related CSVs, photo-source notes, and one-off posting helpers used during the build.
 - `legal/` — drafts of the terms, privacy policy, cookie notice, community guidelines, copyright and takedown policy, Online Safety risk assessment, and disclaimer.
 - `server/app.yml.template` — Discourse container template with secrets and host values left as placeholders (fill with `tools/render_server_config.sh`).
