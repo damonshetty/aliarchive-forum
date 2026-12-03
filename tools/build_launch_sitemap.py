@@ -8,6 +8,7 @@ after the owner has reviewed the set and the hostname is aliarchive.org.
 Usage:
   python3 tools/build_launch_sitemap.py
   python3 tools/build_launch_sitemap.py --host https://aliarchive.org --source-base https://aliarchive.org
+  python3 tools/build_launch_sitemap.py --lastmod-json notes/launch/sitemap-lastmod.json
 """
 from __future__ import annotations
 
@@ -55,21 +56,74 @@ def get_json(base: str, path: str):
         return json.load(r)
 
 
+def first_regular_post(data: dict):
+    posts = (data.get("post_stream") or {}).get("posts") or []
+    for post in posts:
+        if post.get("post_type") == 1 or post.get("post_number") == 1:
+            return post
+    return posts[0] if posts else {}
+
+
+def lastmod_from_topic(data: dict):
+    """Last significant visible-content date for a topic.
+
+    Discourse last_posted_at is when a post was created in the topic, not
+    when the opening post was edited, so it is the wrong lastmod for these
+    mostly single-post pages.
+
+    The public topic JSON does not include last_version_at or revision
+    history. Use the first regular post's updated_at, except when the only
+    recorded bump is an ownership transfer (version 1 and edit_reason
+    "Ownership transferred"), in which case keep created_at. For exact
+    revision timestamps, pass --lastmod-json from a database revision query.
+    """
+    first = first_regular_post(data)
+    created = first.get("created_at") or data.get("created_at") or data.get("last_posted_at") or ""
+    updated = first.get("updated_at") or ""
+    reason = (first.get("edit_reason") or "").strip()
+    try:
+        version = int(first.get("version") or 1)
+    except (TypeError, ValueError):
+        version = 1
+    if updated and not (reason == "Ownership transferred" and version == 1):
+        return updated
+    return created
+
+
 def topic_meta(base: str, tid: int):
     data = get_json(base, f"/t/{tid}.json")
     slug = data.get("slug") or str(tid)
-    last = (data.get("last_posted_at") or data.get("created_at") or "")[:19]
-    if last:
-        # keep as UTC Z if already Z, else just the date-time we got
-        last = data.get("last_posted_at") or data.get("created_at")
     return {
         "id": tid,
         "slug": slug,
         "title": data.get("title") or "",
-        "lastmod": last,
+        "lastmod": lastmod_from_topic(data),
         "visible": data.get("visible", False),
         "archived": data.get("archived", False),
         "visible_ok": bool(data.get("visible")) and not data.get("archetype") == "private_message",
+    }
+
+
+def load_lastmod_overrides(path: Path):
+    """Map of loc and topic id to lastmod from a decisions JSON file."""
+    data = json.loads(path.read_text())
+    by_loc = {}
+    by_id = {}
+    homepage = data.get("homepage_lastmod") or ""
+    for row in data.get("urls") or []:
+        loc = row.get("loc") or ""
+        lastmod = row.get("lastmod") or row.get("new_lastmod") or ""
+        if loc and lastmod:
+            by_loc[loc] = lastmod
+        if row.get("id") is not None and lastmod:
+            by_id[int(row["id"])] = lastmod
+        if loc.rstrip("/") == "https://aliarchive.org" and lastmod:
+            homepage = lastmod
+    return {
+        "by_loc": by_loc,
+        "by_id": by_id,
+        "homepage": homepage,
+        "index": data.get("index_lastmod") or "",
     }
 
 
@@ -187,7 +241,16 @@ def main():
         help="live site used only to read slugs and lastmod (GET, no writes)",
     )
     ap.add_argument("--offline", action="store_true", help="do not fetch slugs; use /t/<id> placeholders")
+    ap.add_argument(
+        "--lastmod-json",
+        help="optional JSON of decided lastmod values (loc/id -> lastmod). Overrides fetched dates.",
+    )
+    ap.add_argument(
+        "--homepage-lastmod",
+        help="lastmod for the homepage when it is included (ISO 8601, UTC). Ignored if --lastmod-json sets it.",
+    )
     args = ap.parse_args()
+    overrides = load_lastmod_overrides(Path(args.lastmod_json)) if args.lastmod_json else None
 
     rows, extras = load_ids(IDS_PATH)
     ids = [i for i, _ in rows]
@@ -212,14 +275,29 @@ def main():
                 print(" ", e, file=sys.stderr)
             sys.exit(1)
 
+    if overrides:
+        for meta in metas:
+            loc = meta.get("loc") or f"{args.host.rstrip('/')}/t/{meta['slug']}/{meta['id']}"
+            last = overrides["by_loc"].get(loc) or overrides["by_id"].get(meta["id"])
+            if last:
+                meta["lastmod"] = last
+
     host = args.host.rstrip("/")
+    homepage_lastmod = ""
+    if overrides and overrides.get("homepage"):
+        homepage_lastmod = overrides["homepage"]
+    elif args.homepage_lastmod:
+        homepage_lastmod = args.homepage_lastmod
     for path, group in extras:
         loc = host + "/" if path == "/" else host + path
+        last = homepage_lastmod if path == "/" else ""
+        if overrides:
+            last = overrides["by_loc"].get(loc, last)
         metas.append({
             "id": None,
             "slug": "",
             "title": "Homepage" if path == "/" else path,
-            "lastmod": "",
+            "lastmod": last,
             "group": group,
             "visible_ok": True,
             "loc": loc,

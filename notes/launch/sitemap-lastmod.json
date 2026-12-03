@@ -1,0 +1,449 @@
+{
+  "rule": "lastmod is the timestamp of the last significant change to the visible page content. For topics, that is the latest opening-post revision that changed the body (raw/cooked) or the title. Ownership transfers, rebakes, and the 2 Dec 2026 search-description plugin (meta description only; no post body change) are not used. If a page was never significantly edited after creation, lastmod stays the original post date. The homepage lastmod is the last edit of the visible homepage introduction (theme hero / site description), 2026-11-03T00:04:12.320Z.",
+  "homepage_lastmod": "2026-11-03T00:04:12.320Z",
+  "index_lastmod": "2026-11-29T05:48:14.214Z",
+  "updated": "2026-12-03",
+  "urls": [
+    {
+      "id": 15,
+      "title": "Terms of Service",
+      "loc": "https://aliarchive.org/t/terms-of-service/15",
+      "lastmod": "2026-11-16T12:52:57.003Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 16,
+      "title": "Privacy Policy",
+      "loc": "https://aliarchive.org/t/privacy-policy/16",
+      "lastmod": "2026-11-28T17:13:55.251Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 17,
+      "title": "Cookie Notice",
+      "loc": "https://aliarchive.org/t/cookie-notice/17",
+      "lastmod": "2026-11-28T17:43:05.803Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 18,
+      "title": "Community Guidelines",
+      "loc": "https://aliarchive.org/t/community-guidelines/18",
+      "lastmod": "2026-11-29T05:48:14.214Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 19,
+      "title": "Copyright & Takedown Policy",
+      "loc": "https://aliarchive.org/t/copyright-takedown-policy/19",
+      "lastmod": "2026-10-24T05:48:50.475Z",
+      "source": "created_at"
+    },
+    {
+      "id": 20,
+      "title": "Online Safety: Risk Assessment and Reporting & Complaints",
+      "loc": "https://aliarchive.org/t/online-safety-risk-assessment-and-reporting-complaints/20",
+      "lastmod": "2026-11-16T12:52:57.413Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 21,
+      "title": "Disclaimer",
+      "loc": "https://aliarchive.org/t/disclaimer/21",
+      "lastmod": "2026-10-24T05:48:51.342Z",
+      "source": "created_at"
+    },
+    {
+      "id": 22,
+      "title": "Complete Professional Record (61 fights)",
+      "loc": "https://aliarchive.org/t/complete-professional-record-61-fights/22",
+      "lastmod": "2026-11-29T05:23:31.336Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 40,
+      "title": "The Big Fights: Ali's most famous bouts",
+      "loc": "https://aliarchive.org/t/the-big-fights-alis-most-famous-bouts/40",
+      "lastmod": "2026-11-29T05:18:21.689Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 41,
+      "title": "Did Ali really say that? Misattributed Muhammad Ali quotes",
+      "loc": "https://aliarchive.org/t/did-ali-really-say-that-misattributed-muhammad-ali-quotes/41",
+      "lastmod": "2026-10-25T01:21:44.520Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 42,
+      "title": "Famous Muhammad Ali Quotes",
+      "loc": "https://aliarchive.org/t/famous-muhammad-ali-quotes/42",
+      "lastmod": "2026-11-01T02:04:32.904Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 44,
+      "title": "Photo Archive: rules and credits",
+      "loc": "https://aliarchive.org/t/photo-archive-rules-and-credits/44",
+      "lastmod": "2026-10-24T07:21:52.974Z",
+      "source": "created_at"
+    },
+    {
+      "id": 45,
+      "title": "Photo Archive: Cassius Clay and the 1960s",
+      "loc": "https://aliarchive.org/t/photo-archive-cassius-clay-and-the-1960s/45",
+      "lastmod": "2026-10-24T07:30:18.199Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 46,
+      "title": "Photo Archive: the 1970s",
+      "loc": "https://aliarchive.org/t/photo-archive-the-1970s/46",
+      "lastmod": "2026-10-24T07:30:18.854Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 47,
+      "title": "Photo Archive: later life, honours and memorabilia (1980s onwards)",
+      "loc": "https://aliarchive.org/t/photo-archive-later-life-honours-and-memorabilia-1980s-onwards/47",
+      "lastmod": "2026-10-25T01:21:46.597Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 51,
+      "title": "Angelo Dundee: Ali's Trainer and Cornerman",
+      "loc": "https://aliarchive.org/t/angelo-dundee-alis-trainer-and-cornerman/51",
+      "lastmod": "2026-11-01T02:04:34.789Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 52,
+      "title": "Drew 'Bundini' Brown: Cornerman and Hype Man",
+      "loc": "https://aliarchive.org/t/drew-bundini-brown-cornerman-and-hype-man/52",
+      "lastmod": "2026-10-24T08:11:14.392Z",
+      "source": "created_at"
+    },
+    {
+      "id": 53,
+      "title": "Dr Ferdie Pacheco: 'The Fight Doctor'",
+      "loc": "https://aliarchive.org/t/dr-ferdie-pacheco-the-fight-doctor/53",
+      "lastmod": "2026-10-24T08:11:17.166Z",
+      "source": "created_at"
+    },
+    {
+      "id": 54,
+      "title": "Gene Kilroy: 'The Facilitator'",
+      "loc": "https://aliarchive.org/t/gene-kilroy-the-facilitator/54",
+      "lastmod": "2026-10-24T08:11:20.045Z",
+      "source": "created_at"
+    },
+    {
+      "id": 55,
+      "title": "Howard Bingham: Ali's Photographer and Best Friend",
+      "loc": "https://aliarchive.org/t/howard-bingham-alis-photographer-and-best-friend/55",
+      "lastmod": "2026-11-01T02:04:35.430Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 56,
+      "title": "Rahaman Ali: The Brother on the Undercard",
+      "loc": "https://aliarchive.org/t/rahaman-ali-the-brother-on-the-undercard/56",
+      "lastmod": "2026-10-24T08:11:25.685Z",
+      "source": "created_at"
+    },
+    {
+      "id": 57,
+      "title": "Herbert Muhammad: Ali's Manager",
+      "loc": "https://aliarchive.org/t/herbert-muhammad-alis-manager/57",
+      "lastmod": "2026-10-24T08:11:28.450Z",
+      "source": "created_at"
+    },
+    {
+      "id": 58,
+      "title": "Wali 'Blood' Muhammad: The Quiet Man in the Corner",
+      "loc": "https://aliarchive.org/t/wali-blood-muhammad-the-quiet-man-in-the-corner/58",
+      "lastmod": "2026-10-24T08:11:31.229Z",
+      "source": "created_at"
+    },
+    {
+      "id": 59,
+      "title": "Luis Sarria: The Masseur Who Kept Ali Fit",
+      "loc": "https://aliarchive.org/t/luis-sarria-the-masseur-who-kept-ali-fit/59",
+      "lastmod": "2026-10-24T08:11:34.053Z",
+      "source": "created_at"
+    },
+    {
+      "id": 60,
+      "title": "Lloyd Wells: Scout, Adviser and 'Main Man'",
+      "loc": "https://aliarchive.org/t/lloyd-wells-scout-adviser-and-main-man/60",
+      "lastmod": "2026-11-01T02:04:33.563Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 61,
+      "title": "Pat Patterson: Ali's Chief of Security",
+      "loc": "https://aliarchive.org/t/pat-patterson-alis-chief-of-security/61",
+      "lastmod": "2026-11-01T02:04:34.167Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 62,
+      "title": "Joe Martin: The Policeman Who Taught Clay to Box",
+      "loc": "https://aliarchive.org/t/joe-martin-the-policeman-who-taught-clay-to-box/62",
+      "lastmod": "2026-10-24T08:11:42.404Z",
+      "source": "created_at"
+    },
+    {
+      "id": 63,
+      "title": "Ali's Entourage: The Inner Circle",
+      "loc": "https://aliarchive.org/t/alis-entourage-the-inner-circle/63",
+      "lastmod": "2026-10-24T08:11:45.223Z",
+      "source": "created_at"
+    },
+    {
+      "id": 64,
+      "title": "Rome 1960: Cassius Clay's Olympic Gold (Light Heavyweight)",
+      "loc": "https://aliarchive.org/t/rome-1960-cassius-clays-olympic-gold-light-heavyweight/64",
+      "lastmod": "2026-11-29T05:21:49.946Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 65,
+      "title": "The Exile: the draft, the stripped title and Clay v. US",
+      "loc": "https://aliarchive.org/t/the-exile-the-draft-the-stripped-title-and-clay-v-us/65",
+      "lastmod": "2026-11-29T05:21:44.776Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 66,
+      "title": "On This Day: Muhammad Ali Calendar of Key Dates",
+      "loc": "https://aliarchive.org/t/on-this-day-muhammad-ali-calendar-of-key-dates/66",
+      "lastmod": "2026-11-29T05:21:39.531Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 67,
+      "title": "Ali in Numbers: the career by the stats",
+      "loc": "https://aliarchive.org/t/ali-in-numbers-the-career-by-the-stats/67",
+      "lastmod": "2026-11-29T05:21:34.220Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 69,
+      "title": "Rivals: Frazier, Norton and every man Ali fought twice",
+      "loc": "https://aliarchive.org/t/rivals-frazier-norton-and-every-man-ali-fought-twice/69",
+      "lastmod": "2026-11-29T05:21:23.902Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 70,
+      "title": "Poll: what was Ali's greatest win?",
+      "loc": "https://aliarchive.org/t/poll-what-was-alis-greatest-win/70",
+      "lastmod": "2026-11-29T05:21:18.746Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 71,
+      "title": "Boxing glossary for Ali fans: KO, RTD, rope-a-dope and more",
+      "loc": "https://aliarchive.org/t/boxing-glossary-for-ali-fans-ko-rtd-rope-a-dope-and-more/71",
+      "lastmod": "2026-11-29T05:21:13.522Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 72,
+      "title": "Start here: welcome to Ali Archive",
+      "loc": "https://aliarchive.org/t/start-here-welcome-to-ali-archive/72",
+      "lastmod": "2026-11-29T05:18:16.413Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 73,
+      "title": "Clay vs Doug Jones (1963): the close call at the Garden",
+      "loc": "https://aliarchive.org/t/clay-vs-doug-jones-1963-the-close-call-at-the-garden/73",
+      "lastmod": "2026-11-29T05:21:08.544Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 74,
+      "title": "Ali vs George Chuvalo I (1966): 15 rounds in Toronto",
+      "loc": "https://aliarchive.org/t/ali-vs-george-chuvalo-i-1966-15-rounds-in-toronto/74",
+      "lastmod": "2026-11-29T05:21:03.551Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 75,
+      "title": "Ali vs Zora Folley (1967): the last fight before exile",
+      "loc": "https://aliarchive.org/t/ali-vs-zora-folley-1967-the-last-fight-before-exile/75",
+      "lastmod": "2026-11-29T05:20:58.463Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 76,
+      "title": "Ali vs Bugner (1973, 1975): Las Vegas and Kuala Lumpur",
+      "loc": "https://aliarchive.org/t/ali-vs-bugner-1973-1975-las-vegas-and-kuala-lumpur/76",
+      "lastmod": "2026-11-29T05:20:53.267Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 77,
+      "title": "Ali vs Wepner (1975): widely credited with inspiring Rocky",
+      "loc": "https://aliarchive.org/t/ali-vs-wepner-1975-widely-credited-with-inspiring-rocky/77",
+      "lastmod": "2026-11-29T05:20:48.159Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 78,
+      "title": "Ali vs Ron Lyle (1975): behind on the cards, then round 11",
+      "loc": "https://aliarchive.org/t/ali-vs-ron-lyle-1975-behind-on-the-cards-then-round-11/78",
+      "lastmod": "2026-11-29T05:20:43.150Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 79,
+      "title": "Ali vs Shavers (1977): survival and a last-round rally",
+      "loc": "https://aliarchive.org/t/ali-vs-shavers-1977-survival-and-a-last-round-rally/79",
+      "lastmod": "2026-11-29T05:20:37.777Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 80,
+      "title": "Ali Archive badges: how to earn them",
+      "loc": "https://aliarchive.org/t/ali-archive-badges-how-to-earn-them/80",
+      "lastmod": "2026-11-29T05:20:32.796Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 81,
+      "title": "Quiz: how well do you know Ali's record? (10 questions)",
+      "loc": "https://aliarchive.org/t/quiz-how-well-do-you-know-alis-record-10-questions/81",
+      "lastmod": "2026-11-29T05:20:27.736Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 87,
+      "title": "Quizzes: test your Ali knowledge (10, 20 and 30 questions)",
+      "loc": "https://aliarchive.org/t/quizzes-test-your-ali-knowledge-10-20-and-30-questions/87",
+      "lastmod": "2026-11-29T05:19:57.666Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 88,
+      "title": "Ali vs Brian London (1966): three rounds at Earls Court",
+      "loc": "https://aliarchive.org/t/ali-vs-brian-london-1966-three-rounds-at-earls-court/88",
+      "lastmod": "2026-11-29T05:19:52.709Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 89,
+      "title": "Ali vs Mildenberger (1966): the first southpaw challenger",
+      "loc": "https://aliarchive.org/t/ali-vs-mildenberger-1966-the-first-southpaw-challenger/89",
+      "lastmod": "2026-11-29T05:19:47.760Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 90,
+      "title": "Ali vs Ellis (1971): when Dundee worked the other corner",
+      "loc": "https://aliarchive.org/t/ali-vs-ellis-1971-when-dundee-worked-the-other-corner/90",
+      "lastmod": "2026-11-29T05:19:42.717Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 91,
+      "title": "Ali vs Buster Mathis (1971): the points win in Houston",
+      "loc": "https://aliarchive.org/t/ali-vs-buster-mathis-1971-the-points-win-in-houston/91",
+      "lastmod": "2026-11-29T05:19:37.658Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 92,
+      "title": "Ali vs Floyd Patterson II (1972): Patterson's last fight",
+      "loc": "https://aliarchive.org/t/ali-vs-floyd-patterson-ii-1972-pattersons-last-fight/92",
+      "lastmod": "2026-11-29T05:19:32.738Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 93,
+      "title": "Ali vs Foster (1972): light-heavyweight champion steps up",
+      "loc": "https://aliarchive.org/t/ali-vs-foster-1972-light-heavyweight-champion-steps-up/93",
+      "lastmod": "2026-11-29T05:19:27.698Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 94,
+      "title": "Ali vs Coopman (1976): the title fight in Puerto Rico",
+      "loc": "https://aliarchive.org/t/ali-vs-coopman-1976-the-title-fight-in-puerto-rico/94",
+      "lastmod": "2026-11-29T05:19:22.761Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 95,
+      "title": "Ali vs Jimmy Young (1976): the decision the crowd booed",
+      "loc": "https://aliarchive.org/t/ali-vs-jimmy-young-1976-the-decision-the-crowd-booed/95",
+      "lastmod": "2026-11-29T05:19:17.684Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 96,
+      "title": "Ali vs Richard Dunn (1976): Ali's last stoppage win",
+      "loc": "https://aliarchive.org/t/ali-vs-richard-dunn-1976-alis-last-stoppage-win/96",
+      "lastmod": "2026-11-29T05:19:12.720Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 97,
+      "title": "Ali vs Alfredo Evangelista (1977): 15 hard rounds",
+      "loc": "https://aliarchive.org/t/ali-vs-alfredo-evangelista-1977-15-hard-rounds/97",
+      "lastmod": "2026-11-29T05:19:07.537Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 98,
+      "title": "Muhammad Ali outside the ring: a life timeline, 1942\u20132016",
+      "loc": "https://aliarchive.org/t/muhammad-ali-outside-the-ring-a-life-timeline-1942-2016/98",
+      "lastmod": "2026-11-29T05:19:02.572Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 105,
+      "title": "Weigh-In Stories: Ali at the scales (sourced trivia)",
+      "loc": "https://aliarchive.org/t/weigh-in-stories-ali-at-the-scales-sourced-trivia/105",
+      "lastmod": "2026-11-29T05:18:26.976Z",
+      "source": "content_revision"
+    },
+    {
+      "id": 106,
+      "title": "Cassius Clay to Muhammad Ali: how and when the name changed",
+      "loc": "https://aliarchive.org/t/cassius-clay-to-muhammad-ali-how-and-when-the-name-changed/106",
+      "lastmod": "2026-11-01T09:15:01.340Z",
+      "source": "created_at"
+    },
+    {
+      "id": 107,
+      "title": "Ali's opponents A\u2013Z: all 50 men he fought as a pro",
+      "loc": "https://aliarchive.org/t/alis-opponents-a-z-all-50-men-he-fought-as-a-pro/107",
+      "lastmod": "2026-11-01T09:15:13.204Z",
+      "source": "created_at"
+    },
+    {
+      "id": 108,
+      "title": "Ali around the world: his 15 fights outside the US",
+      "loc": "https://aliarchive.org/t/ali-around-the-world-his-15-fights-outside-the-us/108",
+      "lastmod": "2026-11-01T09:15:25.313Z",
+      "source": "created_at"
+    },
+    {
+      "id": 115,
+      "title": "How we check our facts",
+      "loc": "https://aliarchive.org/t/how-we-check-our-facts/115",
+      "lastmod": "2026-11-15T01:25:33.757Z",
+      "source": "created_at"
+    },
+    {
+      "id": null,
+      "title": "Homepage",
+      "loc": "https://aliarchive.org/",
+      "lastmod": "2026-11-03T00:04:12.320Z",
+      "source": "homepage_hero"
+    }
+  ]
+}

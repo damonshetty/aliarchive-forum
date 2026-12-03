@@ -30,6 +30,16 @@ python3 tools/build_launch_sitemap.py
 
 That writes (and is safe to re-run now; it only writes to the repo):
 
+`lastmod` on each topic is the last significant edit of the visible page
+(the opening post body or title), not Discourse `last_posted_at`, which
+does not move when a post is edited. The homepage lastmod is the last
+edit of the visible homepage introduction. A precise date map lives in
+`notes/launch/sitemap-lastmod.json` and can be passed as
+`--lastmod-json notes/launch/sitemap-lastmod.json`. Update that file (or
+omit the flag and let the script read post `updated_at` from the live
+site) after a later content edit.
+
+
 - `server/sitemap/sitemap.xml` and `sitemap_1.xml` — canonical host
   `https://aliarchive.org`, 62 topic URLs plus the homepage
 - `server/sitemap/manifest.json` — ids, slugs, titles, lastmod
