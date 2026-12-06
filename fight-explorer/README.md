@@ -170,3 +170,6 @@ Round 3 changes (reviewer):
   (a "not Ali" line); today it supports only "Ali said it" lines (tested).
 
 Live apply: same theme deploy as the explorer. Rollback: the saved theme export.
+
+## Games load on demand (29 Nov 2026)
+The game code is the theme asset `theme/assets/gamescode.js`, not theme JS. `api-initializers/aa-games.js` (about 0.6 KB) adds it with a `<script>` only when a post has a `[wrap=aa-game]` block, so other pages never download it. `harness/games.mjs` checks that a page without a game loads neither the code nor the data, and `harness/games-csp.mjs` checks that it loads under the live nonce + `strict-dynamic` script policy.

@@ -38,4 +38,5 @@ ops/restore-drill/results/
 
 # Python bytecode; rendered server config (real values, never committed)
 *.pyc
+*.pyo
 server/rendered/

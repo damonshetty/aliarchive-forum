@@ -1,0 +1,24 @@
+name: SEO descriptions
+
+on:
+  pull_request:
+    paths:
+      - "plugins/aa-seo-descriptions/**"
+      - "server/sitemap/sitemap_1.xml"
+      - ".github/workflows/seo-descriptions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: description mapping and resolver (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Resolver, mapping and rendered meta tags
+        run: ruby plugins/aa-seo-descriptions/test/resolver_test.rb

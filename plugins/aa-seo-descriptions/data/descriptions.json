@@ -1,0 +1,319 @@
+{
+  "homepage": {
+    "url": "https://aliarchive.org/",
+    "title": "Ali Archive",
+    "description": "An unofficial Muhammad Ali forum for fight records, stories and quizzes, not affiliated with the Ali family, Muhammad Ali Enterprises or Authentic Brands Group."
+  },
+  "topics": {
+    "15": {
+      "url": "https://aliarchive.org/t/terms-of-service/15",
+      "title": "Terms of Service",
+      "description": "The terms for using Ali Archive, an unofficial Muhammad Ali fan forum. You must be 13 or older, and you keep ownership of anything you post."
+    },
+    "16": {
+      "url": "https://aliarchive.org/t/privacy-policy/16",
+      "title": "Privacy Policy",
+      "description": "How Ali Archive, an unofficial Muhammad Ali fan forum, collects and uses personal data under UK GDPR, including account details, posts and optional analytics."
+    },
+    "17": {
+      "url": "https://aliarchive.org/t/cookie-notice/17",
+      "title": "Cookie Notice",
+      "description": "Ali Archive uses strictly necessary cookies to run the forum. Google Analytics 4 is loaded only if you accept analytics cookies on the banner."
+    },
+    "18": {
+      "url": "https://aliarchive.org/t/community-guidelines/18",
+      "title": "Community Guidelines",
+      "description": "House rules for Ali Archive: be respectful, debate ideas not people, cite sources for fight records, and do not upload material you lack the rights to."
+    },
+    "19": {
+      "url": "https://aliarchive.org/t/copyright-takedown-policy/19",
+      "title": "Copyright & Takedown Policy",
+      "description": "Ali Archive copyright rules: do not upload fight footage or press photos you do not have the rights to, and how to send a takedown notice to staff."
+    },
+    "20": {
+      "url": "https://aliarchive.org/t/online-safety-risk-assessment-and-reporting-complaints/20",
+      "title": "Online Safety: Risk Assessment and Reporting & Complaints",
+      "description": "How to report illegal or harmful content on Ali Archive, and the site’s UK online safety risk assessment for this unofficial Muhammad Ali fan forum."
+    },
+    "21": {
+      "url": "https://aliarchive.org/t/disclaimer/21",
+      "title": "Disclaimer",
+      "description": "Ali Archive is an unofficial, non-commercial fan site, not affiliated with Muhammad Ali Enterprises, Authentic Brands Group, or the Ali family or estate."
+    },
+    "22": {
+      "url": "https://aliarchive.org/t/complete-professional-record-61-fights/22",
+      "title": "Complete Professional Record (61 fights)",
+      "description": "Muhammad Ali’s complete professional record: 61 fights, 56 wins and 5 losses, with dates, venues and methods. Fights 1–20 were boxed as Cassius Clay."
+    },
+    "40": {
+      "url": "https://aliarchive.org/t/the-big-fights-alis-most-famous-bouts/40",
+      "title": "The Big Fights: Ali's most famous bouts",
+      "description": "Muhammad Ali’s most famous professional bouts, 1960–1981, with dates, results and discussion links. He finished with 56 wins and 5 losses in 61 fights."
+    },
+    "41": {
+      "url": "https://aliarchive.org/t/did-ali-really-say-that-misattributed-muhammad-ali-quotes/41",
+      "title": "Did Ali really say that? Misattributed Muhammad Ali quotes",
+      "description": "Famous lines often credited to Muhammad Ali that were not his, or not his first, each checked against a source, with space to post better evidence."
+    },
+    "42": {
+      "url": "https://aliarchive.org/t/famous-muhammad-ali-quotes/42",
+      "title": "Famous Muhammad Ali Quotes",
+      "description": "Sourced Muhammad Ali quotes, each marked verified, disputed or misattributed, including the ringside line after he beat Sonny Liston in 1964."
+    },
+    "44": {
+      "url": "https://aliarchive.org/t/photo-archive-rules-and-credits/44",
+      "title": "Photo Archive: rules and credits",
+      "description": "Rules for photographs on Ali Archive: only public-domain or openly licensed images, each with a credit and licence, on this unofficial fan site."
+    },
+    "45": {
+      "url": "https://aliarchive.org/t/photo-archive-cassius-clay-and-the-1960s/45",
+      "title": "Photo Archive: Cassius Clay and the 1960s",
+      "description": "Public-domain and openly licensed photographs of Cassius Clay and Muhammad Ali in the 1960s, each shown with its credit and licence on this unofficial site."
+    },
+    "46": {
+      "url": "https://aliarchive.org/t/photo-archive-the-1970s/46",
+      "title": "Photo Archive: the 1970s",
+      "description": "Public-domain and openly licensed photographs of Muhammad Ali in the 1970s, each shown with its credit and licence, from this unofficial fan site."
+    },
+    "47": {
+      "url": "https://aliarchive.org/t/photo-archive-later-life-honours-and-memorabilia-1980s-onwards/47",
+      "title": "Photo Archive: later life, honours and memorabilia (1980s onwards)",
+      "description": "Public-domain and openly licensed photographs of Muhammad Ali from the 1980s onwards, including later honours and memorabilia, each with a credit."
+    },
+    "51": {
+      "url": "https://aliarchive.org/t/angelo-dundee-alis-trainer-and-cornerman/51",
+      "title": "Angelo Dundee: Ali's Trainer and Cornerman",
+      "description": "Angelo Dundee was Muhammad Ali’s trainer and chief cornerman from 1960 to 1981, and was in his corner for all but two of Ali’s professional fights."
+    },
+    "52": {
+      "url": "https://aliarchive.org/t/drew-bundini-brown-cornerman-and-hype-man/52",
+      "title": "Drew 'Bundini' Brown: Cornerman and Hype Man",
+      "description": "Drew ‘Bundini’ Brown was Muhammad Ali’s cornerman and motivator from 1963 to 1981, and wrote many of the lines Ali used in the build-up to fights."
+    },
+    "53": {
+      "url": "https://aliarchive.org/t/dr-ferdie-pacheco-the-fight-doctor/53",
+      "title": "Dr Ferdie Pacheco: 'The Fight Doctor'",
+      "description": "Dr Ferdie Pacheco was Muhammad Ali’s ringside physician and cornerman from 1962 until autumn 1977, when he walked away after Ali would not retire."
+    },
+    "54": {
+      "url": "https://aliarchive.org/t/gene-kilroy-the-facilitator/54",
+      "title": "Gene Kilroy: 'The Facilitator'",
+      "description": "Gene Kilroy, known as The Facilitator, was Muhammad Ali’s business manager from the exile years to 1981 and helped run camp, travel and money."
+    },
+    "55": {
+      "url": "https://aliarchive.org/t/howard-bingham-alis-photographer-and-best-friend/55",
+      "title": "Howard Bingham: Ali's Photographer and Best Friend",
+      "description": "Howard Bingham was Muhammad Ali’s personal photographer and closest friend, and documented Ali’s life over decades in magazines and a photo book."
+    },
+    "56": {
+      "url": "https://aliarchive.org/t/rahaman-ali-the-brother-on-the-undercard/56",
+      "title": "Rahaman Ali: The Brother on the Undercard",
+      "description": "Rahaman Ali, born Rudolph Arnett Clay, was Muhammad Ali’s younger brother, a professional heavyweight (14–3–1) and a constant presence in camp."
+    },
+    "57": {
+      "url": "https://aliarchive.org/t/herbert-muhammad-alis-manager/57",
+      "title": "Herbert Muhammad: Ali's Manager",
+      "description": "Herbert Muhammad, a son of Elijah Muhammad, officially became Muhammad Ali’s manager in 1966 and then managed his boxing career through to 1981."
+    },
+    "58": {
+      "url": "https://aliarchive.org/t/wali-blood-muhammad-the-quiet-man-in-the-corner/58",
+      "title": "Wali 'Blood' Muhammad: The Quiet Man in the Corner",
+      "description": "Wali ‘Blood’ Muhammad joined Muhammad Ali’s camp in 1965 as security and camp assistant, and was in the corner from the first Frazier fight onwards."
+    },
+    "59": {
+      "url": "https://aliarchive.org/t/luis-sarria-the-masseur-who-kept-ali-fit/59",
+      "title": "Luis Sarria: The Masseur Who Kept Ali Fit",
+      "description": "Luis Sarria was the Cuban masseur and conditioner in Muhammad Ali’s camp from the 1960s to 1981; Angelo Dundee said he added years to Ali’s career."
+    },
+    "60": {
+      "url": "https://aliarchive.org/t/lloyd-wells-scout-adviser-and-main-man/60",
+      "title": "Lloyd Wells: Scout, Adviser and 'Main Man'",
+      "description": "Lloyd Wells, the Kansas City Chiefs’ first full-time Black scout, became an adviser to Muhammad Ali and was with him in Zaire, Manila and Las Vegas."
+    },
+    "61": {
+      "url": "https://aliarchive.org/t/pat-patterson-alis-chief-of-security/61",
+      "title": "Pat Patterson: Ali's Chief of Security",
+      "description": "Pat Patterson, a Chicago police officer, was Muhammad Ali’s chief of security from 1974 to 1982 after Mayor Richard J. Daley chose him for the role."
+    },
+    "62": {
+      "url": "https://aliarchive.org/t/joe-martin-the-policeman-who-taught-clay-to-box/62",
+      "title": "Joe Martin: The Policeman Who Taught Clay to Box",
+      "description": "Joe Martin, a Louisville policeman, taught 12-year-old Cassius Clay to box in 1954 after his bike was stolen, and coached him through to Rome 1960."
+    },
+    "63": {
+      "url": "https://aliarchive.org/t/alis-entourage-the-inner-circle/63",
+      "title": "Ali's Entourage: The Inner Circle",
+      "description": "The trainers, cornermen, managers, friends and family around Muhammad Ali, from a Louisville gym in 1954 to his last fight in 1981, each profiled here."
+    },
+    "64": {
+      "url": "https://aliarchive.org/t/rome-1960-cassius-clays-olympic-gold-light-heavyweight/64",
+      "title": "Rome 1960: Cassius Clay's Olympic Gold (Light Heavyweight)",
+      "description": "At 18, Cassius Clay won light-heavyweight gold (up to 81 kg) at the 1960 Rome Olympics, beating Zbigniew Pietrzykowski 5–0 in the final on 5 September."
+    },
+    "65": {
+      "url": "https://aliarchive.org/t/the-exile-the-draft-the-stripped-title-and-clay-v-us/65",
+      "title": "The Exile: the draft, the stripped title and Clay v. US",
+      "description": "On 28 April 1967 Muhammad Ali refused induction in Houston and was stripped of his title. The Supreme Court overturned his conviction 8–0 on 28 June 1971."
+    },
+    "66": {
+      "url": "https://aliarchive.org/t/on-this-day-muhammad-ali-calendar-of-key-dates/66",
+      "title": "On This Day: Muhammad Ali Calendar of Key Dates",
+      "description": "A calendar of key dates in Muhammad Ali’s life, from his birth in Louisville on 17 January 1942 to his death in Scottsdale on 3 June 2016, aged 74."
+    },
+    "67": {
+      "url": "https://aliarchive.org/t/ali-in-numbers-the-career-by-the-stats/67",
+      "title": "Ali in Numbers: the career by the stats",
+      "description": "Muhammad Ali’s career in figures, counted from the complete record: 61 fights, 56 wins, 5 losses, 37 wins inside the distance, and three world titles."
+    },
+    "69": {
+      "url": "https://aliarchive.org/t/rivals-frazier-norton-and-every-man-ali-fought-twice/69",
+      "title": "Rivals: Frazier, Norton and every man Ali fought twice",
+      "description": "The nine men Muhammad Ali fought more than once, including the Frazier and Norton trilogies (Ali won both series 2–1), with dates, venues and results."
+    },
+    "70": {
+      "url": "https://aliarchive.org/t/poll-what-was-alis-greatest-win/70",
+      "title": "Poll: what was Ali's greatest win?",
+      "description": "A poll on Muhammad Ali’s greatest win, from beating Sonny Liston in 1964 to the Spinks rematch in 1978, with links to each fight topic to read first."
+    },
+    "71": {
+      "url": "https://aliarchive.org/t/boxing-glossary-for-ali-fans-ko-rtd-rope-a-dope-and-more/71",
+      "title": "Boxing glossary for Ali fans: KO, RTD, rope-a-dope and more",
+      "description": "Plain-English meanings of boxing terms used on Ali Archive, including KO, TKO, RTD, decision types, and the title bodies of Muhammad Ali’s era."
+    },
+    "72": {
+      "url": "https://aliarchive.org/t/start-here-welcome-to-ali-archive/72",
+      "title": "Start here: welcome to Ali Archive",
+      "description": "A starting point for Ali Archive, an unofficial Muhammad Ali fan forum: famous fights, the 61-fight record, rivals, sourced quotes and key dates."
+    },
+    "73": {
+      "url": "https://aliarchive.org/t/clay-vs-doug-jones-1963-the-close-call-at-the-garden/73",
+      "title": "Clay vs Doug Jones (1963): the close call at the Garden",
+      "description": "Cassius Clay beat Doug Jones on points over 10 rounds at Madison Square Garden on 13 March 1963, a close decision named 1963 Fight of the Year."
+    },
+    "74": {
+      "url": "https://aliarchive.org/t/ali-vs-george-chuvalo-i-1966-15-rounds-in-toronto/74",
+      "title": "Ali vs George Chuvalo I (1966): 15 rounds in Toronto",
+      "description": "Muhammad Ali beat George Chuvalo on a 15-round unanimous decision in Toronto on 29 March 1966, retaining his world titles; Chuvalo was never knocked down."
+    },
+    "75": {
+      "url": "https://aliarchive.org/t/ali-vs-zora-folley-1967-the-last-fight-before-exile/75",
+      "title": "Ali vs Zora Folley (1967): the last fight before exile",
+      "description": "Muhammad Ali knocked out Zora Folley in round 7 at Madison Square Garden on 22 March 1967, his last fight before refusing induction and the exile."
+    },
+    "76": {
+      "url": "https://aliarchive.org/t/ali-vs-bugner-1973-1975-las-vegas-and-kuala-lumpur/76",
+      "title": "Ali vs Bugner (1973, 1975): Las Vegas and Kuala Lumpur",
+      "description": "Muhammad Ali beat Joe Bugner twice: on points in Las Vegas on 14 February 1973, then over 15 rounds in Kuala Lumpur on 1 July 1975, retaining his titles."
+    },
+    "77": {
+      "url": "https://aliarchive.org/t/ali-vs-wepner-1975-widely-credited-with-inspiring-rocky/77",
+      "title": "Ali vs Wepner (1975): widely credited with inspiring Rocky",
+      "description": "Muhammad Ali stopped Chuck Wepner in the 15th round in Richfield, Ohio, on 24 March 1975, a fight widely credited with inspiring the film Rocky."
+    },
+    "78": {
+      "url": "https://aliarchive.org/t/ali-vs-ron-lyle-1975-behind-on-the-cards-then-round-11/78",
+      "title": "Ali vs Ron Lyle (1975): behind on the cards, then round 11",
+      "description": "Muhammad Ali stopped Ron Lyle in round 11 in Las Vegas on 16 May 1975, after trailing on two of the three judges’ scorecards going into that round."
+    },
+    "79": {
+      "url": "https://aliarchive.org/t/ali-vs-shavers-1977-survival-and-a-last-round-rally/79",
+      "title": "Ali vs Shavers (1977): survival and a last-round rally",
+      "description": "Muhammad Ali beat Earnie Shavers on a 15-round unanimous decision at Madison Square Garden on 29 September 1977, rallying in the last round."
+    },
+    "80": {
+      "url": "https://aliarchive.org/t/ali-archive-badges-how-to-earn-them/80",
+      "title": "Ali Archive badges: how to earn them",
+      "description": "How to earn Ali Archive’s extra badges, from correcting a sourced error to sharing a credited public-domain photo, on top of Discourse’s usual badges."
+    },
+    "81": {
+      "url": "https://aliarchive.org/t/quiz-how-well-do-you-know-alis-record-10-questions/81",
+      "title": "Quiz: how well do you know Ali's record? (10 questions)",
+      "description": "A 10-question quiz on Muhammad Ali’s professional record, with answers hidden until you click, all of them answerable from pages on Ali Archive."
+    },
+    "87": {
+      "url": "https://aliarchive.org/t/quizzes-test-your-ali-knowledge-10-20-and-30-questions/87",
+      "title": "Quizzes: test your Ali knowledge (10, 20 and 30 questions)",
+      "description": "Ali Archive quizzes on Muhammad Ali, from a 10-question beginner test to a 30-question expert set, each marked as you go with a score at the end."
+    },
+    "88": {
+      "url": "https://aliarchive.org/t/ali-vs-brian-london-1966-three-rounds-at-earls-court/88",
+      "title": "Ali vs Brian London (1966): three rounds at Earls Court",
+      "description": "Muhammad Ali knocked out Brian London in round 3 of a scheduled 15 at Earls Court, London, on 6 August 1966, retaining his world heavyweight titles."
+    },
+    "89": {
+      "url": "https://aliarchive.org/t/ali-vs-mildenberger-1966-the-first-southpaw-challenger/89",
+      "title": "Ali vs Mildenberger (1966): the first southpaw challenger",
+      "description": "Muhammad Ali stopped Karl Mildenberger in round 12 in Frankfurt on 10 September 1966, the first world heavyweight title fight held in Germany."
+    },
+    "90": {
+      "url": "https://aliarchive.org/t/ali-vs-ellis-1971-when-dundee-worked-the-other-corner/90",
+      "title": "Ali vs Ellis (1971): when Dundee worked the other corner",
+      "description": "Muhammad Ali stopped Jimmy Ellis in the 12th round in Houston on 26 July 1971, with trainer Angelo Dundee working Ellis’s corner, not Ali’s."
+    },
+    "91": {
+      "url": "https://aliarchive.org/t/ali-vs-buster-mathis-1971-the-points-win-in-houston/91",
+      "title": "Ali vs Buster Mathis (1971): the points win in Houston",
+      "description": "Muhammad Ali beat Buster Mathis on a 12-round unanimous decision at the Houston Astrodome on 17 November 1971, retaining the NABF heavyweight title."
+    },
+    "92": {
+      "url": "https://aliarchive.org/t/ali-vs-floyd-patterson-ii-1972-pattersons-last-fight/92",
+      "title": "Ali vs Floyd Patterson II (1972): Patterson's last fight",
+      "description": "Muhammad Ali beat Floyd Patterson when the fight was stopped after round 7 at Madison Square Garden on 20 September 1972, Patterson’s last bout."
+    },
+    "93": {
+      "url": "https://aliarchive.org/t/ali-vs-foster-1972-light-heavyweight-champion-steps-up/93",
+      "title": "Ali vs Foster (1972): light-heavyweight champion steps up",
+      "description": "Muhammad Ali knocked out light-heavyweight champion Bob Foster in round 8 at Sahara Tahoe on 21 November 1972, scoring seven knockdowns in all."
+    },
+    "94": {
+      "url": "https://aliarchive.org/t/ali-vs-coopman-1976-the-title-fight-in-puerto-rico/94",
+      "title": "Ali vs Coopman (1976): the title fight in Puerto Rico",
+      "description": "Muhammad Ali knocked out Jean-Pierre Coopman in round 5 in San Juan on 20 February 1976, the first world heavyweight title fight held in Puerto Rico."
+    },
+    "95": {
+      "url": "https://aliarchive.org/t/ali-vs-jimmy-young-1976-the-decision-the-crowd-booed/95",
+      "title": "Ali vs Jimmy Young (1976): the decision the crowd booed",
+      "description": "Muhammad Ali beat Jimmy Young on a 15-round unanimous decision in Landover on 30 April 1976, a result the crowd booed. Ali weighed 230 lb that night."
+    },
+    "96": {
+      "url": "https://aliarchive.org/t/ali-vs-richard-dunn-1976-alis-last-stoppage-win/96",
+      "title": "Ali vs Richard Dunn (1976): Ali's last stoppage win",
+      "description": "Muhammad Ali stopped Richard Dunn in round 5 in Munich on 24 May 1976, the last time he stopped an opponent or scored a knockdown as a professional."
+    },
+    "97": {
+      "url": "https://aliarchive.org/t/ali-vs-alfredo-evangelista-1977-15-hard-rounds/97",
+      "title": "Ali vs Alfredo Evangelista (1977): 15 hard rounds",
+      "description": "Muhammad Ali beat Alfredo Evangelista on a 15-round unanimous decision in Landover on 16 May 1977, his first fight since the third Norton bout."
+    },
+    "98": {
+      "url": "https://aliarchive.org/t/muhammad-ali-outside-the-ring-a-life-timeline-1942-2016/98",
+      "title": "Muhammad Ali outside the ring: a life timeline, 1942–2016",
+      "description": "A timeline of Muhammad Ali’s life outside the ring, from his birth in Louisville on 17 January 1942 to his death in Scottsdale on 3 June 2016, aged 74."
+    },
+    "105": {
+      "url": "https://aliarchive.org/t/weigh-in-stories-ali-at-the-scales-sourced-trivia/105",
+      "title": "Weigh-In Stories: Ali at the scales (sourced trivia)",
+      "description": "Sourced stories of Muhammad Ali at the scales, including the chaotic 1964 Liston weigh-in in Miami, where Clay was 210½ lb and Liston 218 lb."
+    },
+    "106": {
+      "url": "https://aliarchive.org/t/cassius-clay-to-muhammad-ali-how-and-when-the-name-changed/106",
+      "title": "Cassius Clay to Muhammad Ali: how and when the name changed",
+      "description": "On 6 March 1964 Elijah Muhammad announced that Cassius Clay would be renamed Muhammad Ali. His first pro fight under that name was 25 May 1965."
+    },
+    "107": {
+      "url": "https://aliarchive.org/t/alis-opponents-a-z-all-50-men-he-fought-as-a-pro/107",
+      "title": "Ali's opponents A–Z: all 50 men he fought as a pro",
+      "description": "Every one of the 50 opponents Muhammad Ali fought as a professional, listed A to Z by surname, with the date and result of each of his 61 fights."
+    },
+    "108": {
+      "url": "https://aliarchive.org/t/ali-around-the-world-his-15-fights-outside-the-us/108",
+      "title": "Ali around the world: his 15 fights outside the US",
+      "description": "Muhammad Ali had 15 of his 61 professional fights outside the United States, in 11 countries, listed here by country and date. One more was in Puerto Rico."
+    },
+    "115": {
+      "url": "https://aliarchive.org/t/how-we-check-our-facts/115",
+      "title": "How we check our facts",
+      "description": "How Ali Archive checks fight records and other facts against cited sources, and how to report an error. This unofficial site does not invent figures or quotes."
+    }
+  }
+}
