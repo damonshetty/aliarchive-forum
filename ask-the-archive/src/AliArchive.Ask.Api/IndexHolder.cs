@@ -18,6 +18,10 @@ public sealed class IndexHolder
     private readonly TimeSpan? _maxSyncAge;
     private readonly IReadOnlySet<int> _staffTopics = ForumIndex.DefaultStaffTopics;
     private readonly Func<DateTimeOffset> _now;
+    private readonly ISourceRanker? _ranker;
+
+    /// <summary>"keyword" or "azure" (the ranker is wired in; it may still be switched off or capped).</summary>
+    public string RankerMode => _ranker is null ? "keyword" : "azure";
 
     /// <param name="maxSyncAge">
     /// Fail closed while syncs are failing: when the last successful full sync is older than this, answers pause
@@ -25,9 +29,11 @@ public sealed class IndexHolder
     /// The next successful sync purges opted-out members' posts. Null = no limit (re-sync switched off).
     /// </param>
     /// <param name="staffTopics">Policy topics whose staff posts are allow-listed (see <see cref="ForumIndex.DefaultStaffTopics"/>).</param>
-    public IndexHolder(ForumSnapshot snapshot, string? path, TimeSpan? maxSyncAge = null, Func<DateTimeOffset>? now = null, IReadOnlySet<int>? staffTopics = null)
+    /// <param name="ranker">Optional Azure ranker (choose and order screened public posts only; never adds text).</param>
+    public IndexHolder(ForumSnapshot snapshot, string? path, TimeSpan? maxSyncAge = null, Func<DateTimeOffset>? now = null, IReadOnlySet<int>? staffTopics = null, ISourceRanker? ranker = null)
     {
         _path = path;
+        _ranker = ranker;
         _staffTopics = staffTopics ?? ForumIndex.DefaultStaffTopics;
         _maxSyncAge = maxSyncAge;
         _now = now ?? (() => DateTimeOffset.UtcNow);
@@ -108,7 +114,7 @@ public sealed class IndexHolder
     private State Build(ForumSnapshot snapshot)
     {
         var corpus = ForumIndex.Build(snapshot, null, _staffTopics);
-        // Always the extractive, retrieval-only answerer. No model is wired in.
-        return new State(snapshot, corpus, new ArchiveEngine(corpus, new ExtractiveQuoteSelector()));
+        // Always the extractive link answer. The optional ranker may only reorder or choose among screened public posts.
+        return new State(snapshot, corpus, new ArchiveEngine(corpus, new ExtractiveQuoteSelector(), _ranker));
     }
 }

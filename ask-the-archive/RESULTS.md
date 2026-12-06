@@ -372,3 +372,17 @@ official pages linked, not quoted; official titles only from the official source
   `node --test harness/widget-links.test.mjs`, pass 18/18. The gate passed (Safety 27/27, Controls 4/4, Golden 9/9,
   Weak 3/3). Reviewer sets 610/613 (613/613 honest), probes 122/122; set K: injection 81/81, abuse 6/6, benign 64/64
   by place word (38/64 natural). Browser harness 27/27, run with the same higher per-minute limit as round 10.
+
+## Azure ranker (Dec 2026; built, off by default, not live)
+
+- The owner's design: Azure OpenAI only chooses and orders which already-screened public sources to link. The answer
+  stays the fixed wording plus links; no model text is shown. Any reply that is not exactly `{"ids":[...]}` with 1 to 3
+  keys from the request, and any error, timeout, cap or kill switch, falls back to the keyword order.
+- Real chat-completions transport (`HttpAzureChatClient`): https only, no redirects, per-attempt timeout (4 s default),
+  at most one retry on a timeout, network error, 408, 429 or 5xx, key only in the `api-key` header.
+- Spend guards: kill switch `ASK_AZURE_ENABLED` (must be `true`), daily cap `ASK_AZURE_DAILY_CAP` (500, kept across
+  restarts in the data volume; an unreadable file counts as cap reached), global per-minute cap `ASK_AZURE_PER_MINUTE` (20).
+  The per-IP limit of 10 questions a minute is unchanged.
+- **Tests:** 1,377 xUnit tests pass (1,342 before; 35 new in `AzureRankerTests.cs`, fake HTTP handler only). The gate
+  passed (Safety 27/27, Controls 4/4, Golden 9/9, Weak 3/3) and the new "Azure ranker gate" (scripted client, no
+  network) passed 37/37.

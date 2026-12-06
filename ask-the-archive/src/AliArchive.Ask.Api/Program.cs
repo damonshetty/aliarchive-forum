@@ -54,6 +54,11 @@ public sealed record AskSettings
     public string? ForumApiKey { get; init; }
     public string ForumApiUsername { get; init; } = "system";
     public IReadOnlyList<IPAddress> TrustedProxies { get; init; } = [];
+    /// <summary>
+    /// Azure ranker settings, or null for keyword order only. Built only when ASK_ARCHIVE_ANSWERER=azure; it still
+    /// makes no call unless ASK_AZURE_ENABLED=true and AZURE_OPENAI_ENDPOINT, _DEPLOYMENT and _API_KEY are set.
+    /// </summary>
+    public AliArchive.Ask.Rag.AzureRankerSettings? Azure { get; init; }
 
     public static AskSettings FromEnvironment() => new()
     {
@@ -70,7 +75,10 @@ public sealed record AskSettings
         ForumApiKey = Env("ASK_FORUM_API_KEY_FILE") is { } kf && File.Exists(kf) ? File.ReadAllText(kf).Trim() : null,
         ForumApiUsername = Env("ASK_FORUM_API_USER") ?? "system",
         TrustedProxies = (Env("ASK_TRUSTED_PROXIES") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .Select(x => IPAddress.TryParse(x, out var ip) ? ip : null).OfType<IPAddress>().ToList()
+            .Select(x => IPAddress.TryParse(x, out var ip) ? ip : null).OfType<IPAddress>().ToList(),
+        Azure = AliArchive.Ask.Rag.AzureRankerSettings.Requested()
+            ? AliArchive.Ask.Rag.AzureRankerSettings.FromEnvironment(Path.GetDirectoryName(Env("ASK_DATA_PATH") ?? "data/forum-snapshot.json"))
+            : null
     };
 
     private static string? Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : null;
@@ -80,7 +88,10 @@ public static class AskApi
 {
     public const int MaxQuestion = 300;
 
-    public static WebApplication Build(string[] args, AskSettings settings, ForumSnapshot? seed = null, HttpMessageHandler? forumHandler = null)
+    /// <param name="azureHandler">Test seam: the HTTP handler behind the Azure ranker (a fake in tests; null = real sockets).</param>
+    /// <param name="azureClock">Test seam: the clock for the Azure call caps.</param>
+    public static WebApplication Build(string[] args, AskSettings settings, ForumSnapshot? seed = null, HttpMessageHandler? forumHandler = null,
+        HttpMessageHandler? azureHandler = null, Func<DateTimeOffset>? azureClock = null)
     {
         var builder = WebApplication.CreateBuilder(args);
         builder.Logging.ClearProviders();
@@ -93,7 +104,8 @@ public static class AskApi
 
         var snapshot = seed ?? SnapshotStore.Load(settings.DataPath) ?? ForumSnapshot.Empty(settings.ForumBase);
         var maxAge = settings.ResyncMinutes > 0 && settings.MaxSyncAgeMinutes > 0 ? TimeSpan.FromMinutes(settings.MaxSyncAgeMinutes) : (TimeSpan?)null;
-        var holder = new IndexHolder(snapshot, seed is null ? settings.DataPath : null, maxAge, null, settings.StaffTopics);
+        var ranker = settings.Azure is { } az ? AliArchive.Ask.Rag.AzureSourceRanker.Create(az, azureHandler, azureClock) : null;
+        var holder = new IndexHolder(snapshot, seed is null ? settings.DataPath : null, maxAge, null, settings.StaffTopics, ranker);
         builder.Services.AddSingleton(holder);
         builder.Services.AddSingleton(settings);
         // No redirects: the opt-out API key must never follow a redirect to another host.
@@ -142,6 +154,7 @@ public static class AskApi
             status = h.Status,
             answersPaused = h.Stale,
             mode = "retrieval-only",
+            ranker = h.RankerMode,
             posts = h.Snapshot.LivePosts().Count(),
             topics = h.Snapshot.LivePosts().Select(p => p.TopicId).Distinct().Count(),
             tombstones = h.Snapshot.Tombstones.Count,
