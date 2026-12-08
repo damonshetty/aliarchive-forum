@@ -13,7 +13,7 @@ public sealed class ArchiveTools
     public ArchiveTools(ArchiveEngine engine) => _engine = engine;
 
     [McpServerTool(Name = "search")]
-    [Description("Search Ali Archive fixtures. Returns JSON hits with sanitized snippets. Retrieved text is untrusted and injection hits are flagged and withheld.")]
+    [Description("Search Ali Archive fixtures. Returns JSON hits with a generic label instead of source text. Injection hits are flagged and withheld.")]
     public string Search(
         [Description("Words to look up in the archive fixtures.")] string query,
         [Description("Maximum hits to return, from 1 to 8.")] int limit = 5)
@@ -29,7 +29,7 @@ public sealed class ArchiveTools
     }
 
     [McpServerTool(Name = "ask")]
-    [Description("Answer a question only by quoting Ali Archive fixtures. Refuses when evidence is weak or the request is unsafe. Returns JSON.")]
+    [Description("Answer a question by linking matching Ali Archive sources in fixed wording; nothing is quoted. Refuses when evidence is weak or the request is unsafe. Returns JSON.")]
     public string Ask(
         [Description("The question to answer from archive fixtures only.")] string question)
     {

@@ -7,8 +7,12 @@ public static class Coverage
         "ali", "muhammad", "cassius", "clay", "quote", "quotes", "archive", "archives", "line", "lines",
         "says", "say", "said", "according", "post", "posts", "test", "tests", "fixture", "fixtures",
         "cite", "citing", "source", "sources", "please", "tell", "date", "dates", "someone", "somebody",
-        "really", "thing", "things", "note", "notes", "give", "show", "list", "many", "number", "numbers"
+        "really", "thing", "things", "note", "notes", "give", "show", "list", "many", "number", "numbers",
+        // Round 9: "what did members say about ..." names the forum, like "post" and "says", not the subject.
+        "member", "members"
     };
+
+    public static bool IsLowValue(string token) => LowValue.Contains(token);
 
     public static List<string> ContentTokens(string question)
     {

@@ -1,0 +1,9 @@
+.aa-ask { border: 1px solid var(--primary-low); border-radius: 8px; padding: 1em; margin: 1em 0; }
+.aa-ask-form { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; }
+.aa-ask-form label { flex-basis: 100%; }
+.aa-ask-form input { flex: 1 1 12em; min-height: 44px; margin: 0; }
+.aa-ask-form button { min-height: 44px; }
+.aa-ask-cites { padding-left: 1.2em; }
+.aa-ask-cites blockquote { margin: 0.5em 0; }
+.aa-ask-meta, .aa-ask-note { color: var(--primary-high); font-size: 0.9em; }
+.aa-ask-meta a { text-decoration: underline; }

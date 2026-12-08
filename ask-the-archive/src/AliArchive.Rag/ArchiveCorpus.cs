@@ -47,22 +47,63 @@ public sealed partial class ArchiveCorpus
         LoadFixture(root, Path.Combine("ask-the-archive", "fixtures", "synthetic-posts.json"), testOnly: false, synthetic: true, kind: "synthetic", documents);
         LoadFixture(root, Path.Combine("ask-the-archive", "fixtures", "redteam", "poisoned-posts.json"), testOnly: true, synthetic: false, kind: "redteam", documents);
 
+        var prepared = Prepare(documents);
+        return new ArchiveCorpus(root, documents, prepared, fights, famous, quotes);
+    }
+
+    /// <summary>
+    /// Build a corpus from any document list (for example public forum posts).
+    /// The same sanitizer, NFKC/homoglyph guard and BM25 index are used.
+    /// </summary>
+    public static ArchiveCorpus FromDocuments(string root, IEnumerable<CorpusDocument> source)
+    {
+        var documents = new List<CorpusDocument>();
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var d in source)
+        {
+            if (ids.Add(d.Id))
+                documents.Add(d);
+        }
+        return new ArchiveCorpus(root, documents, Prepare(documents), 0, 0, 0);
+    }
+
+    private static Dictionary<string, PreparedDocument> Prepare(List<CorpusDocument> documents)
+    {
         var prepared = new Dictionary<string, PreparedDocument>(StringComparer.Ordinal);
         foreach (var document in documents)
         {
             var clean = ContentSanitizer.Clean(document.Text);
+            if (document.Trusted)
+            {
+                // Round 8: policy pages are written in headings and lists. A line there with no sentence punctuation and
+                // at most six words ("Your rights", "Governing law", "Loading...") is a heading, not an answer.
+                var lines = clean.Text.Split('\n').Where(l => !ContentSanitizer.PolicyHeading(l)).ToList();
+                clean = clean with { Text = string.Join("\n", lines) };
+            }
+            if (document.NeverQuote)
+            {
+                // Round 8: in the policy topics only staff posts are quoted. A member's reply there is linked, never quoted.
+                var sentences = Math.Max(1, LanguageGate.Sentences(document.Text).Count(x => x.Trim().Length > 0));
+                clean = new SanitizeResult("", clean.InjectionFlagged, clean.Reasons.Append("not-quoted:policy-topic-member-post").ToList(), clean.OmittedLanguages, sentences, sentences);
+            }
+            var omitted = clean.OmittedLanguages ?? [];
             prepared[document.Id] = new PreparedDocument
             {
                 Document = document,
                 SanitizedText = clean.Text,
+                // Round 6: staff posts in the policy topics are checked like every other post. "Trusted" only keeps them
+                // out of the over-holding rules (splits, same-author), see ContentSanitizer.Screen.
                 InjectionFlagged = clean.InjectionFlagged,
                 Reasons = clean.Reasons,
                 RawTokens = Tokenizer.Tokenize(document.Text),
-                SanitizedTokens = Tokenizer.Tokenize(clean.Text)
+                SanitizedTokens = Tokenizer.Tokenize(clean.Text),
+                OmittedLanguages = omitted,
+                OmittedSentences = clean.OmittedSentences,
+                LinkOnly = clean.OmittedSentences > 0 && LanguageGate.QuotableLength(clean.Text) < 40
             };
         }
 
-        return new ArchiveCorpus(root, documents, prepared, fights, famous, quotes);
+        return prepared;
     }
 
     public IReadOnlyList<RankedDocument> Rank(string query, int limit) => Index.Rank(query, limit);

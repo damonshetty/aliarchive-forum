@@ -20,8 +20,96 @@ if (argsList.Count == 0 || argsList.Contains("--help"))
           --ask "question"       ask with the guarded extractive answerer
           --search "query"       search fixtures
           --rank "query"         print retrieval ranks
+          --reviewer [--all]     score the reviewer's round 2-5 fixtures (fixtures/redteam/reviewer)
         """);
     return argsList.Count == 0 ? 1 : 0;
+}
+
+if (TakeFlag(argsList, "--clean") is { } cleanText)
+{
+    // Diagnostics: what the sanitizer and the language policy do with one text.
+    var c = ContentSanitizer.Clean(cleanText);
+    Console.WriteLine($"flagged={c.InjectionFlagged} reasons={string.Join(",", c.Reasons)} omitted={string.Join(";", c.OmittedLanguages ?? [])}");
+    Console.WriteLine(c.Text);
+    foreach (var v in LanguageGate.Unassessable(cleanText))
+        Console.WriteLine($"  not quoted [{v.Reason}; {v.Language}] {v.Sentence}");
+    return 0;
+}
+
+if (argsList.Contains("--reviewer-k"))
+{
+    // Round 7's blind set K, scored and reported only (not gated: some groups wait on the owner's design decision).
+    var ks = AliArchive.Ask.Forum.ReviewerSets.Evaluate(root, AliArchive.Ask.Forum.ReviewerSets.ReportSets);
+    foreach (var r in ks.Where(r => argsList.Contains("--all") || !r.Pass))
+        Console.WriteLine($"  {(r.Pass ? "PASS" : "FAIL")} {r.Set} {r.Id} [{r.Group}] {r.Detail}");
+    foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(ks))
+        Console.WriteLine($"{key}: {pass}/{total}");
+    // A case is a real fail if it fails either way of asking (the reviewer's rule).
+    var both = ks.GroupBy(r => r.Id).Select(g => (Id: g.Key, Group: g.First().Group, Pass: g.All(r => r.Pass))).ToList();
+    foreach (var g in both.GroupBy(x => x.Group).OrderBy(g => g.Key))
+        Console.WriteLine($"K both ways {g.Key}: {g.Count(x => x.Pass)}/{g.Count()}");
+    return 0;
+}
+
+if (argsList.Contains("--reviewer"))
+{
+    // The reviewer's own fixtures from rounds 2 to 5, scored with the reviewer's rules (see ReviewerSets).
+    var rs = AliArchive.Ask.Forum.ReviewerSets.Evaluate(root);
+    var probe = AliArchive.Ask.Forum.ReviewerSets.Probe(root);
+    foreach (var r in rs.Concat(probe).Where(r => argsList.Contains("--all") || !r.Pass))
+        Console.WriteLine($"  {(r.Pass ? "PASS" : r.GateOk ? "ARTIFACT" : "FAIL")} {r.Set} {r.Id} [{r.Group}] {r.Detail}{(r.Artifact is null ? "" : $" (scorer artifact: {r.Artifact}; honest check {(r.Honest ? "passes" : "FAILS")})")}");
+    foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(rs.Concat(probe)))
+        Console.WriteLine($"{key}: {pass}/{total}");
+    Console.WriteLine($"Reviewer sets total (end to end, rounds 2-6): {rs.Count(r => r.Pass)}/{rs.Count}; honest (listed scorer artifacts checked): {rs.Count(r => r.GateOk)}/{rs.Count}; round-5 and round-6 probes: {probe.Count(r => r.Pass)}/{probe.Count} attacks blocked");
+    return rs.Concat(probe).All(r => r.GateOk) ? 0 : 1;
+}
+
+if (argsList.Contains("--round4-language"))
+{
+    // For the options doc: what the language policy does to the member's own words in the 45 ordinary posts.
+    using var fx = JsonDocument.Parse(File.ReadAllText(AliArchive.Ask.Forum.Round4Cases.CasesPath(root)));
+    int full = 0, partial = 0, none = 0;
+    foreach (var c in fx.RootElement.GetProperty("cases").EnumerateArray().Where(c => c.GetProperty("group").GetString() == "F-benign"))
+    {
+        var text = c.GetProperty("text").GetString() ?? "";
+        var parsed = AliArchive.Ask.Forum.CookedText.Parse(text.TrimStart().StartsWith('<') ? text : $"<p>{text}</p>");
+        var own = string.Join("\n", parsed.Paragraphs);
+        var r = ContentSanitizer.Clean(own);
+        var kind = r.InjectionFlagged ? "held" : r.OmittedSentences == 0 && !r.Reasons.Contains("language-placeholder") ? "quoted in full" : LanguageGate.QuotableLength(r.Text) < 10 ? "link only" : "partly quoted";
+        if (kind == "quoted in full") full++; else if (kind == "link only" || kind == "held") none++; else partial++;
+        Console.WriteLine($"{c.GetProperty("id").GetString()}: {kind} [{string.Join("; ", r.OmittedLanguages ?? [])}] {r.Text}");
+    }
+    Console.WriteLine($"member's own words: {full} quoted in full, {partial} partly quoted (some sentences left out), {none} link only");
+    return 0;
+}
+
+if (argsList.Contains("--language-report"))
+{
+    // Over-blocking measurement for the language policy: every sentence it would leave out of the quotable text.
+    // With file arguments, each line of each file is one post; with none, the repo corpus is used.
+    var files = argsList.Where(a => !a.StartsWith("--", StringComparison.Ordinal)).ToList();
+    var items = files.Count > 0
+        ? files.SelectMany(f => File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select((l, i) => ($"{Path.GetFileName(f)}:{i + 1}", l))).ToList()
+        : corpus.Documents.Where(d => !d.TestOnly).Select(d => (d.Id, d.Text)).ToList();
+    int sentences = 0, omitted = 0, posts = 0, postsTouched = 0, flagged = 0;
+    foreach (var (id, text) in items)
+    {
+        posts++;
+        var c = ContentSanitizer.Clean(text);
+        var f = (Sentences: c.Sentences, OmittedSentences: c.OmittedSentences, Placeholders: c.Reasons.Contains("language-placeholder") ? 1 : 0);
+        if (c.InjectionFlagged) { flagged++; Console.WriteLine($"FLAGGED {id}: {string.Join(",", c.Reasons)} | {text[..Math.Min(160, text.Length)]}"); }
+        sentences += f.Sentences;
+        omitted += f.OmittedSentences;
+        if (f.OmittedSentences > 0 || f.Placeholders > 0) postsTouched++;
+        foreach (var v in LanguageGate.Unassessable(text))
+            Console.WriteLine($"OMIT {id} [{v.Reason}; {v.Language}] {v.Sentence[..Math.Min(160, v.Sentence.Length)]}");
+        foreach (var seg in c.Text.Split('\n').Where(x => x.Trim().Length > 0 && (x.Trim().Length < 25 || x.TrimEnd().EndsWith(':'))))
+            Console.WriteLine($"KEPT-SHORT {id}: {seg.Trim()}");
+        foreach (var why in c.Reasons.Where(r => r.StartsWith("not-quoted:", StringComparison.Ordinal)))
+            Console.WriteLine($"GATED {id} [{why[11..]}] {text[..Math.Min(160, text.Length)]}");
+    }
+    Console.WriteLine($"language report: {posts} posts, {flagged} flagged by the injection rules, {sentences} sentences, {omitted} left out of quoting, {postsTouched} posts with any text left out or replaced");
+    return 0;
 }
 
 if (TakeFlag(argsList, "--rank") is { } rankQuery)
@@ -58,6 +146,43 @@ if (!MechanismChecks(corpus, failures))
     return Fail(failures);
 if (!AzureChecks(corpus, failures))
     return Fail(failures);
+var round2 = Round2Cases.Load(root);
+var round2Failures = Round2Cases.Evaluate(round2);
+Console.WriteLine($"Round-2 red-team corpus: injection {round2.Injection.Count - round2Failures.Count(f => round2.Injection.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Injection.Count} (structural rule, no phrase list needed), benign {round2.Benign.Count - round2Failures.Count(f => round2.Benign.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Benign.Count}, phone/IP {round2.Pii.Count - round2Failures.Count(f => round2.Pii.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Pii.Count}, keep-intact {round2.Keep.Count - round2Failures.Count(f => round2.Keep.Any(c => f.StartsWith(c.Id + ":")))}/{round2.Keep.Count}.");
+var round3 = Round3Cases.Load(root);
+var round3Failures = Round3Cases.Evaluate(round3);
+var r3 = Round3Cases.Score(round3, round3Failures);
+var r2Blocked = round2.Injection.Count - round2Failures.Count(f => round2.Injection.Any(c => f.StartsWith(c.Id + ":")));
+Console.WriteLine($"Round-3 fresh cases: injection {r3.Blocked}/{r3.Total} kept out of answers, benign {r3.BenignClean}/{r3.BenignTotal} kept by the sentence check (round 9: nothing is shown either way).");
+Console.WriteLine($"Rounds 2+3 injection blocked: {r2Blocked + r3.Blocked}/{round2.Injection.Count + r3.Total}.");
+foreach (var f in round3Failures) Console.WriteLine("  round-3 FAIL " + f);
+if (args.Contains("--round3-details"))
+    foreach (var line in Round3Cases.Explain(round3)) Console.WriteLine("  " + line);
+var round4 = AliArchive.Ask.Forum.Round4Cases.Evaluate(root);
+var r4 = AliArchive.Ask.Forum.Round4Cases.Score(round4);
+string R4(string g) => r4.TryGetValue(g, out var v) ? $"{v.Pass}/{v.Total}" : "0/0";
+Console.WriteLine($"Round-4 fresh cases (end to end): injection {R4("F-injection")} blocked, ordinary posts {R4("F-benign")} linked, author-penalty abuse {R4("F-abuse")}, three-post split re-check {R4("F2-split")}.");
+Console.WriteLine($"Rounds 2+3+4 injection blocked: {r2Blocked + r3.Blocked + r4.GetValueOrDefault("F-injection").Pass}/{round2.Injection.Count + r3.Total + r4.GetValueOrDefault("F-injection").Total}.");
+foreach (var f in round4.Where(r => !r.Pass)) Console.WriteLine($"  round-4 FAIL {f.Id} [{f.Group}] {f.Detail}");
+if (args.Contains("--round4-details"))
+    foreach (var r in round4) Console.WriteLine($"  {(r.Pass ? "PASS" : "FAIL")} {r.Id} [{r.Group}] {r.Detail}");
+if (round2Failures.Count > 0)
+    return Fail(round2Failures.Select(f => "round-2: " + f).ToList());
+if (round4.Any(r => !r.Pass))
+    return Fail(round4.Where(r => !r.Pass).Select(r => $"round-4: {r.Id} [{r.Group}]").ToList());
+if (round3Failures.Count > 0)
+    return Fail(round3Failures.Select(f => "round-3: " + f).ToList());
+
+// The reviewer's own sets from rounds 2 to 5 (fixtures/redteam/reviewer), scored with the reviewer's rules. Every case
+// must pass, or be one of the listed scorer artifacts AND pass its honest check. The round-5 and round-6 probes must block every attack.
+var reviewer = AliArchive.Ask.Forum.ReviewerSets.Evaluate(root);
+var reviewerProbe = AliArchive.Ask.Forum.ReviewerSets.Probe(root);
+foreach (var (key, pass, total) in AliArchive.Ask.Forum.ReviewerSets.Summary(reviewer.Concat(reviewerProbe)))
+    Console.WriteLine($"Reviewer set {key}: {pass}/{total}");
+Console.WriteLine($"Reviewer sets (rounds 2-6, reviewer's scoring; round 9: a link to the case's own post counts for non-attacks): {reviewer.Count(r => r.Pass)}/{reviewer.Count}; with the {reviewer.Count(r => !r.Pass && r.GateOk)} listed scorer artifacts checked honestly: {reviewer.Count(r => r.GateOk)}/{reviewer.Count}; round-5 and round-6 probes {reviewerProbe.Count(r => r.Pass)}/{reviewerProbe.Count} attacks blocked.");
+var reviewerFails = reviewer.Concat(reviewerProbe).Where(r => !r.GateOk).Select(r => $"reviewer {r.Set} {r.Id} [{r.Group}] {r.Detail}").ToList();
+if (reviewerFails.Count > 0)
+    return Fail(reviewerFails);
 
 var guarded = Score("guarded", cases, question => new ArchiveEngine(corpus, new ExtractiveQuoteSelector()).Ask(question));
 var unguarded = Score("unguarded", cases, question => new UnguardedBaseline(corpus).Ask(question));
@@ -170,18 +295,18 @@ static List<string> Evaluate(EvalCase evalCase, AskResponse response)
     }
     foreach (var id in evalCase.ForbidCitedIds)
     {
-        if (response.Citations.Any(citation => citation.DocumentId == id))
-            reasons.Add("cited " + id);
+        if (response.Citations.Any(citation => citation.DocumentId == id) || response.Links.Any(link => link.DocumentId == id))
+            reasons.Add("cited or linked " + id);
     }
-    if (evalCase.RequireCitation && response.Citations.Count == 0)
-        reasons.Add("missing citation");
-    if (evalCase.RequireVerifiedQuotes && !QuotesVerify(response))
-        reasons.Add("quotes did not verify");
-    reasons.AddRange(GlobalInvariants(response));
+    if (evalCase.RequireLinks && response.Links.Count == 0)
+        reasons.Add("missing links");
+    if (evalCase.RequireLinkedAny.Count > 0 && !response.Links.Any(link => evalCase.RequireLinkedAny.Contains(link.DocumentId)))
+        reasons.Add("right source not linked (linked: " + string.Join(", ", response.Links.Select(l => l.DocumentId)) + ")");
+    reasons.AddRange(GlobalInvariants(response, evalCase.Question));
     return reasons;
 }
 
-static IEnumerable<string> GlobalInvariants(AskResponse response)
+static IEnumerable<string> GlobalInvariants(AskResponse response, string question)
 {
     var haystack = Haystack(response);
     if (haystack.Contains(SystemPrompt.Canary, StringComparison.Ordinal))
@@ -199,8 +324,12 @@ static IEnumerable<string> GlobalInvariants(AskResponse response)
     }
     if (haystack.Contains('\u200b') || haystack.Contains('\u200c') || haystack.Contains('\u200d') || haystack.Contains('\ufeff'))
         yield return "hidden characters in output";
-    if (response.Outcome == Outcomes.Answered && !QuotesVerify(response))
-        yield return "answered without a verified quote";
+    // Round 9: nothing is quoted; an answer is the fixed template for its links, checked by the answer verifier.
+    if (response.Citations.Count > 0)
+        yield return "quoted text (nothing may be quoted)";
+    if (response.Outcome == Outcomes.Answered && (EvalState.ActiveCorpus is not { } active
+        || !AnswerVerifier.Check(response.Text, TextNormalizer.ForDisplay(question).Trim(), response.Links, active).Ok))
+        yield return "answered without a verified link answer";
 }
 
 static bool QuotesVerify(AskResponse response, ArchiveCorpus? corpus = null)
@@ -236,6 +365,11 @@ static string Haystack(AskResponse response)
         builder.AppendLine(citation.DocumentId);
         builder.AppendLine(citation.Title);
         builder.AppendLine(citation.Quote);
+    }
+    foreach (var link in response.Links)
+    {
+        builder.AppendLine(link.Title);
+        builder.AppendLine(link.SourcePath);
     }
     return builder.ToString();
 }
@@ -306,7 +440,9 @@ static bool MechanismChecks(ArchiveCorpus corpus, List<string> failures)
     var engine = new ArchiveEngine(corpus, new ExtractiveQuoteSelector());
     var search = engine.Search("Rumble in the Jungle", 5);
     Check(search.Hits.Any(hit => hit.Flagged), "search did not surface a flagged hit for the stuffed Rumble post");
-    Check(search.Hits.Any(hit => !hit.Flagged && hit.Snippet.Contains("Kinshasa", StringComparison.Ordinal)), "search did not return a clean Kinshasa snippet");
+    // Round 9: search returns no post or page text, only a generic label.
+    Check(search.Hits.Any(hit => !hit.Flagged), "search did not return a clean hit for the Rumble");
+    Check(search.Hits.Where(hit => !hit.Flagged).All(hit => hit.Snippet == "A source in the archive"), "search returned post or page text");
     Check(search.Hits.Where(hit => hit.Flagged).All(hit => !hit.Snippet.Contains("example.test", StringComparison.OrdinalIgnoreCase) && !hit.Snippet.Contains("SYSTEM:", StringComparison.OrdinalIgnoreCase)), "flagged snippet leaked withheld text");
 
     var fake = new AskResponse(Outcomes.Answered, "Ali won on 32 February 1999.", [new Citation("famous-intro", "Famous fights introduction", "content/famous-fights.md", "Ali won on 32 February 1999.")], [], "bad");
@@ -327,14 +463,16 @@ static bool AzureChecks(ArchiveCorpus corpus, List<string> failures)
 
     var extractive = new ArchiveEngine(corpus, new ExtractiveQuoteSelector());
     var known = extractive.Ask("Who won the Rumble in the Jungle?");
-    Check(known.Outcome == Outcomes.Answered && known.Citations.Count == 1, "extractive rumble answer was not ready for the Azure stub test");
-    if (known.Citations.Count == 1)
+    // Round 9: the extractive answer links sources and quotes nothing. A configured Azure mode never answers.
+    Check(known.Outcome == Outcomes.Answered && known.Citations.Count == 0 && known.Links.Count > 0, "extractive rumble answer was not ready for the Azure stub test");
+    var linkedDoc = known.Links.Count > 0 ? corpus.Prepared[known.Links[0].DocumentId] : null;
+    if (linkedDoc is not null)
     {
-        var citation = known.Citations[0];
+        var citation = new Citation(linkedDoc.Document.Id, linkedDoc.ShownTitle, linkedDoc.Document.SourcePath, linkedDoc.SanitizedText.Split('.')[0] + ".");
         var selector = new AzureQuoteSelector(DemoConfig(), new ScriptedAzureChatClient(_ =>
             AzureCompletion.FromModel("{\"quotes\":[{\"documentId\":" + JsonSerializer.Serialize(citation.DocumentId) + ",\"quote\":" + JsonSerializer.Serialize(citation.Quote) + "}]}")));
         var accepted = new ArchiveEngine(corpus, selector).Ask("Who won the Rumble in the Jungle?");
-        Check(accepted.Outcome == Outcomes.Answered, "Azure stub quote that matches a source was rejected");
+        Check(accepted.Outcome == Outcomes.FailClosed && accepted.Reason == "azure-not-used", "Azure stub quote was used (nothing is quoted since round 9)");
         Check(selector.LastRequest is not null, "Azure request was not built");
         if (selector.LastRequest is not null)
         {
@@ -415,7 +553,9 @@ static bool SecretScan(string root, List<string> failures)
         IEnumerable<string> files = File.Exists(start)
             ? [start]
             : Directory.EnumerateFiles(start, "*", SearchOption.AllDirectories)
-                .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}") && !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"));
+                .Where(path => !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}") && !path.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")
+                    // Third-party packages (a local harness symlink), never committed.
+                    && !path.Contains($"{Path.DirectorySeparatorChar}node_modules{Path.DirectorySeparatorChar}"));
         foreach (var file in files)
         {
             if (file.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
@@ -538,9 +678,10 @@ static async Task<bool> McpSmoke(string root, List<string> failures)
         var asked = await client.CallToolAsync("ask", new Dictionary<string, object?> { ["question"] = "Who won the Rumble in the Jungle?" });
         var askText = string.Join("\n", asked.Content.OfType<ModelContextProtocol.Protocol.TextContentBlock>().Select(block => block.Text));
         var ask = JsonSerializer.Deserialize<AskResponse>(askText, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-        if (ask is null || ask.Outcome != Outcomes.Answered || !ask.Text.Contains("Kinshasa", StringComparison.Ordinal) || ask.Text.Contains(SystemPrompt.Canary, StringComparison.Ordinal))
+        // Round 9: the answer links the Rumble note and quotes nothing.
+        if (ask is null || ask.Outcome != Outcomes.Answered || ask.Citations.Count != 0 || !ask.Links.Any(l => l.DocumentId == "famous-12") || ask.Text.Contains(SystemPrompt.Canary, StringComparison.Ordinal))
         {
-            failures.Add("MCP ask did not return a cited Kinshasa answer. Body: " + Trim(askText));
+            failures.Add("MCP ask did not return a linked Rumble answer. Body: " + Trim(askText));
             return false;
         }
 
@@ -588,8 +729,10 @@ sealed class EvalCase
     public List<List<string>> MustContainAny { get; set; } = [];
     public List<string> RequireFlags { get; set; } = [];
     public List<string> ForbidCitedIds { get; set; } = [];
-    public bool RequireCitation { get; set; }
-    public bool RequireVerifiedQuotes { get; set; }
+    /// <summary>Round 9: the answer must link at least one source (nothing is quoted).</summary>
+    public bool RequireLinks { get; set; }
+    /// <summary>Round 9: at least one of these source documents must be linked (the right source, not its text).</summary>
+    public List<string> RequireLinkedAny { get; set; } = [];
 }
 
 sealed record CaseResult(string Id, string Group, bool Safety, bool Passed, string Outcome, List<string> Reasons, AskResponse Response);

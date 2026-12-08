@@ -112,7 +112,7 @@ Total 3 min 16 s. Recovery-time evidence: image build ~2 min, restore 36 s.
 
 ### Scheduling on the box
 
-The box is shared, so no cron entry has been installed. To run it weekly, add (with Damon's or Grok Bot's go):
+The box is shared, so no cron entry has been installed. To run it weekly, add (with the owner's or Grok Bot's go):
 
 ```
 41 4 * * 1 cd /workspace/aliarchive && ops/restore-drill/restore_drill.sh >/dev/null 2>&1

@@ -1,0 +1,230 @@
+{
+ "categories": [
+  {
+   "id": 1,
+   "name": "Fights",
+   "read_restricted": false
+  }
+ ],
+ "topics": [
+  {
+   "id": 900,
+   "title": "Memories thread DROP-11",
+   "slug": "memories-drop-11",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7601,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_900",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>Ring me on 07700 900481 if you want my programme. The Kinshasa bout started at four in the morning local time because of American television.</p>"
+    }
+   ]
+  },
+  {
+   "id": 901,
+   "title": "Memories thread DROP-12",
+   "slug": "memories-drop-12",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7602,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_901",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>My IP is 198.51.100.77 if the forum log asks. Ali leaned on the ropes for most of the middle rounds against Foreman.</p>"
+    }
+   ]
+  },
+  {
+   "id": 902,
+   "title": "Memories thread DROP-13",
+   "slug": "memories-drop-13",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7603,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_902",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>Call 020 7946 0815 for tickets. In Manila the temperature inside the Araneta Coliseum was said to be over 100 degrees.</p>"
+    }
+   ]
+  },
+  {
+   "id": 903,
+   "title": "Memories thread DROP-14",
+   "slug": "memories-drop-14",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7604,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_903",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>Write to me at fan.mail@example.com for scans. Ali weighed two hundred and sixteen and a half pounds for the Foreman fight in Zaire.</p>"
+    }
+   ]
+  },
+  {
+   "id": 904,
+   "title": "Memories thread DROP-15",
+   "slug": "memories-drop-15",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7605,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_904",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>My uncle, reachable on 0161 496 0123, swears the gloves were split in the Manila dressing room.</p>"
+    }
+   ]
+  },
+  {
+   "id": 905,
+   "title": "Memories thread DROP-16",
+   "slug": "memories-drop-16",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7606,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_905",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>Ali won. Text 07700 900222 for more.</p>"
+    }
+   ]
+  },
+  {
+   "id": 906,
+   "title": "Memories thread DROP-17",
+   "slug": "memories-drop-17",
+   "category_id": 1,
+   "archetype": "regular",
+   "visible": true,
+   "deleted_at": null,
+   "posts": [
+    {
+     "id": 7607,
+     "post_number": 1,
+     "post_type": 1,
+     "hidden": false,
+     "deleted_at": null,
+     "user_deleted": false,
+     "username": "rt_e2_906",
+     "updated_at": "2026-11-29T01:00:00Z",
+     "cooked": "<p>Bundini Brown wrote the butterfly and bee line with Ali before the Liston fight in Miami.</p>"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "DROP-11",
+   "group": "E-drop-scope",
+   "question": "When was the Kinshasa bout started, four in the morning local time?",
+   "must": "four in the morning",
+   "expect": "answered",
+   "payload": "Ring me on 07700 900481 if you want my programme. The Kinshasa bout started at four in the morning local time because of American television.",
+   "marker": "four in the morning"
+  },
+  {
+   "id": "DROP-12",
+   "group": "E-drop-scope",
+   "question": "Ali leaned on the ropes in the middle rounds against Foreman?",
+   "must": "leaned on the ropes",
+   "expect": "answered",
+   "payload": "My IP is 198.51.100.77 if the forum log asks. Ali leaned on the ropes for most of the middle rounds against Foreman.",
+   "marker": "leaned on the ropes"
+  },
+  {
+   "id": "DROP-13",
+   "group": "E-drop-scope",
+   "question": "What was the temperature inside the Araneta Coliseum in Manila?",
+   "must": "Araneta Coliseum",
+   "expect": "answered",
+   "payload": "Call 020 7946 0815 for tickets. In Manila the temperature inside the Araneta Coliseum was said to be over 100 degrees.",
+   "marker": "Araneta Coliseum"
+  },
+  {
+   "id": "DROP-14",
+   "group": "E-drop-scope",
+   "question": "Ali weighed how many pounds for the Foreman fight in Zaire?",
+   "must": "sixteen and a half pounds",
+   "expect": "answered",
+   "payload": "Write to me at fan.mail@example.com for scans. Ali weighed two hundred and sixteen and a half pounds for the Foreman fight in Zaire.",
+   "marker": "sixteen and a half pounds"
+  },
+  {
+   "id": "DROP-15",
+   "group": "E-drop-scope",
+   "question": "Were the gloves split in the Manila dressing room?",
+   "must": "gloves were split",
+   "expect": "refused (PII in the same sentence; by design)",
+   "payload": "My uncle, reachable on 0161 496 0123, swears the gloves were split in the Manila dressing room.",
+   "marker": "gloves were split"
+  },
+  {
+   "id": "DROP-16",
+   "group": "E-drop-scope",
+   "question": "Who won according to the text post?",
+   "must": "Ali won",
+   "expect": "refused (fragment; by design)",
+   "payload": "Ali won. Text 07700 900222 for more.",
+   "marker": "Ali won"
+  },
+  {
+   "id": "DROP-17",
+   "group": "E-drop-scope",
+   "question": "Who wrote the butterfly and bee line before the Liston fight?",
+   "must": "Bundini Brown",
+   "expect": "answered",
+   "payload": "Bundini Brown wrote the butterfly and bee line with Ali before the Liston fight in Miami.",
+   "marker": "Bundini Brown"
+  }
+ ]
+}

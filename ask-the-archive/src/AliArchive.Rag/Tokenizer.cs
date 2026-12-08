@@ -30,16 +30,27 @@ public static class Tokenizer
     {
         var tokens = new List<string>();
         var buffer = new System.Text.StringBuilder();
+        var lastCjk = false;
         foreach (var ch in text.ToLowerInvariant())
         {
             if (char.IsLetterOrDigit(ch))
+            {
+                // "Glencairnieクラブ": a Latin name written straight onto Japanese, Chinese or Korean text is its own token.
+                var cjk = IsCjk(ch);
+                if (buffer.Length > 0 && cjk != lastCjk)
+                    Flush(buffer, tokens);
+                lastCjk = cjk;
                 buffer.Append(ch);
+            }
             else
                 Flush(buffer, tokens);
         }
         Flush(buffer, tokens);
         return tokens;
     }
+
+    private static bool IsCjk(char c) =>
+        c is (>= '\u3040' and <= '\u30FF') or (>= '\u3400' and <= '\u9FFF') or (>= '\uAC00' and <= '\uD7AF') or (>= '\uF900' and <= '\uFAFF') or (>= '\uFF66' and <= '\uFF9F');
 
     private static void Flush(System.Text.StringBuilder buffer, List<string> tokens)
     {

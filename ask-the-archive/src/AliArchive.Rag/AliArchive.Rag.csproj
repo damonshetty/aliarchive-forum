@@ -7,4 +7,8 @@
     <RootNamespace>AliArchive.Ask.Rag</RootNamespace>
     <Description>Fail-closed retrieval and quoting for Ask the Archive. No live model calls.</Description>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- English word list for the language check (SCOWL; see Resources/SCOWL-LICENSE.txt). -->
+    <EmbeddedResource Include="Resources/english-words.txt" LogicalName="AliArchive.EnglishWords" />
+  </ItemGroup>
 </Project>

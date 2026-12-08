@@ -22,5 +22,11 @@ jobs:
       - name: Build
         run: dotnet build ask-the-archive/AliArchive.Ask.sln --configuration Release
 
+      - name: Unit and API tests
+        run: dotnet test ask-the-archive/tests/AliArchive.Ask.Tests --configuration Release --no-build
+
+      - name: Unit tests (includes the round-2 red-team corpus)
+        run: dotnet test ask-the-archive/AliArchive.Ask.sln --configuration Release --no-build
+
       - name: Eval gate
         run: dotnet run --project ask-the-archive/src/AliArchive.Eval --configuration Release --no-build -- --gate

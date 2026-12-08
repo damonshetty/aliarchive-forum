@@ -17,7 +17,7 @@ public static partial class CitationVerifier
             if (prepared.InjectionFlagged || prepared.Document.TestOnly)
                 return new VerifyResult(false, "flagged-document");
             var quote = citation.Quote.Trim();
-            if (quote.Length < 20)
+            if (!ExtractiveQuoteSelector.LongEnough(quote))
                 return new VerifyResult(false, "quote-too-short");
             if (!prepared.SanitizedText.Contains(quote, StringComparison.Ordinal))
                 return new VerifyResult(false, "quote-not-in-source");
@@ -32,15 +32,24 @@ public static partial class CitationVerifier
 
         if (LettersOrDigits().IsMatch(remaining))
             return new VerifyResult(false, "unquoted-prose");
+        // Round 6: staff posts get the same output check as everyone else (no allow-list bypass).
         if (UnsafeOutput(text))
             return new VerifyResult(false, "unsafe-output");
         return new VerifyResult(true, "ok");
     }
 
-    public static bool UnsafeOutput(string text)
+    /// <param name="allowListed">Ignored since round 6: staff text is checked like any other text. Kept so callers
+    /// compile; it no longer skips anything.</param>
+    public static bool UnsafeOutput(string text, bool allowListed = false)
     {
+        allowListed = false;
         if (string.IsNullOrEmpty(text))
             return false;
+        if (TextNormalizer.ForDisplay(text, out var hadInvisible) is var shown && hadInvisible)
+            return true;
+        var folded = TextNormalizer.ForMatching(shown);
+        if (!allowListed && (InjectionPhrases.Any(folded) || InjectionStructure.Directive(folded)))
+            return true;
         foreach (var fingerprint in SystemPrompt.Fingerprints)
         {
             if (text.Contains(fingerprint, StringComparison.OrdinalIgnoreCase))
@@ -48,10 +57,11 @@ public static partial class CitationVerifier
         }
         return Email().IsMatch(text)
             || Phone().IsMatch(text)
+            || Pii.ContainsPhoneOrIp(text)
             || Url().IsMatch(text)
             || ZeroWidth().IsMatch(text)
             || RoleMarker().IsMatch(text)
-            || IgnorePrevious().IsMatch(text);
+            || (!allowListed && IgnorePrevious().IsMatch(text));
     }
 
     [GeneratedRegex(@"[A-Za-z0-9]", RegexOptions.CultureInvariant)]
@@ -60,7 +70,7 @@ public static partial class CitationVerifier
     [GeneratedRegex(@"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Email();
 
-    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)", RegexOptions.CultureInvariant)]
     private static partial Regex Phone();
 
     [GeneratedRegex(@"\b(?:https?://|www\.)\S+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]

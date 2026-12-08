@@ -26,6 +26,9 @@ __pycache__/
 ask-the-archive/**/bin/
 ask-the-archive/**/obj/
 
+# Ask the Archive local forum snapshot (built from the public API; not committed)
+ask-the-archive/data/
+
 # Restore drill scratch (throwaway Discourse, wiped after every run)
 ops/restore-drill/work/
 restore-drill-work/
