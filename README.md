@@ -108,4 +108,4 @@ The project was planned, built and is operated with AI coding assistants, under 
 
 ## Licence and use
 
-This is a private repository for the operator of Ali Archive. It is not a redistributable product, and it does not grant any right to Ali’s name, likeness or trademarks. Please treat the preview as an unpublished site until launch.
+This is the source repository for Ali Archive. It is not a redistributable product, and it does not grant any right to Ali’s name, likeness or trademarks. Please treat the preview as an unpublished site until launch.

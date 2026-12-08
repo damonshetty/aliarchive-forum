@@ -52,7 +52,7 @@ Follow the usual pattern. Do not skip the off-server copies.
 
 1. Full Discourse backup (official `.tar.gz`, including uploads). Record the
    SHA-256. Copy the file to the server, to `/workspace/aliarchive/backups`
-   on the box, and to `C:\Users\damon\Documents\Ali-Archive` on PC
+   on the box, and to `%USERPROFILE%\Documents\Ali-Archive` on PC
    DamonErazer.
 2. Theme export of theme 2, even though this change is a plugin, so a mixed
    rollback stays possible. Keep the zip with the backup.
