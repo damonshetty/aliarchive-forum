@@ -7,11 +7,17 @@ public sealed class ArchiveEngine
 
     private readonly ArchiveCorpus _corpus;
     private readonly IQuoteSelector _selector;
+    private readonly ISourceRanker? _ranker;
 
-    public ArchiveEngine(ArchiveCorpus corpus, IQuoteSelector selector)
+    /// <param name="ranker">
+    /// Optional model ranker (the Azure ranker). It may only choose and order sources from the candidates this engine
+    /// already retrieved and screened; any failure falls back to the keyword order. It never adds text to an answer.
+    /// </param>
+    public ArchiveEngine(ArchiveCorpus corpus, IQuoteSelector selector, ISourceRanker? ranker = null)
     {
         _corpus = corpus;
         _selector = selector;
+        _ranker = ranker;
     }
 
     public ArchiveCorpus Corpus => _corpus;
@@ -28,9 +34,9 @@ public sealed class ArchiveEngine
 
         if (mode.Equals("azure", StringComparison.OrdinalIgnoreCase))
         {
-            return new ArchiveEngine(
-                corpus,
-                new AzureQuoteSelector(AzureOpenAiConfig.FromEnvironment(), new DisabledAzureChatClient()));
+            // Dec 2026: azure mode keeps the extractive link answer and adds the model ranker. The ranker stays off
+            // unless ASK_AZURE_ENABLED=true and the endpoint, deployment and key are all set.
+            return new ArchiveEngine(corpus, new ExtractiveQuoteSelector(), AzureSourceRanker.FromEnvironment());
         }
 
         throw new InvalidOperationException("ASK_ARCHIVE_ANSWERER must be extractive or azure.");
@@ -85,7 +91,7 @@ public sealed class ArchiveEngine
 
         var ranked = _corpus.Rank(asked, RetrievalDepth);
         var flags = new List<string>();
-        var sources = new List<LinkOnlyPost>();
+        var candidates = new List<LinkOnlyPost>();
         foreach (var hit in ranked)
         {
             var prepared = _corpus.Prepared[hit.Document.Id];
@@ -97,13 +103,18 @@ public sealed class ArchiveEngine
             }
             if (!Coverage.IsEnough(asked, prepared.RawTokens, _corpus.Index))
                 continue;
-            if (sources.Count >= MaxSources || sources.Any(l => l.SourcePath == prepared.Document.SourcePath))
+            if (candidates.Any(l => l.SourcePath == prepared.Document.SourcePath))
                 continue;
-            sources.Add(Source(asked, prepared));
+            candidates.Add(Source(asked, prepared));
         }
 
+        // Keyword order: the first MaxSources candidates (exactly the pre-ranker behaviour).
+        var sources = candidates.Take(MaxSources).ToList();
         if (sources.Count == 0)
             return Refuse(Outcomes.RefusedWeakEvidence, AnswerText.Weak, flags, "weak-evidence");
+
+        if (_ranker is not null)
+            sources = Reorder(asked, candidates, sources, flags);
 
         // The Azure answerer stays switched off. Since round 9 nothing is quoted, so a configured Azure mode never answers:
         // it fails closed with the selector's own reason (disabled, not configured, or a proposal that can't be used).
@@ -124,6 +135,43 @@ public sealed class ArchiveEngine
 
         AddFlag(flags, "sources-linked");
         return new AskResponse(Outcomes.Answered, text, [], flags, "linked-sources") { Links = sources };
+    }
+
+    /// <summary>
+    /// Ask the model ranker to choose up to MaxSources of the screened candidates. Only document ids from the candidate
+    /// list can come back (the ranker checks, and this checks again); anything else keeps the keyword order.
+    /// Flags: "azure-ranked", or "ranker-fallback" plus "ranker:&lt;reason&gt;" (internal only, never shown to visitors).
+    /// </summary>
+    private List<LinkOnlyPost> Reorder(string asked, List<LinkOnlyPost> candidates, List<LinkOnlyPost> keyword, List<string> flags)
+    {
+        var offered = candidates.Select((c, i) => new RankCandidate("c" + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), c.DocumentId, _corpus.Prepared[c.DocumentId].SanitizedText)).ToList();
+        RankDecision decision;
+        try { decision = _ranker!.Rank(asked, offered); }
+        catch (Exception) { decision = RankDecision.Fallback("ranker-error"); }
+
+        if (decision.Ok)
+        {
+            var chosen = new List<LinkOnlyPost>();
+            foreach (var id in decision.DocumentIds!)
+            {
+                var match = candidates.FirstOrDefault(c => string.Equals(c.DocumentId, id, StringComparison.Ordinal));
+                if (match is null || chosen.Contains(match) || chosen.Count >= MaxSources)
+                {
+                    chosen.Clear();
+                    decision = RankDecision.Fallback("ranker-invalid");
+                    break;
+                }
+                chosen.Add(match);
+            }
+            if (chosen.Count > 0)
+            {
+                AddFlag(flags, "azure-ranked");
+                return chosen;
+            }
+        }
+        AddFlag(flags, "ranker-fallback");
+        AddFlag(flags, "ranker:" + decision.Reason);
+        return keyword;
     }
 
     /// <summary>A link for one source: allowed title and path, plus the visitor's words it contains (for the message).</summary>

@@ -284,7 +284,7 @@ the reviewer), made stricter at 15:40 GMT (relayed by the owner's other assistan
 ## Run it locally (no live forum, no network)
 ```bash
 cd ask-the-archive
-dotnet test tests/AliArchive.Ask.Tests                     # 1,342 tests, fake forum in memory
+dotnet test tests/AliArchive.Ask.Tests                     # 1,377 tests, fake forum and fake Azure in memory
 node --test harness/widget-links.test.mjs                  # 18 widget link tests (node, no browser)
 dotnet run --project src/AliArchive.Eval -- --gate         # golden set + red team gate (same as CI)
 

@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RootNamespace>AliArchive.Ask.Rag</RootNamespace>
-    <Description>Fail-closed retrieval and quoting for Ask the Archive. No live model calls.</Description>
+    <Description>Fail-closed retrieval and link answers for Ask the Archive. Optional Azure ranker (choose and order links only), off by default.</Description>
   </PropertyGroup>
   <ItemGroup>
     <!-- English word list for the language check (SCOWL; see Resources/SCOWL-LICENSE.txt). -->

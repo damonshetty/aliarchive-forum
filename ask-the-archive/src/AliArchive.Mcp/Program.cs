@@ -24,5 +24,5 @@ var app = builder.Build();
 app.Services
     .GetRequiredService<ILoggerFactory>()
     .CreateLogger("AskTheArchive")
-    .LogInformation("Ask the Archive MCP ready. Default answerer is extractive. ASK_ARCHIVE_ANSWERER=azure stays offline in this build.");
+    .LogInformation("Ask the Archive MCP ready. Default answerer is extractive. ASK_ARCHIVE_ANSWERER=azure adds the model ranker only when ASK_AZURE_ENABLED=true; answers stay fixed wording plus links.");
 await app.RunAsync();

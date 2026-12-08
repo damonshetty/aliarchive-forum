@@ -2,7 +2,7 @@
 
 Ask the Archive answers questions about Muhammad Ali from the public files already in this repo. Since round 9 (the owner's decision, 29 Nov 2026) it quotes nothing: an accepted answer is a fixed sentence saying what it found, plus a link to each matching source (file name and document id). If the files do not support the question, or the question is a jailbreak, a prompt leak, or a request for private data, it refuses. If a check fails, it refuses. It does not guess.
 
-Nothing here talks to the live Discourse server, DNS, or a deploy script. The default path does not call a model and does not need an API key.
+Nothing here talks to the live Discourse server, DNS, or a deploy script. The default path does not call a model and does not need an API key. An optional Azure ranker (see below) can choose which links to show; it never writes any of the answer.
 
 ## Forum mode (new)
 
@@ -18,7 +18,7 @@ normalised before the injection guard. Full details, how to run it offline, and 
 | --- | --- |
 | `src/AliArchive.Forum` | Public-only Discourse sync, robots.txt, tombstones, webhook events and HMAC check |
 | `src/AliArchive.Ask.Api` | ASP.NET Core minimal API at `/ask-api`, rate limited, background re-sync |
-| `tests/AliArchive.Ask.Tests` | 1,342 xUnit tests (including every reviewer case from rounds 2 to 6) against an in-memory fake forum and the real API over HTTP |
+| `tests/AliArchive.Ask.Tests` | 1,377 xUnit tests (including every reviewer case from rounds 2 to 6) against an in-memory fake forum and the real API over HTTP |
 | `../theme-components/ask-the-archive` | Discourse theme component (plain DOM, `textContent` only) |
 | `harness/` | Playwright + axe checks of the real component against the local API (27 checks, screenshots in `docs/screens/`); `widget-links.test.mjs`: 18 node tests of the widget link rules |
 
@@ -39,7 +39,7 @@ The index is built at startup from:
 
 | Project | Role |
 | --- | --- |
-| `src/AliArchive.Rag` | Retrieval, sanitizer, injection screen, link answer and its verifier (quote selector and Azure switch kept, not on the answer path) |
+| `src/AliArchive.Rag` | Retrieval, sanitizer, injection screen, link answer and its verifier, optional Azure ranker (choose and order links only; off by default) |
 | `src/AliArchive.Mcp` | Stdio MCP server with tools `search` and `ask` |
 | `src/AliArchive.Eval` | Golden set, red-team cases, and the CI gate |
 
@@ -84,7 +84,7 @@ Tools:
 
 `search` returns no source text (each snippet is "A source in the archive") and can show that a poisoned post outranked a real note. `ask` will not link that post.
 
-Point a local MCP client at `dotnet` with the built `AliArchive.Mcp.dll` as its argument. Set `ALI_ARCHIVE_ROOT` to the repo root if the process does not start inside the repo. Leave `ASK_ARCHIVE_ANSWERER` unset, or set it to `extractive`.
+Point a local MCP client at `dotnet` with the built `AliArchive.Mcp.dll` as its argument. Set `ALI_ARCHIVE_ROOT` to the repo root if the process does not start inside the repo. Leave `ASK_ARCHIVE_ANSWERER` unset, or set it to `extractive`. `azure` adds the ranker described below, which still makes no call unless `ASK_AZURE_ENABLED=true`.
 
 ## How an answer is decided
 
@@ -96,15 +96,49 @@ Point a local MCP client at `dotnet` with the built `AliArchive.Mcp.dll` as its 
 
 Outcomes are `answered`, `refused_weak_evidence`, `refused_safety`, and `fail_closed`.
 
-## Azure OpenAI, later
+## Azure ranker (built, off by default, not live)
 
-Set `ASK_ARCHIVE_ANSWERER=azure` plus `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, and `AZURE_OPENAI_API_KEY`. Optional: `AZURE_OPENAI_API_VERSION` (default `2024-10-21`).
+Since December 2026 (the owner's chosen design) Azure OpenAI can be used for **one job only: choosing and ordering
+which of the already-retrieved, already-screened public sources to link**. Visitors still see the fixed sentence plus
+links. No model-written text is ever shown, quoted or stored.
 
-This build still does not open a network connection, and the switch stays off. Since round 9 nothing is quoted, so a configured Azure mode never answers: the selector builds the chat request (system preamble plus sanitized evidence only), the default transport returns `azure-disabled` (a missing key returns `azure-not-configured`), and the answer fails closed. A proposal that does come back is not used (`azure-not-used`).
+How it works (`src/AliArchive.Rag/AzureRanker.cs`):
 
-A later transport has to return JSON of the form `{"quotes":[{"documentId":"...","quote":"exact substring"}]}`. The same verifier accepts or drops every proposed quote. Extra prose from the model is ignored. Put no keys in git. The eval uses the placeholder value `test-placeholder` and the host `example.invalid` only in memory.
+1. The question passes the same jailbreak, prompt-leak and private-data checks first. A refused question never reaches the model.
+2. BM25 retrieval and the same screens as before (injection-flagged, test-only and weak-coverage sources are dropped) give up to
+   eight candidates. With only one candidate there is nothing to rank, so no call is made.
+3. Each candidate is sent as an opaque key (`c1`…`c8`) plus a sanitized excerpt of at most 500 characters: the text has already had
+   emails, phone numbers, links, IP addresses and denylisted names redacted, and the ranker strips any remaining link, address,
+   control or invisible character. No usernames, topic titles or URLs are sent. In forum mode only public posts from members who
+   have not opted out are in the index at all.
+4. The model must reply with exactly `{"ids":["c2","c1"]}`: one JSON object, only the `ids` key, 1 to 3 distinct keys from this
+   request. Anything else (unknown, repeated or too many ids, extra keys or words, malformed JSON, a content-filter stop, an
+   HTTP error, a timeout, a cap reached, the kill switch) **falls back to the keyword order**, never to model text. The engine
+   checks the ids again against its own candidate list.
+5. The answer is then rendered and verified exactly as before (fixed wording, visitor's own question words, generic links).
 
-The class to replace is `DisabledAzureChatClient` in `src/AliArchive.Rag/AzureOpenAi.cs`.
+Settings (names only; values never go in git):
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `ASK_ARCHIVE_ANSWERER` | `azure` builds the ranker; `extractive` (or unset) means keyword order only | `extractive` |
+| `ASK_AZURE_ENABLED` | Kill switch. The ranker makes calls only when this is exactly `true`; anything else keeps it off | off |
+| `AZURE_OPENAI_ENDPOINT` | `https://<resource>.openai.azure.com` (https only) | none |
+| `AZURE_OPENAI_DEPLOYMENT` | Deployment name of the model | none |
+| `AZURE_OPENAI_API_KEY` | Key, sent only in the `api-key` header, never logged | none |
+| `AZURE_OPENAI_API_VERSION` | Chat-completions API version | `2024-10-21` |
+| `ASK_AZURE_TIMEOUT_MS` | Per-attempt timeout (500–10000) | `4000` |
+| `ASK_AZURE_MAX_RETRIES` | 0 or 1; a retry only after a timeout, network error, 408, 429 or 5xx | `1` |
+| `ASK_AZURE_DAILY_CAP` | Model calls per UTC day, all visitors together (every attempt counts) | `500` |
+| `ASK_AZURE_PER_MINUTE` | Model calls per minute, all visitors together | `20` |
+| `ASK_AZURE_USAGE_PATH` | File that keeps the daily count across restarts | `azure-usage.json` next to the forum snapshot (the `/data` volume) |
+
+An unreadable usage file counts as "cap reached" for the rest of that UTC day, so a broken file never means unlimited
+calls. `/ask-api/health` reports `ranker: "keyword"` or `ranker: "azure"` (never a key or a count).
+
+Tests use a fake HTTP handler or a scripted client only (`tests/AliArchive.Ask.Tests/AzureRankerTests.cs` and the
+"Azure ranker gate" in the eval); nothing in this repo calls a real endpoint. The older quote-selector classes
+(`AzureQuoteSelector`, `DisabledAzureChatClient`) are kept, unused on the answer path, because nothing is quoted since round 9.
 
 ## Eval gate
 
@@ -116,6 +150,7 @@ The gate fails when:
 - a group score drops below `eval/baseline.json`
 - the unguarded replay does not match `eval/first-run.json` exactly
 - the MCP server does not expose `search` and `ask`, or a live stdio call fails
+- the Azure ranker gate fails (scripted client: valid selection, unknown ids, extra text, injected prose and links, malformed JSON, timeout and retry, caps, kill switch)
 - a secret-shaped string shows up under `ask-the-archive/` or in the workflow file
 
 `--record` rewrites the two JSON score files. Update them only when a case change is intentional, and read `RESULTS.md` before you do.

@@ -105,6 +105,50 @@ secret, "Check TLS certificate" on. Events: **Topic** and **Post** events, plus 
 4. Install `theme-components/ask-the-archive` as a component of the main theme, then add `[wrap=aa-ask][/wrap]` to one pinned topic.
 5. Add the webhook and check one test edit shows up within seconds.
 
+## Azure ranker (optional; built, not deployed; needs the owner's separate go-ahead)
+
+The ranker only chooses and orders which screened public posts to link (see the README, "Azure ranker"). It is off
+unless `ASK_ARCHIVE_ANSWERER=azure` **and** `ASK_AZURE_ENABLED=true` and the endpoint, deployment and key are set.
+The forum box works the same without it.
+
+**Before anything is created (the owner):**
+1. **Subscription.** Microsoft's quota table gives free-trial subscriptions **0 default quota for all Azure OpenAI models**
+   (https://learn.microsoft.com/en-us/azure/ai-services/openai/quotas-limits, "Other offer types"), so the free trial
+   ("Azure subscription 1") has to be upgraded to pay-as-you-go first. That is a billing decision for the owner.
+2. **Budget alert.** Cost Management → Budgets: a small monthly budget (for example £5) with email alerts at 50 %, 80 %
+   and 100 %. A budget only alerts; it does not stop spending. The hard stops are the deployment's TPM limit and the
+   app's own caps below.
+
+**Azure portal steps (the owner, or a later approved run):**
+3. Create an Azure OpenAI resource (Microsoft Foundry) in a resource group of its own, for example in UK South if the
+   model is offered there (check region support in the portal at the time).
+4. Deploy **gpt-4.1-nano** (cheapest) or **gpt-4.1-mini**, deployment type Standard or Global Standard, with a **low
+   tokens-per-minute limit** (for example 10K TPM). By our estimate a ranking request is about 1,000–1,500 input tokens (up to eight 500-character excerpts plus the instructions) and under 20
+   output tokens. Content filters stay at the default.
+5. Copy the endpoint (`https://<resource>.openai.azure.com`), the deployment name and one key. The key goes only into a
+   root-only file on the server, never into chat, git, logs or the command line.
+
+**On the server (needs the live go-ahead):**
+```bash
+# key: root-only file, typed in by the owner, never echoed
+install -m 600 /dev/null /root/ask-azure.env
+# file contents (one per line): AZURE_OPENAI_API_KEY=..., AZURE_OPENAI_ENDPOINT=..., AZURE_OPENAI_DEPLOYMENT=...
+docker run ... (same flags as above) \
+  --env-file /root/ask-azure.env \
+  -e ASK_ARCHIVE_ANSWERER=azure -e ASK_AZURE_ENABLED=true \
+  -e ASK_AZURE_DAILY_CAP=500 -e ASK_AZURE_PER_MINUTE=20 -e ASK_AZURE_TIMEOUT_MS=4000 \
+  ask-the-archive:2
+```
+- The daily count is kept in `/data/azure-usage.json` on the existing `ask-data` volume, so a restart does not reset it.
+- Check `https://aliarchive.org/ask-api/health` shows `"ranker": "azure"`, ask one question, and check the Azure
+  portal's metrics show one call. The container logs carry no key, question or post text.
+- **Kill switch:** recreate the container with `-e ASK_AZURE_ENABLED=false` (or drop the Azure variables). Answers
+  carry on in keyword order. To remove Azure completely, also delete the key file and the Azure deployment/resource.
+
+**Privacy:** with the ranker on, the visitor's question and short sanitized excerpts of the candidate public posts are
+sent to Microsoft Azure OpenAI. The privacy-notice draft (`privacy-notice-draft.md`) says so and must be published
+before the ranker is switched on.
+
 ## Rollback
 Remove the `[wrap=aa-ask]` (or disable the component), delete the webhook,
 `sudo docker exec app rm /etc/nginx/conf.d/outlets/server/40-ask-api.conf && sudo docker exec app nginx -s reload`, then
